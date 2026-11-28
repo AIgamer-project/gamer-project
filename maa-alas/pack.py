@@ -146,6 +146,16 @@ def _compose(master_path):
         if candidate.is_file():
             sources["maa-alas/tasks/proposals/%s.json" % ref] = candidate
 
+    # 单元必须带 entry：Runtime 的聚点检查与"是否先回主界面"都读它。
+    # master 里锚点写在 when.home，缺省为白版主界面。
+    units = []
+    for unit in master.get("units", []):
+        unit = dict(unit)
+        home = (unit.get("when") or {}).get("home") or "page_main_white"
+        if not unit.get("entry"):
+            unit["entry"] = home
+        units.append(unit)
+
     pack = {
         "schema": 2,
         "id": master.get("id", "MASTER"),
@@ -157,7 +167,7 @@ def _compose(master_path):
             "graph_sha": _sha256(pages_bytes + edges_bytes),
             "safety_sha": _sha256(safety_bytes),
         },
-        "units": master.get("units", []),
+        "units": units,
     }
     return pack, sources
 

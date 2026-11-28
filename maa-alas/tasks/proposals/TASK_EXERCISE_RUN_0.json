@@ -1,0 +1,72 @@
+{
+  "id": "TASK_EXERCISE_RUN_0",
+  "entry": "page_exercise",
+  "success_outcome": "reached",
+  "evidence_since": "2026-11-22T18:10:00",
+  "steps": [
+    {
+      "node": "ALAS_EXERCISE_OPPONENT_0_0",
+      "expect": "page_exercise_prepare",
+      "intent": "选第 1 个对手（由截图读数决定）"
+    },
+    {
+      "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+      "expect_node": [
+        "ALAS_COMBAT_BATTLE_PREPARATION"
+      ],
+      "timeout_ms": 20000,
+      "intent": "开始演习 → 等编队页"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+      "intent": "出击（ALAS: 编队页点 BATTLE_PREPARATION）",
+      "watch": {
+        "done_nodes": [
+          "ALAS_COMBAT_BATTLE_STATUS_S",
+          "ALAS_COMBAT_BATTLE_STATUS_D"
+        ],
+        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA",
+        "hp_threshold": 0.35,
+        "hp_confirm": 2,
+        "hp_confirm_window_ms": 3000,
+        "retreat_sequence": [
+          "ALAS_COMBAT_UI_QUIT",
+          "ALAS_COMBAT_QUIT_RECONFIRM"
+        ],
+        "poll_ms": 500,
+        "timeout_ms": 240000
+      }
+    },
+    {
+      "node": "ALAS_COMBAT_GET_ITEMS_1",
+      "mode": "click_if_present",
+      "optional": true,
+      "timeout_ms": 15000,
+      "intent": "战利品结算"
+    },
+    {
+      "node": "ALAS_COMBAT_EXP_INFO_S",
+      "mode": "click_if_present",
+      "optional": true,
+      "timeout_ms": 15000,
+      "intent": "经验结算"
+    }
+  ],
+  "evidence": {
+    "support": 0,
+    "contradict": 0,
+    "support_total": 3,
+    "contradict_total": 3,
+    "no_timestamp": 0,
+    "outcomes": {
+      "claimed": 0,
+      "empty": 0,
+      "reached": 0,
+      "rejected": 0,
+      "failed": 0
+    },
+    "last_ok": null,
+    "last_claimed": null,
+    "episodes": []
+  }
+}

@@ -143,11 +143,18 @@ def build(edges_doc, pages_doc):
         if not button:
             skipped.append((page, why))
             continue
+        # compile.py 用 NAV_STEP_<from>_to_<to> 做节点名：同一 (from,to) 只能有一条边，
+        # 已经有了就不要再补（否则 "节点名冲突"）。
+        if any(e["from"] == page and parent in e.get("to", []) for e in edges):
+            skipped.append((page, "已有到父页 %s 的边，无需补" % parent))
+            continue
         plan.append({
             "from": page,
             "button": button,
             "to": [parent],
-            "ambiguous": in_count > 1,
+            # compile.py 要求 ambiguous ⇒ to 有多项；我们的返回边 target 只有一个父页，
+            # 父页不唯一也不代表"这个按钮去向不明"，所以恒为 False。
+            "ambiguous": False,
             "source": MARK,
             "evidence": {"support": 0, "contradict": 0, "dist": {}, "last_ok": None, "episodes": []},
             "status": "declared",

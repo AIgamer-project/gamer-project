@@ -1,0 +1,46 @@
+{
+  "EP_TEST_A": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/ui/BACK_ARROW.png"
+    ],
+    "roi": [
+      3,
+      14,
+      74,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      33,
+      31,
+      48,
+      47
+    ],
+    "next": [
+      "EP_TEST_B"
+    ]
+  },
+  "EP_TEST_B": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/ui/BACK_ARROW.png"
+    ],
+    "roi": [
+      3,
+      14,
+      74,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      33,
+      31,
+      48,
+      47
+    ],
+    "next": []
+  }
+}

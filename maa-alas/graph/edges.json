@@ -104,12 +104,12 @@
     },
     {
       "from": "page_archives",
-      "button": "ALAS_UI_WAR_ARCHIVES_GOTO_CAMPAIGN_MENU",
+      "button": "ALAS_UI_BACK_ARROW",
       "to": [
         "page_campaign_menu"
       ],
       "ambiguous": false,
-      "source": "page.py:179",
+      "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
         "contradict": 0,
@@ -243,34 +243,34 @@
     },
     {
       "from": "page_campaign_menu",
-      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
       "to": [
         "page_campaign"
       ],
       "ambiguous": false,
-      "source": "page.py:92",
       "evidence": {
         "support": 1,
         "contradict": 0,
         "dist": {
           "page_campaign": 1
         },
-        "last_ok": "2026-11-12T22:16:18.198",
+        "last_ok": "2026-11-13T11:52:54.061",
         "episodes": [
-          "ep_20261112_221607"
+          "ep_20261113_115244"
         ]
       },
-      "status": "declared",
+      "status": "observed",
       "mech": {
         "runs": 1,
         "fails": 0,
-        "since": "2026-11-12T22:16:18.198",
+        "since": "2026-11-13T11:52:54.061",
         "drift": {
           "dx": 0.0,
           "dy": 0.0,
           "n": 1
         }
-      }
+      },
+      "source": "trace"
     },
     {
       "from": "page_campaign_menu",
@@ -322,37 +322,6 @@
         "since": null,
         "drift": null
       }
-    },
-    {
-      "from": "page_campaign_menu",
-      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
-      "to": [
-        "page_campaign"
-      ],
-      "ambiguous": false,
-      "evidence": {
-        "support": 1,
-        "contradict": 0,
-        "dist": {
-          "page_campaign": 1
-        },
-        "last_ok": "2026-11-13T11:52:54.061",
-        "episodes": [
-          "ep_20261113_115244"
-        ]
-      },
-      "status": "observed",
-      "mech": {
-        "runs": 1,
-        "fails": 0,
-        "since": "2026-11-13T11:52:54.061",
-        "drift": {
-          "dx": 0.0,
-          "dy": 0.0,
-          "n": 1
-        }
-      },
-      "source": "trace"
     },
     {
       "from": "page_campaign_menu",
@@ -634,12 +603,12 @@
     },
     {
       "from": "page_dock",
-      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "button": "ALAS_UI_BACK_ARROW",
       "to": [
         "page_main"
       ],
       "ambiguous": false,
-      "source": "page.py:240",
+      "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
         "contradict": 0,
@@ -899,12 +868,12 @@
     },
     {
       "from": "page_event_list",
-      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "button": "ALAS_UI_BACK_ARROW",
       "to": [
         "page_main"
       ],
       "ambiguous": false,
-      "source": "page.py:221",
+      "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
         "contradict": 0,
@@ -1096,12 +1065,12 @@
     },
     {
       "from": "page_guild",
-      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "button": "ALAS_UI_BACK_ARROW",
       "to": [
         "page_main"
       ],
       "ambiguous": false,
-      "source": "page.py:196",
+      "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
         "contradict": 0,
@@ -1342,12 +1311,12 @@
     },
     {
       "from": "page_island_phone",
-      "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND",
+      "button": "ALAS_UI_BACK_ARROW",
       "to": [
         "page_island"
       ],
       "ambiguous": false,
-      "source": "page.py:321",
+      "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
         "contradict": 0,
@@ -3139,12 +3108,12 @@
     },
     {
       "from": "page_storage",
-      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "button": "ALAS_UI_BACK_ARROW",
       "to": [
         "page_main"
       ],
       "ambiguous": false,
-      "source": "page.py:259",
+      "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
         "contradict": 0,
@@ -3276,29 +3245,6 @@
       }
     },
     {
-      "from": "page_archives",
-      "button": "ALAS_UI_BACK_ARROW",
-      "to": [
-        "page_campaign_menu"
-      ],
-      "ambiguous": false,
-      "source": "auto:backedge-v1",
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      }
-    },
-    {
       "from": "page_battle_pass",
       "button": "ALAS_UI_BACK_ARROW",
       "to": [
@@ -3327,7 +3273,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3350,30 +3296,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
-      "source": "auto:backedge-v1",
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      }
-    },
-    {
-      "from": "page_dock",
-      "button": "ALAS_UI_BACK_ARROW",
-      "to": [
-        "page_main"
-      ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3419,30 +3342,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
-      "source": "auto:backedge-v1",
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      }
-    },
-    {
-      "from": "page_event_list",
-      "button": "ALAS_UI_BACK_ARROW",
-      "to": [
-        "page_main"
-      ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3488,7 +3388,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3512,29 +3412,6 @@
         "page_academy"
       ],
       "ambiguous": false,
-      "source": "auto:backedge-v1",
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      }
-    },
-    {
-      "from": "page_guild",
-      "button": "ALAS_UI_BACK_ARROW",
-      "to": [
-        "page_main"
-      ],
-      "ambiguous": true,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3580,30 +3457,7 @@
       "to": [
         "page_dormmenu"
       ],
-      "ambiguous": true,
-      "source": "auto:backedge-v1",
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      }
-    },
-    {
-      "from": "page_island_phone",
-      "button": "ALAS_UI_BACK_ARROW",
-      "to": [
-        "page_island"
-      ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3626,7 +3480,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3695,7 +3549,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3810,7 +3664,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3833,7 +3687,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,
@@ -3879,30 +3733,7 @@
       "to": [
         "page_main_white"
       ],
-      "ambiguous": true,
-      "source": "auto:backedge-v1",
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      }
-    },
-    {
-      "from": "page_storage",
-      "button": "ALAS_UI_BACK_ARROW",
-      "to": [
-        "page_main"
-      ],
-      "ambiguous": true,
+      "ambiguous": false,
       "source": "auto:backedge-v1",
       "evidence": {
         "support": 0,

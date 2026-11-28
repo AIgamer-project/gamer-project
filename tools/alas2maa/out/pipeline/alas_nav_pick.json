@@ -1,0 +1,114 @@
+{
+  "NAV_PICK_0_MAIN": {
+    "recognition": "OCR",
+    "roi": [
+      234,
+      257,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_0_VAN": {
+    "recognition": "OCR",
+    "roi": [
+      234,
+      287,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_1_MAIN": {
+    "recognition": "OCR",
+    "roi": [
+      478,
+      257,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_1_VAN": {
+    "recognition": "OCR",
+    "roi": [
+      478,
+      287,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_2_MAIN": {
+    "recognition": "OCR",
+    "roi": [
+      722,
+      257,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_2_VAN": {
+    "recognition": "OCR",
+    "roi": [
+      722,
+      287,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_3_MAIN": {
+    "recognition": "OCR",
+    "roi": [
+      966,
+      257,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  },
+  "NAV_PICK_3_VAN": {
+    "recognition": "OCR",
+    "roi": [
+      966,
+      287,
+      74,
+      36
+    ],
+    "expected": [
+      "\\d+"
+    ],
+    "threshold": 0.3,
+    "action": "DoNothing"
+  }
+}

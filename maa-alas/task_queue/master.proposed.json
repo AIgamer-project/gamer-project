@@ -346,37 +346,6 @@
       }
     },
     {
-      "id": "EXERCISE_PREPARE",
-      "kind": "task",
-      "ref": "TASK_EXERCISE_PREPARE",
-      "priority": 120,
-      "always_last": false,
-      "when": {
-        "window": [
-          "06:00",
-          "23:59"
-        ],
-        "every_min": 120,
-        "max_runs": 10,
-        "max_attempts": 3,
-        "refill_min": 120,
-        "backoff_ms": [
-          0,
-          60000,
-          300000
-        ],
-        "home": "page_main_white",
-        "gate": "compiled",
-        "preserve": 0
-      },
-      "snapshot": {
-        "proposal_sha": "",
-        "timeout_ms": 180000,
-        "expect_outcome": "reached",
-        "recorder": false
-      }
-    },
-    {
       "id": "FLEET_OPEN",
       "kind": "task",
       "ref": "TASK_FLEET_OPEN",
@@ -986,6 +955,130 @@
           300000
         ],
         "home": "page_main_white",
+        "gate": "compiled",
+        "preserve": 0
+      },
+      "snapshot": {
+        "proposal_sha": "",
+        "timeout_ms": 180000,
+        "expect_outcome": "reached",
+        "recorder": false
+      }
+    },
+    {
+      "id": "EXERCISE_RUN_0",
+      "kind": "task",
+      "ref": "TASK_EXERCISE_RUN_0",
+      "priority": 10,
+      "always_last": false,
+      "when": {
+        "window": [
+          "06:00",
+          "23:59"
+        ],
+        "every_min": 120,
+        "max_runs": 10,
+        "max_attempts": 3,
+        "refill_min": 120,
+        "backoff_ms": [
+          0,
+          60000,
+          300000
+        ],
+        "home": "page_exercise",
+        "gate": "compiled",
+        "preserve": 0
+      },
+      "snapshot": {
+        "proposal_sha": "",
+        "timeout_ms": 180000,
+        "expect_outcome": "reached",
+        "recorder": false
+      }
+    },
+    {
+      "id": "EXERCISE_RUN_1",
+      "kind": "task",
+      "ref": "TASK_EXERCISE_RUN_1",
+      "priority": 10,
+      "always_last": false,
+      "when": {
+        "window": [
+          "06:00",
+          "23:59"
+        ],
+        "every_min": 120,
+        "max_runs": 10,
+        "max_attempts": 3,
+        "refill_min": 120,
+        "backoff_ms": [
+          0,
+          60000,
+          300000
+        ],
+        "home": "page_exercise",
+        "gate": "compiled",
+        "preserve": 0
+      },
+      "snapshot": {
+        "proposal_sha": "",
+        "timeout_ms": 180000,
+        "expect_outcome": "reached",
+        "recorder": false
+      }
+    },
+    {
+      "id": "EXERCISE_RUN_2",
+      "kind": "task",
+      "ref": "TASK_EXERCISE_RUN_2",
+      "priority": 10,
+      "always_last": false,
+      "when": {
+        "window": [
+          "06:00",
+          "23:59"
+        ],
+        "every_min": 120,
+        "max_runs": 10,
+        "max_attempts": 3,
+        "refill_min": 120,
+        "backoff_ms": [
+          0,
+          60000,
+          300000
+        ],
+        "home": "page_exercise",
+        "gate": "compiled",
+        "preserve": 0
+      },
+      "snapshot": {
+        "proposal_sha": "",
+        "timeout_ms": 180000,
+        "expect_outcome": "reached",
+        "recorder": false
+      }
+    },
+    {
+      "id": "EXERCISE_RUN_3",
+      "kind": "task",
+      "ref": "TASK_EXERCISE_RUN_3",
+      "priority": 10,
+      "always_last": false,
+      "when": {
+        "window": [
+          "06:00",
+          "23:59"
+        ],
+        "every_min": 120,
+        "max_runs": 10,
+        "max_attempts": 3,
+        "refill_min": 120,
+        "backoff_ms": [
+          0,
+          60000,
+          300000
+        ],
+        "home": "page_exercise",
         "gate": "compiled",
         "preserve": 0
       },

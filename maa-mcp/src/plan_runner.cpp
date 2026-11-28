@@ -419,7 +419,12 @@ bool run(Progressive& progressive, const mjson::Value& args, mjson::Value& out, 
         bool matched = false;
 
         for (int attempt = 0; attempt < step.repeat; attempt++) {
-            go_home(); // 每次尝试前回主界面；失败不在这里中断，由任务/导航自己报错
+            // 只有"入口就是主界面"时才先锚定回家。入口是别的页面（例如演习页）时，
+            // 无条件 go_home 会让执行器每次白绕一圈（用户：为什么每次都退回主界面再回来）。
+            const std::string& plan_entry = plan.entry;
+            if (plan_entry.empty() || plan_entry == kHomePage) {
+                go_home();
+            }
             mjson::Value result;
             std::string call_err;
             if (!call_step(step, intent, result, call_err)) {

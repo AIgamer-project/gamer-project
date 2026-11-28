@@ -3718,19 +3718,62 @@ bool Progressive::goto_page(const mjson::Value& args, mjson::Value& out, std::st
         return true;
     }
 
-    const std::vector<NavHop> route = plan_route(start.page, canonical_page(page_alias_, target));
+    std::vector<NavHop> route = plan_route(start.page, canonical_page(page_alias_, target));
+    std::string page = start.page;
+    int back_climb = 0;
+
+    // 有页面身份但图里没有机械路径时，先用通用返回键逐步"往上爬"：
+    // 每按一次 BACK 都重新分类，页面必须真的发生变化才继续，最多
+    // recovery_policy_.max_attempts 次。BACK 是唯一的非破坏性兜底
+    // （不点任何按钮/节点），且到达目标或出现可用路径就立刻停下重规划。
+    while (route.empty() && back_climb < recovery_policy_.max_attempts) {
+        std::string key_err;
+        if (!session_.click_key(recovery_policy_.back_keycode, key_err)) {
+            err = "back climb key failed: " + key_err;
+            return false;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(recovery_policy_.settle_ms));
+        PageHit climbed;
+        std::string climb_shot;
+        std::string climb_err;
+        if (!classify(climbed, climb_shot, false, climb_err)) {
+            err = "back climb classify failed: " + climb_err;
+            return false;
+        }
+        ++back_climb;
+        if (climbed.page.empty() || same_page(page_alias_, climbed.page, page)) {
+            break; // BACK 没有改变页面（已到顶层或返回被拦），别空转
+        }
+        page = climbed.page;
+        if (same_page(page_alias_, page, target)) {
+            consecutive_fails_ = 0;
+            out.set("ok", true);
+            out.set("page", page);
+            out.set("steps", 0);
+            out.set("back_climb", back_climb);
+            out.set("degraded", false);
+            return true;
+        }
+        route = plan_route(page, canonical_page(page_alias_, target));
+    }
+
     if (route.empty()) {
         out.set("ok", false);
-        out.set("page", start.page);
+        out.set("page", page);
+        out.set("back_climb", back_climb);
         out.set("reason", "no mechanized route from " +
-                              (start.page.empty() ? std::string("<unknown>") : start.page) + " to " + target);
+                              (page.empty() ? std::string("<unknown>") : page) + " to " + target
+                              + (back_climb > 0 ? " (back climb exhausted)" : ""));
         out.set("degraded", consecutive_fails_ >= 2);
         out.set("hint", "没有机械路径，请用 maa_page + maa_click_node 自行走，走过的步会作为新证据");
         return true;
     }
+    if (back_climb > 0) {
+        out.set("back_climb", back_climb);
+        out.set("start", page);
+    }
 
     mjson::Value trail = mjson::Value::array();
-    std::string page = start.page;
     int executed = 0;
 
     for (const NavHop& hop : route) {

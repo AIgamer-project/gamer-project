@@ -60,6 +60,10 @@ struct Options
     bool list_units = false;
     bool probe = false;      // 只连设备 + 截一张图，不点任何东西（零游戏成本）
     std::string goto_page;   // 诊断用：只做一次导航，打印结果
+    bool pick_opponent = false;  // 只做"读四个对手战力并排序"，不出击
+    std::string run_node;        // 诊断：跑一个已加载的 pipeline 节点，打印结果
+    std::string graph;           // 直接跑资源包里的一个节点图（入口节点名）
+    std::string plan_graph;      // 节点序列：按 JSON 里的顺序逐个 run_task（不用 next，规避崩溃）
     int back_fallback = 6;   // 图路由失败时，最多按几次系统返回键（0 = 关闭）
 
     // 设备侧（只有真跑需要；包内不含这些，保持包可分发）
@@ -364,6 +368,18 @@ int main(int argc, char** argv)
         else if (arg == "--goto") {
             next(opt.goto_page);
         }
+        else if (arg == "--pick-opponent") {
+            opt.pick_opponent = true;
+        }
+        else if (arg == "--run-node") {
+            next(opt.run_node);
+        }
+        else if (arg == "--graph") {
+            next(opt.graph);
+        }
+        else if (arg == "--plan-graph") {
+            next(opt.plan_graph);
+        }
         else if (arg == "--framework-dir") {
             next(opt.framework_dir);
         }
@@ -530,6 +546,272 @@ int main(int argc, char** argv)
         return kExitOk;
     }
 
+    // --plan-graph <file>：按 JSON 里的节点序列逐个 run_task。
+    // 为什么不用 MAA 的 next 链：实测 next 会让 MAA 在 collect_task_nodes 处崩（access violation），
+    // 单节点正常。所以编排放在这里 —— 图仍然是 JSON（可编辑），执行器逐节点跑。
+    // 文件格式：{"nodes":[{"run":"EP_PICK_2","timeout":8000}, ...]}
+    if (!opt.plan_graph.empty()) {
+        if (opt.framework_dir.empty() || opt.resource.empty()) {
+            std::fprintf(stderr, "ERROR: --plan-graph 需要 --framework-dir 与 --resource\n");
+            return kExitBadInput;
+        }
+        std::string text;
+        if (!read_text(opt.plan_graph, text, err)) {
+            std::fprintf(stderr, "ERROR: %s\n", err.c_str());
+            return kExitBadInput;
+        }
+        mjson::Value plan_doc;
+        if (!mjson::Value::parse(text, plan_doc, err)) {
+            std::fprintf(stderr, "ERROR: plan-graph 不是合法 JSON: %s\n", err.c_str());
+            return kExitBadInput;
+        }
+        const mjson::Value* nodes = plan_doc.find("nodes");
+        if (!nodes || !nodes->is_array() || nodes->items().empty()) {
+            std::fprintf(stderr, "ERROR: plan-graph 缺 nodes 数组\n");
+            return kExitBadInput;
+        }
+        maa::Session gs;
+        if (!gs.load(opt.framework_dir, err)) {
+            std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        maa::ConnectArgs ga;
+        ga.controller = "adb";
+        ga.device = opt.device;
+        ga.resource_path = opt.resource;
+        ga.adb_path = opt.adb_path;
+        ga.mumu_path = opt.mumu_path;
+        mjson::Value gout;
+        if (!gs.connect(ga, gout, err)) {
+            std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        mjson::Value trail = mjson::Value::array();
+        double total_ms = 0;
+        bool all_ok = true;
+        for (const mjson::Value& step_node : nodes->items()) {
+            const std::string name = field(step_node, "run");
+            if (name.empty()) {
+                continue;
+            }
+            int timeout = 15000;
+            if (const mjson::Value* t = step_node.find("timeout"); t && t->is_number()) {
+                timeout = static_cast<int>(t->as_double());
+            }
+            const auto started = std::chrono::steady_clock::now();
+            mjson::Value result;
+            std::string step_err;
+            const bool ok = gs.run_task(name, std::string(), timeout, result, step_err);
+            const double ms = static_cast<double>(
+                std::chrono::duration_cast<std::chrono::milliseconds>(
+                    std::chrono::steady_clock::now() - started).count());
+            total_ms += ms;
+            mjson::Value row = mjson::Value::object();
+            row.set("run", name);
+            row.set("ok", ok);
+            row.set("ms", ms);
+            if (!ok) {
+                row.set("error", step_err);
+                all_ok = false;
+            }
+            trail.push_back(std::move(row));
+            std::fprintf(stderr, "[graph] %-24s %s %5.0fms %s\n", name.c_str(),
+                         ok ? "OK  " : "FAIL", ms, ok ? "" : step_err.c_str());
+            if (!ok) {
+                break;
+            }
+        }
+        summary.set("action", std::string("plan-graph"));
+        summary.set("nodes", trail);
+        summary.set("total_ms", total_ms);
+        summary.set("ok", all_ok);
+        std::printf("%s\n", summary.dump().c_str());
+        return all_ok ? kExitOk : kExitRunFailed;
+    }
+
+    // --graph <entry>：把资源包里的 pipeline 图直接交给 MaaFramework 跑（节点图模式）。
+    // 与 --unit 的区别：不走 plan/proposal/台账，纯"图驱动"，用来验证 ALAS 逻辑的节点化。
+    if (!opt.graph.empty()) {
+        if (opt.framework_dir.empty() || opt.resource.empty()) {
+            std::fprintf(stderr, "ERROR: --graph 需要 --framework-dir 与 --resource\n");
+            return kExitBadInput;
+        }
+        maa::Session graph_session;
+        if (!graph_session.load(opt.framework_dir, err)) {
+            std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        maa::ConnectArgs graph_args;
+        graph_args.controller = "adb";
+        graph_args.device = opt.device;
+        graph_args.resource_path = opt.resource;
+        graph_args.adb_path = opt.adb_path;
+        graph_args.mumu_path = opt.mumu_path;
+        mjson::Value graph_out;
+        if (!graph_session.connect(graph_args, graph_out, err)) {
+            std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        mjson::Value result;
+        const bool ran_graph = graph_session.run_task(opt.graph, std::string(), 600000, result, err);
+        summary.set("action", std::string("graph"));
+        summary.set("entry", opt.graph);
+        summary.set("ok", ran_graph);
+        summary.set("result", result);
+        if (!ran_graph) {
+            summary.set("error", err);
+        }
+        std::printf("%s\n", summary.dump().c_str());
+        return ran_graph ? kExitOk : kExitRunFailed;
+    }
+
+    // --run-node <name>：只跑一个资源包里的节点并打印返回（诊断用，不写 plan）。
+    if (!opt.run_node.empty()) {
+        if (opt.framework_dir.empty() || opt.resource.empty()) {
+            std::fprintf(stderr, "ERROR: --run-node 需要 --framework-dir 与 --resource\n");
+            return kExitBadInput;
+        }
+        maa::Session node_session;
+        if (!node_session.load(opt.framework_dir, err)) {
+            std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        maa::ConnectArgs node_args;
+        node_args.controller = "adb";
+        node_args.device = opt.device;
+        node_args.resource_path = opt.resource;
+        node_args.adb_path = opt.adb_path;
+        mjson::Value node_out;
+        if (!node_session.connect(node_args, node_out, err)) {
+            std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        mjson::Value result;
+        const bool ran_node = node_session.run_task(opt.run_node, std::string(), 8000, result, err);
+        summary.set("action", std::string("run-node"));
+        summary.set("node", opt.run_node);
+        summary.set("ok", ran_node);
+        summary.set("result", result);
+        if (!ran_node) {
+            summary.set("error", err);
+        }
+        std::printf("%s\n", summary.dump().c_str());
+        return ran_node ? kExitOk : kExitRunFailed;
+    }
+
+    // --pick-opponent：读演习页四个对手的战力并排序（不点任何"开始"，零消耗）。
+    // 依据 ALAS：OPPONENT 卡 origin=(104,77) delta=(244,0)，卡片内"主力/先锋"黄色数字
+    // 位于卡片相对坐标 (130..200, 180..215) 与 (130..200, 210..240)。
+    if (opt.pick_opponent) {
+        if (opt.framework_dir.empty() || opt.resource.empty()) {
+            std::fprintf(stderr, "ERROR: --pick-opponent 需要 --framework-dir 与 --resource\n");
+            return kExitBadInput;
+        }
+        maa::Session pick_session;
+        if (!pick_session.load(opt.framework_dir, err)) {
+            std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        maa::ConnectArgs pick_args;
+        pick_args.controller = "adb";
+        pick_args.device = opt.device;
+        pick_args.resource_path = opt.resource;
+        pick_args.adb_path = opt.adb_path;
+        pick_args.mumu_path = opt.mumu_path;
+        mjson::Value pick_out;
+        if (!pick_session.connect(pick_args, pick_out, err)) {
+            std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        fs::current_path(pack_dir, ec);
+        maa::Progressive picker(pick_session);
+        picker.set_graph_dir((pack_dir / "maa-alas/graph").string());
+        mjson::Value nav = mjson::Value::object();
+        nav.set("target", std::string("page_exercise"));
+        nav.set("intent", std::string("pick opponent"));
+        mjson::Value nav_res;
+        if (!picker.goto_page(nav, nav_res, err)) {
+            std::fprintf(stderr, "ERROR: 去演习页失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+
+        mjson::Value shot;
+        pick_session.screenshot(false, shot, err);
+        summary.set("landed_page", field(nav_res, "page"));
+        if (!opt.save_shot.empty()) {
+            std::vector<uint8_t> png;
+            int32_t pw = 0;
+            int32_t ph = 0;
+            int32_t pc = 0;
+            if (pick_session.capture_png(png, pw, ph, pc, err)) {
+                std::ofstream f(opt.save_shot, std::ios::binary | std::ios::trunc);
+                f.write(reinterpret_cast<const char*>(png.data()), static_cast<std::streamsize>(png.size()));
+                summary.set("saved_shot", opt.save_shot);
+            }
+        }
+
+        auto ocr_digits = [&](int x, int y, int w, int h) -> int {
+            int32_t roi[4] = { x, y, w, h };
+            mjson::Value params;
+            mjson::Value::parse(std::string("{\"expected\":[\"[0-9]{1,6}\"],\"threshold\":0.3}"),
+                                params, err);
+            mjson::Value result;
+            std::string octx;
+            if (!pick_session.recognize(std::string("OCR"), params.dump(), roi, result, octx)) {
+                std::fprintf(stderr, "[pick] roi=(%d,%d,%d,%d) recognize failed: %s | params=%s\n",
+                             x, y, w, h, octx.c_str(), params.dump().c_str());
+                return -1;
+            }
+            std::fprintf(stderr, "[pick] roi=(%d,%d,%d,%d) raw=%s\n",
+                         x, y, w, h, result.dump().c_str());
+            // 把结果里所有数字拼起来（Maa 的 OCR 每个命中一个 entry）
+            std::string digits;
+            const mjson::Value* results = result.find("results");
+            if (results && results->is_array()) {
+                for (const mjson::Value& item : results->items()) {
+                    const std::string text = field(item, "text");
+                    for (char ch : text) {
+                        if (ch >= '0' && ch <= '9') {
+                            digits.push_back(ch);
+                        }
+                    }
+                }
+            }
+            if (digits.empty()) {
+                return -1;
+            }
+            return std::atoi(digits.c_str());
+        };
+
+        mjson::Value table = mjson::Value::array();
+        int best_index = -1;
+        int best_power = 1 << 30;
+        for (int i = 0; i < 4; i++) {
+            const int ox = 104 + i * 244;
+            const int main_power = ocr_digits(ox + 130, 77 + 180, 70, 35);
+            const int vanguard = ocr_digits(ox + 130, 77 + 210, 70, 35);
+            const int total = (main_power < 0 ? 0 : main_power) + (vanguard < 0 ? 0 : vanguard);
+            mjson::Value row = mjson::Value::object();
+            row.set("index", static_cast<double>(i));
+            row.set("node", "ALAS_EXERCISE_OPPONENT_" + std::to_string(i) + "_0");
+            row.set("main", static_cast<double>(main_power));
+            row.set("vanguard", static_cast<double>(vanguard));
+            row.set("total", static_cast<double>(total));
+            table.push_back(std::move(row));
+            if (main_power > 0 && total < best_power) {
+                best_power = total;
+                best_index = i;
+            }
+        }
+        summary.set("action", std::string("pick-opponent"));
+        summary.set("opponents", table);
+        summary.set("picked", static_cast<double>(best_index));
+        summary.set("picked_power", static_cast<double>(best_power));
+        summary.set("node", "ALAS_EXERCISE_OPPONENT_" + std::to_string(best_index) + "_0");
+        std::printf("%s\n", summary.dump().c_str());
+        return best_index >= 0 ? kExitOk : kExitRunFailed;
+    }
+
     // --goto：只做一次导航（诊断入口，不进 plan/台账）。
     if (!opt.goto_page.empty()) {
         if (opt.framework_dir.empty() || opt.resource.empty()) {
@@ -661,9 +943,17 @@ int main(int argc, char** argv)
     // 玩家视角的事实：演习对手信息这类**模态页没有 UI 返回键**，只能靠
     // Android 系统返回键（keyevent 4）退出。图上的返回边即使存在也点不动
     // （实测 score=0 / noop）。所以这里先用图路由，失败就按键，再重试用图路由。
+    // 单元自己声明起始页（when.home）；不再固定"回主界面"，避免每次白绕一圈。
+    std::string entry_page = "page_main_white";
+    if (const mjson::Value* w = unit->find("when"); w && w->is_object()) {
+        const std::string declared = field(*w, "home");
+        if (!declared.empty()) {
+            entry_page = declared;
+        }
+    }
     auto try_home = [&]() -> bool {
         mjson::Value req = mjson::Value::object();
-        req.set("target", std::string("page_main_white"));
+        req.set("target", entry_page);
         req.set("intent", std::string("runtime ensure home"));
         mjson::Value res;
         std::string local_err;

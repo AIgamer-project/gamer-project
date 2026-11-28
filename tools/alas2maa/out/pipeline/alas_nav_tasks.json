@@ -437,24 +437,12 @@
                     "intent": "活动页进演习"
                 },
                 {
-                    "node": "ALAS_EXERCISE_NEW_OPPONENT",
-                    "mode": "click_if_present",
-                    "optional": true,
-                    "expect": "page_exercise",
-                    "intent": "换一批对手（可选，自环）"
-                },
-                {
                     "node": "ALAS_EXERCISE_OPPONENT_0_0",
                     "expect": "page_exercise_prepare",
                     "intent": "选第一个对手进准备页"
                 }
             ],
-            "exit": [
-                {
-                    "node": "ALAS_EXERCISE_BACK_TO_LIST",
-                    "intent": "退出演习准备页"
-                }
-            ],
+            "exit": [],
             "empty_check": [],
             "empty_reason": null,
             "evidence": {
@@ -474,6 +462,391 @@
                 "since": null
             },
             "proposal": "tasks/proposals/TASK_EXERCISE_PREPARE.json"
+        }
+    },
+    "TASK_EXERCISE_RUN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_exercise",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_2_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选第 3 个对手（728，全桌最弱）"
+                },
+                {
+                    "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+                    "expect_node": [
+                        "ALAS_COMBAT_BATTLE_PREPARATION"
+                    ],
+                    "timeout_ms": 20000,
+                    "intent": "开始演习 → 等编队页"
+                },
+                {
+                    "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+                    "intent": "出击（ALAS: 编队页点 BATTLE_PREPARATION）",
+                    "watch": {
+                        "done_nodes": [
+                            "ALAS_COMBAT_BATTLE_STATUS_S",
+                            "ALAS_COMBAT_BATTLE_STATUS_D"
+                        ],
+                        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA",
+                        "hp_threshold": 0.35,
+                        "hp_confirm": 2,
+                        "hp_confirm_window_ms": 3000,
+                        "retreat_sequence": [
+                            "ALAS_COMBAT_UI_QUIT",
+                            "ALAS_COMBAT_QUIT_RECONFIRM"
+                        ],
+                        "poll_ms": 500,
+                        "timeout_ms": 240000
+                    }
+                },
+                {
+                    "node": "ALAS_COMBAT_GET_ITEMS_1",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "战利品结算"
+                },
+                {
+                    "node": "ALAS_COMBAT_EXP_INFO_S",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "经验结算"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 3,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": null,
+                "last_claimed": null,
+                "since": "2026-11-22T18:10:00"
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_RUN.json"
+        }
+    },
+    "TASK_EXERCISE_RUN_0": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_exercise",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_0_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选第 1 个对手（由截图读数决定）"
+                },
+                {
+                    "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+                    "expect_node": [
+                        "ALAS_COMBAT_BATTLE_PREPARATION"
+                    ],
+                    "timeout_ms": 20000,
+                    "intent": "开始演习 → 等编队页"
+                },
+                {
+                    "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+                    "intent": "出击（ALAS: 编队页点 BATTLE_PREPARATION）",
+                    "watch": {
+                        "done_nodes": [
+                            "ALAS_COMBAT_BATTLE_STATUS_S",
+                            "ALAS_COMBAT_BATTLE_STATUS_D"
+                        ],
+                        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA",
+                        "hp_threshold": 0.35,
+                        "hp_confirm": 2,
+                        "hp_confirm_window_ms": 3000,
+                        "retreat_sequence": [
+                            "ALAS_COMBAT_UI_QUIT",
+                            "ALAS_COMBAT_QUIT_RECONFIRM"
+                        ],
+                        "poll_ms": 500,
+                        "timeout_ms": 240000
+                    }
+                },
+                {
+                    "node": "ALAS_COMBAT_GET_ITEMS_1",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "战利品结算"
+                },
+                {
+                    "node": "ALAS_COMBAT_EXP_INFO_S",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "经验结算"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 3,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": null,
+                "last_claimed": null,
+                "since": "2026-11-22T18:10:00"
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_RUN_0.json"
+        }
+    },
+    "TASK_EXERCISE_RUN_1": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_exercise",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_1_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选第 2 个对手（由截图读数决定）"
+                },
+                {
+                    "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+                    "expect_node": [
+                        "ALAS_COMBAT_BATTLE_PREPARATION"
+                    ],
+                    "timeout_ms": 20000,
+                    "intent": "开始演习 → 等编队页"
+                },
+                {
+                    "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+                    "intent": "出击（ALAS: 编队页点 BATTLE_PREPARATION）",
+                    "watch": {
+                        "done_nodes": [
+                            "ALAS_COMBAT_BATTLE_STATUS_S",
+                            "ALAS_COMBAT_BATTLE_STATUS_D"
+                        ],
+                        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA",
+                        "hp_threshold": 0.35,
+                        "hp_confirm": 2,
+                        "hp_confirm_window_ms": 3000,
+                        "retreat_sequence": [
+                            "ALAS_COMBAT_UI_QUIT",
+                            "ALAS_COMBAT_QUIT_RECONFIRM"
+                        ],
+                        "poll_ms": 500,
+                        "timeout_ms": 240000
+                    }
+                },
+                {
+                    "node": "ALAS_COMBAT_GET_ITEMS_1",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "战利品结算"
+                },
+                {
+                    "node": "ALAS_COMBAT_EXP_INFO_S",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "经验结算"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 3,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": null,
+                "last_claimed": null,
+                "since": "2026-11-22T18:10:00"
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_RUN_1.json"
+        }
+    },
+    "TASK_EXERCISE_RUN_2": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_exercise",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_2_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选第 3 个对手（由截图读数决定）"
+                },
+                {
+                    "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+                    "expect_node": [
+                        "ALAS_COMBAT_BATTLE_PREPARATION"
+                    ],
+                    "timeout_ms": 20000,
+                    "intent": "开始演习 → 等编队页"
+                },
+                {
+                    "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+                    "intent": "出击（ALAS: 编队页点 BATTLE_PREPARATION）",
+                    "watch": {
+                        "done_nodes": [
+                            "ALAS_COMBAT_BATTLE_STATUS_S",
+                            "ALAS_COMBAT_BATTLE_STATUS_D"
+                        ],
+                        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA",
+                        "hp_threshold": 0.35,
+                        "hp_confirm": 2,
+                        "hp_confirm_window_ms": 3000,
+                        "retreat_sequence": [
+                            "ALAS_COMBAT_UI_QUIT",
+                            "ALAS_COMBAT_QUIT_RECONFIRM"
+                        ],
+                        "poll_ms": 500,
+                        "timeout_ms": 240000
+                    }
+                },
+                {
+                    "node": "ALAS_COMBAT_GET_ITEMS_1",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "战利品结算"
+                },
+                {
+                    "node": "ALAS_COMBAT_EXP_INFO_S",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "经验结算"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 3,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": null,
+                "last_claimed": null,
+                "since": "2026-11-22T18:10:00"
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_RUN_2.json"
+        }
+    },
+    "TASK_EXERCISE_RUN_3": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_exercise",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_3_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选第 4 个对手（由截图读数决定）"
+                },
+                {
+                    "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+                    "expect_node": [
+                        "ALAS_COMBAT_BATTLE_PREPARATION"
+                    ],
+                    "timeout_ms": 20000,
+                    "intent": "开始演习 → 等编队页"
+                },
+                {
+                    "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+                    "intent": "出击（ALAS: 编队页点 BATTLE_PREPARATION）",
+                    "watch": {
+                        "done_nodes": [
+                            "ALAS_COMBAT_BATTLE_STATUS_S",
+                            "ALAS_COMBAT_BATTLE_STATUS_D"
+                        ],
+                        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA",
+                        "hp_threshold": 0.35,
+                        "hp_confirm": 2,
+                        "hp_confirm_window_ms": 3000,
+                        "retreat_sequence": [
+                            "ALAS_COMBAT_UI_QUIT",
+                            "ALAS_COMBAT_QUIT_RECONFIRM"
+                        ],
+                        "poll_ms": 500,
+                        "timeout_ms": 240000
+                    }
+                },
+                {
+                    "node": "ALAS_COMBAT_GET_ITEMS_1",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "战利品结算"
+                },
+                {
+                    "node": "ALAS_COMBAT_EXP_INFO_S",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "timeout_ms": 15000,
+                    "intent": "经验结算"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 3,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": null,
+                "last_claimed": null,
+                "since": "2026-11-22T18:10:00"
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_RUN_3.json"
         }
     },
     "TASK_FLEET_OPEN": {
@@ -791,6 +1164,54 @@
             "proposal": "tasks/proposals/TASK_META_OPEN.json"
         }
     },
+    "TASK_MISSION_CLAIM": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "claimed",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
+                    "expect": "page_mission",
+                    "intent": "主界面进任务页"
+                },
+                {
+                    "node": "ALAS_REWARD_MISSION_MULTI",
+                    "expect_node": "ALAS_UI_MISSION_CONTINUE",
+                    "goal": true,
+                    "reject_if_node": "ALAS_REWARD_MISSION_EMPTY",
+                    "empty_if_missing": true,
+                    "intent": "全部领取已完成的每日任务奖励"
+                },
+                {
+                    "node": "ALAS_UI_MISSION_CONTINUE",
+                    "expect": "page_mission",
+                    "intent": "关闭获得道具弹窗"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 2,
+                "contradict": 0,
+                "support_total": 2,
+                "contradict_total": 1,
+                "outcomes": {
+                    "claimed": 2,
+                    "empty": 33,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-16",
+                "last_claimed": "2026-11-16",
+                "since": "2026-11-16T00:00:00"
+            },
+            "proposal": "tasks/proposals/TASK_MISSION_CLAIM.json"
+        }
+    },
     "TASK_MISSION_OPEN": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -960,6 +1381,63 @@
                 "since": null
             },
             "proposal": "tasks/proposals/TASK_PRIVATEQUARTERS_OPEN.json"
+        }
+    },
+    "TASK_QUOTA_PROBE": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_exercise",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_0_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选对手"
+                },
+                {
+                    "node": "ALAS_EXERCISE_START",
+                    "intent": "开始演习",
+                    "timeout_ms": 20000
+                },
+                {
+                    "node": "ALAS_EXERCISE_SORTIE",
+                    "intent": "出击并强制撤退（验证扣不扣次数）",
+                    "watch": {
+                        "done_nodes": [],
+                        "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA_New",
+                        "hp_threshold": 1.0,
+                        "hp_confirm": 1,
+                        "hp_confirm_window_ms": 8000,
+                        "retreat_node": "ALAS_COMBAT_UI_QUIT",
+                        "retreat_sequence": [
+                            "ALAS_COMBAT_UI_QUIT",
+                            "ALAS_COMBAT_QUIT_RECONFIRM"
+                        ],
+                        "poll_ms": 300,
+                        "timeout_ms": 60000
+                    }
+                }
+            ],
+            "exit": [
+                {
+                    "node": "ALAS_EXERCISE_BACK_TO_LIST",
+                    "intent": "回演习列表"
+                }
+            ],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "support_total": null,
+                "contradict_total": null,
+                "outcomes": null,
+                "last_ok": null,
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_QUOTA_PROBE.json"
         }
     },
     "TASK_RESEARCH_OPEN": {
@@ -1255,6 +1733,58 @@
                 "since": null
             },
             "proposal": "tasks/proposals/TASK_TACTICAL_OPEN.json"
+        }
+    },
+    "TASK_WEEKLY_CLAIM": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "claimed",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
+                    "expect": "page_mission",
+                    "intent": "主界面进任务页"
+                },
+                {
+                    "node": "ALAS_REWARD_MISSION_WEEKLY_RED_DOT",
+                    "expect": "page_mission",
+                    "intent": "切到每周任务页签"
+                },
+                {
+                    "node": "ALAS_REWARD_MISSION_MULTI",
+                    "expect_node": "ALAS_UI_MISSION_CONTINUE",
+                    "goal": true,
+                    "empty_if_missing": true,
+                    "intent": "全部领取已完成的每周任务奖励"
+                },
+                {
+                    "node": "ALAS_UI_MISSION_CONTINUE",
+                    "expect": "page_mission",
+                    "intent": "关闭获得道具弹窗"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 2,
+                "contradict": 0,
+                "support_total": 2,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 2,
+                    "empty": 26,
+                    "reached": 0,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-16",
+                "last_claimed": "2026-11-16",
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_WEEKLY_CLAIM.json"
         }
     }
 }

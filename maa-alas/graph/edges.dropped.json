@@ -1,0 +1,51 @@
+[
+  {
+    "from": "page_archives",
+    "to": "page_campaign_menu",
+    "button": "ALAS_UI_WAR_ARCHIVES_GOTO_CAMPAIGN_MENU",
+    "support": 0,
+    "kept": "ALAS_UI_BACK_ARROW"
+  },
+  {
+    "from": "page_campaign_menu",
+    "to": "page_campaign",
+    "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+    "support": 1,
+    "kept": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT"
+  },
+  {
+    "from": "page_dock",
+    "to": "page_main",
+    "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+    "support": 0,
+    "kept": "ALAS_UI_BACK_ARROW"
+  },
+  {
+    "from": "page_event_list",
+    "to": "page_main",
+    "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+    "support": 0,
+    "kept": "ALAS_UI_BACK_ARROW"
+  },
+  {
+    "from": "page_guild",
+    "to": "page_main",
+    "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+    "support": 0,
+    "kept": "ALAS_UI_BACK_ARROW"
+  },
+  {
+    "from": "page_island_phone",
+    "to": "page_island",
+    "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND",
+    "support": 0,
+    "kept": "ALAS_UI_BACK_ARROW"
+  },
+  {
+    "from": "page_storage",
+    "to": "page_main",
+    "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+    "support": 0,
+    "kept": "ALAS_UI_BACK_ARROW"
+  }
+]

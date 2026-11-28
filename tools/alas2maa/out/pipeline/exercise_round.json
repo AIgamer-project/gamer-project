@@ -1,0 +1,140 @@
+{
+  "EP2_PICK_0": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/OPPONENT_1.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 8000
+  },
+  "EP2_PICK_1": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/OPPONENT_2.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 8000
+  },
+  "EP2_PICK_2": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/OPPONENT_3.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 8000
+  },
+  "EP2_PICK_3": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/OPPONENT_4.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 8000
+  },
+  "EP2_START": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/EXERCISE_PREPARATION.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 12000,
+    "roi": [
+      513,
+      509,
+      258,
+      120
+    ],
+    "target": [
+      543,
+      539,
+      198,
+      60
+    ]
+  },
+  "EP2_SORTIE": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/combat/BATTLE_PREPARATION.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 15000,
+    "roi": [
+      1032,
+      582,
+      87,
+      91
+    ],
+    "target": [
+      1043,
+      607,
+      198,
+      60
+    ]
+  },
+  "EP2_WAIT": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/RESULT_OK.png"
+    ],
+    "threshold": 0.75,
+    "action": "Click",
+    "timeout": 300000
+  },
+  "EP2_ITEMS": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/combat/GET_ITEMS_1.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 15000,
+    "roi": [
+      508,
+      187,
+      263,
+      96
+    ],
+    "target": [
+      1000,
+      631,
+      55,
+      58
+    ]
+  },
+  "EP2_EXP": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/combat/EXP_INFO_S.png"
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 15000,
+    "roi": [
+      312,
+      77,
+      107,
+      72
+    ],
+    "target": [
+      1133,
+      634,
+      129,
+      16
+    ]
+  },
+  "EP2_CONFIRM": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/RESULT_OK.png"
+    ],
+    "threshold": 0.75,
+    "action": "Click",
+    "timeout": 20000
+  }
+}
