@@ -184,6 +184,30 @@ P3 之后若仍无第二台设备/第二个客户端，就**不要**上中间调
 **未验证（必须真机）**：`Session::connect` + `plan_runner::run` 的实际执行路径；ADR §7 的 P1 验收
 （「真机一次跑通 + 台账 index=0」）仍需设备时间窗。
 
+## 7.5 远端真机环境（2026-11-28 摸底 + probe 通过）
+
+设备不在本机：本机是代码工作副本，**真机在远程 Windows 主机**。
+
+| 项 | 值 |
+|---|---|
+| SSH | `fs@192.168.1.5:22`（key `~/.ssh/id_ed25519_fs`，默认 shell = PowerShell） |
+| 远端仓库 | `D:\project\maaproject`（**旧快照**：没有 pack.py / queue_cli / runner_main，需自带二进制） |
+| MaaFramework 运行时 | `D:\project\maaproject\runtime\bin`（MaaFramework.dll 2.6 MB / MaaToolkit / MaaAdbControlUnit / opencv_world4_maa / onnxruntime，全套） |
+| 模板图 | `D:\project\maaproject\tools\alas2maa\out\image`（alas/、local/） |
+| MuMu | `D:\MuMu Player 12`，adbd 监听 **127.0.0.1:16384**（进程 MuMuVMMHeadless），adb = `D:\MuMu Player 12\nx_main\adb.exe` |
+
+**部署与执行回路（已跑通）**
+
+1. 本地 `pack.py export-pack` → `zip`（1890 文件 / 8 MB，含 image/）→ `scp` 到 `D:/project/_xfer/`
+2. `scp maa_runner.exe` → `D:/project/maaproject/maa-mcp/build/`
+3. 远端 `Expand-Archive` 解包，然后：
+   `maa_runner.exe --pack D:\project\_xfer\pack --probe --framework-dir D:\project\maaproject\runtime\bin --resource D:\project\_xfer\pack\tools\alas2maa\out --device 127.0.0.1:16384 --adb-path "D:\MuMu Player 12\nx_main\adb.exe" --save-shot D:\project\_xfer\shot.png`
+
+**probe 结果（exit 0）**：`framework_loaded=true`、`connected=true`、`screenshot_ok=true`、截图 1280x720x3；
+画面 = 碧蓝航线**演习页**，赛季剩 1天02:07，**演习次数 5/10**，02:07:50 后 +1，无弹窗。
+
+→ 设备侧链路（框架加载 / adb 控制器 / 截屏）全部打通；**唯一未验的是 `plan_runner::run` 真跑单元**，因为那会消耗演习次数（5→4），需要明确授权。
+
 ## 8. 风险
 
 1. **判定层鲁棒性 > 架构**。给普通人用的第一原则是**失败即停 + 说人话**，不允许"尽力而为"。33/53 的覆盖率意味着 20 个页面会走"未知页"分支，必须有明确出口而不是空转。

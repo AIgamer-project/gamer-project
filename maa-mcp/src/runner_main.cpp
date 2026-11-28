@@ -54,6 +54,7 @@ struct Options
     std::string state;
     bool dry_run = false;
     bool list_units = false;
+    bool probe = false;      // 只连设备 + 截一张图，不点任何东西（零游戏成本）
 
     // 设备侧（只有真跑需要；包内不含这些，保持包可分发）
     std::string framework_dir;
@@ -61,12 +62,13 @@ struct Options
     std::string device;
     std::string adb_path;
     std::string mumu_path;
+    std::string save_shot;   // --probe 时把截图落盘（不打印 base64）
 };
 
 void usage()
 {
     std::fprintf(stderr,
-        "usage: maa_runner --pack <包目录> [--unit <ID>] [--state <目录>] [--dry-run] [--list]\n"
+        "usage: maa_runner --pack <包目录> [--unit <ID>] [--state <目录>] [--dry-run] [--list] [--probe]\n"
         "  真跑另需：--framework-dir <含 MaaFramework.dll 的目录> --resource <resource 目录>\n"
         "            [--device <adb serial>] [--adb-path <adb>] [--mumu-path <MuMu 根>]\n");
 }
@@ -300,6 +302,9 @@ int main(int argc, char** argv)
         else if (arg == "--list") {
             opt.list_units = true;
         }
+        else if (arg == "--probe") {
+            opt.probe = true;
+        }
         else if (arg == "--framework-dir") {
             next(opt.framework_dir);
         }
@@ -314,6 +319,9 @@ int main(int argc, char** argv)
         }
         else if (arg == "--mumu-path") {
             next(opt.mumu_path);
+        }
+        else if (arg == "--save-shot") {
+            next(opt.save_shot);
         }
         else if (arg == "--help" || arg == "-h") {
             usage();
@@ -433,6 +441,62 @@ int main(int argc, char** argv)
         summary.set("would_run", plan_doc);
         std::printf("%s\n", summary.dump().c_str());
         return kExitOk;
+    }
+
+    // --probe：只验证「框架能加载 + 控制器能连 + 能截到图」，不点任何东西（零游戏成本）。
+    if (opt.probe) {
+        if (opt.framework_dir.empty() || opt.resource.empty()) {
+            std::fprintf(stderr, "ERROR: --probe 需要 --framework-dir 与 --resource\n");
+            return kExitBadInput;
+        }
+        maa::Session probe_session;
+        if (!probe_session.load(opt.framework_dir, err)) {
+            std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        maa::ConnectArgs probe_args;
+        probe_args.controller = "adb";
+        probe_args.device = opt.device;
+        probe_args.resource_path = opt.resource;
+        probe_args.adb_path = opt.adb_path;
+        probe_args.mumu_path = opt.mumu_path;
+        mjson::Value probe_out;
+        if (!probe_session.connect(probe_args, probe_out, err)) {
+            std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        mjson::Value shot;
+        const bool grabbed = probe_session.screenshot(false, shot, err);
+        summary.set("action", std::string("probe"));
+        summary.set("framework_loaded", true);
+        summary.set("connected", probe_session.ready());
+        summary.set("screenshot_ok", grabbed);
+        if (!grabbed) {
+            summary.set("error", err);
+        }
+        else {
+            // 只报尺寸：整张 PNG 的 base64 会把 stdout 撑到 MB 级。
+            summary.set("screenshot", shot.is_object() ? "ok" : "ok");
+        }
+        if (!opt.save_shot.empty()) {
+            std::vector<uint8_t> png;
+            int32_t width = 0;
+            int32_t height = 0;
+            int32_t channels = 0;
+            if (probe_session.capture_png(png, width, height, channels, err)) {
+                std::ofstream shot_file(opt.save_shot, std::ios::binary | std::ios::trunc);
+                shot_file.write(reinterpret_cast<const char*>(png.data()),
+                                static_cast<std::streamsize>(png.size()));
+                summary.set("saved_shot", opt.save_shot);
+                summary.set("shot_bytes", static_cast<double>(png.size()));
+                summary.set("shot_size", std::to_string(width) + "x" + std::to_string(height));
+            }
+            else {
+                summary.set("save_shot_error", err);
+            }
+        }
+        std::printf("%s\n", summary.dump().c_str());
+        return grabbed ? kExitOk : kExitRunFailed;
     }
 
     // 真跑：会话引导 → chdir 进包（让 plan_runner 的相对路径命中包内布局） → 执行

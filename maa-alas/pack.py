@@ -24,7 +24,8 @@ PAGES_PATH = MAA_ALAS / "graph" / "pages.json"
 EDGES_PATH = MAA_ALAS / "graph" / "edges.json"
 SAFETY_PATH = MAA_ALAS / "config" / "safety.json"
 MASTER_PATH = MAA_ALAS / "task_queue" / "master.json"
-PIPELINE_DIR = REPO_ROOT / "tools" / "alas2maa" / "out" / "pipeline"
+OUT_DIR = REPO_ROOT / "tools" / "alas2maa" / "out"
+PIPELINE_DIR = OUT_DIR / "pipeline"
 PROPOSALS_DIR = MAA_ALAS / "tasks" / "proposals"
 
 DEFAULT_RESOLUTION = (1280, 720)
@@ -130,6 +131,13 @@ def _compose(master_path):
     if PIPELINE_DIR.is_dir():
         for path in sorted(PIPELINE_DIR.glob("*.json")):
             sources["tools/alas2maa/out/pipeline/%s" % path.name] = path
+    # 模板图：pipeline 里的 TemplateMatch 用 "alas/ui_white/xxx.png" 这类相对路径，
+    # 必须随包走，否则真机一律匹配失败。
+    image_dir = OUT_DIR / "image"
+    if image_dir.is_dir():
+        for path in sorted(image_dir.rglob("*.png")):
+            sources["tools/alas2maa/out/image/%s"
+                    % path.relative_to(image_dir).as_posix()] = path
     # 单元引用的 proposal
     refs = {unit.get("ref") for unit in master.get("units", []) if unit.get("ref")}
     for ref in sorted(refs):
