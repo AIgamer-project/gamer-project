@@ -3253,29 +3253,6 @@
       }
     },
     {
-      "from": "page_exercise_prepare",
-      "button": "ALAS_EXERCISE_BACK_TO_LIST",
-      "to": [
-        "page_exercise"
-      ],
-      "ambiguous": false,
-      "evidence": {
-        "support": 0,
-        "contradict": 0,
-        "dist": {},
-        "last_ok": null,
-        "episodes": []
-      },
-      "status": "declared",
-      "mech": {
-        "runs": 0,
-        "fails": 0,
-        "since": null,
-        "drift": null
-      },
-      "source": "manual:2026-11-28 runner 真机暴露的死胡同（准备页只有入边无出边）"
-    },
-    {
       "from": "page_academy",
       "button": "ALAS_UI_BACK_ARROW",
       "to": [
@@ -3483,6 +3460,29 @@
       }
     },
     {
+      "from": "page_exercise_prepare",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_exercise"
+      ],
+      "ambiguous": false,
+      "source": "manual:2026-11-28 真机证实黑箭头在准备页无效",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
       "from": "page_fleet",
       "button": "ALAS_UI_BACK_ARROW",
       "to": [
@@ -3622,7 +3622,7 @@
     },
     {
       "from": "page_mail",
-      "button": "ALAS_UI_BACK_ARROW",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
       "to": [
         "page_main_white"
       ],

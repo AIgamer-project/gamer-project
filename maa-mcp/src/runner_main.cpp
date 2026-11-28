@@ -57,6 +57,7 @@ struct Options
     bool dry_run = false;
     bool list_units = false;
     bool probe = false;      // 只连设备 + 截一张图，不点任何东西（零游戏成本）
+    std::string goto_page;   // 诊断用：只做一次导航，打印结果
 
     // 设备侧（只有真跑需要；包内不含这些，保持包可分发）
     std::string framework_dir;
@@ -357,6 +358,9 @@ int main(int argc, char** argv)
         else if (arg == "--probe") {
             opt.probe = true;
         }
+        else if (arg == "--goto") {
+            next(opt.goto_page);
+        }
         else if (arg == "--framework-dir") {
             next(opt.framework_dir);
         }
@@ -516,6 +520,47 @@ int main(int argc, char** argv)
         summary.set("would_run", plan_doc);
         std::printf("%s\n", summary.dump().c_str());
         return kExitOk;
+    }
+
+    // --goto：只做一次导航（诊断入口，不进 plan/台账）。
+    if (!opt.goto_page.empty()) {
+        if (opt.framework_dir.empty() || opt.resource.empty()) {
+            std::fprintf(stderr, "ERROR: --goto 需要 --framework-dir 与 --resource\n");
+            return kExitBadInput;
+        }
+        maa::Session nav_session;
+        if (!nav_session.load(opt.framework_dir, err)) {
+            std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        maa::ConnectArgs nav_args;
+        nav_args.controller = "adb";
+        nav_args.device = opt.device;
+        nav_args.resource_path = opt.resource;
+        nav_args.adb_path = opt.adb_path;
+        nav_args.mumu_path = opt.mumu_path;
+        mjson::Value nav_out;
+        if (!nav_session.connect(nav_args, nav_out, err)) {
+            std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+            return kExitRunFailed;
+        }
+        fs::current_path(pack_dir, ec);
+        maa::Progressive nav(nav_session);
+        nav.set_graph_dir((pack_dir / "maa-alas/graph").string());
+        mjson::Value nav_req = mjson::Value::object();
+        nav_req.set("target", opt.goto_page);
+        nav_req.set("intent", std::string("runner --goto ") + opt.goto_page);
+        mjson::Value nav_res;
+        const bool ok = nav.goto_page(nav_req, nav_res, err);
+        summary.set("action", std::string("goto"));
+        summary.set("target", opt.goto_page);
+        summary.set("ok", ok);
+        summary.set("result", nav_res);
+        if (!ok) {
+            summary.set("error", err);
+        }
+        std::printf("%s\n", summary.dump().c_str());
+        return ok ? kExitOk : kExitRunFailed;
     }
 
     // --probe：只验证「框架能加载 + 控制器能连 + 能截到图」，不点任何东西（零游戏成本）。

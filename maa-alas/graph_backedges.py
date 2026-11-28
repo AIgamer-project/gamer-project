@@ -33,17 +33,27 @@ MARK = "auto:backedge-v1"
 
 
 def load_module_nodes():
-    """family -> {node_name: file_name}（只收 pipeline 里的节点）。"""
+    """family -> {node_name: file}; 同时返回 node -> 定义（用来判"能不能点"）。"""
     modules = {}
     node_owner = {}
+    node_defs = {}
     for path in sorted(PIPELINE.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         family = path.stem.replace("alas_", "")
         modules.setdefault(family, {})
-        for name in data:
+        for name, body in data.items():
             modules[family][name] = path.name
             node_owner.setdefault(name, family)
-    return modules, node_owner
+            node_defs.setdefault(name, body)
+    return modules, node_owner, node_defs
+
+
+def clickable(node_defs, name):
+    """节点必须真的存在、有 roi、有 target，click_node 才点得到。"""
+    body = node_defs.get(name)
+    if not isinstance(body, dict) or not body:
+        return False
+    return bool(body.get("roi")) and bool(body.get("target"))
 
 
 def parent_of(page, edges):
@@ -62,7 +72,9 @@ def parent_of(page, edges):
 # 教训：按 token 子串匹配会挑出 ALAS_EQUIPMENT_FLEET_2_BACKLINE_3（舰队槽位）
 # 这种"名字里带 BACK 但根本不是返回键"的节点，宁可保守。
 SPECIFIC_BACK = {
-    "page_exercise_prepare": "ALAS_EXERCISE_BACK_TO_LIST",
+    # 注意：ALAS_EXERCISE_BACK_TO_LIST 在当前 pipeline 里**不存在**（曾经误加过，
+    # 真机报 "node has no clickable box"）。凡是白名单里的节点，写盘前都会用
+    # node_defs 校验"存在 + 有 roi + 有 target"，不满足就退回通用返回箭头。
     "page_island_transport": "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_BACK",
     "page_game_room": "ALAS_MINIGAME_BACK",
     "page_raid": "ALAS_RAID_RPG_BACK",
@@ -71,23 +83,47 @@ SPECIFIC_BACK = {
 }
 
 
-def pick_back_node(page, family, all_nodes, pages):
+def page_skin(page, pages, node_defs):
+    """判断该页面属于白色 UI 还是黑色 UI —— 决定用哪根返回箭头。
+
+    依据（都是数据，不猜）：
+      1. pages.json 的 check_element 指向的 pipeline 节点，其 template 路径含 ui_white；
+      2. 页名自带 white；
+      3. 都没有 -> 黑 UI。
+    """
+    if "white" in page:
+        return "white"
+    check = pages.get(page, {}).get("check_element") or ""
+    body = node_defs.get(check)
+    if isinstance(body, dict):
+        for tpl in body.get("template") or []:
+            if "ui_white" in str(tpl):
+                return "white"
+    return "dark"
+
+
+def pick_back_node(page, family, all_nodes, pages, node_defs):
     """挑返回按钮：白名单里的专属节点 > ALAS 通用返回箭头。
 
     pages.json 的 `family` 与 pipeline 文件名不是一套命名（family=academy 的页面
     节点在 campaign 模块里），所以不要按 family 查文件。
     """
     specific = SPECIFIC_BACK.get(page)
-    if specific and specific in all_nodes:
+    if specific and clickable(node_defs, specific):
         return specific, "白名单专属返回节点"
-    for generic in GENERIC_BACK:
-        if generic in all_nodes:
-            return generic, "通用返回箭头"
-    return None, "找不到任何返回节点"
+    # 白 UI 页面用白色返回箭头，黑 UI 用黑色 —— 选错的话模板匹配不上，
+    # goto_page 会报 "node has no clickable box" 或点了没反应。
+    skin = page_skin(page, pages, node_defs)
+    order = (("ALAS_UI_WHITE_BACK_ARROW_WHITE", "ALAS_UI_BACK_ARROW") if skin == "white"
+             else ("ALAS_UI_BACK_ARROW", "ALAS_UI_WHITE_BACK_ARROW_WHITE"))
+    for generic in order:
+        if clickable(node_defs, generic):
+            return generic, "通用返回箭头（%s UI）" % skin
+    return None, "没有可点击的返回节点"
 
 
 def build(edges_doc, pages_doc):
-    modules, node_owner = load_module_nodes()
+    modules, node_owner, node_defs = load_module_nodes()
     all_nodes = set(node_owner)
     pages = pages_doc["pages"]
     edges = edges_doc["edges"]
@@ -103,7 +139,7 @@ def build(edges_doc, pages_doc):
             skipped.append((page, "无入边，推不出父页"))
             continue
         family = pages[page].get("family", "")
-        button, why = pick_back_node(page, family, all_nodes, pages)
+        button, why = pick_back_node(page, family, all_nodes, pages, node_defs)
         if not button:
             skipped.append((page, why))
             continue
@@ -150,6 +186,13 @@ def main():
     pages_doc = json.loads(pages_path.read_text(encoding="utf-8"))
 
     before = reachability(edges_doc["edges"])
+    # 先剔除上一轮自动/手工补的返回边，再重算 —— 否则 build 会把它们当"已有"跳过，
+    # 过滤后又不补，净效果归零（上一版就踩了这个顺序）。
+    edges_doc["edges"] = [
+        e for e in edges_doc["edges"]
+        if not (str(e.get("source", "")).startswith("auto:backedge")
+                or str(e.get("source", "")).startswith("manual:2026-11-28"))
+    ]
     plan, skipped = build(edges_doc, pages_doc)
     print("页面 %d 个；补边计划 %d 条；跳过 %d 个"
           % (len(pages_doc["pages"]), len(plan), len(skipped)))

@@ -2442,7 +2442,11 @@ bool Progressive::task(const mjson::Value& args, mjson::Value& out, std::string&
     last_known_page_ = before;
 
     const std::string entry = read_string(proposal, "entry");
-    if (!entry.empty() && before.page != entry) {
+    // 用 alias 归一后再比：pages.json 里 page_main 是旧 UI 的代表页
+    // （alias_of=page_main_white），goto_page 早就 canonical 了，entry 检查原来没有，
+    // 于是"回主界面成功但停在 page_main"会被误判成 not at entry page。
+    if (!entry.empty()
+        && canonical_page(page_alias_, before.page) != canonical_page(page_alias_, entry)) {
         out.set("ok", false);
         out.set("page", before.page);
         out.set("entry", entry);
