@@ -211,16 +211,20 @@ struct UnitLedger
     std::int64_t last_failure_ms = -1;
 };
 
-UnitLedger inspect(const plan::LedgerEntries& entries, const std::string& date,
+UnitLedger inspect(const plan::LedgerRows& rows, const std::string& date,
                    const tq::Manifest& manifest, const tq::Unit& unit)
 {
     UnitLedger state;
-    for (const auto& kv : entries) {
+    for (const auto& kv : rows) {
         if (!key_belongs(kv.first, date, manifest.id, unit)) {
             continue;
         }
+        // 时刻优先取台账行里的 ts（schema 2）；兼容手工写的 outcome@<epoch_ms>。
         std::int64_t stamp = -1;
-        const std::string outcome = strip_stamp(kv.second, stamp);
+        const std::string outcome = strip_stamp(kv.second.outcome, stamp);
+        if (stamp < 0 && kv.second.ts_ms > 0) {
+            stamp = kv.second.ts_ms;
+        }
         if (success_outcome(outcome, unit)) {
             state.successes++;
             if (stamp >= state.last_success_ms) {
@@ -246,7 +250,7 @@ struct Decision
 };
 
 Decision decide(const tq::Unit& unit, const tq::Manifest& manifest,
-                const plan::LedgerEntries& entries, const std::string& date,
+                const plan::LedgerRows& rows, const std::string& date,
                 const UnitLedger& state, bool gate_verified,
                 const std::set<std::string>& compiled_refs,
                 std::int64_t now_ms, std::int64_t window_start_ms)
@@ -264,7 +268,7 @@ Decision decide(const tq::Unit& unit, const tq::Manifest& manifest,
     if (state.successes >= unit.max_runs) {
         const std::string key0 = plan::ledger_key(date, manifest.id, 0, unit.ref);
         d.reason = (unit.max_runs == 1
-                    && (plan::ledger_should_skip(entries, key0) || state.successes > 0))
+                    && (rows.find(key0) != rows.end() || state.successes > 0))
             ? "done_today" : "max_runs";
         return d;
     }
@@ -371,7 +375,7 @@ int main(int argc, char** argv)
         return 2;
     }
 
-    plan::LedgerEntries ledger;
+    plan::LedgerRows ledger;
     if (opt.has_ledger) {
         fs::path ledger_path = opt.ledger_root / "ledger" / ".plan-ledger.json";
         std::error_code ec;
@@ -381,7 +385,7 @@ int main(int argc, char** argv)
                 ledger_path = alt;
             }
         }
-        if (!plan::ledger_load(ledger_path, ledger, err)) {
+        if (!plan::ledger_load_rows(ledger_path, ledger, err)) {
             std::fprintf(stderr, "ERROR: %s\n", err.c_str());
             return 2;
         }

@@ -81,8 +81,16 @@ def ledger_text(entries):
     return json.dumps({"schema": 1, "entries": table}, ensure_ascii=False)
 
 
+def ledger_text_ts(entries):
+    """schema 2：每条带 ts（epoch ms），这是 plan_schema.hpp::ledger_save 的真实产出。"""
+    table = {}
+    for key, (outcome, stamp) in entries.items():
+        table[key] = {"outcome": outcome, "ts": stamp}
+    return json.dumps({"schema": 2, "entries": table}, ensure_ascii=False)
+
+
 def run(master_doc, now, entries=None, with_ledger=True, pack_refs=None,
-        legacy_ledger=False):
+        legacy_ledger=False, ts_entries=None):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         master_path = root / "master.json"
@@ -98,6 +106,8 @@ def run(master_doc, now, entries=None, with_ledger=True, pack_refs=None,
             if legacy_ledger:
                 (root / "ledger.json").write_text(
                     ledger_text(entries or {}), encoding="utf-8")
+            elif ts_entries is not None:
+                target.write_text(ledger_text_ts(ts_entries), encoding="utf-8")
             else:
                 target.write_text(ledger_text(entries or {}), encoding="utf-8")
         if pack_refs is not None:
@@ -315,6 +325,32 @@ def case_n_other_manifest_ignored():
     )
 
 
+def case_o_ts_not_yet():
+    """schema 2：08:00 成功、every_min=30 → 08:15 未到期。"""
+    key, _ = success("08:00")
+    proc, rows = run(manifest([unit()]), "2026-11-28T08:15",
+                     ts_entries={key: ("reached", ms_of("08:00"))})
+    row = row_of(proc, rows, "o")
+    return check(
+        "o schema2 ts -> every_min_not_yet",
+        row.get("due") is False and row.get("reason") == "every_min_not_yet",
+        f"row={row} stderr={proc.stderr!r}",
+    )
+
+
+def case_p_ts_due():
+    """schema 2：08:00 成功、every_min=30 → 08:31 到期。"""
+    key, _ = success("08:00")
+    proc, rows = run(manifest([unit()]), "2026-11-28T08:31",
+                     ts_entries={key: ("reached", ms_of("08:00"))})
+    row = row_of(proc, rows, "p")
+    return check(
+        "p schema2 ts -> every_min",
+        row.get("due") is True and row.get("reason") == "every_min",
+        f"row={row} stderr={proc.stderr!r}",
+    )
+
+
 CASES = [
     case_a_no_ledger,
     case_b_window_closed,
@@ -331,6 +367,8 @@ CASES = [
     case_l_legacy_ledger_ignored,
     case_m_alternate_ref,
     case_n_other_manifest_ignored,
+    case_o_ts_not_yet,
+    case_p_ts_due,
 ]
 
 

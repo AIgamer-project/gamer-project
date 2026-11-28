@@ -62,6 +62,13 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & (Join-Path $out 'plan_schema_test.exe')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+# Ledger write-time (schema 2): save stamps ts, same outcome keeps it, change bumps it.
+& $Gpp -std=c++20 -O2 -Wall -Wextra -I $include `
+    (Join-Path $root 'tests/ledger_ts_test.cpp') -o (Join-Path $out 'ledger_ts_test.exe')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& (Join-Path $out 'ledger_ts_test.exe')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 # Deterministic, device-free test of watch interval/deadline/stop_on policy.
 & $Gpp -std=c++20 -O2 -Wall -Wextra -I $include `
     (Join-Path $root 'tests/watch_policy_test.cpp') -o (Join-Path $out 'watch_policy_test.exe')

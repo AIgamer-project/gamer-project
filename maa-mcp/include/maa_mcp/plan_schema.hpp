@@ -20,7 +20,9 @@
 
 #include <algorithm>
 #include <cctype>
+#include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -90,6 +92,24 @@ struct PlanDoc
 
 /// 台账：key = date|plan|step_index|ref，value = 当次 outcome。
 using LedgerEntries = std::map<std::string, std::string>;
+
+/// 台账行：outcome + 写入时刻（epoch ms）。ts_ms == 0 表示旧版台账没有记时刻。
+struct LedgerRow
+{
+    std::string outcome;
+    std::int64_t ts_ms = 0;
+};
+
+/// 带时刻的台账视图（计时器/队列用；outcome-only 的老调用不受影响）。
+using LedgerRows = std::map<std::string, LedgerRow>;
+
+/// 写入时刻来源（epoch ms）。抽成函数便于测试与将来注入时钟。
+inline std::int64_t ledger_now_ms()
+{
+    return static_cast<std::int64_t>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::system_clock::now().time_since_epoch()).count());
+}
 
 inline const std::vector<std::string>& top_keys()
 {
@@ -709,13 +729,14 @@ inline RunSummary summarize_run(
     return summary;
 }
 
-/// 读台账；文件缺失视为空台账，内容损坏/结构非法返回 false（fail-closed）。
-inline bool ledger_load(
+/// 读台账（带时刻）：schema 2 与 schema 1 都接受；文件缺失视为空台账，
+/// 内容损坏/结构非法返回 false（fail-closed）。
+inline bool ledger_load_rows(
     const std::filesystem::path& path,
-    LedgerEntries& entries,
+    LedgerRows& rows,
     std::string& err)
 {
-    entries.clear();
+    rows.clear();
     std::error_code ec;
     if (!std::filesystem::exists(path, ec)) {
         return true;
@@ -748,15 +769,37 @@ inline bool ledger_load(
             err = "台账条目缺少 outcome，拒绝继续: " + member.first;
             return false;
         }
-        entries[member.first] = outcome->as_string();
+        LedgerRow row;
+        row.outcome = outcome->as_string();
+        if (const mjson::Value* ts = member.second.find("ts"); ts && ts->is_number()) {
+            row.ts_ms = static_cast<std::int64_t>(ts->as_double());
+        }
+        rows[member.first] = row;
     }
     return true;
 }
 
-/// 原子写台账：先写 <name>.tmp，再以替换语义落到目标文件。
-inline bool ledger_save(
+/// 读台账（兼容旧调用的 outcome-only 视图，丢弃时刻）。
+inline bool ledger_load(
     const std::filesystem::path& path,
-    const LedgerEntries& entries,
+    LedgerEntries& entries,
+    std::string& err)
+{
+    LedgerRows rows;
+    if (!ledger_load_rows(path, rows, err)) {
+        return false;
+    }
+    entries.clear();
+    for (const auto& item : rows) {
+        entries[item.first] = item.second.outcome;
+    }
+    return true;
+}
+
+/// 原子写台账（schema 2，每条带 ts）。<name>.tmp → 替换语义落盘。
+inline bool ledger_save_rows(
+    const std::filesystem::path& path,
+    const LedgerRows& rows,
     std::string& err)
 {
     std::error_code ec;
@@ -769,13 +812,14 @@ inline bool ledger_save(
     }
 
     mjson::Value table = mjson::Value::object();
-    for (const auto& item : entries) {
+    for (const auto& item : rows) {
         mjson::Value row = mjson::Value::object();
-        row.set("outcome", item.second);
+        row.set("outcome", item.second.outcome);
+        row.set("ts", static_cast<double>(item.second.ts_ms));
         table.set(item.first, std::move(row));
     }
     mjson::Value doc = mjson::Value::object();
-    doc.set("schema", 1);
+    doc.set("schema", 2);
     doc.set("entries", std::move(table));
 
     const std::filesystem::path tmp = path.string() + ".tmp";
@@ -813,6 +857,64 @@ inline bool ledger_save(
     }
 #endif
     return true;
+}
+
+/**
+ * @brief 写台账（旧调用入口），自动补写入时刻。
+ *
+ * 口径：outcome 与磁盘上一致 → 保留原 ts（重复写入幂等，不刷新时刻）；
+ *      outcome 变化或磁盘无记录 → 记当前时刻。读盘失败按「无记录」处理，
+ *      后续 ledger_load_rows 仍会 fail-closed 拒绝损坏文件。
+ */
+inline bool ledger_save(
+    const std::filesystem::path& path,
+    const LedgerEntries& entries,
+    std::string& err)
+{
+    LedgerRows old;
+    std::string ignored;
+    const bool has_old = std::filesystem::exists(path)
+        && ledger_load_rows(path, old, ignored);
+    const std::int64_t now = ledger_now_ms();
+
+    LedgerRows rows;
+    for (const auto& item : entries) {
+        LedgerRow row;
+        row.outcome = item.second;
+        row.ts_ms = now;
+        if (has_old) {
+            const auto it = old.find(item.first);
+            if (it != old.end() && it->second.outcome == item.second && it->second.ts_ms > 0) {
+                row.ts_ms = it->second.ts_ms;
+            }
+        }
+        rows[item.first] = row;
+    }
+    return ledger_save_rows(path, rows, err);
+}
+
+/// 当日某单元「成功」记录的最新时刻（epoch ms）；无记录或无时刻返回 0。
+inline std::int64_t ledger_last_success_ms(
+    const LedgerRows& rows,
+    const std::string& date,
+    const std::string& ref)
+{
+    const std::string prefix = date + "|";
+    std::int64_t best = 0;
+    for (const auto& item : rows) {
+        if (item.first.size() <= prefix.size()
+            || item.first.compare(0, prefix.size(), prefix) != 0) {
+            continue;
+        }
+        const size_t sep = item.first.rfind('|');
+        if (sep == std::string::npos || item.first.substr(sep + 1) != ref) {
+            continue;
+        }
+        if (item.second.ts_ms > best) {
+            best = item.second.ts_ms;
+        }
+    }
+    return best;
 }
 
 } // namespace plan
