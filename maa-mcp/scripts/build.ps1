@@ -24,6 +24,15 @@ $sources = @('main.cpp', 'maa_api.cpp', 'mcp_server.cpp', 'mcp_tools.cpp', 'emul
     @sources -o (Join-Path $out 'maa_mcp_server.exe') -lpthread
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+# Runtime（运行态）最小 main：同一份执行器（progressive/plan_runner/guard/safety），
+# 但没有 MCP 协议、没有 Agent Loop。见 docs/ADR-001 §1。
+$runnerSources = @('maa_api.cpp', 'emulator.cpp', 'asset_pipeline.cpp', 'asset_registry.cpp',
+                   'progressive.cpp', 'plan_runner.cpp', 'watch.cpp', 'runner_main.cpp') |
+    ForEach-Object { Join-Path (Join-Path $root 'src') $_ }
+& $Gpp -std=c++20 -O2 -Wall -Wextra -I $include -I $framework `
+    @runnerSources -o (Join-Path $out 'maa_runner.exe') -lpthread
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 # Deterministic, device-free test of the PAGE_UNKNOWN recovery decision.
 & $Gpp -std=c++20 -O2 -Wall -Wextra -I $include `
     (Join-Path $root 'tests/recovery_decision_test.cpp') -o (Join-Path $out 'recovery_decision_test.exe')

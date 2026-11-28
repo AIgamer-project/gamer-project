@@ -29,14 +29,17 @@ PROPOSALS_DIR = MAA_ALAS / "tasks" / "proposals"
 
 DEFAULT_RESOLUTION = (1280, 720)
 MAAFW_VERSION = "5.16.0"
-# 包内清单用相对路径（导出成目录时才放得下 pipeline/proposals）
-ARTIFACT_KEYS = ("graph/pages.json", "graph/edges.json",
-                 "config/safety.json", "task_queue/master.json")
-# 旧版单文件包用的是 basename，校验时两种都认
-LEGACY_ARTIFACT_KEYS = {"graph/pages.json": "pages.json",
-                        "graph/edges.json": "edges.json",
-                        "config/safety.json": "safety.json",
-                        "task_queue/master.json": "master.json"}
+# 包内清单 = **执行器的工作树布局**：解包后 chdir 到包目录，plan_runner 里
+# 那些 repo 相对路径（maa-alas/graph、tools/alas2maa/out/pipeline…）全部直接命中。
+ARTIFACT_KEYS = ("maa-alas/graph/pages.json", "maa-alas/graph/edges.json",
+                 "maa-alas/config/safety.json", "maa-alas/task_queue/master.json")
+# 旧版单文件包用的是 basename / 短路径，校验时都认
+LEGACY_ARTIFACT_KEYS = {
+    "maa-alas/graph/pages.json": ("graph/pages.json", "pages.json"),
+    "maa-alas/graph/edges.json": ("graph/edges.json", "edges.json"),
+    "maa-alas/config/safety.json": ("config/safety.json", "safety.json"),
+    "maa-alas/task_queue/master.json": ("task_queue/master.json", "master.json"),
+}
 FINGERPRINT_KEYS = ("resolution", "maafw", "classifier_sha", "graph_sha", "safety_sha")
 
 
@@ -113,22 +116,26 @@ def _compose(master_path):
     pages_obj = json.loads(pages_bytes.decode("utf-8"))
     edges_obj = json.loads(edges_bytes.decode("utf-8"))
 
+    canonical = _canonical(pages_obj) + _canonical(edges_obj)   # 已是 bytes
     sources = {
-        "graph/pages.json": PAGES_PATH,
-        "graph/edges.json": EDGES_PATH,
-        "config/safety.json": SAFETY_PATH,
-        "task_queue/master.json": master_path,
+        "maa-alas/graph/pages.json": PAGES_PATH,
+        "maa-alas/graph/edges.json": EDGES_PATH,
+        "maa-alas/config/safety.json": SAFETY_PATH,
+        "maa-alas/task_queue/master.json": master_path,
+        # 规范化字节单独落盘：Runtime（C++）只需 sha256 这个文件，
+        # 不必用别的语言复现 sort_keys 规则。
+        "maa-alas/graph/classifier.canon": canonical,
     }
-    # 已编译的 L2 bundle：整个 pipeline 目录（31 个任务的节点定义在这里）
+    # 已编译的 L2 bundle（plan_runner 硬编码 tools/alas2maa/out/pipeline）
     if PIPELINE_DIR.is_dir():
         for path in sorted(PIPELINE_DIR.glob("*.json")):
-            sources["pipeline/%s" % path.name] = path
-    # 单元引用的 proposal：Studio 侧的依据，随包走
+            sources["tools/alas2maa/out/pipeline/%s" % path.name] = path
+    # 单元引用的 proposal
     refs = {unit.get("ref") for unit in master.get("units", []) if unit.get("ref")}
     for ref in sorted(refs):
         candidate = PROPOSALS_DIR / ("%s.json" % ref)
         if candidate.is_file():
-            sources["tasks/proposals/%s.json" % ref] = candidate
+            sources["maa-alas/tasks/proposals/%s.json" % ref] = candidate
 
     pack = {
         "schema": 2,
@@ -137,7 +144,7 @@ def _compose(master_path):
         "fingerprint": {
             "resolution": list(DEFAULT_RESOLUTION),
             "maafw": MAAFW_VERSION,
-            "classifier_sha": _sha256(_canonical(pages_obj) + _canonical(edges_obj)),
+            "classifier_sha": _sha256(canonical),
             "graph_sha": _sha256(pages_bytes + edges_bytes),
             "safety_sha": _sha256(safety_bytes),
         },
@@ -149,8 +156,8 @@ def _compose(master_path):
 def build(master_path, out_path):
     """写单文件 pack.json（不复制产物；分发用 export_pack）。"""
     pack, sources = _compose(master_path)
-    pack["artifacts"] = {rel: _sha256(path.read_bytes())
-                         for rel, path in sources.items()}
+    pack["artifacts"] = {rel: _sha256(src if isinstance(src, bytes) else src.read_bytes())
+                         for rel, src in sources.items()}
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n",
@@ -172,7 +179,7 @@ def export_pack(master_path, out_dir):
     for rel, src in sources.items():
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        data = src.read_bytes()
+        data = src if isinstance(src, bytes) else src.read_bytes()
         dst.write_bytes(data)
         artifacts[rel] = _sha256(data)   # 以**拷进包里的字节**为准
         copied += 1
@@ -214,8 +221,10 @@ def validate(pack_path, resolution=None, classifier_sha=None,
     def _artifact_value(rel):
         if rel in artifacts:
             return artifacts[rel]
-        legacy = LEGACY_ARTIFACT_KEYS.get(rel)
-        return artifacts.get(legacy) if legacy else None
+        for legacy in LEGACY_ARTIFACT_KEYS.get(rel, ()):
+            if legacy in artifacts:
+                return artifacts[legacy]
+        return None
 
     for key in ARTIFACT_KEYS:
         value = _artifact_value(key)

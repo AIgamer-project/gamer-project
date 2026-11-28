@@ -76,7 +76,7 @@ class PackTest(unittest.TestCase):
     # d. artifacts 少一项 -------------------------------------------------
     def test_missing_artifact_rejected(self):
         data = self._read()
-        del data["artifacts"]["graph/edges.json"]
+        del data["artifacts"]["maa-alas/graph/edges.json"]
         self._write(data)
         proc = _run(PACK, "validate", self.pack_path)
         out = proc.stdout + proc.stderr
@@ -92,8 +92,8 @@ class PackTest(unittest.TestCase):
         self.assertTrue((out_dir / "pack.json").is_file(), out)
         files = [p for p in out_dir.rglob("*") if p.is_file()]
         self.assertGreaterEqual(len(files), 50, "包内文件数过少：%d" % len(files))
-        self.assertTrue((out_dir / "pipeline").is_dir(), "缺 pipeline/")
-        self.assertTrue(any((out_dir / "pipeline").glob("*.json")), "pipeline 为空")
+        self.assertTrue((out_dir / "tools" / "alas2maa" / "out" / "pipeline").is_dir(), "缺 pipeline/")
+        self.assertTrue(any((out_dir / "tools" / "alas2maa" / "out" / "pipeline").glob("*.json")), "pipeline 为空")
         proc = _run(PACK, "validate", out_dir / "pack.json")
         out = proc.stdout + proc.stderr
         self.assertEqual(proc.returncode, 0, out)
@@ -103,7 +103,7 @@ class PackTest(unittest.TestCase):
         out_dir = self.dir / "pkg"
         self.assertEqual(
             _run(PACK, "export-pack", "--master", MASTER, "--out-dir", out_dir).returncode, 0)
-        target = out_dir / "graph" / "edges.json"
+        target = out_dir / "maa-alas" / "graph" / "edges.json"
         target.write_bytes(target.read_bytes() + b" ")
         proc = _run(PACK, "validate", out_dir / "pack.json")
         out = proc.stdout + proc.stderr
@@ -115,7 +115,7 @@ class PackTest(unittest.TestCase):
         out_dir = self.dir / "pkg"
         self.assertEqual(
             _run(PACK, "export-pack", "--master", MASTER, "--out-dir", out_dir).returncode, 0)
-        (out_dir / "config" / "safety.json").unlink()
+        (out_dir / "maa-alas" / "config" / "safety.json").unlink()
         proc = _run(PACK, "validate", out_dir / "pack.json")
         out = proc.stdout + proc.stderr
         self.assertEqual(proc.returncode, 2, out)

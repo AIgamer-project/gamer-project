@@ -162,6 +162,28 @@ P3 之后若仍无第二台设备/第二个客户端，就**不要**上中间调
 1. **包里只有 3 个单元，编译产物里有 32 个任务**（`pipeline/alas_nav_tasks.json` 32 条，`coverage.md` 记的 31 已滞后）。→ `master.json` 需要把高频任务补进 `units[]`，否则"零 AI 可跑 31 个流程"只是产能在包外。
 2. `pack.py` 的 `classifier_sha` 规范化规则（`sort_keys` 紧凑 JSON）必须被将来 C++ Runtime 逐字复用。
 
+## 7.4 P1 最小 runner 落地（2026-11-28，设备无关部分已验）
+
+| 项 | 结果 |
+|---|---|
+| 新 binary | `maa-mcp/src/runner_main.cpp` → `build/maa_runner.exe`（同一份执行器，无 MCP / 无 Agent Loop / 无 LLM） |
+| 包校验 | 逐文件 sha256 + `graph_sha`（pages+edges 字节）+ `safety_sha` + `classifier_sha`（读 `maa-alas/graph/classifier.canon`）；任一不符 **exit 2 拒绝启动** |
+| 单元解析 | `--list` / `--unit <ID>`；合成单单元 plan v2（只含白名单键）写到 `<state>/plans/unit-<ID>.json` |
+| 台账预检 | 当日成功 → **exit 3 `done_today`**（重启不重跑） |
+| 设备无关验收 | `tests/runner_pack_test.py` **PASSED 5**：list / dry-run / 篡改拒绝 / 跳过 / 缺 framework 拒绝 |
+| 构建 | `scripts/build.ps1` 新增 runner target，整体 exit 0 / 25 项 PASS |
+
+**两处结构性决定**（都写进实现注释）：
+
+1. **包目录 = 执行器的工作树**：`pack.py` 的清单键改为 `maa-alas/...`、`tools/alas2maa/out/pipeline/...`，真跑时
+   `chdir` 进包，`plan_runner` 里硬编码的 repo 相对路径（`maa-alas/graph`、`kCompiledTasks`、`kProposalsDir`、
+   `kSafety`）零改动即可命中。
+2. **规范化只在 Studio 做一次**：`classifier_sha` 的 sort_keys 规则由 Python 侧算出并落成
+   `maa-alas/graph/classifier.canon`，C++ 只哈希这个文件——跨语言不再需要复现规范化。
+
+**未验证（必须真机）**：`Session::connect` + `plan_runner::run` 的实际执行路径；ADR §7 的 P1 验收
+（「真机一次跑通 + 台账 index=0」）仍需设备时间窗。
+
 ## 8. 风险
 
 1. **判定层鲁棒性 > 架构**。给普通人用的第一原则是**失败即停 + 说人话**，不允许"尽力而为"。33/53 的覆盖率意味着 20 个页面会走"未知页"分支，必须有明确出口而不是空转。

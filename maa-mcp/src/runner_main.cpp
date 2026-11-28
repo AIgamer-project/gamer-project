@@ -1,0 +1,484 @@
+/**
+ * @file runner_main.cpp
+ * @brief Runtime（运行态）最小 main：读包 → 校验指纹 → 跑一个 unit → 写台账。
+ *
+ * 与 `main.cpp`（Studio 的 MCP 入口）共用同一份执行器实现
+ * （progressive / plan_runner / recovery / guard / safety），差别只有：
+ *   - 没有 LLM、没有 MCP 协议、没有 Agent Loop；
+ *   - 输入不是工具调用，而是**产物包**（pack.json + 包内文件）。
+ *
+ * 关键设计：包目录 = 执行器的工作树。plan_runner 里那些 repo 相对路径
+ * （maa-alas/graph、tools/alas2maa/out/pipeline、maa-alas/config/safety.json…）
+ * 在包目录里是同样布局，所以真跑时 chdir 进包，代码零改动。
+ *
+ * 用法：
+ *   maa_runner --pack <dir> [--unit EXERCISE] [--state <dir>] [--dry-run]
+ *              [--framework-dir <dir> --resource <dir> --device <adb serial>
+ *               --adb-path <adb> --mumu-path <MuMu root>]
+ *
+ * 退出码：0 正常 / 2 参数或包校验失败 / 3 今日已完成（跳过） / 4 执行失败。
+ */
+
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <string>
+#include <vector>
+
+#include "maa_mcp/json.hpp"
+#include "maa_mcp/maa_api.hpp"
+#include "maa_mcp/plan_runner.hpp"
+#include "maa_mcp/plan_schema.hpp"
+#include "maa_mcp/progressive.hpp"
+#include "maa_mcp/task_index.hpp"      // sha256_hex
+#include "maa_mcp/task_queue.hpp"      // local_date()
+
+namespace fs = std::filesystem;
+namespace tq = maa::task_queue;
+namespace plan = maa::plan;
+
+namespace {
+
+constexpr int kExitOk = 0;
+constexpr int kExitBadInput = 2;
+constexpr int kExitSkipped = 3;
+constexpr int kExitRunFailed = 4;
+
+struct Options
+{
+    std::string pack;
+    std::string unit;
+    std::string state;
+    bool dry_run = false;
+    bool list_units = false;
+
+    // 设备侧（只有真跑需要；包内不含这些，保持包可分发）
+    std::string framework_dir;
+    std::string resource;
+    std::string device;
+    std::string adb_path;
+    std::string mumu_path;
+};
+
+void usage()
+{
+    std::fprintf(stderr,
+        "usage: maa_runner --pack <包目录> [--unit <ID>] [--state <目录>] [--dry-run] [--list]\n"
+        "  真跑另需：--framework-dir <含 MaaFramework.dll 的目录> --resource <resource 目录>\n"
+        "            [--device <adb serial>] [--adb-path <adb>] [--mumu-path <MuMu 根>]\n");
+}
+
+bool read_text(const fs::path& path, std::string& out, std::string& err)
+{
+    std::ifstream file(path, std::ios::binary);
+    if (!file) {
+        err = "读不了文件: " + path.string();
+        return false;
+    }
+    out.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+    return true;
+}
+
+std::string field(const mjson::Value& obj, const char* key, const std::string& def = {})
+{
+    const mjson::Value* value = obj.find(key);
+    return (value && value->is_string()) ? value->as_string() : def;
+}
+
+// ---------------------------------------------------------------- 包校验
+
+struct VerifyResult
+{
+    bool ok = false;
+    int files_checked = 0;
+    std::vector<std::string> notes;   // 校验通过但需人知道的项
+    std::vector<std::string> errors;
+};
+
+/**
+ * 校验包：逐文件 sha256 + graph/safety 指纹重算 + classifier 规范化字节。
+ *
+ * 全部是**等值**比较，不引入任何版本区间/兼容矩阵（ADR-001 §4）。
+ * classifier_sha 由 Studio 侧生成的 `maa-alas/graph/classifier.canon` 直接哈希，
+ * 所以 C++ 不必复现 Python 的 sort_keys 规则。
+ */
+VerifyResult verify_pack(const fs::path& pack_dir)
+{
+    VerifyResult result;
+    std::string err;
+    std::string text;
+    if (!read_text(pack_dir / "pack.json", text, err)) {
+        result.errors.push_back(err);
+        return result;
+    }
+    mjson::Value pack;
+    if (!mjson::Value::parse(text, pack, err) || !pack.is_object()) {
+        result.errors.push_back("pack.json 不是合法 JSON: " + err);
+        return result;
+    }
+    if (const mjson::Value* schema = pack.find("schema");
+        !schema || !schema->is_number() || static_cast<int>(schema->as_double()) != 2) {
+        result.errors.push_back("包 schema 不是 2（本 Runtime 只认 schema 2）");
+        return result;
+    }
+    const mjson::Value* units = pack.find("units");
+    if (!units || !units->is_array() || units->items().empty()) {
+        result.errors.push_back("包内 units 为空，没有可执行的单元");
+        return result;
+    }
+
+    // 1) 逐文件哈希（清单里写什么就核什么）
+    const mjson::Value* artifacts = pack.find("artifacts");
+    if (!artifacts || !artifacts->is_object()) {
+        result.errors.push_back("包缺 artifacts 清单，无法确认产物完整");
+        return result;
+    }
+    for (const auto& item : artifacts->members()) {
+        if (!item.second.is_string()) {
+            continue;
+        }
+        const std::string rel = item.first;
+        fs::path target = pack_dir / rel;
+        std::error_code ec;
+        if (!fs::is_regular_file(target, ec)) {
+            result.errors.push_back("包内缺文件: " + rel);
+            continue;
+        }
+        std::string bytes;
+        if (!read_text(target, bytes, err)) {
+            result.errors.push_back(err);
+            continue;
+        }
+        const std::string actual = maa::task_index::sha256_hex(bytes);
+        if (actual != item.second.as_string()) {
+            result.errors.push_back("包内文件被改动: " + rel + "（清单 " + item.second.as_string().substr(0, 12)
+                                    + "…，实际 " + actual.substr(0, 12) + "…）");
+            continue;
+        }
+        result.files_checked += 1;
+    }
+
+    // 2) 指纹重算：graph_sha / safety_sha / classifier_sha
+    const mjson::Value* fingerprint = pack.find("fingerprint");
+    if (!fingerprint || !fingerprint->is_object()) {
+        result.errors.push_back("包缺 fingerprint，拒绝启动");
+        return result;
+    }
+    auto check_sha = [&](const char* key, const std::string& actual, const char* label) {
+        const std::string declared = field(*fingerprint, key);
+        if (declared.empty()) {
+            result.errors.push_back(std::string("fingerprint 缺字段: ") + key);
+        }
+        else if (declared != actual) {
+            result.errors.push_back(std::string("fingerprint.") + key + "（" + label + "）不符：声明 "
+                                    + declared.substr(0, 12) + "…，重算 " + actual.substr(0, 12) + "…");
+        }
+    };
+
+    std::string pages, edges, safety;
+    const bool have_graph =
+        read_text(pack_dir / "maa-alas/graph/pages.json", pages, err)
+        && read_text(pack_dir / "maa-alas/graph/edges.json", edges, err);
+    if (have_graph) {
+        check_sha("graph_sha", maa::task_index::sha256_hex(pages + edges), "pages+edges 字节");
+    }
+    else {
+        result.errors.push_back("包缺 graph/pages.json 或 edges.json");
+    }
+    if (read_text(pack_dir / "maa-alas/config/safety.json", safety, err)) {
+        check_sha("safety_sha", maa::task_index::sha256_hex(safety), "safety.json 字节");
+    }
+    else {
+        result.errors.push_back("包缺 config/safety.json");
+    }
+    std::string canon;
+    if (read_text(pack_dir / "maa-alas/graph/classifier.canon", canon, err)) {
+        check_sha("classifier_sha", maa::task_index::sha256_hex(canon), "classifier.canon 字节");
+    }
+    else {
+        result.notes.push_back("classifier_sha 未重算（包内没有 classifier.canon）");
+    }
+
+    const std::string resolution = field(*fingerprint, "maafw");
+    if (resolution.empty()) {
+        result.notes.push_back("fingerprint.maafw 为空");
+    }
+
+    result.ok = result.errors.empty();
+    return result;
+}
+
+// ---------------------------------------------------------------- 单元
+
+const mjson::Value* find_unit(const mjson::Value& pack, const std::string& id)
+{
+    const mjson::Value* units = pack.find("units");
+    if (!units || !units->is_array()) {
+        return nullptr;
+    }
+    for (const mjson::Value& unit : units->items()) {
+        if (field(unit, "id") == id) {
+            return &unit;
+        }
+    }
+    return nullptr;
+}
+
+std::string unit_expect_outcome(const mjson::Value& unit)
+{
+    const mjson::Value* snapshot = unit.find("snapshot");
+    if (snapshot && snapshot->is_object()) {
+        const std::string expect = field(*snapshot, "expect_outcome");
+        if (!expect.empty()) {
+            return expect;
+        }
+    }
+    return "reached";
+}
+
+std::string unit_home(const mjson::Value& unit)
+{
+    const mjson::Value* when = unit.find("when");
+    if (when && when->is_object()) {
+        const std::string home = field(*when, "home");
+        if (!home.empty()) {
+            return home;
+        }
+    }
+    return "page_main_white";
+}
+
+/// 合成单单元 plan v2：只用 plan_schema 白名单里的键。
+mjson::Value build_unit_plan(const mjson::Value& unit, const std::string& today)
+{
+    const std::string id = "UNIT_" + field(unit, "id");
+    mjson::Value step = mjson::Value::object();
+    step.set("kind", std::string("task"));
+    step.set("ref", field(unit, "ref"));
+    step.set("expect_outcome", unit_expect_outcome(unit));
+    step.set("once_per_day", true);
+
+    mjson::Value steps = mjson::Value::array();
+    steps.push_back(std::move(step));
+
+    mjson::Value plan_doc = mjson::Value::object();
+    plan_doc.set("id", id);
+    plan_doc.set("title", std::string("Runtime unit ") + field(unit, "id"));
+    plan_doc.set("created", today);
+    plan_doc.set("entry", unit_home(unit));
+    plan_doc.set("steps", std::move(steps));
+    return plan_doc;
+}
+
+} // namespace
+
+int main(int argc, char** argv)
+{
+    Options opt;
+    for (int i = 1; i < argc; i++) {
+        const std::string arg = argv[i];
+        auto next = [&](std::string& dst) {
+            if (i + 1 < argc) {
+                dst = argv[++i];
+            }
+        };
+        if (arg == "--pack") {
+            next(opt.pack);
+        }
+        else if (arg == "--unit") {
+            next(opt.unit);
+        }
+        else if (arg == "--state") {
+            next(opt.state);
+        }
+        else if (arg == "--dry-run") {
+            opt.dry_run = true;
+        }
+        else if (arg == "--list") {
+            opt.list_units = true;
+        }
+        else if (arg == "--framework-dir") {
+            next(opt.framework_dir);
+        }
+        else if (arg == "--resource") {
+            next(opt.resource);
+        }
+        else if (arg == "--device") {
+            next(opt.device);
+        }
+        else if (arg == "--adb-path") {
+            next(opt.adb_path);
+        }
+        else if (arg == "--mumu-path") {
+            next(opt.mumu_path);
+        }
+        else if (arg == "--help" || arg == "-h") {
+            usage();
+            return kExitOk;
+        }
+        else {
+            std::fprintf(stderr, "ERROR: 未知参数 %s\n", arg.c_str());
+            usage();
+            return kExitBadInput;
+        }
+    }
+    if (opt.pack.empty()) {
+        usage();
+        return kExitBadInput;
+    }
+
+    const fs::path pack_dir = fs::absolute(fs::path(opt.pack));
+    const VerifyResult verify = verify_pack(pack_dir);
+    for (const std::string& note : verify.notes) {
+        std::fprintf(stderr, "[verify] %s\n", note.c_str());
+    }
+    if (!verify.ok) {
+        for (const std::string& error : verify.errors) {
+            std::fprintf(stderr, "拒绝启动：%s\n", error.c_str());
+        }
+        return kExitBadInput;
+    }
+
+    std::string text;
+    std::string err;
+    if (!read_text(pack_dir / "pack.json", text, err)) {
+        std::fprintf(stderr, "ERROR: %s\n", err.c_str());
+        return kExitBadInput;
+    }
+    mjson::Value pack;
+    if (!mjson::Value::parse(text, pack, err)) {
+        std::fprintf(stderr, "ERROR: pack.json 解析失败: %s\n", err.c_str());
+        return kExitBadInput;
+    }
+    const mjson::Value* units = pack.find("units");
+    if (opt.list_units) {
+        for (const mjson::Value& unit : units->items()) {
+            std::printf("%s\t[%s]\tref=%s\n", field(unit, "id").c_str(),
+                        field(unit, "kind", "?").c_str(), field(unit, "ref").c_str());
+        }
+        return kExitOk;
+    }
+
+    if (opt.unit.empty()) {
+        opt.unit = field(units->items()[0], "id");
+    }
+    const mjson::Value* unit = find_unit(pack, opt.unit);
+    if (!unit) {
+        std::fprintf(stderr, "ERROR: 包里没有 unit %s\n", opt.unit.c_str());
+        return kExitBadInput;
+    }
+    const std::string kind = field(*unit, "kind", "task");
+    if (kind != "task") {
+        std::fprintf(stderr, "ERROR: unit %s 的 kind=%s，本版 runner 只跑 task 单元\n",
+                     opt.unit.c_str(), kind.c_str());
+        return kExitBadInput;
+    }
+
+    // 状态目录与 plan：plan 放在 <state>/plans/，台账随之落在 <state>/plans/ledger/
+    const fs::path state_dir = opt.state.empty() ? (pack_dir / ".state")
+                                                 : fs::absolute(fs::path(opt.state));
+    const fs::path plans_dir = state_dir / "plans";
+    const fs::path plan_path = plans_dir / ("unit-" + opt.unit + ".json");
+    const fs::path ledger_path = plans_dir / "ledger" / ".plan-ledger.json";
+    std::error_code ec;
+    fs::create_directories(plans_dir, ec);
+
+    const std::string today = tq::local_date();
+    mjson::Value plan_doc = build_unit_plan(*unit, today);
+    {
+        std::ofstream out(plan_path, std::ios::binary | std::ios::trunc);
+        if (!out) {
+            std::fprintf(stderr, "ERROR: 写不了 plan: %s\n", plan_path.string().c_str());
+            return kExitBadInput;
+        }
+        out << plan_doc.dump() << "\n";
+        if (!out) {
+            std::fprintf(stderr, "ERROR: plan 落盘失败: %s\n", plan_path.string().c_str());
+            return kExitBadInput;
+        }
+    }
+
+    // 台账预检（设备动作之前；损坏即 fail-closed）
+    plan::LedgerRows rows;
+    if (!plan::ledger_load_rows(ledger_path, rows, err)) {
+        std::fprintf(stderr, "拒绝启动：%s\n", err.c_str());
+        return kExitBadInput;
+    }
+    const std::string ref = field(*unit, "ref");
+    const std::int64_t last_success = plan::ledger_last_success_ms(rows, today, ref);
+    const bool once_only = true;   // 本版单单元按 once_per_day 语义
+    const bool done_today = once_only && last_success > 0;
+
+    mjson::Value summary = mjson::Value::object();
+    summary.set("pack", pack_dir.string());
+    summary.set("units_checked", static_cast<double>(units->items().size()));
+    summary.set("files_verified", static_cast<double>(verify.files_checked));
+    summary.set("unit", opt.unit);
+    summary.set("ref", ref);
+    summary.set("plan", plan_path.string());
+    summary.set("ledger", ledger_path.string());
+    summary.set("done_today", done_today);
+
+    if (done_today) {
+        summary.set("action", std::string("skip"));
+        summary.set("reason", std::string("done_today"));
+        std::printf("%s\n", summary.dump().c_str());
+        return kExitSkipped;
+    }
+    if (opt.dry_run) {
+        summary.set("action", std::string("dry-run"));
+        summary.set("would_run", plan_doc);
+        std::printf("%s\n", summary.dump().c_str());
+        return kExitOk;
+    }
+
+    // 真跑：会话引导 → chdir 进包（让 plan_runner 的相对路径命中包内布局） → 执行
+    if (opt.framework_dir.empty() || opt.resource.empty()) {
+        std::fprintf(stderr, "ERROR: 真跑需要 --framework-dir 与 --resource（包内不含设备/框架路径）\n");
+        return kExitBadInput;
+    }
+    maa::Session session;
+    if (!session.load(opt.framework_dir, err)) {
+        std::fprintf(stderr, "ERROR: 加载 MaaFramework 失败: %s\n", err.c_str());
+        return kExitRunFailed;
+    }
+    maa::ConnectArgs connect_args;
+    connect_args.controller = "adb";
+    connect_args.device = opt.device;
+    connect_args.resource_path = opt.resource;
+    connect_args.adb_path = opt.adb_path;
+    connect_args.mumu_path = opt.mumu_path;
+    mjson::Value connect_out;
+    if (!session.connect(connect_args, connect_out, err)) {
+        std::fprintf(stderr, "ERROR: 连接设备失败: %s\n", err.c_str());
+        return kExitRunFailed;
+    }
+
+    fs::current_path(pack_dir, ec);
+    if (ec) {
+        std::fprintf(stderr, "ERROR: 进不去包目录: %s\n", ec.message().c_str());
+        return kExitRunFailed;
+    }
+    maa::Progressive progressive(session);
+    progressive.set_graph_dir((pack_dir / "maa-alas/graph").string());
+    progressive.set_classifier("page_main_white");
+
+    mjson::Value args = mjson::Value::object();
+    args.set("plan", plan_path.string());
+    args.set("session_note", std::string("runtime unit ") + opt.unit);
+    mjson::Value out;
+    const bool ran = maa::plan_runner::run(progressive, args, out, err);
+    summary.set("action", std::string("run"));
+    summary.set("ok", ran);
+    if (ran) {
+        summary.set("result", out);
+        std::printf("%s\n", summary.dump().c_str());
+        return kExitOk;
+    }
+    summary.set("error", err);
+    std::printf("%s\n", summary.dump().c_str());
+    return kExitRunFailed;
+}
