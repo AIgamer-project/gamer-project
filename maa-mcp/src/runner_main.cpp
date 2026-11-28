@@ -26,7 +26,9 @@
 #include <fstream>
 #include <iterator>
 #include <set>
+#include <chrono>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "maa_mcp/json.hpp"
@@ -58,6 +60,7 @@ struct Options
     bool list_units = false;
     bool probe = false;      // 只连设备 + 截一张图，不点任何东西（零游戏成本）
     std::string goto_page;   // 诊断用：只做一次导航，打印结果
+    int back_fallback = 6;   // 图路由失败时，最多按几次系统返回键（0 = 关闭）
 
     // 设备侧（只有真跑需要；包内不含这些，保持包可分发）
     std::string framework_dir;
@@ -379,6 +382,11 @@ int main(int argc, char** argv)
         else if (arg == "--save-shot") {
             next(opt.save_shot);
         }
+        else if (arg == "--back-fallback") {
+            std::string value;
+            next(value);
+            opt.back_fallback = value.empty() ? 0 : std::atoi(value.c_str());
+        }
         else if (arg == "--help" || arg == "-h") {
             usage();
             return kExitOk;
@@ -648,6 +656,41 @@ int main(int argc, char** argv)
     }
     maa::Progressive progressive(session);
     progressive.set_graph_dir((pack_dir / "maa-alas/graph").string());
+
+    // ---- 回主界面：图路由 + 系统返回键兜底 -------------------------------
+    // 玩家视角的事实：演习对手信息这类**模态页没有 UI 返回键**，只能靠
+    // Android 系统返回键（keyevent 4）退出。图上的返回边即使存在也点不动
+    // （实测 score=0 / noop）。所以这里先用图路由，失败就按键，再重试用图路由。
+    auto try_home = [&]() -> bool {
+        mjson::Value req = mjson::Value::object();
+        req.set("target", std::string("page_main_white"));
+        req.set("intent", std::string("runtime ensure home"));
+        mjson::Value res;
+        std::string local_err;
+        if (!progressive.goto_page(req, res, local_err)) {
+            return false;
+        }
+        const mjson::Value* ok = res.find("ok");
+        return ok && ok->as_bool();
+    };
+
+    bool at_home = try_home();
+    int backs_used = 0;
+    while (!at_home && backs_used < opt.back_fallback) {
+        std::string key_err;
+        if (!session.click_key(4, key_err)) {   // 4 = KEYCODE_BACK
+            std::fprintf(stderr, "[runner] click_key(BACK) failed: %s\n", key_err.c_str());
+            break;
+        }
+        backs_used += 1;
+        std::this_thread::sleep_for(std::chrono::milliseconds(900));
+        at_home = try_home();
+    }
+    summary.set("home_reached", at_home);
+    summary.set("back_keys_used", static_cast<double>(backs_used));
+    if (!at_home) {
+        std::fprintf(stderr, "[runner] 回不到主界面（图路由 + %d 次 BACK 都失败）\n", backs_used);
+    }
     // 分类入口必须保持默认的 PAGE_CLASSIFY（资源包里的分发节点）。
     // 之前这里被误设成 "page_main_white"，导致 classify() 取不到任何 PAGE_*，
     // before.page 为空 -> 任务在 "not at entry page" 处直接失败。
