@@ -350,11 +350,57 @@ def _cmd_export(args):
     print("已导出 %s（%d 个产物文件）" % (pack_path, copied))
 
 
+def gen_units(master_path=MASTER_PATH, pipeline_dir=None, window=("06:00", "23:59"),
+              every_min=120, max_runs=1):
+    """按已编译任务表生成 units[] 草案（只返回 dict，不落盘、不改 master.json）。
+
+    保守默认：一天一次（max_runs=1）、2 小时间隔、窗口 06:00-23:59、gate=compiled。
+    64 个真实参数（演习 10 次/120 分钟等）仍由人手调。
+    """
+    pipeline_dir = Path(pipeline_dir) if pipeline_dir else PIPELINE_DIR
+    compiled = json.loads((pipeline_dir / "alas_nav_tasks.json").read_text(encoding="utf-8"))
+    master = json.loads(Path(master_path).read_text(encoding="utf-8"))
+    units = []
+    for index, ref in enumerate(sorted(compiled)):
+        units.append({
+            "id": ref[5:] if ref.startswith("TASK_") else ref,
+            "kind": "task",
+            "ref": ref,
+            "priority": 10 + index * 10,
+            "always_last": False,
+            "when": {
+                "window": list(window),
+                "every_min": every_min,
+                "max_runs": max_runs,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [0, 60000, 300000],
+                "home": master.get("home", "page_main_white"),
+                "gate": "compiled",
+                "preserve": 0,
+            },
+            "snapshot": {"proposal_sha": "", "timeout_ms": 180000,
+                         "expect_outcome": "reached", "recorder": False},
+        })
+    return {"schema": 1, "id": master.get("id", "MASTER"),
+            "home": master.get("home", "page_main_white"),
+            "backoff_default_ms": 60000, "units": units}
+
+
 def _cmd_check_units(args):
     ok, lines = check_units(args.master, args.pipeline)
     for line in lines:
         print(line)
     return 0 if ok else 2
+
+
+def _cmd_gen_units(args):
+    doc = gen_units(args.master, args.pipeline, every_min=args.every_min,
+                    max_runs=args.max_runs)
+    out = Path(args.out)
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+    print("已生成 %s（%d 个单元，全部指向已编译任务）" % (out, len(doc["units"])))
+    return 0
 
 
 def _cmd_validate(args):
@@ -387,6 +433,14 @@ def main(argv=None):
     p_units.add_argument("--master", default=str(MASTER_PATH), help="master.json 路径")
     p_units.add_argument("--pipeline", default=None, help="含 alas_nav_tasks.json 的 pipeline 目录")
     p_units.set_defaults(func=_cmd_check_units)
+
+    p_gen = sub.add_parser("gen-units", help="按已编译任务表生成 units[] 草案（不覆盖 master.json）")
+    p_gen.add_argument("--master", default=str(MASTER_PATH))
+    p_gen.add_argument("--pipeline", default=None)
+    p_gen.add_argument("--out", required=True, help="输出路径，例如 maa-alas/task_queue/master.proposed.json")
+    p_gen.add_argument("--every-min", dest="every_min", type=int, default=120)
+    p_gen.add_argument("--max-runs", dest="max_runs", type=int, default=1)
+    p_gen.set_defaults(func=_cmd_gen_units)
 
     p_val = sub.add_parser("validate", help="等值校验 pack.json 的指纹")
     p_val.add_argument("pack", help="待校验的 pack.json 路径")

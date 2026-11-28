@@ -1,0 +1,1000 @@
+{
+    "schema": 1,
+    "id": "MASTER",
+    "home": "page_main_white",
+    "backoff_default_ms": 60000,
+    "units": [
+        {
+            "id": "ACADEMY_OPEN",
+            "kind": "task",
+            "ref": "TASK_ACADEMY_OPEN",
+            "priority": 10,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "ARCHIVES_OPEN",
+            "kind": "task",
+            "ref": "TASK_ARCHIVES_OPEN",
+            "priority": 20,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "BATTLEPASS_OPEN",
+            "kind": "task",
+            "ref": "TASK_BATTLEPASS_OPEN",
+            "priority": 30,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "BUILD_OPEN",
+            "kind": "task",
+            "ref": "TASK_BUILD_OPEN",
+            "priority": 40,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "CAMPAIGN_OPEN",
+            "kind": "task",
+            "ref": "TASK_CAMPAIGN_OPEN",
+            "priority": 50,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "COMMISSION_OPEN",
+            "kind": "task",
+            "ref": "TASK_COMMISSION_OPEN",
+            "priority": 60,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "DOCK_OPEN",
+            "kind": "task",
+            "ref": "TASK_DOCK_OPEN",
+            "priority": 70,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "DORMMENU_OPEN",
+            "kind": "task",
+            "ref": "TASK_DORMMENU_OPEN",
+            "priority": 80,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "DORM_OPEN",
+            "kind": "task",
+            "ref": "TASK_DORM_OPEN",
+            "priority": 90,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "EVENTLIST_OPEN",
+            "kind": "task",
+            "ref": "TASK_EVENTLIST_OPEN",
+            "priority": 100,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "EXERCISE_OPEN",
+            "kind": "task",
+            "ref": "TASK_EXERCISE_OPEN",
+            "priority": 110,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "EXERCISE_PREPARE",
+            "kind": "task",
+            "ref": "TASK_EXERCISE_PREPARE",
+            "priority": 120,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "FLEET_OPEN",
+            "kind": "task",
+            "ref": "TASK_FLEET_OPEN",
+            "priority": 130,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "GAMEROOM_OPEN",
+            "kind": "task",
+            "ref": "TASK_GAMEROOM_OPEN",
+            "priority": 140,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "GUILD_OPEN",
+            "kind": "task",
+            "ref": "TASK_GUILD_OPEN",
+            "priority": 150,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "ISLAND_MANAGE_OPEN",
+            "kind": "task",
+            "ref": "TASK_ISLAND_MANAGE_OPEN",
+            "priority": 160,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "ISLAND_OPEN",
+            "kind": "task",
+            "ref": "TASK_ISLAND_OPEN",
+            "priority": 170,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "ISLAND_PHONE",
+            "kind": "task",
+            "ref": "TASK_ISLAND_PHONE",
+            "priority": 180,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "MEOWFFICER_OPEN",
+            "kind": "task",
+            "ref": "TASK_MEOWFFICER_OPEN",
+            "priority": 190,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "META_OPEN",
+            "kind": "task",
+            "ref": "TASK_META_OPEN",
+            "priority": 200,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "MISSION_OPEN",
+            "kind": "task",
+            "ref": "TASK_MISSION_OPEN",
+            "priority": 210,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "MUNITIONS_OPEN",
+            "kind": "task",
+            "ref": "TASK_MUNITIONS_OPEN",
+            "priority": 220,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "OS_OPEN",
+            "kind": "task",
+            "ref": "TASK_OS_OPEN",
+            "priority": 230,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "PRIVATEQUARTERS_OPEN",
+            "kind": "task",
+            "ref": "TASK_PRIVATEQUARTERS_OPEN",
+            "priority": 240,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "RESEARCH_OPEN",
+            "kind": "task",
+            "ref": "TASK_RESEARCH_OPEN",
+            "priority": 250,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "RESHMENU_OPEN",
+            "kind": "task",
+            "ref": "TASK_RESHMENU_OPEN",
+            "priority": 260,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "REWARD_OPEN",
+            "kind": "task",
+            "ref": "TASK_REWARD_OPEN",
+            "priority": 270,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "SHIPYARD_OPEN",
+            "kind": "task",
+            "ref": "TASK_SHIPYARD_OPEN",
+            "priority": 280,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "SHOP_OPEN",
+            "kind": "task",
+            "ref": "TASK_SHOP_OPEN",
+            "priority": 290,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "SORTIE_ENTRY",
+            "kind": "task",
+            "ref": "TASK_SORTIE_ENTRY",
+            "priority": 300,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "STORAGE_OPEN",
+            "kind": "task",
+            "ref": "TASK_STORAGE_OPEN",
+            "priority": 310,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        },
+        {
+            "id": "TACTICAL_OPEN",
+            "kind": "task",
+            "ref": "TASK_TACTICAL_OPEN",
+            "priority": 320,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 120,
+                "max_runs": 1,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false
+            }
+        }
+    ]
+}
