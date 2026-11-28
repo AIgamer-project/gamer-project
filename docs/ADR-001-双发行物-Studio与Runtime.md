@@ -149,6 +149,19 @@ P3 之后若仍无第二台设备/第二个客户端，就**不要**上中间调
 3. L2 只作用于 key 步 / 无 node 步（见 `docs/固化两级-操作层合并设计.md` 顶部复核修正），且复用帧的误判窗口未跑真机 → 开关保持关闭。
 4. `classifier_sha` 的规范化规则（`sort_keys` 紧凑 JSON）必须由将来 C++ Runtime 复用同一实现，否则跨语言算不出同一个值。
 
+## 7.3 P0 部分完成（2026-11-28，自查复跑）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 版本库 | ✅ | `git init` + `.gitignore`（排除 `failed_clicks` 3.4G / `episodes` 2.5G / venv / build / 二进制）；首 commit 2318 文件 **60 MiB**；`alas/` 作为嵌入仓库记 gitlink（保留上游 commit） |
+| 台账时刻 | ✅ | `plan_schema.hpp` 升 **schema 2**：`ledger_save` 自动补 `ts`，同 outcome 不刷新（幂等）、变化才推进；新增 `ledger_load_rows` / `ledger_last_success_ms`；`queue_cli` 用真实 `ts` 算 `every_min`。`build.ps1` 25 项 PASS（含新 `ledger_ts_test`），`queue_cli_test` **PASSED 17** |
+| 整包导出 | ✅ | `pack.py export-pack` 产出 **54 个产物**（graph 2 · config 1 · task_queue 1 · **pipeline 48** · proposals 2）+ `pack.json`，共 1.1 MB；目录形态逐文件重算 sha256，改一个字节→「包内文件被改动」，删一个→「缺文件」；`test_pack` **PASSED 7** |
+
+**本节暴露的两个待办**：
+
+1. **包里只有 3 个单元，编译产物里有 32 个任务**（`pipeline/alas_nav_tasks.json` 32 条，`coverage.md` 记的 31 已滞后）。→ `master.json` 需要把高频任务补进 `units[]`，否则"零 AI 可跑 31 个流程"只是产能在包外。
+2. `pack.py` 的 `classifier_sha` 规范化规则（`sort_keys` 紧凑 JSON）必须被将来 C++ Runtime 逐字复用。
+
 ## 8. 风险
 
 1. **判定层鲁棒性 > 架构**。给普通人用的第一原则是**失败即停 + 说人话**，不允许"尽力而为"。33/53 的覆盖率意味着 20 个页面会走"未知页"分支，必须有明确出口而不是空转。
