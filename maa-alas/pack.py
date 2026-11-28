@@ -19,13 +19,24 @@ from datetime import datetime
 from pathlib import Path
 
 MAA_ALAS = Path(__file__).resolve().parent
+REPO_ROOT = MAA_ALAS.parent
 PAGES_PATH = MAA_ALAS / "graph" / "pages.json"
 EDGES_PATH = MAA_ALAS / "graph" / "edges.json"
 SAFETY_PATH = MAA_ALAS / "config" / "safety.json"
+MASTER_PATH = MAA_ALAS / "task_queue" / "master.json"
+PIPELINE_DIR = REPO_ROOT / "tools" / "alas2maa" / "out" / "pipeline"
+PROPOSALS_DIR = MAA_ALAS / "tasks" / "proposals"
 
 DEFAULT_RESOLUTION = (1280, 720)
 MAAFW_VERSION = "5.16.0"
-ARTIFACT_KEYS = ("pages.json", "edges.json", "safety.json", "master.json")
+# 包内清单用相对路径（导出成目录时才放得下 pipeline/proposals）
+ARTIFACT_KEYS = ("graph/pages.json", "graph/edges.json",
+                 "config/safety.json", "task_queue/master.json")
+# 旧版单文件包用的是 basename，校验时两种都认
+LEGACY_ARTIFACT_KEYS = {"graph/pages.json": "pages.json",
+                        "graph/edges.json": "edges.json",
+                        "config/safety.json": "safety.json",
+                        "task_queue/master.json": "master.json"}
 FINGERPRINT_KEYS = ("resolution", "maafw", "classifier_sha", "graph_sha", "safety_sha")
 
 
@@ -90,9 +101,10 @@ def _source_hashes():
     }
 
 
-def build(master_path, out_path):
-    """读 master.json，写出 schema 2 的 pack.json，返回输出路径。"""
-    master_bytes = Path(master_path).read_bytes()
+def _compose(master_path):
+    """拼出 pack 数据 + 包内文件来源表（rel_path -> 绝对路径）。不写盘。"""
+    master_path = Path(master_path)
+    master_bytes = master_path.read_bytes()
     master = json.loads(master_bytes.decode("utf-8"))
 
     pages_bytes = PAGES_PATH.read_bytes()
@@ -100,6 +112,23 @@ def build(master_path, out_path):
     safety_bytes = SAFETY_PATH.read_bytes()
     pages_obj = json.loads(pages_bytes.decode("utf-8"))
     edges_obj = json.loads(edges_bytes.decode("utf-8"))
+
+    sources = {
+        "graph/pages.json": PAGES_PATH,
+        "graph/edges.json": EDGES_PATH,
+        "config/safety.json": SAFETY_PATH,
+        "task_queue/master.json": master_path,
+    }
+    # 已编译的 L2 bundle：整个 pipeline 目录（31 个任务的节点定义在这里）
+    if PIPELINE_DIR.is_dir():
+        for path in sorted(PIPELINE_DIR.glob("*.json")):
+            sources["pipeline/%s" % path.name] = path
+    # 单元引用的 proposal：Studio 侧的依据，随包走
+    refs = {unit.get("ref") for unit in master.get("units", []) if unit.get("ref")}
+    for ref in sorted(refs):
+        candidate = PROPOSALS_DIR / ("%s.json" % ref)
+        if candidate.is_file():
+            sources["tasks/proposals/%s.json" % ref] = candidate
 
     pack = {
         "schema": 2,
@@ -113,19 +142,46 @@ def build(master_path, out_path):
             "safety_sha": _sha256(safety_bytes),
         },
         "units": master.get("units", []),
-        "artifacts": {
-            "pages.json": _sha256(pages_bytes),
-            "edges.json": _sha256(edges_bytes),
-            "safety.json": _sha256(safety_bytes),
-            "master.json": _sha256(master_bytes),
-        },
     }
+    return pack, sources
 
+
+def build(master_path, out_path):
+    """写单文件 pack.json（不复制产物；分发用 export_pack）。"""
+    pack, sources = _compose(master_path)
+    pack["artifacts"] = {rel: _sha256(path.read_bytes())
+                         for rel, path in sources.items()}
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n",
                    encoding="utf-8")
     return out
+
+
+def export_pack(master_path, out_dir):
+    """导出一个可整包分发的目录：pack.json + 全部产物文件（保留相对路径）。
+
+    返回 (pack_json_path, 复制的文件数)。包是纯数据：不含凭据、账号、adb 路径。
+    """
+    pack, sources = _compose(master_path)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    artifacts = {}
+    copied = 0
+    for rel, src in sources.items():
+        dst = out_dir / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        data = src.read_bytes()
+        dst.write_bytes(data)
+        artifacts[rel] = _sha256(data)   # 以**拷进包里的字节**为准
+        copied += 1
+
+    pack["artifacts"] = artifacts
+    pack_path = out_dir / "pack.json"
+    pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n",
+                         encoding="utf-8")
+    return pack_path, copied
 
 
 def validate(pack_path, resolution=None, classifier_sha=None,
@@ -155,12 +211,45 @@ def validate(pack_path, resolution=None, classifier_sha=None,
     for key in FINGERPRINT_KEYS:
         if key not in fingerprint:
             reasons.append("fingerprint 缺字段：%s" % key)
+    def _artifact_value(rel):
+        if rel in artifacts:
+            return artifacts[rel]
+        legacy = LEGACY_ARTIFACT_KEYS.get(rel)
+        return artifacts.get(legacy) if legacy else None
+
     for key in ARTIFACT_KEYS:
-        if key not in artifacts:
+        value = _artifact_value(key)
+        if value is None:
             reasons.append("artifact 缺失：artifacts.%s（包内清单少了一项）" % key)
-        elif not _is_sha256(artifacts[key]):
+        elif not _is_sha256(value):
             reasons.append("artifact 格式错：artifacts.%s 期望 64 位十六进制 sha256，实际 %r"
-                           % (key, artifacts[key]))
+                           % (key, value))
+
+    # 目录形态的包：声明的文件必须在包里，且字节哈希与清单一致。
+    # 单文件形态（只写了 pack.json，没拷产物）不做这项，保持旧行为。
+    pack_dir = pack_p.parent
+
+    def _locate(rel):
+        candidate = pack_dir / rel
+        if candidate.is_file():
+            return candidate
+        legacy = pack_dir / Path(rel).name
+        return legacy if legacy.is_file() else None
+
+    located = {rel: _locate(rel) for rel in artifacts if isinstance(rel, str)}
+    dir_mode = any(path is not None for path in located.values())
+    if dir_mode:
+        for rel, path in located.items():
+            digest = artifacts.get(rel)
+            if path is None:
+                reasons.append("包内缺文件：%s（清单声明了但目录里没有）" % rel)
+                continue
+            if not _is_sha256(digest):
+                continue
+            actual = _sha256(path.read_bytes())
+            if actual != digest:
+                reasons.append("包内文件被改动：%s（清单 %s…，实际 %s…）"
+                               % (rel, digest[:12], actual[:12]))
 
     # 分辨率：调用方给了就用它，否则用包的基准分辨率；只做等值比较。
     expected_res = (_parse_resolution(resolution) if resolution is not None
@@ -195,6 +284,11 @@ def _cmd_build(args):
     print("已生成 %s" % out)
 
 
+def _cmd_export(args):
+    pack_path, copied = export_pack(args.master, args.out_dir)
+    print("已导出 %s（%d 个产物文件）" % (pack_path, copied))
+
+
 def _cmd_validate(args):
     ok, reasons = validate(
         args.pack, resolution=args.resolution, classifier_sha=args.classifier_sha,
@@ -215,6 +309,11 @@ def main(argv=None):
     p_build.add_argument("--master", required=True, help="schema 1 的 master.json 路径")
     p_build.add_argument("--out", required=True, help="输出的 pack.json 路径")
     p_build.set_defaults(func=_cmd_build)
+
+    p_export = sub.add_parser("export-pack", help="导出整包目录（pack.json + 全部产物）")
+    p_export.add_argument("--master", required=True, help="schema 1 的 master.json 路径")
+    p_export.add_argument("--out-dir", dest="out_dir", required=True, help="包目录（会被创建）")
+    p_export.set_defaults(func=_cmd_export)
 
     p_val = sub.add_parser("validate", help="等值校验 pack.json 的指纹")
     p_val.add_argument("pack", help="待校验的 pack.json 路径")
