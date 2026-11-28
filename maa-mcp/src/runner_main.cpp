@@ -674,18 +674,24 @@ int main(int argc, char** argv)
         return ok && ok->as_bool();
     };
 
-    bool at_home = try_home();
-    int backs_used = 0;
-    while (!at_home && backs_used < opt.back_fallback) {
-        std::string key_err;
-        if (!session.click_key(4, key_err)) {   // 4 = KEYCODE_BACK
-            std::fprintf(stderr, "[runner] click_key(BACK) failed: %s\n", key_err.c_str());
-            break;
+    auto ensure_home = [&](int& backs_used) -> bool {
+        bool at = try_home();
+        backs_used = 0;
+        while (!at && backs_used < opt.back_fallback) {
+            std::string key_err;
+            if (!session.click_key(4, key_err)) {   // 4 = KEYCODE_BACK
+                std::fprintf(stderr, "[runner] click_key(BACK) failed: %s\n", key_err.c_str());
+                break;
+            }
+            backs_used += 1;
+            std::this_thread::sleep_for(std::chrono::milliseconds(900));
+            at = try_home();
         }
-        backs_used += 1;
-        std::this_thread::sleep_for(std::chrono::milliseconds(900));
-        at_home = try_home();
-    }
+        return at;
+    };
+
+    int backs_used = 0;
+    const bool at_home = ensure_home(backs_used);
     summary.set("home_reached", at_home);
     summary.set("back_keys_used", static_cast<double>(backs_used));
     if (!at_home) {
@@ -700,6 +706,12 @@ int main(int argc, char** argv)
     args.set("session_note", std::string("runtime unit ") + opt.unit);
     mjson::Value out;
     const bool ran = maa::plan_runner::run(progressive, args, out, err);
+    // 跑完再回一次主界面：单元应该自包含，别把"停在准备页"留给下一次。
+    // 同样走 BACK 兜底（任务停在准备页时图上没有可点的返回键）。
+    int backs_after = 0;
+    const bool home_after = ensure_home(backs_after);
+    summary.set("home_after", home_after);
+    summary.set("back_keys_after", static_cast<double>(backs_after));
     summary.set("action", std::string("run"));
     summary.set("ok", ran);
     if (ran) {

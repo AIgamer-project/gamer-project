@@ -19,12 +19,6 @@
       "intent": "选第一个对手进准备页"
     }
   ],
-  "exit": [
-    {
-      "node": "ALAS_UI_BACK_ARROW",
-      "intent": "退出演习准备页（用通用返回；ALAS_EXERCISE_BACK_TO_LIST 不在 pipeline 里）"
-    }
-  ],
   "evidence": {
     "support": 28,
     "contradict": 0,
