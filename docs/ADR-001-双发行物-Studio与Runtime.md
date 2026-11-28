@@ -208,6 +208,21 @@ P3 之后若仍无第二台设备/第二个客户端，就**不要**上中间调
 
 → 设备侧链路（框架加载 / adb 控制器 / 截屏）全部打通；**唯一未验的是 `plan_runner::run` 真跑单元**，因为那会消耗演习次数（5→4），需要明确授权。
 
+## 7.6 第一次真跑：被门禁拦住（0 次消耗）
+
+2026-11-28 远端真跑 `unit=EXERCISE`，结果 **exit 5，未碰设备**：
+
+```
+unit EXERCISE 的 ref=TASK_EXERCISE_RUN 未编译（alas_nav_tasks.json 共 32 个任务里没有它）
+相近已编译任务: TASK_EXERCISE_OPEN, TASK_EXERCISE_PREPARE
+```
+
+**根因**：`master.json`（2026-11-26 手写）把 EXERCISE 指向 `TASK_EXERCISE_RUN`，但编译产物里只有
+`TASK_EXERCISE_OPEN` / `TASK_EXERCISE_PREPARE`。→ 呼应 §7.3 的待办：**`units[]` 与编译产物没对齐**。
+
+**已修**：把门禁从 `plan_runner` 内部前移到 runner 选单元阶段（`kExitNotCompiled = 5`），
+报错带"相近已编译任务"，且**在连接设备之前**返回。
+
 ## 8. 风险
 
 1. **判定层鲁棒性 > 架构**。给普通人用的第一原则是**失败即停 + 说人话**，不允许"尽力而为"。33/53 的覆盖率意味着 20 个页面会走"未知页"分支，必须有明确出口而不是空转。

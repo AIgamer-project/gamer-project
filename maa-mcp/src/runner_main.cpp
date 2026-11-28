@@ -25,6 +25,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -46,6 +47,7 @@ constexpr int kExitOk = 0;
 constexpr int kExitBadInput = 2;
 constexpr int kExitSkipped = 3;
 constexpr int kExitRunFailed = 4;
+constexpr int kExitNotCompiled = 5;   // unit 的 ref 不在已编译清单里（安全退出，不碰设备）
 
 struct Options
 {
@@ -241,6 +243,56 @@ std::string unit_expect_outcome(const mjson::Value& unit)
     return "reached";
 }
 
+/**
+ * @brief 读包内已编译任务表（alas_nav_tasks.json 的键）。
+ *
+ * plan_runner 会自己校验一次，但那是在**合成 plan 之后、连接设备之前**才报错，
+ * 且只给一句 "未在 alas_nav_tasks.json 中编译"。这里提前到选单元阶段，
+ * 附上相近名字，避免"以为跑通了其实门禁根本没挂牌"。
+ */
+bool load_compiled_tasks(const fs::path& pack_dir, std::set<std::string>& out, std::string& err)
+{
+    const fs::path path = pack_dir / "tools/alas2maa/out/pipeline/alas_nav_tasks.json";
+    std::string text;
+    if (!read_text(path, text, err)) {
+        return false;
+    }
+    mjson::Value doc;
+    if (!mjson::Value::parse(text, doc, err) || !doc.is_object()) {
+        err = "已编译任务表不是合法 JSON: " + path.string();
+        return false;
+    }
+    for (const auto& member : doc.members()) {
+        out.insert(member.first);
+    }
+    return true;
+}
+
+/// 找与 ref 共享前缀的已编译任务（给人看的"你是不是想跑这个"）。
+std::string near_compiled(const std::set<std::string>& compiled, const std::string& ref)
+{
+    std::vector<std::string> hits;
+    for (const std::string& name : compiled) {
+        const size_t n = std::min(name.size(), ref.size());
+        size_t lcp = 0;
+        while (lcp < n && name[lcp] == ref[lcp]) {
+            lcp += 1;
+        }
+        if (lcp >= 8) {   // "TASK_EXER" 这种前缀就算相近
+            hits.push_back(name);
+        }
+    }
+    std::sort(hits.begin(), hits.end());
+    if (hits.empty()) {
+        return {};
+    }
+    std::string joined;
+    for (const std::string& hit : hits) {
+        joined += (joined.empty() ? "" : ", ") + hit;
+    }
+    return joined;
+}
+
 std::string unit_home(const mjson::Value& unit)
 {
     const mjson::Value* when = unit.find("when");
@@ -378,6 +430,29 @@ int main(int argc, char** argv)
         std::fprintf(stderr, "ERROR: 包里没有 unit %s\n", opt.unit.c_str());
         return kExitBadInput;
     }
+    // 门禁：unit 的 ref 必须在包内已编译任务表里，否则不算"可跑"（不碰设备）。
+    std::set<std::string> compiled;
+    std::string compile_err;
+    const mjson::Value* when = unit->find("when");
+    const std::string gate = (when && when->is_object()) ? field(*when, "gate") : std::string();
+    if (gate == "compiled") {
+        if (!load_compiled_tasks(pack_dir, compiled, compile_err)) {
+            std::fprintf(stderr, "ERROR: %s\n", compile_err.c_str());
+            return kExitBadInput;
+        }
+        const std::string ref_candidate = field(*unit, "ref");
+        if (compiled.find(ref_candidate) == compiled.end()) {
+            const std::string near_hits = near_compiled(compiled, ref_candidate);
+            std::fprintf(stderr,
+                "ERROR: unit %s 的 ref=%s 未编译（alas_nav_tasks.json 共 %zu 个任务里没有它）\n"
+                "       相近已编译任务: %s\n"
+                "       处置：改 unit 的 ref 指向已编译任务，或先让 Studio 把它编译进 bundle。\n",
+                opt.unit.c_str(), ref_candidate.c_str(), compiled.size(),
+                near_hits.empty() ? "（无）" : near_hits.c_str());
+            return kExitNotCompiled;
+        }
+    }
+
     const std::string kind = field(*unit, "kind", "task");
     if (kind != "task") {
         std::fprintf(stderr, "ERROR: unit %s 的 kind=%s，本版 runner 只跑 task 单元\n",
