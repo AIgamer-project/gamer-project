@@ -603,7 +603,9 @@ int main(int argc, char** argv)
     }
     maa::Progressive progressive(session);
     progressive.set_graph_dir((pack_dir / "maa-alas/graph").string());
-    progressive.set_classifier("page_main_white");
+    // 分类入口必须保持默认的 PAGE_CLASSIFY（资源包里的分发节点）。
+    // 之前这里被误设成 "page_main_white"，导致 classify() 取不到任何 PAGE_*，
+    // before.page 为空 -> 任务在 "not at entry page" 处直接失败。
 
     mjson::Value args = mjson::Value::object();
     args.set("plan", plan_path.string());

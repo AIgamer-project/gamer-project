@@ -332,6 +332,9 @@ bool run(Progressive& progressive, const mjson::Value& args, mjson::Value& out, 
         mjson::Value result;
         std::string local_err;
         if (!progressive.goto_page(home_args, result, local_err)) {
+            // 原来这里静默返回空串，上层只能看到"任务没在入口页"。
+            // 把真实的导航失败原因打到 stderr（stdout 仍是 JSON-RPC/JSON 行）。
+            std::fprintf(stderr, "[plan] go_home(%s) failed: %s\n", kHomePage, local_err.c_str());
             return std::string();
         }
         return string_field(result, "page");
@@ -437,6 +440,10 @@ bool run(Progressive& progressive, const mjson::Value& args, mjson::Value& out, 
                 outcome = "unknown";
             }
             page = string_field(result, "page");
+            if (const mjson::Value* why = result.find("reason"); why && why->is_string()
+                && !why->as_string().empty()) {
+                row.set("reason", why->as_string());
+            }
 
             if (outcome == step.expect_outcome && outcome != "empty") {
                 matched = true;

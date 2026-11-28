@@ -2447,6 +2447,8 @@ bool Progressive::task(const mjson::Value& args, mjson::Value& out, std::string&
         out.set("page", before.page);
         out.set("entry", entry);
         out.set("degraded", true);
+        // 显式给 outcome：否则 plan_runner 只能记 "unknown"，台账/日志都说不清原因。
+        out.set("outcome", "failed");
         out.set("reason", "not at entry page");
         out.set("hint", "maa_goto " + entry + " first, then retry " + id);
         return true;
@@ -2636,7 +2638,9 @@ bool Progressive::task(const mjson::Value& args, mjson::Value& out, std::string&
         out.set("steps", executed);
         out.set("failed_step", failed_step);
         out.set("reason", fail_reason);
-        out.set("outcome", outcome);
+        // 这里原来的 `outcome` 局部变量在步骤循环里从未被赋值，恒为空串，
+        // 上层（plan_runner）只好记 "unknown"。失败就要说 failed。
+        out.set("outcome", outcome.empty() ? "failed" : outcome);
         out.set("degraded", true);
         out.set("page", page);
         out.set("hint", "task stopped; use maa_page/maa_click_node to inspect, "
