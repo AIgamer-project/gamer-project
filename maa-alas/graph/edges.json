@@ -1,3256 +1,3279 @@
 {
-    "schema": 1,
-    "server": "cn",
-    "edges": [
-        {
-            "from": "page_academy",
-            "button": "ALAS_UI_ACADEMY_GOTO_GAME_ROOM",
-            "to": [
-                "page_game_room"
-            ],
-            "ambiguous": false,
-            "source": "page.py:342",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_academy",
-            "button": "ALAS_UI_ACADEMY_GOTO_MUNITIONS",
-            "to": [
-                "page_munitions"
-            ],
-            "ambiguous": false,
-            "source": "page.py:355",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_academy",
-            "button": "ALAS_UI_ACADEMY_GOTO_MUNITIONS",
-            "to": [
-                "page_shop"
-            ],
-            "ambiguous": false,
-            "evidence": {
-                "support": 1,
-                "contradict": 1,
-                "dist": {
-                    "page_shop": 1
-                },
-                "last_ok": "2026-11-13T11:59:52.284",
-                "episodes": [
-                    "ep_20261113_115936"
-                ]
-            },
-            "status": "observed",
-            "mech": {
-                "runs": 2,
-                "fails": 1,
-                "since": "2026-11-13T11:56:14.011",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 2
-                }
-            },
-            "source": "trace"
-        },
-        {
-            "from": "page_academy",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:292",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_archives",
-            "button": "ALAS_UI_WAR_ARCHIVES_GOTO_CAMPAIGN_MENU",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:179",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_battle_pass",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:216",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_build",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:365",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:95",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign",
-            "button": "ALAS_UI_CAMPAIGN_GOTO_EVENT",
-            "to": [
-                "page_event",
-                "page_sp"
-            ],
-            "ambiguous": true,
-            "source": "page.py:127",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:94",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
-            "to": [
-                "page_campaign"
-            ],
-            "ambiguous": false,
-            "source": "page.py:92",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_campaign": 1
-                },
-                "last_ok": "2026-11-12T22:16:18.198",
-                "episodes": [
-                    "ep_20261112_221607"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-12T22:16:18.198",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_DAILY",
-            "to": [
-                "page_daily"
-            ],
-            "ambiguous": false,
-            "source": "page.py:120",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
-            "to": [
-                "page_coalition",
-                "page_event",
-                "page_hospital",
-                "page_raid",
-                "page_rpg_stage",
-                "page_sp"
-            ],
-            "ambiguous": true,
-            "source": "page.py:126",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
-            "to": [
-                "page_campaign"
-            ],
-            "ambiguous": false,
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_campaign": 1
-                },
-                "last_ok": "2026-11-13T11:52:54.061",
-                "episodes": [
-                    "ep_20261113_115244"
-                ]
-            },
-            "status": "observed",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-13T11:52:54.061",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            },
-            "source": "trace"
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EXERCISE",
-            "to": [
-                "page_exercise"
-            ],
-            "ambiguous": false,
-            "source": "page.py:113",
-            "evidence": {
-                "support": 18,
-                "contradict": 0,
-                "dist": {
-                    "page_exercise": 18
-                },
-                "last_ok": "2026-11-12T20:30:44.647",
-                "episodes": [
-                    "ep_20261112_170223_mumu0",
-                    "ep_20261112_170246_mumu0",
-                    "ep_20261112_170309_mumu0",
-                    "ep_20261112_171114_mumu0",
-                    "ep_20261112_171137_mumu0",
-                    "ep_20261112_171200_mumu0",
-                    "ep_20261112_201934",
-                    "ep_20261112_202101",
-                    "ep_20261112_202235",
-                    "ep_20261112_202324",
-                    "ep_20261112_202414",
-                    "ep_20261112_202503",
-                    "ep_20261112_202552",
-                    "ep_20261112_202816",
-                    "ep_20261112_203033",
-                    "ep_20261113_135058",
-                    "ep_20261113_175404",
-                    "ep_20261113_234246"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 22,
-                "fails": 4,
-                "since": "2026-11-13T13:51:08.940",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 18
-                }
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_OS",
-            "to": [
-                "page_os"
-            ],
-            "ambiguous": false,
-            "source": "page.py:174",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES",
-            "to": [
-                "page_archives"
-            ],
-            "ambiguous": false,
-            "source": "page.py:180",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_campaign_menu",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:93",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_channel",
-            "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:380",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_coalition",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:168",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_coalition",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:167",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_commission",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_reward"
-            ],
-            "ambiguous": false,
-            "source": "page.py:204",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_commission",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:203",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_daily",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:119",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_daily",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:118",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_dock",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:240",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_dorm",
-            "button": "ALAS_UI_DORM_GOTO_MAIN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:282",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_dormmenu",
-            "button": "ALAS_UI_DORMMENU_GOTO_ACADEMY",
-            "to": [
-                "page_academy"
-            ],
-            "ambiguous": false,
-            "source": "page.py:291",
-            "evidence": {
-                "support": 2,
-                "contradict": 0,
-                "dist": {
-                    "page_academy": 2
-                },
-                "last_ok": "2026-11-13T11:59:47.360",
-                "episodes": [
-                    "ep_20261113_115543",
-                    "ep_20261113_115936"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 2,
-                "fails": 0,
-                "since": "2026-11-13T11:55:54.658",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 2
-                }
-            }
-        },
-        {
-            "from": "page_dormmenu",
-            "button": "ALAS_UI_DORMMENU_GOTO_DORM",
-            "to": [
-                "page_dorm"
-            ],
-            "ambiguous": false,
-            "source": "page.py:281",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_dormmenu",
-            "button": "ALAS_UI_DORMMENU_GOTO_ISLAND",
-            "to": [
-                "page_island"
-            ],
-            "ambiguous": false,
-            "source": "page.py:301",
-            "evidence": {
-                "support": 10,
-                "contradict": 0,
-                "dist": {
-                    "page_island": 10
-                },
-                "last_ok": "2026-11-14T01:48:05.332",
-                "episodes": [
-                    "ep_20261113_114714",
-                    "ep_20261113_114812",
-                    "ep_20261113_114925",
-                    "ep_20261114_014225",
-                    "ep_20261114_014322",
-                    "ep_20261114_014422",
-                    "ep_20261114_014525",
-                    "ep_20261114_014609",
-                    "ep_20261114_014657",
-                    "ep_20261114_014757"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 10,
-                "fails": 0,
-                "since": "2026-11-13T11:47:29.310",
-                "drift": {
-                    "dx": 1.6,
-                    "dy": 0.0,
-                    "n": 10
-                }
-            }
-        },
-        {
-            "from": "page_dormmenu",
-            "button": "ALAS_UI_DORMMENU_GOTO_MAIN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:274",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_dormmenu",
-            "button": "ALAS_UI_DORMMENU_GOTO_MEOWFFICER",
-            "to": [
-                "page_meowfficer"
-            ],
-            "ambiguous": false,
-            "source": "page.py:286",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_dormmenu",
-            "button": "ALAS_UI_DORMMENU_GOTO_PRIVATE_QUARTERS",
-            "to": [
-                "page_private_quarters"
-            ],
-            "ambiguous": false,
-            "source": "page.py:296",
-            "evidence": {
-                "support": 2,
-                "contradict": 0,
-                "dist": {
-                    "page_private_quarters": 2
-                },
-                "last_ok": "2026-11-13T19:51:35.798",
-                "episodes": [
-                    "ep_20261113_172741",
-                    "ep_20261113_195132"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 3,
-                "fails": 1,
-                "since": "2026-11-13T17:24:35.626",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 2
-                }
-            }
-        },
-        {
-            "from": "page_event",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign"
-            ],
-            "ambiguous": false,
-            "source": "page.py:125",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_event",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:124",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_event_list",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:221",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_exercise",
-            "button": "ALAS_EXERCISE_NEW_OPPONENT",
-            "to": [
-                "page_exercise"
-            ],
-            "ambiguous": false,
-            "evidence": {
-                "support": 6,
-                "contradict": 0,
-                "dist": {
-                    "page_exercise": 6
-                },
-                "last_ok": "2026-11-12T17:12:13.265",
-                "episodes": [
-                    "ep_20261112_170223_mumu0",
-                    "ep_20261112_170246_mumu0",
-                    "ep_20261112_170309_mumu0",
-                    "ep_20261112_171114_mumu0",
-                    "ep_20261112_171137_mumu0",
-                    "ep_20261112_171200_mumu0"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 6,
-                "fails": 0,
-                "since": "2026-11-12T17:02:36.247",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 6
-                }
-            },
-            "source": "trace"
-        },
-        {
-            "from": "page_exercise",
-            "button": "ALAS_EXERCISE_OPPONENT_0_0",
-            "to": [
-                "page_exercise_prepare"
-            ],
-            "ambiguous": false,
-            "evidence": {
-                "support": 16,
-                "contradict": 0,
-                "dist": {
-                    "page_exercise_prepare": 16
-                },
-                "last_ok": "2026-11-12T20:30:48.665",
-                "episodes": [
-                    "ep_20261112_170223_mumu0",
-                    "ep_20261112_170246_mumu0",
-                    "ep_20261112_170309_mumu0",
-                    "ep_20261112_171114_mumu0",
-                    "ep_20261112_171137_mumu0",
-                    "ep_20261112_171200_mumu0",
-                    "ep_20261112_201934",
-                    "ep_20261112_202101",
-                    "ep_20261112_202235",
-                    "ep_20261112_202324",
-                    "ep_20261112_202414",
-                    "ep_20261112_202503",
-                    "ep_20261112_202552",
-                    "ep_20261112_202816",
-                    "ep_20261112_203033",
-                    "ep_20261113_234246"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 16,
-                "fails": 0,
-                "since": "2026-11-13T23:42:50.630",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 16
-                }
-            },
-            "source": "trace"
-        },
-        {
-            "from": "page_exercise",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:112",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_exercise",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:111",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_fleet",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:96",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_game_room",
-            "button": "ALAS_UI_GAME_ROOM_GOTO_MAIN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:343",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_guild",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:196",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_hospital",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:405",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island",
-            "button": "ALAS_UI_ISLAND_GOTO_ISLAND_MAP",
-            "to": [
-                "page_island_map"
-            ],
-            "ambiguous": false,
-            "source": "page.py:308",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island",
-            "button": "ALAS_UI_ISLAND_GOTO_ISLAND_PHONE",
-            "to": [
-                "page_island_phone"
-            ],
-            "ambiguous": false,
-            "source": "page.py:320",
-            "evidence": {
-                "support": 9,
-                "contradict": 0,
-                "dist": {
-                    "page_island_phone": 9
-                },
-                "last_ok": "2026-11-14T01:48:06.532",
-                "episodes": [
-                    "ep_20261113_114812",
-                    "ep_20261113_114925",
-                    "ep_20261114_014225",
-                    "ep_20261114_014322",
-                    "ep_20261114_014422",
-                    "ep_20261114_014525",
-                    "ep_20261114_014609",
-                    "ep_20261114_014657",
-                    "ep_20261114_014757"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 9,
-                "fails": 0,
-                "since": "2026-11-13T11:48:31.926",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 9
-                }
-            }
-        },
-        {
-            "from": "page_island",
-            "button": "ALAS_UI_ISLAND_GOTO_ISLAND_SEASON",
-            "to": [
-                "page_island_season"
-            ],
-            "ambiguous": false,
-            "source": "page.py:312",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island",
-            "button": "ALAS_UI_ISLAND_GOTO_ISLAND_SHOP",
-            "to": [
-                "page_island_shop"
-            ],
-            "ambiguous": false,
-            "source": "page.py:304",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island",
-            "button": "ALAS_UI_ISLAND_GOTO_ISLAND_TECHNOLOGY",
-            "to": [
-                "page_island_technology"
-            ],
-            "ambiguous": false,
-            "source": "page.py:316",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_manage",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island_phone"
-            ],
-            "ambiguous": false,
-            "source": "page.py:338",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_map",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island"
-            ],
-            "ambiguous": false,
-            "source": "page.py:309",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_order",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island_phone"
-            ],
-            "ambiguous": false,
-            "source": "page.py:326",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_phone",
-            "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND",
-            "to": [
-                "page_island"
-            ],
-            "ambiguous": false,
-            "source": "page.py:321",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_phone",
-            "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_MANAGE",
-            "to": [
-                "page_island_manage"
-            ],
-            "ambiguous": false,
-            "source": "page.py:337",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_phone",
-            "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_ORDER",
-            "to": [
-                "page_island_order"
-            ],
-            "ambiguous": false,
-            "source": "page.py:325",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_phone",
-            "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_STORAGE",
-            "to": [
-                "page_island_storage"
-            ],
-            "ambiguous": false,
-            "source": "page.py:333",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_phone",
-            "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_TRANSPORT",
-            "to": [
-                "page_island_transport"
-            ],
-            "ambiguous": false,
-            "source": "page.py:329",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_phone",
-            "button": "ALAS_UI_ISLAND_PHONE_GOTO_MAIN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:322",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_season",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island"
-            ],
-            "ambiguous": false,
-            "source": "page.py:313",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_shop",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island"
-            ],
-            "ambiguous": false,
-            "source": "page.py:305",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_storage",
-            "button": "ALAS_UI_ISLAND_STORAGE_EXIT",
-            "to": [
-                "page_island_phone"
-            ],
-            "ambiguous": false,
-            "source": "page.py:334",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_technology",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island"
-            ],
-            "ambiguous": false,
-            "source": "page.py:317",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_island_transport",
-            "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
-            "to": [
-                "page_island_phone"
-            ],
-            "ambiguous": false,
-            "source": "page.py:330",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_mail",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:371",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_FREEBIES_MAIL_ENTER",
-            "to": [
-                "page_mail"
-            ],
-            "ambiguous": false,
-            "source": "page.py:374",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_BUILD",
-            "to": [
-                "page_build"
-            ],
-            "ambiguous": false,
-            "source": "page.py:366",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_CAMPAIGN",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:90",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_DOCK",
-            "to": [
-                "page_dock"
-            ],
-            "ambiguous": false,
-            "source": "page.py:241",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_DORMMENU",
-            "to": [
-                "page_dormmenu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:275",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_EVENT_LIST",
-            "to": [
-                "page_event_list"
-            ],
-            "ambiguous": false,
-            "source": "page.py:222",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_FLEET",
-            "to": [
-                "page_fleet"
-            ],
-            "ambiguous": false,
-            "source": "page.py:91",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_GUILD",
-            "to": [
-                "page_guild"
-            ],
-            "ambiguous": false,
-            "source": "page.py:197",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_MISSION",
-            "to": [
-                "page_mission"
-            ],
-            "ambiguous": false,
-            "source": "page.py:191",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_RESHMENU",
-            "to": [
-                "page_reshmenu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:269",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_REWARD",
-            "to": [
-                "page_reward"
-            ],
-            "ambiguous": false,
-            "source": "page.py:185",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_SHOP",
-            "to": [
-                "page_shop"
-            ],
-            "ambiguous": false,
-            "source": "page.py:348",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main",
-            "button": "ALAS_UI_MAIN_GOTO_STORAGE",
-            "to": [
-                "page_storage"
-            ],
-            "ambiguous": false,
-            "source": "page.py:260",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIL_ENTER_WHITE",
-            "to": [
-                "page_mail"
-            ],
-            "ambiguous": false,
-            "source": "page.py:373",
-            "evidence": {
-                "support": 30,
-                "contradict": 0,
-                "dist": {
-                    "page_mail": 30
-                },
-                "last_ok": "2026-11-13T22:15:01.721",
-                "episodes": [
-                    "ep_20261113_144104",
-                    "ep_20261113_195054",
-                    "ep_20261113_202247",
-                    "ep_20261113_202739",
-                    "ep_20261113_203532",
-                    "ep_20261113_204657",
-                    "ep_20261113_204721",
-                    "ep_20261113_204745",
-                    "ep_20261113_204809",
-                    "ep_20261113_204834",
-                    "ep_20261113_204858",
-                    "ep_20261113_204922",
-                    "ep_20261113_204946",
-                    "ep_20261113_205011",
-                    "ep_20261113_205035",
-                    "ep_20261113_205525",
-                    "ep_20261113_205549",
-                    "ep_20261113_205614",
-                    "ep_20261113_210639",
-                    "ep_20261113_210803",
-                    "ep_20261113_210831",
-                    "ep_20261113_210858",
-                    "ep_20261113_210925",
-                    "ep_20261113_210953",
-                    "ep_20261113_211020",
-                    "ep_20261113_211047",
-                    "ep_20261113_211115",
-                    "ep_20261113_211142",
-                    "ep_20261113_211820",
-                    "ep_20261113_221500"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 30,
-                "fails": 0,
-                "since": "2026-11-13T14:41:07.885",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 30
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_BUILD_WHITE",
-            "to": [
-                "page_build"
-            ],
-            "ambiguous": false,
-            "source": "page.py:367",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_build": 1
-                },
-                "last_ok": "2026-11-14T16:57:55.037",
-                "episodes": [
-                    "ep_20261114_165753"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-14T16:57:55.037",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:101",
-            "evidence": {
-                "support": 26,
-                "contradict": 0,
-                "dist": {
-                    "page_campaign_menu": 26
-                },
-                "last_ok": "2026-11-12T22:16:13.484",
-                "episodes": [
-                    "ep_20261112_170223_mumu0",
-                    "ep_20261112_170246_mumu0",
-                    "ep_20261112_170309_mumu0",
-                    "ep_20261112_171114_mumu0",
-                    "ep_20261112_171137_mumu0",
-                    "ep_20261112_171200_mumu0",
-                    "ep_20261112_201934",
-                    "ep_20261112_202101",
-                    "ep_20261112_202235",
-                    "ep_20261112_202324",
-                    "ep_20261112_202414",
-                    "ep_20261112_202503",
-                    "ep_20261112_202552",
-                    "ep_20261112_202644",
-                    "ep_20261112_202709",
-                    "ep_20261112_202816",
-                    "ep_20261112_202940",
-                    "ep_20261112_203005",
-                    "ep_20261112_203033",
-                    "ep_20261112_221607",
-                    "ep_20261113_115244",
-                    "ep_20261113_123602",
-                    "ep_20261113_135058",
-                    "ep_20261113_175404",
-                    "ep_20261113_234246",
-                    "ep_20261114_150811"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 26,
-                "fails": 0,
-                "since": "2026-11-13T11:52:49.685",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 26
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_DOCK_WHITE",
-            "to": [
-                "page_dock"
-            ],
-            "ambiguous": false,
-            "source": "page.py:242",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
-            "to": [
-                "page_dormmenu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:276",
-            "evidence": {
-                "support": 17,
-                "contradict": 0,
-                "dist": {
-                    "page_dormmenu": 17
-                },
-                "last_ok": "2026-11-14T01:47:59.109",
-                "episodes": [
-                    "ep_20261113_113904",
-                    "ep_20261113_114714",
-                    "ep_20261113_114812",
-                    "ep_20261113_114925",
-                    "ep_20261113_115543",
-                    "ep_20261113_115936",
-                    "ep_20261113_172428",
-                    "ep_20261113_172741",
-                    "ep_20261113_195132",
-                    "ep_20261114_014128",
-                    "ep_20261114_014225",
-                    "ep_20261114_014322",
-                    "ep_20261114_014422",
-                    "ep_20261114_014525",
-                    "ep_20261114_014609",
-                    "ep_20261114_014657",
-                    "ep_20261114_014757"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 17,
-                "fails": 0,
-                "since": "2026-11-13T11:39:10.363",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 17
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_EVENT_LIST_WHITE",
-            "to": [
-                "page_event_list"
-            ],
-            "ambiguous": false,
-            "source": "page.py:223",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_FLEET_WHITE",
-            "to": [
-                "page_fleet"
-            ],
-            "ambiguous": false,
-            "source": "page.py:102",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_fleet": 1
-                },
-                "last_ok": "2026-11-12T22:15:38.816",
-                "episodes": [
-                    "ep_20261112_221532"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-12T22:15:38.816",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_GUILD_WHITE",
-            "to": [
-                "page_guild"
-            ],
-            "ambiguous": false,
-            "source": "page.py:198",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
-            "to": [
-                "page_mission"
-            ],
-            "ambiguous": false,
-            "source": "page.py:192",
-            "evidence": {
-                "support": 3,
-                "contradict": 0,
-                "dist": {
-                    "page_mission": 3
-                },
-                "last_ok": "2026-11-14T16:48:00.803",
-                "episodes": [
-                    "ep_20261114_151420",
-                    "ep_20261114_151829",
-                    "ep_20261114_164759"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 3,
-                "fails": 0,
-                "since": "2026-11-14T15:14:21.742",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 3
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
-            "to": [
-                "page_reshmenu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:270",
-            "evidence": {
-                "support": 7,
-                "contradict": 0,
-                "dist": {
-                    "page_reshmenu": 7
-                },
-                "last_ok": "2026-11-12T22:57:25.108",
-                "episodes": [
-                    "ep_20261112_225541",
-                    "ep_20261112_225611",
-                    "ep_20261112_225719",
-                    "ep_20261113_114532",
-                    "ep_20261113_122339",
-                    "ep_20261113_122504",
-                    "ep_20261113_123119"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 7,
-                "fails": 0,
-                "since": "2026-11-13T11:45:38.308",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 7
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
-            "to": [
-                "page_reward"
-            ],
-            "ambiguous": false,
-            "source": "page.py:186",
-            "evidence": {
-                "support": 10,
-                "contradict": 0,
-                "dist": {
-                    "page_reward": 10
-                },
-                "last_ok": "2026-11-14T14:49:01.224",
-                "episodes": [
-                    "ep_20261113_123526",
-                    "ep_20261113_183712",
-                    "ep_20261113_195115",
-                    "ep_20261114_014015",
-                    "ep_20261114_014045",
-                    "ep_20261114_020450",
-                    "ep_20261114_021229",
-                    "ep_20261114_141911",
-                    "ep_20261114_141942",
-                    "ep_20261114_144900"
-                ]
-            },
-            "status": "mechanized",
-            "mech": {
-                "runs": 10,
-                "fails": 0,
-                "since": "2026-11-13T12:35:32.551",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 10
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_SHOP_WHITE",
-            "to": [
-                "page_shop"
-            ],
-            "ambiguous": false,
-            "source": "page.py:349",
-            "evidence": {
-                "support": 4,
-                "contradict": 1,
-                "dist": {
-                    "page_shop": 4
-                },
-                "last_ok": "2026-11-13T19:50:47.128",
-                "episodes": [
-                    "ep_20261113_115520",
-                    "ep_20261113_120022",
-                    "ep_20261113_183724",
-                    "ep_20261113_195045"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 5,
-                "fails": 1,
-                "since": "2026-11-13T11:40:42.565",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 5
-                }
-            }
-        },
-        {
-            "from": "page_main_white",
-            "button": "ALAS_UI_WHITE_MAIN_GOTO_STORAGE_WHITE",
-            "to": [
-                "page_storage"
-            ],
-            "ambiguous": false,
-            "source": "page.py:261",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_meowfficer",
-            "button": "ALAS_UI_MEOWFFICER_GOTO_DORMMENU",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:287",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_meta",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:255",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_mission",
-            "button": "ALAS_REWARD_MISSION_MULTI",
-            "to": [
-                "page_mission"
-            ],
-            "ambiguous": false,
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_mission": 1
-                },
-                "last_ok": "2026-11-14T15:14:41.614",
-                "episodes": [
-                    "ep_20261114_151440"
-                ]
-            },
-            "status": "observed",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-14T15:14:41.614",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            },
-            "source": "trace"
-        },
-        {
-            "from": "page_mission",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:190",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_munitions",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:356",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_os",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:173",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_private_quarters",
-            "button": "ALAS_UI_PQ_GOTO_MAIN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:297",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_raid",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:235",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_raid",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:234",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_research",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:247",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_reshmenu",
-            "button": "ALAS_UI_RESHMENU_GOTO_META",
-            "to": [
-                "page_meta"
-            ],
-            "ambiguous": false,
-            "source": "page.py:267",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_reshmenu",
-            "button": "ALAS_UI_RESHMENU_GOTO_RESEARCH",
-            "to": [
-                "page_research"
-            ],
-            "ambiguous": false,
-            "source": "page.py:265",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_research": 1
-                },
-                "last_ok": "2026-11-12T22:56:22.581",
-                "episodes": [
-                    "ep_20261112_225611"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-12T22:56:22.581",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_reshmenu",
-            "button": "ALAS_UI_RESHMENU_GOTO_SHIPYARD",
-            "to": [
-                "page_shipyard"
-            ],
-            "ambiguous": false,
-            "source": "page.py:266",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_shipyard": 1
-                },
-                "last_ok": "2026-11-12T22:57:30.052",
-                "episodes": [
-                    "ep_20261112_225719"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-12T22:57:30.052",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_reshmenu",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:268",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_reward",
-            "button": "ALAS_UI_REWARD_GOTO_BATTLE_PASS",
-            "to": [
-                "page_battle_pass"
-            ],
-            "ambiguous": false,
-            "source": "page.py:217",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_battle_pass": 1
-                },
-                "last_ok": "2026-11-13T18:37:15.119",
-                "episodes": [
-                    "ep_20261113_183712"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-13T18:37:15.119",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_reward",
-            "button": "ALAS_UI_REWARD_GOTO_COMMISSION",
-            "to": [
-                "page_commission"
-            ],
-            "ambiguous": false,
-            "source": "page.py:205",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_commission": 1
-                },
-                "last_ok": "2026-11-14T02:12:32.473",
-                "episodes": [
-                    "ep_20261114_021229"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 5,
-                "fails": 4,
-                "since": "2026-11-13T12:35:37.058",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_reward",
-            "button": "ALAS_UI_REWARD_GOTO_MAIN",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:184",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_reward",
-            "button": "ALAS_UI_REWARD_GOTO_TACTICAL",
-            "to": [
-                "page_tactical"
-            ],
-            "ambiguous": false,
-            "source": "page.py:212",
-            "evidence": {
-                "support": 1,
-                "contradict": 0,
-                "dist": {
-                    "page_tactical": 1
-                },
-                "last_ok": "2026-11-13T19:51:18.236",
-                "episodes": [
-                    "ep_20261113_195115"
-                ]
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 1,
-                "fails": 0,
-                "since": "2026-11-13T19:51:18.236",
-                "drift": {
-                    "dx": 0.0,
-                    "dy": 0.0,
-                    "n": 1
-                }
-            }
-        },
-        {
-            "from": "page_rpg_city",
-            "button": "ALAS_RAID_RPG_HOME",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:398",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_city",
-            "button": "ALAS_RAID_RPG_LEAVE_CITY",
-            "to": [
-                "page_rpg_stage"
-            ],
-            "ambiguous": false,
-            "source": "page.py:397",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_stage",
-            "button": "ALAS_RAID_RPG_BACK",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:387",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_stage",
-            "button": "ALAS_RAID_RPG_GOTO_STORY",
-            "to": [
-                "page_rpg_story"
-            ],
-            "ambiguous": false,
-            "source": "page.py:385",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_stage",
-            "button": "ALAS_RAID_RPG_HOME",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:386",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_story",
-            "button": "ALAS_RAID_RPG_BACK",
-            "to": [
-                "page_campaign_menu"
-            ],
-            "ambiguous": false,
-            "source": "page.py:390",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_story",
-            "button": "ALAS_RAID_RPG_GOTO_STAGE",
-            "to": [
-                "page_rpg_stage"
-            ],
-            "ambiguous": false,
-            "source": "page.py:388",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_rpg_story",
-            "button": "ALAS_RAID_RPG_HOME",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:389",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_shipyard",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:251",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_shop",
-            "button": "ALAS_UI_SHOP_GOTO_SUPPLY_PACK",
-            "to": [
-                "page_supply_pack"
-            ],
-            "ambiguous": false,
-            "source": "page.py:360",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_shop",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:347",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_sp",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_campaign"
-            ],
-            "ambiguous": false,
-            "source": "page.py:132",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_sp",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:131",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_storage",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:259",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_supply_pack",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:361",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_tactical",
-            "button": "ALAS_UI_BACK_ARROW",
-            "to": [
-                "page_reward"
-            ],
-            "ambiguous": false,
-            "source": "page.py:211",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_tactical",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:210",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
-        },
-        {
-            "from": "page_unknown",
-            "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
-            "to": [
-                "page_main"
-            ],
-            "ambiguous": false,
-            "source": "page.py:106",
-            "evidence": {
-                "support": 0,
-                "contradict": 0,
-                "dist": {},
-                "last_ok": null,
-                "episodes": []
-            },
-            "status": "declared",
-            "mech": {
-                "runs": 0,
-                "fails": 0,
-                "since": null,
-                "drift": null
-            }
+  "schema": 1,
+  "server": "cn",
+  "edges": [
+    {
+      "from": "page_academy",
+      "button": "ALAS_UI_ACADEMY_GOTO_GAME_ROOM",
+      "to": [
+        "page_game_room"
+      ],
+      "ambiguous": false,
+      "source": "page.py:342",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_academy",
+      "button": "ALAS_UI_ACADEMY_GOTO_MUNITIONS",
+      "to": [
+        "page_munitions"
+      ],
+      "ambiguous": false,
+      "source": "page.py:355",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_academy",
+      "button": "ALAS_UI_ACADEMY_GOTO_MUNITIONS",
+      "to": [
+        "page_shop"
+      ],
+      "ambiguous": false,
+      "evidence": {
+        "support": 1,
+        "contradict": 1,
+        "dist": {
+          "page_shop": 1
+        },
+        "last_ok": "2026-11-13T11:59:52.284",
+        "episodes": [
+          "ep_20261113_115936"
+        ]
+      },
+      "status": "observed",
+      "mech": {
+        "runs": 2,
+        "fails": 1,
+        "since": "2026-11-13T11:56:14.011",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 2
         }
-    ]
+      },
+      "source": "trace"
+    },
+    {
+      "from": "page_academy",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:292",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_archives",
+      "button": "ALAS_UI_WAR_ARCHIVES_GOTO_CAMPAIGN_MENU",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:179",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_battle_pass",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:216",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_build",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:365",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:95",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign",
+      "button": "ALAS_UI_CAMPAIGN_GOTO_EVENT",
+      "to": [
+        "page_event",
+        "page_sp"
+      ],
+      "ambiguous": true,
+      "source": "page.py:127",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:94",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+      "to": [
+        "page_campaign"
+      ],
+      "ambiguous": false,
+      "source": "page.py:92",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_campaign": 1
+        },
+        "last_ok": "2026-11-12T22:16:18.198",
+        "episodes": [
+          "ep_20261112_221607"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-12T22:16:18.198",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_DAILY",
+      "to": [
+        "page_daily"
+      ],
+      "ambiguous": false,
+      "source": "page.py:120",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
+      "to": [
+        "page_coalition",
+        "page_event",
+        "page_hospital",
+        "page_raid",
+        "page_rpg_stage",
+        "page_sp"
+      ],
+      "ambiguous": true,
+      "source": "page.py:126",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
+      "to": [
+        "page_campaign"
+      ],
+      "ambiguous": false,
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_campaign": 1
+        },
+        "last_ok": "2026-11-13T11:52:54.061",
+        "episodes": [
+          "ep_20261113_115244"
+        ]
+      },
+      "status": "observed",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-13T11:52:54.061",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      },
+      "source": "trace"
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_EXERCISE",
+      "to": [
+        "page_exercise"
+      ],
+      "ambiguous": false,
+      "source": "page.py:113",
+      "evidence": {
+        "support": 18,
+        "contradict": 0,
+        "dist": {
+          "page_exercise": 18
+        },
+        "last_ok": "2026-11-12T20:30:44.647",
+        "episodes": [
+          "ep_20261112_170223_mumu0",
+          "ep_20261112_170246_mumu0",
+          "ep_20261112_170309_mumu0",
+          "ep_20261112_171114_mumu0",
+          "ep_20261112_171137_mumu0",
+          "ep_20261112_171200_mumu0",
+          "ep_20261112_201934",
+          "ep_20261112_202101",
+          "ep_20261112_202235",
+          "ep_20261112_202324",
+          "ep_20261112_202414",
+          "ep_20261112_202503",
+          "ep_20261112_202552",
+          "ep_20261112_202816",
+          "ep_20261112_203033",
+          "ep_20261113_135058",
+          "ep_20261113_175404",
+          "ep_20261113_234246"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 22,
+        "fails": 4,
+        "since": "2026-11-13T13:51:08.940",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 18
+        }
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_OS",
+      "to": [
+        "page_os"
+      ],
+      "ambiguous": false,
+      "source": "page.py:174",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES",
+      "to": [
+        "page_archives"
+      ],
+      "ambiguous": false,
+      "source": "page.py:180",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:93",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_channel",
+      "button": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:380",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_coalition",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:168",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_coalition",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:167",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_commission",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_reward"
+      ],
+      "ambiguous": false,
+      "source": "page.py:204",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_commission",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:203",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_daily",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:119",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_daily",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:118",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dock",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:240",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dorm",
+      "button": "ALAS_UI_DORM_GOTO_MAIN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:282",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_DORMMENU_GOTO_ACADEMY",
+      "to": [
+        "page_academy"
+      ],
+      "ambiguous": false,
+      "source": "page.py:291",
+      "evidence": {
+        "support": 2,
+        "contradict": 0,
+        "dist": {
+          "page_academy": 2
+        },
+        "last_ok": "2026-11-13T11:59:47.360",
+        "episodes": [
+          "ep_20261113_115543",
+          "ep_20261113_115936"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 2,
+        "fails": 0,
+        "since": "2026-11-13T11:55:54.658",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_DORMMENU_GOTO_DORM",
+      "to": [
+        "page_dorm"
+      ],
+      "ambiguous": false,
+      "source": "page.py:281",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_DORMMENU_GOTO_ISLAND",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": false,
+      "source": "page.py:301",
+      "evidence": {
+        "support": 10,
+        "contradict": 0,
+        "dist": {
+          "page_island": 10
+        },
+        "last_ok": "2026-11-14T01:48:05.332",
+        "episodes": [
+          "ep_20261113_114714",
+          "ep_20261113_114812",
+          "ep_20261113_114925",
+          "ep_20261114_014225",
+          "ep_20261114_014322",
+          "ep_20261114_014422",
+          "ep_20261114_014525",
+          "ep_20261114_014609",
+          "ep_20261114_014657",
+          "ep_20261114_014757"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 10,
+        "fails": 0,
+        "since": "2026-11-13T11:47:29.310",
+        "drift": {
+          "dx": 1.6,
+          "dy": 0.0,
+          "n": 10
+        }
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_DORMMENU_GOTO_MAIN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:274",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_DORMMENU_GOTO_MEOWFFICER",
+      "to": [
+        "page_meowfficer"
+      ],
+      "ambiguous": false,
+      "source": "page.py:286",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_DORMMENU_GOTO_PRIVATE_QUARTERS",
+      "to": [
+        "page_private_quarters"
+      ],
+      "ambiguous": false,
+      "source": "page.py:296",
+      "evidence": {
+        "support": 2,
+        "contradict": 0,
+        "dist": {
+          "page_private_quarters": 2
+        },
+        "last_ok": "2026-11-13T19:51:35.798",
+        "episodes": [
+          "ep_20261113_172741",
+          "ep_20261113_195132"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 3,
+        "fails": 1,
+        "since": "2026-11-13T17:24:35.626",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "from": "page_event",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign"
+      ],
+      "ambiguous": false,
+      "source": "page.py:125",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_event",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:124",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_event_list",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:221",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_exercise",
+      "button": "ALAS_EXERCISE_NEW_OPPONENT",
+      "to": [
+        "page_exercise"
+      ],
+      "ambiguous": false,
+      "evidence": {
+        "support": 6,
+        "contradict": 0,
+        "dist": {
+          "page_exercise": 6
+        },
+        "last_ok": "2026-11-12T17:12:13.265",
+        "episodes": [
+          "ep_20261112_170223_mumu0",
+          "ep_20261112_170246_mumu0",
+          "ep_20261112_170309_mumu0",
+          "ep_20261112_171114_mumu0",
+          "ep_20261112_171137_mumu0",
+          "ep_20261112_171200_mumu0"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 6,
+        "fails": 0,
+        "since": "2026-11-12T17:02:36.247",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 6
+        }
+      },
+      "source": "trace"
+    },
+    {
+      "from": "page_exercise",
+      "button": "ALAS_EXERCISE_OPPONENT_0_0",
+      "to": [
+        "page_exercise_prepare"
+      ],
+      "ambiguous": false,
+      "evidence": {
+        "support": 16,
+        "contradict": 0,
+        "dist": {
+          "page_exercise_prepare": 16
+        },
+        "last_ok": "2026-11-12T20:30:48.665",
+        "episodes": [
+          "ep_20261112_170223_mumu0",
+          "ep_20261112_170246_mumu0",
+          "ep_20261112_170309_mumu0",
+          "ep_20261112_171114_mumu0",
+          "ep_20261112_171137_mumu0",
+          "ep_20261112_171200_mumu0",
+          "ep_20261112_201934",
+          "ep_20261112_202101",
+          "ep_20261112_202235",
+          "ep_20261112_202324",
+          "ep_20261112_202414",
+          "ep_20261112_202503",
+          "ep_20261112_202552",
+          "ep_20261112_202816",
+          "ep_20261112_203033",
+          "ep_20261113_234246"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 16,
+        "fails": 0,
+        "since": "2026-11-13T23:42:50.630",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 16
+        }
+      },
+      "source": "trace"
+    },
+    {
+      "from": "page_exercise",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:112",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_exercise",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:111",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_fleet",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:96",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_game_room",
+      "button": "ALAS_UI_GAME_ROOM_GOTO_MAIN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:343",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_guild",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:196",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_hospital",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:405",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island",
+      "button": "ALAS_UI_ISLAND_GOTO_ISLAND_MAP",
+      "to": [
+        "page_island_map"
+      ],
+      "ambiguous": false,
+      "source": "page.py:308",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island",
+      "button": "ALAS_UI_ISLAND_GOTO_ISLAND_PHONE",
+      "to": [
+        "page_island_phone"
+      ],
+      "ambiguous": false,
+      "source": "page.py:320",
+      "evidence": {
+        "support": 9,
+        "contradict": 0,
+        "dist": {
+          "page_island_phone": 9
+        },
+        "last_ok": "2026-11-14T01:48:06.532",
+        "episodes": [
+          "ep_20261113_114812",
+          "ep_20261113_114925",
+          "ep_20261114_014225",
+          "ep_20261114_014322",
+          "ep_20261114_014422",
+          "ep_20261114_014525",
+          "ep_20261114_014609",
+          "ep_20261114_014657",
+          "ep_20261114_014757"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 9,
+        "fails": 0,
+        "since": "2026-11-13T11:48:31.926",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 9
+        }
+      }
+    },
+    {
+      "from": "page_island",
+      "button": "ALAS_UI_ISLAND_GOTO_ISLAND_SEASON",
+      "to": [
+        "page_island_season"
+      ],
+      "ambiguous": false,
+      "source": "page.py:312",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island",
+      "button": "ALAS_UI_ISLAND_GOTO_ISLAND_SHOP",
+      "to": [
+        "page_island_shop"
+      ],
+      "ambiguous": false,
+      "source": "page.py:304",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island",
+      "button": "ALAS_UI_ISLAND_GOTO_ISLAND_TECHNOLOGY",
+      "to": [
+        "page_island_technology"
+      ],
+      "ambiguous": false,
+      "source": "page.py:316",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_manage",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island_phone"
+      ],
+      "ambiguous": false,
+      "source": "page.py:338",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_map",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": false,
+      "source": "page.py:309",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_order",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island_phone"
+      ],
+      "ambiguous": false,
+      "source": "page.py:326",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": false,
+      "source": "page.py:321",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_MANAGE",
+      "to": [
+        "page_island_manage"
+      ],
+      "ambiguous": false,
+      "source": "page.py:337",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_ORDER",
+      "to": [
+        "page_island_order"
+      ],
+      "ambiguous": false,
+      "source": "page.py:325",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_STORAGE",
+      "to": [
+        "page_island_storage"
+      ],
+      "ambiguous": false,
+      "source": "page.py:333",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_TRANSPORT",
+      "to": [
+        "page_island_transport"
+      ],
+      "ambiguous": false,
+      "source": "page.py:329",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_ISLAND_PHONE_GOTO_MAIN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:322",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_season",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": false,
+      "source": "page.py:313",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_shop",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": false,
+      "source": "page.py:305",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_storage",
+      "button": "ALAS_UI_ISLAND_STORAGE_EXIT",
+      "to": [
+        "page_island_phone"
+      ],
+      "ambiguous": false,
+      "source": "page.py:334",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_technology",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": false,
+      "source": "page.py:317",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_transport",
+      "button": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+      "to": [
+        "page_island_phone"
+      ],
+      "ambiguous": false,
+      "source": "page.py:330",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_mail",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:371",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_FREEBIES_MAIL_ENTER",
+      "to": [
+        "page_mail"
+      ],
+      "ambiguous": false,
+      "source": "page.py:374",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_BUILD",
+      "to": [
+        "page_build"
+      ],
+      "ambiguous": false,
+      "source": "page.py:366",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_CAMPAIGN",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:90",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_DOCK",
+      "to": [
+        "page_dock"
+      ],
+      "ambiguous": false,
+      "source": "page.py:241",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_DORMMENU",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:275",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_EVENT_LIST",
+      "to": [
+        "page_event_list"
+      ],
+      "ambiguous": false,
+      "source": "page.py:222",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_FLEET",
+      "to": [
+        "page_fleet"
+      ],
+      "ambiguous": false,
+      "source": "page.py:91",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_GUILD",
+      "to": [
+        "page_guild"
+      ],
+      "ambiguous": false,
+      "source": "page.py:197",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_MISSION",
+      "to": [
+        "page_mission"
+      ],
+      "ambiguous": false,
+      "source": "page.py:191",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_RESHMENU",
+      "to": [
+        "page_reshmenu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:269",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_REWARD",
+      "to": [
+        "page_reward"
+      ],
+      "ambiguous": false,
+      "source": "page.py:185",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_SHOP",
+      "to": [
+        "page_shop"
+      ],
+      "ambiguous": false,
+      "source": "page.py:348",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main",
+      "button": "ALAS_UI_MAIN_GOTO_STORAGE",
+      "to": [
+        "page_storage"
+      ],
+      "ambiguous": false,
+      "source": "page.py:260",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIL_ENTER_WHITE",
+      "to": [
+        "page_mail"
+      ],
+      "ambiguous": false,
+      "source": "page.py:373",
+      "evidence": {
+        "support": 30,
+        "contradict": 0,
+        "dist": {
+          "page_mail": 30
+        },
+        "last_ok": "2026-11-13T22:15:01.721",
+        "episodes": [
+          "ep_20261113_144104",
+          "ep_20261113_195054",
+          "ep_20261113_202247",
+          "ep_20261113_202739",
+          "ep_20261113_203532",
+          "ep_20261113_204657",
+          "ep_20261113_204721",
+          "ep_20261113_204745",
+          "ep_20261113_204809",
+          "ep_20261113_204834",
+          "ep_20261113_204858",
+          "ep_20261113_204922",
+          "ep_20261113_204946",
+          "ep_20261113_205011",
+          "ep_20261113_205035",
+          "ep_20261113_205525",
+          "ep_20261113_205549",
+          "ep_20261113_205614",
+          "ep_20261113_210639",
+          "ep_20261113_210803",
+          "ep_20261113_210831",
+          "ep_20261113_210858",
+          "ep_20261113_210925",
+          "ep_20261113_210953",
+          "ep_20261113_211020",
+          "ep_20261113_211047",
+          "ep_20261113_211115",
+          "ep_20261113_211142",
+          "ep_20261113_211820",
+          "ep_20261113_221500"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 30,
+        "fails": 0,
+        "since": "2026-11-13T14:41:07.885",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 30
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_BUILD_WHITE",
+      "to": [
+        "page_build"
+      ],
+      "ambiguous": false,
+      "source": "page.py:367",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_build": 1
+        },
+        "last_ok": "2026-11-14T16:57:55.037",
+        "episodes": [
+          "ep_20261114_165753"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-14T16:57:55.037",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:101",
+      "evidence": {
+        "support": 26,
+        "contradict": 0,
+        "dist": {
+          "page_campaign_menu": 26
+        },
+        "last_ok": "2026-11-12T22:16:13.484",
+        "episodes": [
+          "ep_20261112_170223_mumu0",
+          "ep_20261112_170246_mumu0",
+          "ep_20261112_170309_mumu0",
+          "ep_20261112_171114_mumu0",
+          "ep_20261112_171137_mumu0",
+          "ep_20261112_171200_mumu0",
+          "ep_20261112_201934",
+          "ep_20261112_202101",
+          "ep_20261112_202235",
+          "ep_20261112_202324",
+          "ep_20261112_202414",
+          "ep_20261112_202503",
+          "ep_20261112_202552",
+          "ep_20261112_202644",
+          "ep_20261112_202709",
+          "ep_20261112_202816",
+          "ep_20261112_202940",
+          "ep_20261112_203005",
+          "ep_20261112_203033",
+          "ep_20261112_221607",
+          "ep_20261113_115244",
+          "ep_20261113_123602",
+          "ep_20261113_135058",
+          "ep_20261113_175404",
+          "ep_20261113_234246",
+          "ep_20261114_150811"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 26,
+        "fails": 0,
+        "since": "2026-11-13T11:52:49.685",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 26
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_DOCK_WHITE",
+      "to": [
+        "page_dock"
+      ],
+      "ambiguous": false,
+      "source": "page.py:242",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:276",
+      "evidence": {
+        "support": 17,
+        "contradict": 0,
+        "dist": {
+          "page_dormmenu": 17
+        },
+        "last_ok": "2026-11-14T01:47:59.109",
+        "episodes": [
+          "ep_20261113_113904",
+          "ep_20261113_114714",
+          "ep_20261113_114812",
+          "ep_20261113_114925",
+          "ep_20261113_115543",
+          "ep_20261113_115936",
+          "ep_20261113_172428",
+          "ep_20261113_172741",
+          "ep_20261113_195132",
+          "ep_20261114_014128",
+          "ep_20261114_014225",
+          "ep_20261114_014322",
+          "ep_20261114_014422",
+          "ep_20261114_014525",
+          "ep_20261114_014609",
+          "ep_20261114_014657",
+          "ep_20261114_014757"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 17,
+        "fails": 0,
+        "since": "2026-11-13T11:39:10.363",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 17
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_EVENT_LIST_WHITE",
+      "to": [
+        "page_event_list"
+      ],
+      "ambiguous": false,
+      "source": "page.py:223",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_FLEET_WHITE",
+      "to": [
+        "page_fleet"
+      ],
+      "ambiguous": false,
+      "source": "page.py:102",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_fleet": 1
+        },
+        "last_ok": "2026-11-12T22:15:38.816",
+        "episodes": [
+          "ep_20261112_221532"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-12T22:15:38.816",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_GUILD_WHITE",
+      "to": [
+        "page_guild"
+      ],
+      "ambiguous": false,
+      "source": "page.py:198",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
+      "to": [
+        "page_mission"
+      ],
+      "ambiguous": false,
+      "source": "page.py:192",
+      "evidence": {
+        "support": 3,
+        "contradict": 0,
+        "dist": {
+          "page_mission": 3
+        },
+        "last_ok": "2026-11-14T16:48:00.803",
+        "episodes": [
+          "ep_20261114_151420",
+          "ep_20261114_151829",
+          "ep_20261114_164759"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 3,
+        "fails": 0,
+        "since": "2026-11-14T15:14:21.742",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
+      "to": [
+        "page_reshmenu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:270",
+      "evidence": {
+        "support": 7,
+        "contradict": 0,
+        "dist": {
+          "page_reshmenu": 7
+        },
+        "last_ok": "2026-11-12T22:57:25.108",
+        "episodes": [
+          "ep_20261112_225541",
+          "ep_20261112_225611",
+          "ep_20261112_225719",
+          "ep_20261113_114532",
+          "ep_20261113_122339",
+          "ep_20261113_122504",
+          "ep_20261113_123119"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 7,
+        "fails": 0,
+        "since": "2026-11-13T11:45:38.308",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 7
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+      "to": [
+        "page_reward"
+      ],
+      "ambiguous": false,
+      "source": "page.py:186",
+      "evidence": {
+        "support": 10,
+        "contradict": 0,
+        "dist": {
+          "page_reward": 10
+        },
+        "last_ok": "2026-11-14T14:49:01.224",
+        "episodes": [
+          "ep_20261113_123526",
+          "ep_20261113_183712",
+          "ep_20261113_195115",
+          "ep_20261114_014015",
+          "ep_20261114_014045",
+          "ep_20261114_020450",
+          "ep_20261114_021229",
+          "ep_20261114_141911",
+          "ep_20261114_141942",
+          "ep_20261114_144900"
+        ]
+      },
+      "status": "mechanized",
+      "mech": {
+        "runs": 10,
+        "fails": 0,
+        "since": "2026-11-13T12:35:32.551",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 10
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_SHOP_WHITE",
+      "to": [
+        "page_shop"
+      ],
+      "ambiguous": false,
+      "source": "page.py:349",
+      "evidence": {
+        "support": 4,
+        "contradict": 1,
+        "dist": {
+          "page_shop": 4
+        },
+        "last_ok": "2026-11-13T19:50:47.128",
+        "episodes": [
+          "ep_20261113_115520",
+          "ep_20261113_120022",
+          "ep_20261113_183724",
+          "ep_20261113_195045"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 5,
+        "fails": 1,
+        "since": "2026-11-13T11:40:42.565",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 5
+        }
+      }
+    },
+    {
+      "from": "page_main_white",
+      "button": "ALAS_UI_WHITE_MAIN_GOTO_STORAGE_WHITE",
+      "to": [
+        "page_storage"
+      ],
+      "ambiguous": false,
+      "source": "page.py:261",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_meowfficer",
+      "button": "ALAS_UI_MEOWFFICER_GOTO_DORMMENU",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:287",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_meta",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:255",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_mission",
+      "button": "ALAS_REWARD_MISSION_MULTI",
+      "to": [
+        "page_mission"
+      ],
+      "ambiguous": false,
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_mission": 1
+        },
+        "last_ok": "2026-11-14T15:14:41.614",
+        "episodes": [
+          "ep_20261114_151440"
+        ]
+      },
+      "status": "observed",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-14T15:14:41.614",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      },
+      "source": "trace"
+    },
+    {
+      "from": "page_mission",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:190",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_munitions",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:356",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_os",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:173",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_private_quarters",
+      "button": "ALAS_UI_PQ_GOTO_MAIN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:297",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_raid",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:235",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_raid",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:234",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_research",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:247",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_reshmenu",
+      "button": "ALAS_UI_RESHMENU_GOTO_META",
+      "to": [
+        "page_meta"
+      ],
+      "ambiguous": false,
+      "source": "page.py:267",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_reshmenu",
+      "button": "ALAS_UI_RESHMENU_GOTO_RESEARCH",
+      "to": [
+        "page_research"
+      ],
+      "ambiguous": false,
+      "source": "page.py:265",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_research": 1
+        },
+        "last_ok": "2026-11-12T22:56:22.581",
+        "episodes": [
+          "ep_20261112_225611"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-12T22:56:22.581",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_reshmenu",
+      "button": "ALAS_UI_RESHMENU_GOTO_SHIPYARD",
+      "to": [
+        "page_shipyard"
+      ],
+      "ambiguous": false,
+      "source": "page.py:266",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_shipyard": 1
+        },
+        "last_ok": "2026-11-12T22:57:30.052",
+        "episodes": [
+          "ep_20261112_225719"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-12T22:57:30.052",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_reshmenu",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:268",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_reward",
+      "button": "ALAS_UI_REWARD_GOTO_BATTLE_PASS",
+      "to": [
+        "page_battle_pass"
+      ],
+      "ambiguous": false,
+      "source": "page.py:217",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_battle_pass": 1
+        },
+        "last_ok": "2026-11-13T18:37:15.119",
+        "episodes": [
+          "ep_20261113_183712"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-13T18:37:15.119",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_reward",
+      "button": "ALAS_UI_REWARD_GOTO_COMMISSION",
+      "to": [
+        "page_commission"
+      ],
+      "ambiguous": false,
+      "source": "page.py:205",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_commission": 1
+        },
+        "last_ok": "2026-11-14T02:12:32.473",
+        "episodes": [
+          "ep_20261114_021229"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 5,
+        "fails": 4,
+        "since": "2026-11-13T12:35:37.058",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_reward",
+      "button": "ALAS_UI_REWARD_GOTO_MAIN",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:184",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_reward",
+      "button": "ALAS_UI_REWARD_GOTO_TACTICAL",
+      "to": [
+        "page_tactical"
+      ],
+      "ambiguous": false,
+      "source": "page.py:212",
+      "evidence": {
+        "support": 1,
+        "contradict": 0,
+        "dist": {
+          "page_tactical": 1
+        },
+        "last_ok": "2026-11-13T19:51:18.236",
+        "episodes": [
+          "ep_20261113_195115"
+        ]
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 1,
+        "fails": 0,
+        "since": "2026-11-13T19:51:18.236",
+        "drift": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "from": "page_rpg_city",
+      "button": "ALAS_RAID_RPG_HOME",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:398",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_city",
+      "button": "ALAS_RAID_RPG_LEAVE_CITY",
+      "to": [
+        "page_rpg_stage"
+      ],
+      "ambiguous": false,
+      "source": "page.py:397",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_stage",
+      "button": "ALAS_RAID_RPG_BACK",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:387",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_stage",
+      "button": "ALAS_RAID_RPG_GOTO_STORY",
+      "to": [
+        "page_rpg_story"
+      ],
+      "ambiguous": false,
+      "source": "page.py:385",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_stage",
+      "button": "ALAS_RAID_RPG_HOME",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:386",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_story",
+      "button": "ALAS_RAID_RPG_BACK",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "page.py:390",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_story",
+      "button": "ALAS_RAID_RPG_GOTO_STAGE",
+      "to": [
+        "page_rpg_stage"
+      ],
+      "ambiguous": false,
+      "source": "page.py:388",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_rpg_story",
+      "button": "ALAS_RAID_RPG_HOME",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:389",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_shipyard",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:251",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_shop",
+      "button": "ALAS_UI_SHOP_GOTO_SUPPLY_PACK",
+      "to": [
+        "page_supply_pack"
+      ],
+      "ambiguous": false,
+      "source": "page.py:360",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_shop",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:347",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_sp",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign"
+      ],
+      "ambiguous": false,
+      "source": "page.py:132",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_sp",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:131",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_storage",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:259",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_supply_pack",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:361",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_tactical",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_reward"
+      ],
+      "ambiguous": false,
+      "source": "page.py:211",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_tactical",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:210",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_unknown",
+      "button": "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": false,
+      "source": "page.py:106",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_exercise_prepare",
+      "button": "ALAS_EXERCISE_BACK_TO_LIST",
+      "to": [
+        "page_exercise"
+      ],
+      "ambiguous": false,
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      },
+      "source": "manual:2026-11-28 runner 真机暴露的死胡同（准备页只有入边无出边）"
+    }
+  ]
 }
