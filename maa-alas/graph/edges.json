@@ -3274,6 +3274,673 @@
         "drift": null
       },
       "source": "manual:2026-11-28 runner 真机暴露的死胡同（准备页只有入边无出边）"
+    },
+    {
+      "from": "page_academy",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_archives",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_battle_pass",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_reward"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_build",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_campaign_menu",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dock",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dorm",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_dormmenu",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_event_list",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_fleet",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_game_room",
+      "button": "ALAS_MINIGAME_BACK",
+      "to": [
+        "page_academy"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_guild",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_hospital",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_island_phone",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_island"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_mail",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_meowfficer",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_meta",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_reshmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_mission",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_munitions",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_academy"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_os",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_campaign_menu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_private_quarters",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_dormmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_research",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_reshmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_reshmenu",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_reward",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_shipyard",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_reshmenu"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_shop",
+      "button": "ALAS_UI_SHOP_BACK_ARROW",
+      "to": [
+        "page_main_white"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_storage",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_main"
+      ],
+      "ambiguous": true,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
+    },
+    {
+      "from": "page_supply_pack",
+      "button": "ALAS_UI_BACK_ARROW",
+      "to": [
+        "page_shop"
+      ],
+      "ambiguous": false,
+      "source": "auto:backedge-v1",
+      "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "dist": {},
+        "last_ok": null,
+        "episodes": []
+      },
+      "status": "declared",
+      "mech": {
+        "runs": 0,
+        "fails": 0,
+        "since": null,
+        "drift": null
+      }
     }
   ]
 }
