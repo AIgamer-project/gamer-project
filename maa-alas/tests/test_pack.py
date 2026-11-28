@@ -83,6 +83,14 @@ class PackTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2, out)
         self.assertIn("artifact 缺失", out)
 
+    # h. check-units：能抓出指向未编译任务的单元（§7.6 事故的回归门禁）----
+    def test_check_units_flags_broken_refs(self):
+        proc = _run(PACK, "check-units")
+        out = proc.stdout + proc.stderr
+        # master.json 里 EXERCISE/MISSION 指向的 ref 至今未编译 -> 必须 exit 2
+        self.assertEqual(proc.returncode, 2, out)
+        self.assertIn("未编译", out)
+
     # e. export-pack：整包目录可校验 ---------------------------------------
     def test_export_pack_dir_ok(self):
         out_dir = self.dir / "pkg"

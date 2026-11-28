@@ -14,6 +14,7 @@
 import argparse
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -301,9 +302,59 @@ def _cmd_build(args):
     print("已生成 %s" % out)
 
 
+def check_units(master_path=MASTER_PATH, pipeline_dir=None):
+    """units[] 与已编译任务表对账：谁能跑、谁挂了空号、哪些编译了却没登记。
+
+    这是 §7.6 那次事故的根因（EXERCISE 指向未编译的 TASK_EXERCISE_RUN）。
+    返回 (ok, lines)。
+    """
+    pipeline_dir = Path(pipeline_dir) if pipeline_dir else PIPELINE_DIR
+    tasks_path = pipeline_dir / "alas_nav_tasks.json"
+    lines = []
+    try:
+        master = json.loads(Path(master_path).read_text(encoding="utf-8"))
+        compiled = json.loads(tasks_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return False, ["读不了 master.json 或 alas_nav_tasks.json：%s" % exc]
+
+    compiled_names = set(compiled) if isinstance(compiled, dict) else set()
+    units = master.get("units", [])
+    bad = []
+    for unit in units:
+        uid = unit.get("id", "?")
+        ref = unit.get("ref", "")
+        kind = unit.get("kind", "task")
+        gate = (unit.get("when") or {}).get("gate", "")
+        if kind != "task" or gate != "compiled":
+            lines.append("SKIP  %-10s kind=%s gate=%s（不做编译门禁）" % (uid, kind, gate or "-"))
+            continue
+        if ref in compiled_names:
+            lines.append("OK    %-10s ref=%s" % (uid, ref))
+            continue
+        near = [n for n in sorted(compiled_names)
+                if len(os.path.commonprefix([n, ref])) >= 8]
+        bad.append(uid)
+        lines.append("BROKEN %-9s ref=%s 未编译；相近: %s"
+                     % (uid, ref, ", ".join(near) if near else "（无）"))
+
+    registered = {u.get("ref") for u in units}
+    missing = sorted(compiled_names - registered)
+    lines.append("已编译 %d 个任务，其中 %d 个没登记进 units[]" % (len(compiled_names), len(missing)))
+    if missing:
+        lines.append("  未登记（前 10）: " + ", ".join(missing[:10]))
+    return not bad, lines
+
+
 def _cmd_export(args):
     pack_path, copied = export_pack(args.master, args.out_dir)
     print("已导出 %s（%d 个产物文件）" % (pack_path, copied))
+
+
+def _cmd_check_units(args):
+    ok, lines = check_units(args.master, args.pipeline)
+    for line in lines:
+        print(line)
+    return 0 if ok else 2
 
 
 def _cmd_validate(args):
@@ -331,6 +382,11 @@ def main(argv=None):
     p_export.add_argument("--master", required=True, help="schema 1 的 master.json 路径")
     p_export.add_argument("--out-dir", dest="out_dir", required=True, help="包目录（会被创建）")
     p_export.set_defaults(func=_cmd_export)
+
+    p_units = sub.add_parser("check-units", help="units[] 与已编译任务表对账")
+    p_units.add_argument("--master", default=str(MASTER_PATH), help="master.json 路径")
+    p_units.add_argument("--pipeline", default=None, help="含 alas_nav_tasks.json 的 pipeline 目录")
+    p_units.set_defaults(func=_cmd_check_units)
 
     p_val = sub.add_parser("validate", help="等值校验 pack.json 的指纹")
     p_val.add_argument("pack", help="待校验的 pack.json 路径")
