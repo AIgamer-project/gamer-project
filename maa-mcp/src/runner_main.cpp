@@ -615,9 +615,14 @@ int main(int argc, char** argv)
     summary.set("action", std::string("run"));
     summary.set("ok", ran);
     if (ran) {
+        // plan_runner 返回 true 只代表"跑完了"，业务成败在 out["ok"] 里。
+        // Runtime 的退出码必须反映业务结果，否则外层（cron/调度器/普通人看到的脚本）
+        // 会把"任务失败"当成"成功"。
+        const mjson::Value* business_ok = out.find("ok");
+        const bool ok = business_ok && business_ok->as_bool();
         summary.set("result", out);
         std::printf("%s\n", summary.dump().c_str());
-        return kExitOk;
+        return ok ? kExitOk : kExitRunFailed;
     }
     summary.set("error", err);
     std::printf("%s\n", summary.dump().c_str());
