@@ -1,0 +1,41 @@
+{
+    "id": "TASK_QUOTA_PROBE",
+    "entry": "page_exercise",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_EXERCISE_OPPONENT_0_0",
+            "expect": "page_exercise_prepare",
+            "intent": "选对手"
+        },
+        {
+            "node": "ALAS_EXERCISE_START",
+            "intent": "开始演习",
+            "timeout_ms": 20000
+        },
+        {
+            "node": "ALAS_EXERCISE_SORTIE",
+            "intent": "出击并强制撤退（验证扣不扣次数）",
+            "watch": {
+                "done_nodes": [],
+                "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA_New",
+                "hp_threshold": 1.0,
+                "hp_confirm": 1,
+                "hp_confirm_window_ms": 8000,
+                "retreat_node": "ALAS_COMBAT_UI_QUIT",
+                "retreat_sequence": [
+                    "ALAS_COMBAT_UI_QUIT",
+                    "ALAS_COMBAT_QUIT_RECONFIRM"
+                ],
+                "poll_ms": 300,
+                "timeout_ms": 60000
+            }
+        }
+    ],
+    "exit": [
+        {
+            "node": "ALAS_EXERCISE_BACK_TO_LIST",
+            "intent": "回演习列表"
+        }
+    ]
+}

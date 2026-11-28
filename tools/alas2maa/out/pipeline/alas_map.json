@@ -1,0 +1,782 @@
+{
+    "ALAS_MAP_FLEET_1_ADVICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_1_ADVICE.png"
+        ],
+        "roi": [
+            1000,
+            177,
+            104,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1030,
+            207,
+            44,
+            20
+        ]
+    },
+    "ALAS_MAP_FLEET_1_BAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_1_BAR.png"
+        ],
+        "roi": [
+            982,
+            239,
+            231,
+            306
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1012,
+            269,
+            171,
+            246
+        ]
+    },
+    "ALAS_MAP_FLEET_1_CHOOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_1_CHOOSE.png"
+        ],
+        "roi": [
+            991,
+            162,
+            122,
+            119
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1021,
+            192,
+            62,
+            59
+        ]
+    },
+    "ALAS_MAP_FLEET_1_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_1_CLEAR.png"
+        ],
+        "roi": [
+            1087,
+            177,
+            105,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1117,
+            207,
+            45,
+            21
+        ]
+    },
+    "ALAS_MAP_FLEET_1_HARD_SATIESFIED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_1_HARD_SATIESFIED.png"
+        ],
+        "roi": [
+            181,
+            112,
+            213,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            211,
+            142,
+            153,
+            44
+        ]
+    },
+    "ALAS_MAP_FLEET_1_IN_USE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_1_IN_USE.png"
+        ],
+        "roi": [
+            361,
+            147,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            391,
+            177,
+            83,
+            83
+        ]
+    },
+    "ALAS_MAP_FLEET_2_ADVICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_ADVICE.png"
+        ],
+        "roi": [
+            1000,
+            291,
+            104,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1030,
+            321,
+            44,
+            20
+        ]
+    },
+    "ALAS_MAP_FLEET_2_BAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_BAR.png"
+        ],
+        "roi": [
+            982,
+            353,
+            231,
+            305
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1012,
+            383,
+            171,
+            245
+        ]
+    },
+    "ALAS_MAP_FLEET_2_CHOOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_CHOOSE.png"
+        ],
+        "roi": [
+            992,
+            276,
+            121,
+            119
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1022,
+            306,
+            61,
+            59
+        ]
+    },
+    "ALAS_MAP_FLEET_2_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_CLEAR.png"
+        ],
+        "roi": [
+            1087,
+            291,
+            105,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1117,
+            321,
+            45,
+            20
+        ]
+    },
+    "ALAS_MAP_FLEET_2_HARD_SATIESFIED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_HARD_SATIESFIED.png"
+        ],
+        "roi": [
+            178,
+            342,
+            213,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            208,
+            372,
+            153,
+            29
+        ]
+    },
+    "ALAS_MAP_FLEET_2_IN_USE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_IN_USE.png"
+        ],
+        "roi": [
+            361,
+            321,
+            144,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            391,
+            351,
+            84,
+            23
+        ]
+    },
+    "ALAS_MAP_FLEET_2_IN_USE_W15": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_2_IN_USE_W15.png"
+        ],
+        "roi": [
+            360,
+            260,
+            145,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            390,
+            290,
+            85,
+            29
+        ]
+    },
+    "ALAS_MAP_FLEET_NUM_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_NUM_1.png"
+        ],
+        "roi": [
+            183,
+            46,
+            71,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            213,
+            76,
+            11,
+            25
+        ]
+    },
+    "ALAS_MAP_FLEET_NUM_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_NUM_2.png"
+        ],
+        "roi": [
+            182,
+            45,
+            74,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            212,
+            75,
+            14,
+            26
+        ]
+    },
+    "ALAS_MAP_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            983,
+            528,
+            188,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            980,
+            549,
+            201,
+            63
+        ]
+    },
+    "ALAS_MAP_FLEET_PREPARATION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_PREPARATION_CHECK.png"
+        ],
+        "roi": [
+            1116,
+            77,
+            88,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1146,
+            107,
+            28,
+            29
+        ]
+    },
+    "ALAS_MAP_FLEET_SUPPORT_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/FLEET_SUPPORT_EMPTY.png"
+        ],
+        "roi": [
+            424,
+            440,
+            144,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            454,
+            470,
+            84,
+            70
+        ]
+    },
+    "ALAS_MAP_MAP_CAT_ATTACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_CAT_ATTACK.png"
+        ],
+        "roi": [
+            1207,
+            73,
+            73,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1148,
+            653,
+            114,
+            52
+        ]
+    },
+    "ALAS_MAP_MAP_CAT_ATTACK_MIRROR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_CAT_ATTACK_MIRROR.png"
+        ],
+        "roi": [
+            117,
+            115,
+            100,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            147,
+            145,
+            40,
+            12
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_HARD.png"
+        ],
+        "roi": [
+            253,
+            549,
+            93,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            283,
+            579,
+            33,
+            37
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_HARD2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_HARD2.png"
+        ],
+        "roi": [
+            254,
+            549,
+            92,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            284,
+            579,
+            32,
+            36
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_HARD3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_HARD3.png"
+        ],
+        "roi": [
+            254,
+            549,
+            92,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            284,
+            579,
+            32,
+            36
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_HARD4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_HARD4.png"
+        ],
+        "roi": [
+            254,
+            549,
+            92,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            284,
+            579,
+            32,
+            36
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_HARD5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_HARD5.png"
+        ],
+        "roi": [
+            254,
+            549,
+            92,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            284,
+            579,
+            32,
+            36
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_HARD6": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_HARD6.png"
+        ],
+        "roi": [
+            254,
+            549,
+            92,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            284,
+            579,
+            32,
+            36
+        ]
+    },
+    "ALAS_MAP_MAP_MODE_SWITCH_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_MODE_SWITCH_NORMAL.png"
+        ],
+        "roi": [
+            126,
+            553,
+            101,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            156,
+            583,
+            41,
+            31
+        ]
+    },
+    "ALAS_MAP_MAP_OFFENSIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_OFFENSIVE.png"
+        ],
+        "roi": [
+            1118,
+            623,
+            162,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1148,
+            653,
+            114,
+            52
+        ]
+    },
+    "ALAS_MAP_MAP_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_PREPARATION.png"
+        ],
+        "roi": [
+            944,
+            467,
+            180,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            974,
+            497,
+            120,
+            28
+        ]
+    },
+    "ALAS_MAP_MAP_PREPARATION_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_PREPARATION_CANCEL.png"
+        ],
+        "roi": [
+            204,
+            0,
+            104,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            234,
+            12,
+            44,
+            35
+        ]
+    },
+    "ALAS_MAP_MAP_PREPARATION_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/MAP_PREPARATION_HARD.png"
+        ],
+        "roi": [
+            910,
+            466,
+            191,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            940,
+            496,
+            131,
+            31
+        ]
+    },
+    "ALAS_MAP_SUBMARINE_ADVICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SUBMARINE_ADVICE.png"
+        ],
+        "roi": [
+            1000,
+            427,
+            104,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1030,
+            457,
+            44,
+            20
+        ]
+    },
+    "ALAS_MAP_SUBMARINE_BAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SUBMARINE_BAR.png"
+        ],
+        "roi": [
+            982,
+            489,
+            231,
+            138
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1012,
+            519,
+            171,
+            78
+        ]
+    },
+    "ALAS_MAP_SUBMARINE_CHOOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SUBMARINE_CHOOSE.png"
+        ],
+        "roi": [
+            992,
+            413,
+            120,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1022,
+            443,
+            60,
+            58
+        ]
+    },
+    "ALAS_MAP_SUBMARINE_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SUBMARINE_CLEAR.png"
+        ],
+        "roi": [
+            1087,
+            427,
+            105,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1117,
+            457,
+            45,
+            21
+        ]
+    },
+    "ALAS_MAP_SUBMARINE_HARD_SATIESFIED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SUBMARINE_HARD_SATIESFIED.png"
+        ],
+        "roi": [
+            181,
+            484,
+            224,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            211,
+            514,
+            164,
+            25
+        ]
+    },
+    "ALAS_MAP_SUBMARINE_IN_USE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SUBMARINE_IN_USE.png"
+        ],
+        "roi": [
+            424,
+            397,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            454,
+            427,
+            83,
+            83
+        ]
+    },
+    "ALAS_MAP_SWITCH_OVER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/SWITCH_OVER.png"
+        ],
+        "roi": [
+            917,
+            624,
+            231,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            947,
+            654,
+            171,
+            52
+        ]
+    },
+    "ALAS_MAP_WITHDRAW": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/map/WITHDRAW.png"
+        ],
+        "roi": [
+            719,
+            624,
+            232,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            749,
+            654,
+            172,
+            53
+        ]
+    }
+}

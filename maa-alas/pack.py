@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""产物包 pack.json（schema 2）的生成与校验。
+
+契约见 docs/ADR-001-双发行物-Studio与Runtime.md §4。这里只做**等值指纹**：
+分辨率、MaaFW 版本、三个 sha 都是逐项相等比较，不做版本区间 / 兼容矩阵 /
+继承 / 覆盖，也不引入任何 Maa 特殊规则。包是纯数据，不含凭据、账号或 adb 路径。
+
+用法：
+    python3 pack.py build  --master <master.json> --out <pack.json>
+    python3 pack.py validate <pack.json> [--resolution 1280x720] \
+        [--classifier-sha ...] [--graph-sha ...] [--safety-sha ...]
+"""
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+MAA_ALAS = Path(__file__).resolve().parent
+PAGES_PATH = MAA_ALAS / "graph" / "pages.json"
+EDGES_PATH = MAA_ALAS / "graph" / "edges.json"
+SAFETY_PATH = MAA_ALAS / "config" / "safety.json"
+
+DEFAULT_RESOLUTION = (1280, 720)
+MAAFW_VERSION = "5.16.0"
+ARTIFACT_KEYS = ("pages.json", "edges.json", "safety.json", "master.json")
+FINGERPRINT_KEYS = ("resolution", "maafw", "classifier_sha", "graph_sha", "safety_sha")
+
+
+def _sha256(data):
+    """bytes -> 小写十六进制 sha256。"""
+    return hashlib.sha256(data).hexdigest()
+
+
+def _canonical(obj):
+    """JSON 规范化：键排序、无多余空白、UTF-8 原样输出（不转义中文）。"""
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def _read_json(path):
+    return json.loads(Path(path).read_bytes().decode("utf-8"))
+
+
+def _is_sha256(value):
+    return (isinstance(value, str) and len(value) == 64
+            and all(c in "0123456789abcdefABCDEF" for c in value))
+
+
+def _parse_resolution(text):
+    """1280x720 / [1280, 720] -> [1280, 720]；非法输入抛 argparse 可识别错误。"""
+    if isinstance(text, (list, tuple)):
+        if len(text) == 2 and all(isinstance(v, int) and v > 0 for v in text):
+            return [int(text[0]), int(text[1])]
+        raise argparse.ArgumentTypeError(
+            "分辨率必须是两个正整数；实际 %r" % (text,))
+    parts = str(text).lower().replace("*", "x").split("x")
+    if len(parts) != 2 or not all(p.isdigit() and int(p) > 0 for p in parts):
+        raise argparse.ArgumentTypeError(
+            "分辨率格式应为 WxH，例如 1280x720；实际 %r" % text)
+    return [int(parts[0]), int(parts[1])]
+
+
+def _fmt_resolution(value):
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        return "%sx%s" % (value[0], value[1])
+    return repr(value)
+
+
+def _source_hashes():
+    """从本仓库的固定源文件重算三个指纹。
+
+    文件不全时返回空 dict：包可能被拷到没有源文件的机器上，此时只能靠调用方
+    传入的期望值做等值比较。有文件但 JSON 坏了也返回空，由结构检查继续报错。
+    """
+    try:
+        pages_bytes = PAGES_PATH.read_bytes()
+        edges_bytes = EDGES_PATH.read_bytes()
+        safety_bytes = SAFETY_PATH.read_bytes()
+        pages_obj = json.loads(pages_bytes.decode("utf-8"))
+        edges_obj = json.loads(edges_bytes.decode("utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError, TypeError):
+        return {}
+    return {
+        "classifier_sha": _sha256(_canonical(pages_obj) + _canonical(edges_obj)),
+        "graph_sha": _sha256(pages_bytes + edges_bytes),
+        "safety_sha": _sha256(safety_bytes),
+    }
+
+
+def build(master_path, out_path):
+    """读 master.json，写出 schema 2 的 pack.json，返回输出路径。"""
+    master_bytes = Path(master_path).read_bytes()
+    master = json.loads(master_bytes.decode("utf-8"))
+
+    pages_bytes = PAGES_PATH.read_bytes()
+    edges_bytes = EDGES_PATH.read_bytes()
+    safety_bytes = SAFETY_PATH.read_bytes()
+    pages_obj = json.loads(pages_bytes.decode("utf-8"))
+    edges_obj = json.loads(edges_bytes.decode("utf-8"))
+
+    pack = {
+        "schema": 2,
+        "id": master.get("id", "MASTER"),
+        "version": datetime.now().strftime("%Y%m%d-%H%M"),
+        "fingerprint": {
+            "resolution": list(DEFAULT_RESOLUTION),
+            "maafw": MAAFW_VERSION,
+            "classifier_sha": _sha256(_canonical(pages_obj) + _canonical(edges_obj)),
+            "graph_sha": _sha256(pages_bytes + edges_bytes),
+            "safety_sha": _sha256(safety_bytes),
+        },
+        "units": master.get("units", []),
+        "artifacts": {
+            "pages.json": _sha256(pages_bytes),
+            "edges.json": _sha256(edges_bytes),
+            "safety.json": _sha256(safety_bytes),
+            "master.json": _sha256(master_bytes),
+        },
+    }
+
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n",
+                   encoding="utf-8")
+    return out
+
+
+def validate(pack_path, resolution=None, classifier_sha=None,
+             graph_sha=None, safety_sha=None):
+    """校验包；返回 (ok, reasons)。全部为等值比较，不符逐条给人话理由。"""
+    reasons = []
+    pack_p = Path(pack_path)
+    try:
+        data = json.loads(pack_p.read_bytes().decode("utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        return False, ["包文件读不了或不是合法 JSON：%s（%s）" % (pack_p, exc)]
+    if not isinstance(data, dict):
+        return False, ["包顶层必须是对象，实际是 %s" % type(data).__name__]
+
+    if data.get("schema") != 2:
+        reasons.append("schema：期望 2，实际 %r" % (data.get("schema"),))
+
+    fingerprint = data.get("fingerprint")
+    if not isinstance(fingerprint, dict):
+        reasons.append("fingerprint 缺失或不是对象，无法校验指纹")
+        fingerprint = {}
+    artifacts = data.get("artifacts")
+    if not isinstance(artifacts, dict):
+        reasons.append("artifacts 缺失或不是对象，无法校验包内清单")
+        artifacts = {}
+
+    for key in FINGERPRINT_KEYS:
+        if key not in fingerprint:
+            reasons.append("fingerprint 缺字段：%s" % key)
+    for key in ARTIFACT_KEYS:
+        if key not in artifacts:
+            reasons.append("artifact 缺失：artifacts.%s（包内清单少了一项）" % key)
+        elif not _is_sha256(artifacts[key]):
+            reasons.append("artifact 格式错：artifacts.%s 期望 64 位十六进制 sha256，实际 %r"
+                           % (key, artifacts[key]))
+
+    # 分辨率：调用方给了就用它，否则用包的基准分辨率；只做等值比较。
+    expected_res = (_parse_resolution(resolution) if resolution is not None
+                    else list(DEFAULT_RESOLUTION))
+    actual_res = fingerprint.get("resolution")
+    if actual_res != expected_res:
+        reasons.append("分辨率(resolution)：期望 %s，实际 %s"
+                       % (_fmt_resolution(expected_res), _fmt_resolution(actual_res)))
+
+    # 三个 sha：优先比调用方期望值，再用源文件重算值比一次（本机有源文件时）。
+    # 两条都是相等比较，任一条不符即拒绝。
+    recomputed = _source_hashes()
+    for name, arg in (("classifier_sha", classifier_sha),
+                      ("graph_sha", graph_sha),
+                      ("safety_sha", safety_sha)):
+        actual = fingerprint.get(name)
+        expected_pairs = []
+        if arg is not None:
+            expected_pairs.append(("调用方期望", arg))
+        if name in recomputed:
+            expected_pairs.append(("源文件重算", recomputed[name]))
+        for label, expected in expected_pairs:
+            if actual != expected:
+                reasons.append("fingerprint.%s：%s %s，包内实际 %s"
+                               % (name, label, expected, actual))
+
+    return not reasons, reasons
+
+
+def _cmd_build(args):
+    out = build(args.master, args.out)
+    print("已生成 %s" % out)
+
+
+def _cmd_validate(args):
+    ok, reasons = validate(
+        args.pack, resolution=args.resolution, classifier_sha=args.classifier_sha,
+        graph_sha=args.graph_sha, safety_sha=args.safety_sha)
+    if ok:
+        print("校验通过：指纹全部相符", file=sys.stderr)
+    else:
+        for reason in reasons:
+            print("拒绝启动：" + reason, file=sys.stderr)
+    return 0 if ok else 2
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="产物包 pack.json（schema 2）生成与校验")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_build = sub.add_parser("build", help="从 master.json 生成 pack.json")
+    p_build.add_argument("--master", required=True, help="schema 1 的 master.json 路径")
+    p_build.add_argument("--out", required=True, help="输出的 pack.json 路径")
+    p_build.set_defaults(func=_cmd_build)
+
+    p_val = sub.add_parser("validate", help="等值校验 pack.json 的指纹")
+    p_val.add_argument("pack", help="待校验的 pack.json 路径")
+    p_val.add_argument("--resolution", type=_parse_resolution, help="期望分辨率，如 1280x720")
+    p_val.add_argument("--classifier-sha", dest="classifier_sha", help="期望的 classifier_sha")
+    p_val.add_argument("--graph-sha", dest="graph_sha", help="期望的 graph_sha")
+    p_val.add_argument("--safety-sha", dest="safety_sha", help="期望的 safety_sha")
+    p_val.set_defaults(func=_cmd_validate)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

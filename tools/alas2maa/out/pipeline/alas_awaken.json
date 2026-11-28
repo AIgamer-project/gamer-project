@@ -1,0 +1,202 @@
+{
+    "ALAS_AWAKEN_AWAKENING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/AWAKENING.png"
+        ],
+        "roi": [
+            773,
+            252,
+            150,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            803,
+            282,
+            90,
+            22
+        ]
+    },
+    "ALAS_AWAKEN_AWAKEN_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/AWAKEN_CANCEL.png"
+        ],
+        "roi": [
+            455,
+            484,
+            128,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            485,
+            514,
+            68,
+            29
+        ]
+    },
+    "ALAS_AWAKEN_AWAKEN_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/AWAKEN_CONFIRM.png"
+        ],
+        "roi": [
+            697,
+            483,
+            128,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            727,
+            513,
+            68,
+            29
+        ]
+    },
+    "ALAS_AWAKEN_AWAKEN_FINISH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/AWAKEN_FINISH.png"
+        ],
+        "roi": [
+            405,
+            313,
+            93,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            218,
+            561,
+            330,
+            69
+        ]
+    },
+    "ALAS_AWAKEN_COST_ARRAY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/COST_ARRAY.png"
+        ],
+        "roi": [
+            690,
+            344,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            720,
+            374,
+            60,
+            60
+        ]
+    },
+    "ALAS_AWAKEN_COST_CHIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/COST_CHIP.png"
+        ],
+        "roi": [
+            580,
+            345,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            610,
+            375,
+            60,
+            60
+        ]
+    },
+    "ALAS_AWAKEN_COST_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/COST_COIN.png"
+        ],
+        "roi": [
+            469,
+            343,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            499,
+            373,
+            60,
+            60
+        ]
+    },
+    "ALAS_AWAKEN_LEVEL_UP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/LEVEL_UP.png"
+        ],
+        "roi": [
+            774,
+            252,
+            153,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            804,
+            282,
+            93,
+            22
+        ]
+    },
+    "ALAS_AWAKEN_OCR_SHIP_LEVEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/OCR_SHIP_LEVEL.png"
+        ],
+        "roi": [
+            727,
+            253,
+            102,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            757,
+            283,
+            42,
+            36
+        ]
+    },
+    "ALAS_AWAKEN_SHIP_LEVEL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/awaken/SHIP_LEVEL_CHECK.png"
+        ],
+        "roi": [
+            676,
+            268,
+            96,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            706,
+            298,
+            36,
+            17
+        ]
+    }
+}

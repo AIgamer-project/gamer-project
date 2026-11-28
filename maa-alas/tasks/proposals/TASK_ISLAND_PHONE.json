@@ -1,0 +1,55 @@
+{
+    "id": "TASK_ISLAND_PHONE",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "evidence_since": "2026-11-14T11:46:00",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+            "expect": "page_dormmenu",
+            "intent": "主界面进宿舍菜单"
+        },
+        {
+            "node": "ALAS_UI_DORMMENU_GOTO_ISLAND",
+            "expect": "page_island",
+            "intent": "宿舍菜单进岛屿"
+        },
+        {
+            "node": "ALAS_UI_ISLAND_GOTO_ISLAND_PHONE",
+            "expect": "page_island_phone",
+            "intent": "岛屿进岛屿手机"
+        }
+    ],
+    "evidence": {
+        "support": 13,
+        "contradict": 0,
+        "support_total": 18,
+        "contradict_total": 1,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 13,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-16",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_114600",
+            "ep_20261114_114629",
+            "ep_20261114_114658",
+            "ep_20261114_114740",
+            "ep_20261114_114809",
+            "ep_20261114_114838",
+            "ep_20261114_114908",
+            "ep_20261114_114938",
+            "ep_20261114_115008",
+            "ep_20261114_120438",
+            "ep_20261114_120508",
+            "ep_20261114_120537",
+            "ep_20261116_235422"
+        ]
+    },
+    "status": "observed"
+}

@@ -1,0 +1,922 @@
+{
+    "ALAS_SHOP_AMOUNT_MAX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/AMOUNT_MAX.png"
+        ],
+        "roi": [
+            732,
+            284,
+            128,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            762,
+            314,
+            68,
+            28
+        ]
+    },
+    "ALAS_SHOP_AMOUNT_MINUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/AMOUNT_MINUS.png"
+        ],
+        "roi": [
+            519,
+            281,
+            93,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            549,
+            311,
+            33,
+            34
+        ]
+    },
+    "ALAS_SHOP_AMOUNT_PLUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/AMOUNT_PLUS.png"
+        ],
+        "roi": [
+            666,
+            282,
+            96,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            696,
+            312,
+            36,
+            33
+        ]
+    },
+    "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/MEDAL_SHOP_SCROLL_AREA_250814.png"
+        ],
+        "roi": [
+            1034,
+            171,
+            61,
+            482
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1064,
+            201,
+            1,
+            422
+        ]
+    },
+    "ALAS_SHOP_NAV_EVENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/NAV_EVENT.png"
+        ],
+        "roi": [
+            22,
+            507,
+            135,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            52,
+            537,
+            75,
+            21
+        ]
+    },
+    "ALAS_SHOP_NAV_GENERAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/NAV_GENERAL.png"
+        ],
+        "roi": [
+            22,
+            406,
+            135,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            52,
+            436,
+            75,
+            21
+        ]
+    },
+    "ALAS_SHOP_NAV_MONTHLY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/NAV_MONTHLY.png"
+        ],
+        "roi": [
+            22,
+            456,
+            135,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            52,
+            486,
+            75,
+            22
+        ]
+    },
+    "ALAS_SHOP_SELECT_MINUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SELECT_MINUS.png"
+        ],
+        "roi": [
+            532,
+            171,
+            86,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            562,
+            201,
+            26,
+            26
+        ]
+    },
+    "ALAS_SHOP_SELECT_PLUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SELECT_PLUS.png"
+        ],
+        "roi": [
+            644,
+            171,
+            86,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            674,
+            201,
+            26,
+            26
+        ]
+    },
+    "ALAS_SHOP_SHOP_AMOUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_AMOUNT.png"
+        ],
+        "roi": [
+            570,
+            283,
+            140,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            600,
+            313,
+            80,
+            31
+        ]
+    },
+    "ALAS_SHOP_SHOP_BUY_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_BUY_CONFIRM.png"
+        ],
+        "roi": [
+            673,
+            453,
+            233,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            703,
+            483,
+            173,
+            57
+        ]
+    },
+    "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_BUY_CONFIRM_AMOUNT.png"
+        ],
+        "roi": [
+            726,
+            592,
+            131,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            756,
+            622,
+            71,
+            31
+        ]
+    },
+    "ALAS_SHOP_SHOP_BUY_CONFIRM_MISTAKE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_BUY_CONFIRM_MISTAKE.png"
+        ],
+        "roi": [
+            560,
+            270,
+            82,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            590,
+            300,
+            22,
+            18
+        ]
+    },
+    "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_BUY_CONFIRM_SELECT.png"
+        ],
+        "roi": [
+            574,
+            612,
+            132,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            604,
+            642,
+            72,
+            29
+        ]
+    },
+    "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_CLICK_SAFE_AREA.png"
+        ],
+        "roi": [
+            1021,
+            107,
+            227,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1051,
+            137,
+            167,
+            42
+        ]
+    },
+    "ALAS_SHOP_SHOP_GEMS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_GEMS.png"
+        ],
+        "roi": [
+            1005,
+            0,
+            158,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1035,
+            23,
+            98,
+            28
+        ]
+    },
+    "ALAS_SHOP_SHOP_GOLD_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_GOLD_COINS.png"
+        ],
+        "roi": [
+            785,
+            0,
+            167,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            815,
+            23,
+            107,
+            28
+        ]
+    },
+    "ALAS_SHOP_SHOP_OCR_BALANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_OCR_BALANCE.png"
+        ],
+        "roi": [
+            942,
+            134,
+            140,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            972,
+            164,
+            80,
+            25
+        ]
+    },
+    "ALAS_SHOP_SHOP_OCR_OIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_OCR_OIL.png"
+        ],
+        "roi": [
+            670,
+            0,
+            145,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            700,
+            23,
+            85,
+            24
+        ]
+    },
+    "ALAS_SHOP_SHOP_OCR_OIL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_OCR_OIL_CHECK.png"
+        ],
+        "roi": [
+            636,
+            0,
+            76,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            666,
+            30,
+            16,
+            13
+        ]
+    },
+    "ALAS_SHOP_SHOP_REFRESH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_REFRESH.png"
+        ],
+        "roi": [
+            971,
+            623,
+            129,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1001,
+            653,
+            69,
+            37
+        ]
+    },
+    "ALAS_SHOP_SHOP_REFRESH_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_REFRESH_CHECK.png"
+        ],
+        "roi": [
+            994,
+            630,
+            84,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1024,
+            660,
+            24,
+            24
+        ]
+    },
+    "ALAS_SHOP_SHOP_SELECT_PR1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_SELECT_PR1.png"
+        ],
+        "roi": [
+            152,
+            182,
+            186,
+            187
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            182,
+            212,
+            126,
+            127
+        ]
+    },
+    "ALAS_SHOP_SHOP_SELECT_PR2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_SELECT_PR2.png"
+        ],
+        "roi": [
+            152,
+            182,
+            188,
+            188
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            182,
+            212,
+            128,
+            128
+        ]
+    },
+    "ALAS_SHOP_SHOP_SELECT_PR3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_SELECT_PR3.png"
+        ],
+        "roi": [
+            150,
+            182,
+            189,
+            188
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            180,
+            212,
+            129,
+            128
+        ]
+    },
+    "ALAS_SHOP_SHOP_SELECT_STOCK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_SELECT_STOCK.png"
+        ],
+        "roi": [
+            1040,
+            122,
+            116,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1070,
+            152,
+            56,
+            26
+        ]
+    },
+    "ALAS_SHOP_SHOP_VOUCHER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/SHOP_VOUCHER.png"
+        ],
+        "roi": [
+            1085,
+            93,
+            195,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1115,
+            123,
+            146,
+            35
+        ]
+    },
+    "ALAS_SHOP_TAB_CORE_LIMITED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_CORE_LIMITED.png"
+        ],
+        "roi": [
+            273,
+            69,
+            97,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            303,
+            99,
+            37,
+            19
+        ]
+    },
+    "ALAS_SHOP_TAB_CORE_MONTHLY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_CORE_MONTHLY.png"
+        ],
+        "roi": [
+            503,
+            70,
+            97,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            533,
+            100,
+            37,
+            18
+        ]
+    },
+    "ALAS_SHOP_TAB_GENERAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_GENERAL.png"
+        ],
+        "roi": [
+            229,
+            68,
+            101,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            259,
+            98,
+            41,
+            20
+        ]
+    },
+    "ALAS_SHOP_TAB_GUILD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_GUILD.png"
+        ],
+        "roi": [
+            597,
+            68,
+            101,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            627,
+            98,
+            41,
+            20
+        ]
+    },
+    "ALAS_SHOP_TAB_MEDAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_MEDAL.png"
+        ],
+        "roi": [
+            712,
+            69,
+            101,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            742,
+            99,
+            41,
+            19
+        ]
+    },
+    "ALAS_SHOP_TAB_MERIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_MERIT.png"
+        ],
+        "roi": [
+            413,
+            68,
+            101,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            443,
+            98,
+            41,
+            20
+        ]
+    },
+    "ALAS_SHOP_TAB_META": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_META.png"
+        ],
+        "roi": [
+            774,
+            69,
+            116,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            804,
+            99,
+            56,
+            18
+        ]
+    },
+    "ALAS_SHOP_TAB_PRIZE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_PRIZE.png"
+        ],
+        "roi": [
+            965,
+            68,
+            102,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            995,
+            98,
+            42,
+            20
+        ]
+    },
+    "ALAS_SHOP_TAB_PROTOTYPE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/TAB_PROTOTYPE.png"
+        ],
+        "roi": [
+            943,
+            68,
+            100,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            973,
+            98,
+            40,
+            20
+        ]
+    },
+    "ALAS_SHOP_VOUCHER_SHOP_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop/VOUCHER_SHOP_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1227,
+            154,
+            53,
+            523
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1257,
+            184,
+            6,
+            463
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_3X1_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            185,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_3X1_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            343,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_3X1_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            501,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_4X1_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            185,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_4X1_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            343,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_4X1_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            501,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_4X1_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            659,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_5X1_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            185,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_5X1_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            343,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_5X1_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            501,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_5X1_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            659,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_5X1_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            817,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_6X1_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            185,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_6X1_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            343,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_6X1_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            501,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_6X1_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            659,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_6X1_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            817,
+            266,
+            119,
+            19
+        ]
+    },
+    "ALAS_SHOP_SELECT_GRID_6X1_5_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            975,
+            266,
+            119,
+            19
+        ]
+    }
+}

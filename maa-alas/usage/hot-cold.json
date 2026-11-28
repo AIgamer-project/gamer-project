@@ -1,0 +1,176 @@
+{
+    "schema": 1,
+    "file_purpose": "热/冷分类表（P0）：把真实调用频次切成 hot/warm/cold/blocked，供调度与优化优先级使用；由 python maa-alas/hotcold.py 生成，勿手改",
+    "generated_by": "python maa-alas/hotcold.py",
+    "rule": {
+        "hot": "count >= 50 且 blocked=false",
+        "warm": "count >= 10 且 blocked=false",
+        "cold": "其余（含 count=0）",
+        "blocked": "命中 maa-alas/config/safety.json（邮件/购买等），只统计不调度"
+    },
+    "provenance": {
+        "source_file": "maa-alas/usage/frequent-tasks.json",
+        "source_sha256": "8dafbca1458ee3d6eb8d6c4ea6c37203413206e83657fe97064f99dc735297df",
+        "episodes": 414,
+        "task_calls": 1276,
+        "distinct_tasks": 46,
+        "first_seen": "2026-11-13",
+        "last_seen": "2026-11-16",
+        "source_top": 20,
+        "counting_rule": "episodes/ep_*/trace.jsonl 中 action.op==\"task\" 的 action.task 计数；一条 trace 行算一次"
+    },
+    "counts": {
+        "hot": 5,
+        "warm": 12,
+        "cold": 2,
+        "blocked": 1
+    },
+    "hot": [
+        {
+            "id": "TASK_MISSION_CLAIM",
+            "count": 227,
+            "share": 0.1779,
+            "call": "maa_task {\"id\": \"TASK_MISSION_CLAIM\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_COMMISSION_CLAIM",
+            "count": 226,
+            "share": 0.1771,
+            "call": "maa_task {\"id\": \"TASK_COMMISSION_CLAIM\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_WEEKLY_CLAIM",
+            "count": 114,
+            "share": 0.0893,
+            "call": "maa_task {\"id\": \"TASK_WEEKLY_CLAIM\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_ISLAND_PHONE",
+            "count": 75,
+            "share": 0.0588,
+            "call": "maa_task {\"id\": \"TASK_ISLAND_PHONE\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_EXERCISE_PREPARE",
+            "count": 50,
+            "share": 0.0392,
+            "call": "maa_task {\"id\": \"TASK_EXERCISE_PREPARE\"}",
+            "why": null
+        }
+    ],
+    "warm": [
+        {
+            "id": "TASK_ISLAND_OPEN",
+            "count": 18,
+            "share": 0.0141,
+            "call": "maa_task {\"id\": \"TASK_ISLAND_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_OS_OPEN",
+            "count": 18,
+            "share": 0.0141,
+            "call": "maa_task {\"id\": \"TASK_OS_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_COMMISSION_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_COMMISSION_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_DAILY_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_DAILY_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_DORM_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_DORM_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_GAMEROOM_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_GAMEROOM_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_ISLANDMAP_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_ISLANDMAP_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_ISLANDSHOP_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_ISLANDSHOP_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_ISLANDTECH_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_ISLANDTECH_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_MUNITIONS_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_MUNITIONS_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_SHOP_OPEN",
+            "count": 12,
+            "share": 0.0094,
+            "call": "maa_task {\"id\": \"TASK_SHOP_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_ISLANDSEASON_OPEN",
+            "count": 11,
+            "share": 0.0086,
+            "call": "maa_task {\"id\": \"TASK_ISLANDSEASON_OPEN\"}",
+            "why": null
+        }
+    ],
+    "cold": [
+        {
+            "id": "TASK_ACADEMY_OPEN",
+            "count": 9,
+            "share": 0.0071,
+            "call": "maa_task {\"id\": \"TASK_ACADEMY_OPEN\"}",
+            "why": null
+        },
+        {
+            "id": "TASK_ARCHIVES_OPEN",
+            "count": 9,
+            "share": 0.0071,
+            "call": "maa_task {\"id\": \"TASK_ARCHIVES_OPEN\"}",
+            "why": null
+        }
+    ],
+    "blocked": [
+        {
+            "id": "TASK_MAIL_CLAIM_ALL",
+            "count": 238,
+            "share": 0.1865,
+            "call": "（禁止调用，仅统计）",
+            "why": "邮件领取会批量删除/确认邮件（船坞 389/390），用户要求邮件不要碰"
+        }
+    ]
+}

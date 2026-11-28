@@ -1,0 +1,542 @@
+{
+    "ALAS_MINIGAME_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/BACK.png"
+        ],
+        "roi": [
+            0,
+            0,
+            116,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            30,
+            26,
+            56,
+            56
+        ]
+    },
+    "ALAS_MINIGAME_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/COIN.png"
+        ],
+        "roi": [
+            337,
+            262,
+            105,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            367,
+            292,
+            45,
+            43
+        ]
+    },
+    "ALAS_MINIGAME_COIN_HOLDER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/COIN_HOLDER.png"
+        ],
+        "roi": [
+            1063,
+            0,
+            100,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1093,
+            24,
+            40,
+            27
+        ]
+    },
+    "ALAS_MINIGAME_COIN_POPUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/COIN_POPUP.png"
+        ],
+        "roi": [
+            851,
+            149,
+            91,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            881,
+            179,
+            31,
+            30
+        ]
+    },
+    "ALAS_MINIGAME_GOTO_CHOOSE_GAME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/GOTO_CHOOSE_GAME.png"
+        ],
+        "roi": [
+            1007,
+            612,
+            107,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1178,
+            592,
+            26,
+            78
+        ]
+    },
+    "ALAS_MINIGAME_MINIGAME_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/MINIGAME_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1193,
+            65,
+            67,
+            620
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1223,
+            95,
+            7,
+            560
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ADD_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_ADD_COIN.png"
+        ],
+        "roi": [
+            479,
+            605,
+            126,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            509,
+            635,
+            66,
+            33
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_BLUE_BUTTON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_BLUE_BUTTON.png"
+        ],
+        "roi": [
+            1036,
+            612,
+            115,
+            108
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1066,
+            642,
+            55,
+            55
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_CHOOSING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_CHOOSING.png"
+        ],
+        "roi": [
+            560,
+            4,
+            159,
+            183
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            590,
+            34,
+            99,
+            123
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_COIN_COST_HOLDER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_COIN_COST_HOLDER.png"
+        ],
+        "roi": [
+            347,
+            606,
+            91,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            377,
+            636,
+            31,
+            33
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_DEC_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_DEC_COIN.png"
+        ],
+        "roi": [
+            125,
+            605,
+            132,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            155,
+            635,
+            72,
+            36
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_END": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_END.png"
+        ],
+        "roi": [
+            926,
+            585,
+            165,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            956,
+            615,
+            105,
+            49
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_ENTRANCE.png"
+        ],
+        "roi": [
+            405,
+            491,
+            147,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            435,
+            521,
+            87,
+            54
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_EXIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_EXIT.png"
+        ],
+        "roi": [
+            0,
+            0,
+            153,
+            128
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            24,
+            11,
+            99,
+            87
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_FIRST_TIME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_FIRST_TIME.png"
+        ],
+        "roi": [
+            1182,
+            312,
+            98,
+            133
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1212,
+            342,
+            60,
+            73
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_RED_BUTTON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_RED_BUTTON.png"
+        ],
+        "roi": [
+            1168,
+            459,
+            112,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1198,
+            489,
+            57,
+            51
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_SAFE_AREA.png"
+        ],
+        "roi": [
+            1148,
+            47,
+            132,
+            140
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1178,
+            77,
+            80,
+            80
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_SCORE_HOLDER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_SCORE_HOLDER.png"
+        ],
+        "roi": [
+            1136,
+            0,
+            144,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            20,
+            93,
+            34
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_START.png"
+        ],
+        "roi": [
+            432,
+            388,
+            106,
+            137
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            462,
+            418,
+            46,
+            77
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_STOP_PLAY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_STOP_PLAY.png"
+        ],
+        "roi": [
+            33,
+            0,
+            93,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            63,
+            14,
+            33,
+            32
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_TMP_1.png"
+        ],
+        "roi": [
+            233,
+            287,
+            105,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            263,
+            317,
+            45,
+            7
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_TMP_2.png"
+        ],
+        "roi": [
+            409,
+            287,
+            99,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            439,
+            317,
+            39,
+            7
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_TMP_3.png"
+        ],
+        "roi": [
+            580,
+            287,
+            103,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            610,
+            317,
+            43,
+            7
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_TMP_4.png"
+        ],
+        "roi": [
+            754,
+            288,
+            99,
+            65
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            784,
+            318,
+            39,
+            5
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_TMP_5.png"
+        ],
+        "roi": [
+            924,
+            289,
+            107,
+            64
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            954,
+            319,
+            47,
+            4
+        ]
+    },
+    "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_YELLOW_BUTTON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/NEW_YEAR_CHALLENGE_YELLOW_BUTTON.png"
+        ],
+        "roi": [
+            1073,
+            510,
+            132,
+            126
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1103,
+            540,
+            72,
+            66
+        ]
+    },
+    "ALAS_MINIGAME_TICKET_SHOP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/minigame/TICKET_SHOP.png"
+        ],
+        "roi": [
+            214,
+            599,
+            101,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            244,
+            629,
+            41,
+            50
+        ]
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "ALAS_OS_COMBAT_BATTLE_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_combat/BATTLE_PREPARATION.png"
+        ],
+        "roi": [
+            1001,
+            594,
+            257,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1031,
+            624,
+            197,
+            58
+        ]
+    },
+    "ALAS_OS_COMBAT_SIREN_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_combat/SIREN_PREPARATION.png"
+        ],
+        "roi": [
+            1013,
+            608,
+            257,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1043,
+            638,
+            197,
+            60
+        ]
+    }
+}

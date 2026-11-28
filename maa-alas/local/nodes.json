@@ -1,0 +1,282 @@
+{
+    "PAGE_page_exercise_prepare": {
+        "template": [
+            "alas/exercise/EXERCISE_PREPARATION.png"
+        ],
+        "roi": [
+            513,
+            509,
+            258,
+            120
+        ],
+        "threshold": 0.85
+    },
+    "ALAS_FREEBIES_MAIL_MANAGE": {
+        "template": [
+            "local/mail_manage.png"
+        ],
+        "roi": [
+            378,
+            602,
+            156,
+            90
+        ],
+        "target": [
+            415,
+            639,
+            70,
+            19
+        ],
+        "threshold": 0.8
+    },
+    "ALAS_UI_WHITE_MAIN_GOTO_EVENT_LIST_WHITE": {
+        "template": [
+            "local/event_list.png"
+        ],
+        "roi": [
+            1130,
+            120,
+            150,
+            90
+        ],
+        "target": [
+            1155,
+            80,
+            125,
+            110
+        ]
+    },
+    "ALAS_UI_ACADEMY_GOTO_GAME_ROOM": {
+        "template": [
+            "local/game_room.png"
+        ],
+        "roi": [
+            1010,
+            340,
+            250,
+            210
+        ],
+        "target": [
+            1050,
+            380,
+            170,
+            130
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_DAILY": {
+        "template": [
+            "local/daily.png"
+        ],
+        "roi": [
+            646,
+            556,
+            210,
+            128
+        ],
+        "target": [
+            676,
+            588,
+            150,
+            64
+        ]
+    },
+    "ALAS_UI_REWARD_GOTO_TACTICAL": {
+        "template": [
+            "local/tactical.png"
+        ],
+        "roi": [
+            375,
+            368,
+            148,
+            96
+        ],
+        "target": [
+            405,
+            398,
+            88,
+            36
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_PRIVATE_QUARTERS": {
+        "template": [
+            "local/dorm_private_quarters.png"
+        ],
+        "roi": [
+            950,
+            520,
+            260,
+            110
+        ],
+        "target": [
+            1010,
+            336,
+            130,
+            260
+        ]
+    },
+    "ALAS_UI_REWARD_GOTO_COMMISSION": {
+        "template": [
+            "local/commission_go.png"
+        ],
+        "roi": [
+            372,
+            233,
+            186,
+            100
+        ],
+        "target": [
+            402,
+            263,
+            126,
+            40
+        ]
+    },
+    "ALAS_COMMISSION_REWARD_1": {
+        "template": [
+            "local/commission_complete.png"
+        ],
+        "roi": [
+            390,
+            247,
+            158,
+            78
+        ],
+        "target": [
+            420,
+            277,
+            98,
+            18
+        ],
+        "threshold": 0.9
+    },
+    "ALAS_COMMISSION_REWARD_SAVE_CLICK": {
+        "template": [
+            "local/commission_touch_continue.png"
+        ],
+        "roi": [
+            560,
+            440,
+            200,
+            90
+        ],
+        "target": [
+            600,
+            478,
+            100,
+            22
+        ],
+        "threshold": 0.85
+    },
+    "ALAS_UI_MISSION_CONTINUE": {
+        "template": [
+            "local/mission_continue.png"
+        ],
+        "roi": [
+            534,
+            514,
+            200,
+            96
+        ],
+        "target": [
+            574,
+            540,
+            104,
+            34
+        ],
+        "threshold": 0.9
+    },
+    "ALAS_UI_WHITE_MAIN_GOTO_SHOP_WHITE": {
+        "template": [
+            "local/shop_go.png"
+        ],
+        "roi": [
+            0,
+            626,
+            194,
+            94
+        ],
+        "target": [
+            18,
+            656,
+            146,
+            47
+        ],
+        "threshold": 0.9
+    },
+    "ALAS_HANDLER_MISSION_POPUP_ACK": {
+        "template": [
+            "local/info_popup_ack.png"
+        ],
+        "roi": [
+            404,
+            434,
+            232,
+            66
+        ],
+        "target": [
+            448,
+            455,
+            184,
+            44
+        ],
+        "threshold": 0.85
+    },
+    "LOCAL_ISLAND_GOTO_MANAGE": {
+        "template": [
+            "local/island_manage_go.png"
+        ],
+        "roi": [
+            1150,
+            0,
+            130,
+            120
+        ],
+        "target": [
+            1170,
+            20,
+            82,
+            80
+        ],
+        "threshold": 0.9
+    },
+    "ALAS_EXERCISE_BACK_TO_LIST": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            45,
+            40,
+            30,
+            30
+        ]
+    },
+    "ALAS_EXERCISE_START": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            600,
+            545,
+            80,
+            45
+        ]
+    },
+    "ALAS_EXERCISE_SORTIE": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1070,
+            610,
+            70,
+            50
+        ]
+    },
+    "ALAS_EXERCISE_RESULT_OK": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1120,
+            640,
+            70,
+            46
+        ]
+    }
+}

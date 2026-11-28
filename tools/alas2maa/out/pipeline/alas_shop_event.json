@@ -1,0 +1,130 @@
+{
+    "ALAS_SHOP_EVENT_EVENT_SHOP_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/EVENT_SHOP_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1034,
+            171,
+            61,
+            482
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1064,
+            201,
+            1,
+            422
+        ]
+    },
+    "ALAS_SHOP_EVENT_NO_NAV_EVENT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/NO_NAV_EVENT_CHECK.png"
+        ],
+        "roi": [
+            0,
+            515,
+            76,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            20,
+            545,
+            26,
+            26
+        ]
+    },
+    "ALAS_SHOP_EVENT_SHOP_EVENT_20240521": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/SHOP_EVENT_20240521.png"
+        ],
+        "roi": [
+            1090,
+            140,
+            109,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1120,
+            170,
+            49,
+            51
+        ]
+    },
+    "ALAS_SHOP_EVENT_SHOP_EVENT_BUY_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/SHOP_EVENT_BUY_CONFIRM.png"
+        ],
+        "roi": [
+            673,
+            453,
+            233,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            703,
+            483,
+            173,
+            57
+        ]
+    },
+    "ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/SHOP_EVENT_DEADLINE.png"
+        ],
+        "roi": [
+            187,
+            131,
+            594,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            217,
+            161,
+            534,
+            25
+        ]
+    },
+    "ALAS_SHOP_EVENT_SHOP_OCR_BALANCE_SECOND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/SHOP_OCR_BALANCE_SECOND.png"
+        ],
+        "roi": [
+            815,
+            134,
+            142,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            845,
+            164,
+            82,
+            25
+        ]
+    },
+    "ALAS_SHOP_EVENT_TEMPLATE_COST_PRICE_BACKGROUND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shop_event/TEMPLATE_COST_PRICE_BACKGROUND.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

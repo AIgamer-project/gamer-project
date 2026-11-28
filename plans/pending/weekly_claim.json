@@ -1,0 +1,14 @@
+{
+    "id": "PLAN_WEEKLY_CLAIM",
+    "title": "每周奖励领取",
+    "created": "2026-11-14",
+    "entry": "page_main_white",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_WEEKLY_CLAIM",
+            "once_per_day": true,
+            "on_fail": "home"
+        }
+    ]
+}

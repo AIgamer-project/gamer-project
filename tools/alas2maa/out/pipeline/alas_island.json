@@ -1,0 +1,1176 @@
+{
+    "ALAS_ISLAND_ISLAND_BUSINESS_EVENT_POPUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_BUSINESS_EVENT_POPUP.png"
+        ],
+        "roi": [
+            563,
+            358,
+            71,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            593,
+            388,
+            11,
+            12
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_BUSINESS_EVENT_POPUP_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_BUSINESS_EVENT_POPUP_CANCEL.png"
+        ],
+        "roi": [
+            461,
+            603,
+            107,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            491,
+            633,
+            47,
+            23
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_CLICK_SAFE_AREA.png"
+        ],
+        "roi": [
+            566,
+            657,
+            144,
+            63
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            596,
+            687,
+            84,
+            33
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_LOCATION_1.png"
+        ],
+        "roi": [
+            401,
+            186,
+            237,
+            310
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            431,
+            216,
+            177,
+            250
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_LOCATION_2.png"
+        ],
+        "roi": [
+            642,
+            186,
+            237,
+            310
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            672,
+            216,
+            177,
+            250
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_SELECT_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_SELECT_CANCEL.png"
+        ],
+        "roi": [
+            446,
+            512,
+            113,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            476,
+            542,
+            53,
+            29
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_SELECT_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_SELECT_CONFIRM.png"
+        ],
+        "roi": [
+            724,
+            512,
+            111,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            754,
+            542,
+            51,
+            28
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_SELECT_ENTER.png"
+        ],
+        "roi": [
+            868,
+            444,
+            191,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            898,
+            474,
+            131,
+            25
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_START.png"
+        ],
+        "roi": [
+            990,
+            444,
+            107,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1020,
+            474,
+            47,
+            25
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_COLLECT_START_UNAVAILABLE.png"
+        ],
+        "roi": [
+            990,
+            444,
+            107,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1020,
+            474,
+            47,
+            25
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_AVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_AVAILABLE.png"
+        ],
+        "roi": [
+            0,
+            578,
+            132,
+            140
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            37,
+            622,
+            50,
+            50
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_CLAIM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_CLAIM.png"
+        ],
+        "roi": [
+            864,
+            351,
+            146,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            894,
+            381,
+            86,
+            25
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_COOLDOWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_COOLDOWN.png"
+        ],
+        "roi": [
+            841,
+            351,
+            190,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            871,
+            381,
+            130,
+            25
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_RECEIVE.png"
+        ],
+        "roi": [
+            863,
+            350,
+            147,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            893,
+            380,
+            87,
+            26
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_SHARE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_SHARE.png"
+        ],
+        "roi": [
+            841,
+            351,
+            191,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            871,
+            381,
+            131,
+            25
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_SHARE_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_SHARE_ALL.png"
+        ],
+        "roi": [
+            698,
+            558,
+            142,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            728,
+            588,
+            82,
+            23
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_SHARE_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_SHARE_BACK.png"
+        ],
+        "roi": [
+            814,
+            71,
+            94,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            844,
+            101,
+            34,
+            34
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_FREEBIE_UNAVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_FREEBIE_UNAVAILABLE.png"
+        ],
+        "roi": [
+            6,
+            601,
+            112,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            36,
+            631,
+            52,
+            52
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_LEVEL_UP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_LEVEL_UP.png"
+        ],
+        "roi": [
+            586,
+            309,
+            106,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            616,
+            339,
+            46,
+            38
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_ACCEPT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_ACCEPT.png"
+        ],
+        "roi": [
+            1085,
+            608,
+            114,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1115,
+            638,
+            54,
+            29
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_ACCEPT_URGENT.png"
+        ],
+        "roi": [
+            993,
+            608,
+            112,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1023,
+            638,
+            52,
+            29
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_BACKGROUND.png"
+        ],
+        "roi": [
+            958,
+            364,
+            180,
+            182
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            988,
+            394,
+            120,
+            122
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_COOLDOWN_REMAIN_TIME.png"
+        ],
+        "roi": [
+            959,
+            397,
+            172,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            989,
+            427,
+            112,
+            46
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_COOLDOWN_SPEED_UP.png"
+        ],
+        "roi": [
+            993,
+            608,
+            114,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1023,
+            638,
+            54,
+            28
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_LEVEL_UP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_LEVEL_UP.png"
+        ],
+        "roi": [
+            580,
+            258,
+            127,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            610,
+            288,
+            67,
+            62
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_REJECT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_REJECT.png"
+        ],
+        "roi": [
+            899,
+            609,
+            112,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            929,
+            639,
+            52,
+            28
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_REQUIREMENTS_CHECK.png"
+        ],
+        "roi": [
+            1155,
+            155,
+            96,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1185,
+            185,
+            36,
+            33
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_ORDER_SPEED_UP_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_ORDER_SPEED_UP_CLOSE.png"
+        ],
+        "roi": [
+            996,
+            59,
+            97,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1026,
+            89,
+            37,
+            37
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_PRODUCTION_RECEIVE.png"
+        ],
+        "roi": [
+            582,
+            517,
+            105,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            612,
+            547,
+            45,
+            24
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_PRODUCTION_RERUN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_PRODUCTION_RERUN.png"
+        ],
+        "roi": [
+            566,
+            507,
+            149,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            596,
+            537,
+            89,
+            28
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_PRODUCTION_RUNNING.png"
+        ],
+        "roi": [
+            497,
+            125,
+            86,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            527,
+            155,
+            26,
+            26
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_PRODUCTION_SELECT_CHARACTER.png"
+        ],
+        "roi": [
+            552,
+            288,
+            88,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            582,
+            318,
+            28,
+            28
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_SEASON_TASK_RECEIVE_ALL.png"
+        ],
+        "roi": [
+            1029,
+            588,
+            94,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1059,
+            618,
+            34,
+            28
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_SEASON_TASK_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_SEASON_TASK_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1206,
+            141,
+            61,
+            493
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1236,
+            171,
+            1,
+            433
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_CLAIM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_CLAIM.png"
+        ],
+        "roi": [
+            903,
+            170,
+            194,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            933,
+            200,
+            134,
+            36
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_DETAIL_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_DETAIL_CLOSE.png"
+        ],
+        "roi": [
+            330,
+            130,
+            110,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            902,
+            156,
+            36,
+            35
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_LIST_BACK.png"
+        ],
+        "roi": [
+            444,
+            561,
+            218,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            474,
+            591,
+            158,
+            45
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_LIST_CHECK.png"
+        ],
+        "roi": [
+            377,
+            46,
+            186,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            407,
+            76,
+            126,
+            30
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_LIST_CONFIRM.png"
+        ],
+        "roi": [
+            638,
+            561,
+            217,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            668,
+            591,
+            157,
+            45
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_LIST_ENTER.png"
+        ],
+        "roi": [
+            776,
+            632,
+            254,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            806,
+            662,
+            194,
+            30
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_REFRESH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_LIST_REFRESH.png"
+        ],
+        "roi": [
+            785,
+            56,
+            133,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            815,
+            86,
+            73,
+            26
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_LIST_REFRESH_COOLDOWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_LIST_REFRESH_COOLDOWN.png"
+        ],
+        "roi": [
+            645,
+            50,
+            99,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            675,
+            80,
+            39,
+            39
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_SUBMIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_SUBMIT.png"
+        ],
+        "roi": [
+            1111,
+            138,
+            92,
+            174
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1141,
+            168,
+            32,
+            114
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_SWAP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_SWAP.png"
+        ],
+        "roi": [
+            984,
+            179,
+            109,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1014,
+            209,
+            49,
+            22
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_VIEW_CONTENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_VIEW_CONTENT.png"
+        ],
+        "roi": [
+            1026,
+            632,
+            254,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1056,
+            662,
+            194,
+            30
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_TRANSPORT_VIEW_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/ISLAND_TRANSPORT_VIEW_REWARD.png"
+        ],
+        "roi": [
+            1026,
+            632,
+            254,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1056,
+            662,
+            194,
+            30
+        ]
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_BEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_BEAR.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_CAFE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_CAFE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_EATERY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_EATERY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_GRILL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_GRILL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_KOI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_KOI.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_RESTING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_RESTING.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_BUSINESS_RUNNING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_BUSINESS_RUNNING.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_ANCHOR_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_ANCHOR_ICON.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_BEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_BEAR.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_CAFE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_CAFE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_CRAFTS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_CRAFTS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_EATERY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_EATERY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_ELECTRONIC": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_ELECTRONIC.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_FIELD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_FIELD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_FISHERY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_FISHERY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_GRILL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_GRILL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_KOI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_KOI.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_LUMBER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_LUMBER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_MACHINERY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_MACHINERY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_MINE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_MINE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_NURSERY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_NURSERY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_ORCHARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_ORCHARD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_RANCH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_RANCH.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_WOOD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_PRODUCTION_WOOD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_SEASON_REWARD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_SEASON_TASK_OBTAINED.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_TEMPLATE_ISLAND_TRANSPORT_LIST_ANCHOR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/island/TEMPLATE_ISLAND_TRANSPORT_LIST_ANCHOR.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            832,
+            227,
+            74,
+            74
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            927,
+            227,
+            74,
+            74
+        ]
+    },
+    "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1022,
+            227,
+            74,
+            74
+        ]
+    }
+}

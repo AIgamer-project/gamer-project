@@ -1,0 +1,35 @@
+{
+    "id": "TASK_SHOP_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_SHOP_WHITE",
+            "expect": "page_shop",
+            "intent": "主界面进商店"
+        }
+    ],
+    "evidence": {
+        "support": 3,
+        "contradict": 0,
+        "support_total": 3,
+        "contradict_total": 3,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 3,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-16",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261116_105249",
+            "ep_20261116_105253",
+            "ep_20261116_105257"
+        ]
+    },
+    "status": "observed",
+    "evidence_since": "2026-11-16T10:40:00"
+}

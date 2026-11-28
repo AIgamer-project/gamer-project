@@ -1,0 +1,158 @@
+{
+    "ALAS_EVENTSTORY_BATTLE_MIDDLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/BATTLE_MIDDLE.png"
+        ],
+        "roi": [
+            469,
+            316,
+            91,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            499,
+            346,
+            31,
+            29
+        ]
+    },
+    "ALAS_EVENTSTORY_POPUP_RPG_STATUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/POPUP_RPG_STATUS.png"
+        ],
+        "roi": [
+            971,
+            111,
+            81,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1001,
+            141,
+            21,
+            21
+        ]
+    },
+    "ALAS_EVENTSTORY_REWARD_GOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/REWARD_GOT.png"
+        ],
+        "roi": [
+            1151,
+            640,
+            108,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1181,
+            670,
+            48,
+            15
+        ]
+    },
+    "ALAS_EVENTSTORY_STORY_FINISHED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/STORY_FINISHED.png"
+        ],
+        "roi": [
+            883,
+            317,
+            87,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            913,
+            347,
+            27,
+            26
+        ]
+    },
+    "ALAS_EVENTSTORY_STORY_FIRST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/STORY_FIRST.png"
+        ],
+        "roi": [
+            59,
+            316,
+            87,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            89,
+            346,
+            27,
+            27
+        ]
+    },
+    "ALAS_EVENTSTORY_STORY_LAST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/STORY_LAST.png"
+        ],
+        "roi": [
+            883,
+            317,
+            87,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            913,
+            347,
+            27,
+            27
+        ]
+    },
+    "ALAS_EVENTSTORY_STORY_MIDDLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/STORY_MIDDLE.png"
+        ],
+        "roi": [
+            471,
+            316,
+            87,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            501,
+            346,
+            27,
+            27
+        ]
+    },
+    "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/TEMPLATE_ALCHEMIST_BATTLE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/eventstory/TEMPLATE_ALCHEMIST_STORY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

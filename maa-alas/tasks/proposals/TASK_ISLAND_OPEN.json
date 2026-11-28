@@ -1,0 +1,42 @@
+{
+    "id": "TASK_ISLAND_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+            "expect": "page_dormmenu",
+            "intent": "主界面进宿舍菜单"
+        },
+        {
+            "node": "ALAS_UI_DORMMENU_GOTO_ISLAND",
+            "expect": "page_island",
+            "intent": "进岛屿"
+        }
+    ],
+    "evidence": {
+        "support": 6,
+        "contradict": 0,
+        "support_total": 6,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 6,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-16",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_173628",
+            "ep_20261114_173703",
+            "ep_20261114_173727",
+            "ep_20261116_221256",
+            "ep_20261116_225217",
+            "ep_20261116_233428"
+        ]
+    },
+    "status": "observed"
+}

@@ -1,0 +1,322 @@
+{
+    "ALAS_DAILY_DAILY_ACTIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_ACTIVE.png"
+        ],
+        "roi": [
+            643,
+            327,
+            92,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            673,
+            357,
+            32,
+            39
+        ]
+    },
+    "ALAS_DAILY_DAILY_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_ENTER.png"
+        ],
+        "roi": [
+            504,
+            88,
+            270,
+            587
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            534,
+            118,
+            210,
+            527
+        ]
+    },
+    "ALAS_DAILY_DAILY_ENTER_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_ENTER_CHECK.png"
+        ],
+        "roi": [
+            1192,
+            111,
+            67,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1222,
+            141,
+            7,
+            9
+        ]
+    },
+    "ALAS_DAILY_DAILY_FLEET_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_FLEET_NEXT.png"
+        ],
+        "roi": [
+            884,
+            295,
+            77,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            914,
+            325,
+            17,
+            29
+        ]
+    },
+    "ALAS_DAILY_DAILY_FLEET_PREV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_FLEET_PREV.png"
+        ],
+        "roi": [
+            6,
+            295,
+            77,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            36,
+            325,
+            17,
+            29
+        ]
+    },
+    "ALAS_DAILY_DAILY_LOCKED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_LOCKED.png"
+        ],
+        "roi": [
+            680,
+            329,
+            98,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            710,
+            359,
+            38,
+            50
+        ]
+    },
+    "ALAS_DAILY_DAILY_MISSION_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_MISSION_1.png"
+        ],
+        "roi": [
+            452,
+            110,
+            279,
+            175
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            482,
+            140,
+            219,
+            115
+        ]
+    },
+    "ALAS_DAILY_DAILY_MISSION_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_MISSION_2.png"
+        ],
+        "roi": [
+            452,
+            270,
+            279,
+            175
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            482,
+            300,
+            219,
+            115
+        ]
+    },
+    "ALAS_DAILY_DAILY_MISSION_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_MISSION_3.png"
+        ],
+        "roi": [
+            452,
+            430,
+            279,
+            175
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            482,
+            460,
+            219,
+            115
+        ]
+    },
+    "ALAS_DAILY_DAILY_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_NEXT.png"
+        ],
+        "roi": [
+            791,
+            131,
+            235,
+            503
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            821,
+            161,
+            175,
+            443
+        ]
+    },
+    "ALAS_DAILY_DAILY_NORMAL_RUN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_NORMAL_RUN.png"
+        ],
+        "roi": [
+            379,
+            265,
+            211,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            409,
+            295,
+            151,
+            54
+        ]
+    },
+    "ALAS_DAILY_DAILY_PREV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_PREV.png"
+        ],
+        "roi": [
+            252,
+            133,
+            234,
+            497
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            282,
+            163,
+            174,
+            437
+        ]
+    },
+    "ALAS_DAILY_DAILY_SKIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/DAILY_SKIP.png"
+        ],
+        "roi": [
+            973,
+            265,
+            159,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1003,
+            295,
+            99,
+            54
+        ]
+    },
+    "ALAS_DAILY_ENTRANCE_EMERGENCY_MODULE_DEVELOPMENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/ENTRANCE_EMERGENCY_MODULE_DEVELOPMENT.png"
+        ],
+        "roi": [
+            576,
+            216,
+            127,
+            107
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            606,
+            246,
+            67,
+            47
+        ]
+    },
+    "ALAS_DAILY_OCR_DAILY_FLEET_INDEX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/OCR_DAILY_FLEET_INDEX.png"
+        ],
+        "roi": [
+            495,
+            575,
+            96,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            525,
+            605,
+            36,
+            62
+        ]
+    },
+    "ALAS_DAILY_OCR_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/daily/OCR_REMAIN.png"
+        ],
+        "roi": [
+            496,
+            84,
+            80,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            526,
+            114,
+            20,
+            30
+        ]
+    }
+}

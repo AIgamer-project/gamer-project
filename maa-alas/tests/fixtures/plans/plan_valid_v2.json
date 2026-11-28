@@ -1,0 +1,21 @@
+{
+    "id": "PLAN_PARITY_V2",
+    "title": "parity v2 plan",
+    "created": "2026-11-14",
+    "entry": "page_main_white",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_MISSION_OPEN",
+            "optional": true,
+            "on_fail": "skip",
+            "expect_outcome": "claimed",
+            "repeat": 3,
+            "once_per_day": true
+        },
+        {
+            "kind": "goto",
+            "ref": "page_dock"
+        }
+    ]
+}

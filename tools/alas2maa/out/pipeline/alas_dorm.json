@@ -1,0 +1,542 @@
+{
+    "ALAS_DORM_DORM_BUY_FOOD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_BUY_FOOD_CHECK.png"
+        ],
+        "roi": [
+            577,
+            397,
+            128,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            607,
+            427,
+            68,
+            32
+        ]
+    },
+    "ALAS_DORM_DORM_BUY_FOOD_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_BUY_FOOD_CONFIRM.png"
+        ],
+        "roi": [
+            721,
+            469,
+            101,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            751,
+            499,
+            41,
+            21
+        ]
+    },
+    "ALAS_DORM_DORM_BUY_FOOD_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_BUY_FOOD_ENTER.png"
+        ],
+        "roi": [
+            836,
+            345,
+            82,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            866,
+            375,
+            22,
+            23
+        ]
+    },
+    "ALAS_DORM_DORM_FEED_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FEED_CHECK.png"
+        ],
+        "roi": [
+            132,
+            312,
+            172,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            162,
+            342,
+            112,
+            28
+        ]
+    },
+    "ALAS_DORM_DORM_FEED_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FEED_ENTER.png"
+        ],
+        "roi": [
+            224,
+            551,
+            106,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            254,
+            581,
+            46,
+            24
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_BUY_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_BUY_ALL.png"
+        ],
+        "roi": [
+            788,
+            591,
+            314,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            818,
+            621,
+            254,
+            56
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_BUY_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_BUY_CONFIRM.png"
+        ],
+        "roi": [
+            614,
+            434,
+            388,
+            113
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            644,
+            464,
+            328,
+            53
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_BUY_SET": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_BUY_SET.png"
+        ],
+        "roi": [
+            475,
+            591,
+            314,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            505,
+            621,
+            254,
+            56
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_CONFIRM.png"
+        ],
+        "roi": [
+            584,
+            446,
+            113,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            614,
+            476,
+            53,
+            27
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_COUNTDOWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_COUNTDOWN.png"
+        ],
+        "roi": [
+            392,
+            214,
+            75,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            422,
+            244,
+            15,
+            15
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_DETAILS_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_DETAILS_ENTER.png"
+        ],
+        "roi": [
+            973,
+            414,
+            307,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1003,
+            444,
+            256,
+            52
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_DETAILS_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_DETAILS_QUIT.png"
+        ],
+        "roi": [
+            70,
+            91,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            100,
+            121,
+            14,
+            20
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_SHOP_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_SHOP_ENTER.png"
+        ],
+        "roi": [
+            1037,
+            574,
+            113,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1067,
+            604,
+            53,
+            46
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_SHOP_FIRST.png"
+        ],
+        "roi": [
+            211,
+            535,
+            90,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            241,
+            565,
+            30,
+            7
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST_SELECTED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_SHOP_FIRST_SELECTED.png"
+        ],
+        "roi": [
+            209,
+            489,
+            94,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            239,
+            519,
+            34,
+            6
+        ]
+    },
+    "ALAS_DORM_DORM_FURNITURE_SHOP_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_FURNITURE_SHOP_QUIT.png"
+        ],
+        "roi": [
+            8,
+            4,
+            80,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            38,
+            34,
+            20,
+            29
+        ]
+    },
+    "ALAS_DORM_DORM_MANAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_MANAGE.png"
+        ],
+        "roi": [
+            919,
+            570,
+            116,
+            119
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            949,
+            600,
+            56,
+            59
+        ]
+    },
+    "ALAS_DORM_DORM_MANAGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_MANAGE_CHECK.png"
+        ],
+        "roi": [
+            1098,
+            86,
+            82,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1128,
+            116,
+            22,
+            19
+        ]
+    },
+    "ALAS_DORM_DORM_QUICK_COLLECT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_QUICK_COLLECT.png"
+        ],
+        "roi": [
+            1161,
+            467,
+            119,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1191,
+            497,
+            60,
+            22
+        ]
+    },
+    "ALAS_DORM_DORM_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/DORM_RED_DOT.png"
+        ],
+        "roi": [
+            498,
+            309,
+            75,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            528,
+            339,
+            15,
+            17
+        ]
+    },
+    "ALAS_DORM_FOOD_MINUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/FOOD_MINUS.png"
+        ],
+        "roi": [
+            502,
+            340,
+            82,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            532,
+            370,
+            22,
+            27
+        ]
+    },
+    "ALAS_DORM_FOOD_PLUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/FOOD_PLUS.png"
+        ],
+        "roi": [
+            777,
+            340,
+            79,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            807,
+            370,
+            19,
+            27
+        ]
+    },
+    "ALAS_DORM_OCR_DORM_BUY_FOOD_AMOUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/OCR_DORM_BUY_FOOD_AMOUNT.png"
+        ],
+        "roi": [
+            623,
+            344,
+            113,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            653,
+            374,
+            53,
+            21
+        ]
+    },
+    "ALAS_DORM_OCR_DORM_FILL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/OCR_DORM_FILL.png"
+        ],
+        "roi": [
+            783,
+            241,
+            234,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            813,
+            271,
+            174,
+            25
+        ]
+    },
+    "ALAS_DORM_OCR_DORM_FURNITURE_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/OCR_DORM_FURNITURE_COIN.png"
+        ],
+        "roi": [
+            867,
+            0,
+            151,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            897,
+            20,
+            91,
+            29
+        ]
+    },
+    "ALAS_DORM_OCR_DORM_FURNITURE_PRICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/OCR_DORM_FURNITURE_PRICE.png"
+        ],
+        "roi": [
+            789,
+            387,
+            137,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            819,
+            417,
+            77,
+            25
+        ]
+    },
+    "ALAS_DORM_OCR_DORM_SLOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/dorm/OCR_DORM_SLOT.png"
+        ],
+        "roi": [
+            82,
+            632,
+            103,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            112,
+            662,
+            43,
+            32
+        ]
+    }
+}

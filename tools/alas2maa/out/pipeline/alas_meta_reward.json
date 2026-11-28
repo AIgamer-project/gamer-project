@@ -1,0 +1,222 @@
+{
+    "ALAS_META_REWARD_DOSSIER_REWARD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/DOSSIER_REWARD_CHECK.png"
+        ],
+        "roi": [
+            90,
+            0,
+            171,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            120,
+            14,
+            111,
+            26
+        ]
+    },
+    "ALAS_META_REWARD_DOSSIER_REWARD_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/DOSSIER_REWARD_ENTER.png"
+        ],
+        "roi": [
+            214,
+            615,
+            220,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            244,
+            645,
+            160,
+            64
+        ]
+    },
+    "ALAS_META_REWARD_DOSSIER_REWARD_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/DOSSIER_REWARD_RECEIVE.png"
+        ],
+        "roi": [
+            396,
+            587,
+            66,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            320,
+            622,
+            108,
+            29
+        ]
+    },
+    "ALAS_META_REWARD_META_REWARD_NOTICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/META_REWARD_NOTICE.png"
+        ],
+        "roi": [
+            1040,
+            478,
+            65,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1070,
+            508,
+            5,
+            15
+        ]
+    },
+    "ALAS_META_REWARD_REWARD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/REWARD_CHECK.png"
+        ],
+        "roi": [
+            1,
+            456,
+            93,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            31,
+            486,
+            33,
+            57
+        ]
+    },
+    "ALAS_META_REWARD_REWARD_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/REWARD_ENTER.png"
+        ],
+        "roi": [
+            1079,
+            505,
+            138,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1109,
+            535,
+            78,
+            19
+        ]
+    },
+    "ALAS_META_REWARD_REWARD_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/REWARD_RECEIVE.png"
+        ],
+        "roi": [
+            1001,
+            571,
+            244,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1031,
+            601,
+            184,
+            37
+        ]
+    },
+    "ALAS_META_REWARD_SYNC_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/SYNC_ENTER.png"
+        ],
+        "roi": [
+            836,
+            321,
+            138,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            866,
+            351,
+            78,
+            19
+        ]
+    },
+    "ALAS_META_REWARD_SYNC_ENTER2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/SYNC_ENTER2.png"
+        ],
+        "roi": [
+            836,
+            321,
+            137,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            866,
+            351,
+            77,
+            19
+        ]
+    },
+    "ALAS_META_REWARD_SYNC_REWARD_NOTICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/SYNC_REWARD_NOTICE.png"
+        ],
+        "roi": [
+            947,
+            307,
+            64,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            977,
+            337,
+            4,
+            15
+        ]
+    },
+    "ALAS_META_REWARD_SYNC_TAP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meta_reward/SYNC_TAP.png"
+        ],
+        "roi": [
+            551,
+            309,
+            186,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            581,
+            339,
+            126,
+            38
+        ]
+    }
+}

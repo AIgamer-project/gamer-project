@@ -1,0 +1,40 @@
+{
+    "id": "TASK_COMMISSION_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+            "expect": "page_reward",
+            "intent": "主界面进奖励页"
+        },
+        {
+            "node": "ALAS_UI_REWARD_GOTO_COMMISSION",
+            "expect": "page_commission",
+            "intent": "奖励页进委托列表"
+        }
+    ],
+    "evidence": {
+        "support": 4,
+        "contradict": 0,
+        "support_total": 4,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 4,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-14",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_113220",
+            "ep_20261114_113232",
+            "ep_20261114_113244",
+            "ep_20261114_115041"
+        ]
+    },
+    "status": "observed"
+}

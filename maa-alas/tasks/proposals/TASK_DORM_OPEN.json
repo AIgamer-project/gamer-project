@@ -1,0 +1,43 @@
+{
+    "id": "TASK_DORM_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+            "expect": "page_dormmenu",
+            "intent": "主界面进宿舍菜单"
+        },
+        {
+            "node": "ALAS_UI_DORMMENU_GOTO_DORM",
+            "expect": "page_dorm",
+            "intent": "宿舍菜单进宿舍"
+        }
+    ],
+    "evidence": {
+        "support": 7,
+        "contradict": 0,
+        "support_total": 7,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 7,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-22",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_113300",
+            "ep_20261114_113310",
+            "ep_20261114_113318",
+            "ep_20261114_115056",
+            "ep_20261122_151015",
+            "ep_20261122_152724",
+            "ep_20261122_154004"
+        ]
+    },
+    "status": "observed"
+}

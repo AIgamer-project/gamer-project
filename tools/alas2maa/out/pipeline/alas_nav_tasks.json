@@ -1,0 +1,1260 @@
+{
+    "TASK_ACADEMY_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_ACADEMY",
+                    "expect": "page_academy",
+                    "intent": "宿舍菜单进学院"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_ACADEMY_OPEN.json"
+        }
+    },
+    "TASK_ARCHIVES_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+                    "expect": "page_campaign_menu",
+                    "intent": "主界面进出击菜单"
+                },
+                {
+                    "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES",
+                    "expect": "page_archives",
+                    "intent": "出击菜单进作战档案"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_ARCHIVES_OPEN.json"
+        }
+    },
+    "TASK_BATTLEPASS_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+                    "expect": "page_reward",
+                    "intent": "主界面进奖励页"
+                },
+                {
+                    "node": "ALAS_UI_REWARD_GOTO_BATTLE_PASS",
+                    "expect": "page_battle_pass",
+                    "intent": "奖励页进战令"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_BATTLEPASS_OPEN.json"
+        }
+    },
+    "TASK_BUILD_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_BUILD_WHITE",
+                    "expect": "page_build",
+                    "intent": "主界面进建造页"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_BUILD_OPEN.json"
+        }
+    },
+    "TASK_CAMPAIGN_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+                    "expect": "page_campaign_menu",
+                    "intent": "主界面进出击菜单"
+                },
+                {
+                    "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+                    "expect": "page_campaign",
+                    "intent": "进主线地图"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_CAMPAIGN_OPEN.json"
+        }
+    },
+    "TASK_COMMISSION_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+                    "expect": "page_reward",
+                    "intent": "主界面进奖励页"
+                },
+                {
+                    "node": "ALAS_UI_REWARD_GOTO_COMMISSION",
+                    "expect": "page_commission",
+                    "intent": "奖励页进委托列表"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 4,
+                "contradict": 0,
+                "support_total": 4,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 4,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_COMMISSION_OPEN.json"
+        }
+    },
+    "TASK_DOCK_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DOCK_WHITE",
+                    "expect": "page_dock",
+                    "intent": "主界面进船坞"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_DOCK_OPEN.json"
+        }
+    },
+    "TASK_DORMMENU_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_DORMMENU_OPEN.json"
+        }
+    },
+    "TASK_DORM_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_DORM",
+                    "expect": "page_dorm",
+                    "intent": "宿舍菜单进宿舍"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 7,
+                "contradict": 0,
+                "support_total": 7,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 7,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-22",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_DORM_OPEN.json"
+        }
+    },
+    "TASK_EVENTLIST_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_EVENT_LIST_WHITE",
+                    "expect": "page_event_list",
+                    "intent": "主界面进活动列表"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_EVENTLIST_OPEN.json"
+        }
+    },
+    "TASK_EXERCISE_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+                    "expect": "page_campaign_menu",
+                    "intent": "主界面进出击菜单"
+                },
+                {
+                    "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_EXERCISE",
+                    "expect": "page_exercise",
+                    "intent": "进演习"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_OPEN.json"
+        }
+    },
+    "TASK_EXERCISE_PREPARE": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+                    "expect": "page_campaign_menu",
+                    "intent": "主界面进活动"
+                },
+                {
+                    "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_EXERCISE",
+                    "expect": "page_exercise",
+                    "intent": "活动页进演习"
+                },
+                {
+                    "node": "ALAS_EXERCISE_NEW_OPPONENT",
+                    "mode": "click_if_present",
+                    "optional": true,
+                    "expect": "page_exercise",
+                    "intent": "换一批对手（可选，自环）"
+                },
+                {
+                    "node": "ALAS_EXERCISE_OPPONENT_0_0",
+                    "expect": "page_exercise_prepare",
+                    "intent": "选第一个对手进准备页"
+                }
+            ],
+            "exit": [
+                {
+                    "node": "ALAS_EXERCISE_BACK_TO_LIST",
+                    "intent": "退出演习准备页"
+                }
+            ],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 28,
+                "contradict": 0,
+                "support_total": 28,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 28,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-22",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_EXERCISE_PREPARE.json"
+        }
+    },
+    "TASK_FLEET_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_FLEET_WHITE",
+                    "expect": "page_fleet",
+                    "intent": "主界面进编队"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_FLEET_OPEN.json"
+        }
+    },
+    "TASK_GAMEROOM_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_ACADEMY",
+                    "expect": "page_academy",
+                    "intent": "宿舍菜单进学院"
+                },
+                {
+                    "node": "ALAS_UI_ACADEMY_GOTO_GAME_ROOM",
+                    "expect": "page_game_room",
+                    "intent": "学院进游戏室"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_GAMEROOM_OPEN.json"
+        }
+    },
+    "TASK_GUILD_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_GUILD_WHITE",
+                    "expect": "page_guild",
+                    "intent": "主界面进大舰队"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_GUILD_OPEN.json"
+        }
+    },
+    "TASK_ISLAND_MANAGE_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_island",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "LOCAL_ISLAND_GOTO_MANAGE",
+                    "expect": "page_island_manage",
+                    "intent": "岛屿右上角管理"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-16",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_ISLAND_MANAGE_OPEN.json"
+        }
+    },
+    "TASK_ISLAND_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_ISLAND",
+                    "expect": "page_island",
+                    "intent": "进岛屿"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 6,
+                "contradict": 0,
+                "support_total": 6,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 6,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-16",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_ISLAND_OPEN.json"
+        }
+    },
+    "TASK_ISLAND_PHONE": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_ISLAND",
+                    "expect": "page_island",
+                    "intent": "宿舍菜单进岛屿"
+                },
+                {
+                    "node": "ALAS_UI_ISLAND_GOTO_ISLAND_PHONE",
+                    "expect": "page_island_phone",
+                    "intent": "岛屿进岛屿手机"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 13,
+                "contradict": 0,
+                "support_total": 18,
+                "contradict_total": 1,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 13,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-16",
+                "last_claimed": null,
+                "since": "2026-11-14T11:46:00"
+            },
+            "proposal": "tasks/proposals/TASK_ISLAND_PHONE.json"
+        }
+    },
+    "TASK_MEOWFFICER_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_MEOWFFICER",
+                    "expect": "page_meowfficer",
+                    "intent": "宿舍菜单进喵喵"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_MEOWFFICER_OPEN.json"
+        }
+    },
+    "TASK_META_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
+                    "expect": "page_reshmenu",
+                    "intent": "主界面进科研菜单"
+                },
+                {
+                    "node": "ALAS_UI_RESHMENU_GOTO_META",
+                    "expect": "page_meta",
+                    "intent": "进META"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_META_OPEN.json"
+        }
+    },
+    "TASK_MISSION_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
+                    "expect": "page_mission",
+                    "intent": "主界面进任务页"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 6,
+                "contradict": 0,
+                "support_total": 6,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 6,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-22",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_MISSION_OPEN.json"
+        }
+    },
+    "TASK_MUNITIONS_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_ACADEMY",
+                    "expect": "page_academy",
+                    "intent": "进学院"
+                },
+                {
+                    "node": "ALAS_UI_ACADEMY_GOTO_MUNITIONS",
+                    "expect": "page_munitions",
+                    "intent": "进军火"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_MUNITIONS_OPEN.json"
+        }
+    },
+    "TASK_OS_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+                    "expect": "page_campaign_menu",
+                    "intent": "主界面进出击菜单"
+                },
+                {
+                    "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_OS",
+                    "expect": "page_os",
+                    "intent": "出击菜单进OS"
+                }
+            ],
+            "exit": [
+                {
+                    "node": "ALAS_UI_BACK_ARROW",
+                    "expect_node": "ALAS_HANDLER_POPUP_CONFIRM",
+                    "intent": "退出大型作战：触发确认框"
+                },
+                {
+                    "node": "ALAS_HANDLER_POPUP_CONFIRM",
+                    "expect": "page_campaign_menu",
+                    "intent": "确认离开大型作战"
+                }
+            ],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 4,
+                "contradict": 0,
+                "support_total": 4,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 4,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_OS_OPEN.json"
+        }
+    },
+    "TASK_PRIVATEQUARTERS_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+                    "expect": "page_dormmenu",
+                    "intent": "主界面进宿舍菜单"
+                },
+                {
+                    "node": "ALAS_UI_DORMMENU_GOTO_PRIVATE_QUARTERS",
+                    "expect": "page_private_quarters",
+                    "intent": "进私人宿舍"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_PRIVATEQUARTERS_OPEN.json"
+        }
+    },
+    "TASK_RESEARCH_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
+                    "expect": "page_reshmenu",
+                    "intent": "主界面进科研菜单"
+                },
+                {
+                    "node": "ALAS_UI_RESHMENU_GOTO_RESEARCH",
+                    "expect": "page_research",
+                    "intent": "科研菜单进科研"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_RESEARCH_OPEN.json"
+        }
+    },
+    "TASK_RESHMENU_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
+                    "expect": "page_reshmenu",
+                    "intent": "主界面进科研菜单"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_RESHMENU_OPEN.json"
+        }
+    },
+    "TASK_REWARD_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+                    "expect": "page_reward",
+                    "intent": "主界面进奖励页"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_REWARD_OPEN.json"
+        }
+    },
+    "TASK_SHIPYARD_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
+                    "expect": "page_reshmenu",
+                    "intent": "主界面进科研菜单"
+                },
+                {
+                    "node": "ALAS_UI_RESHMENU_GOTO_SHIPYARD",
+                    "expect": "page_shipyard",
+                    "intent": "科研菜单进船坞"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_SHIPYARD_OPEN.json"
+        }
+    },
+    "TASK_SHOP_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_SHOP_WHITE",
+                    "expect": "page_shop",
+                    "intent": "主界面进商店"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 3,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-16",
+                "last_claimed": null,
+                "since": "2026-11-16T10:40:00"
+            },
+            "proposal": "tasks/proposals/TASK_SHOP_OPEN.json"
+        }
+    },
+    "TASK_SORTIE_ENTRY": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+                    "expect": "page_campaign_menu",
+                    "intent": "主界面进出击菜单"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_SORTIE_ENTRY.json"
+        }
+    },
+    "TASK_STORAGE_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_STORAGE_WHITE",
+                    "expect": "page_storage",
+                    "intent": "主界面进仓库"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_STORAGE_OPEN.json"
+        }
+    },
+    "TASK_TACTICAL_OPEN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "attach": {
+            "entry": "page_main_white",
+            "success_outcome": "reached",
+            "steps": [
+                {
+                    "node": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+                    "expect": "page_reward",
+                    "intent": "主界面进奖励页"
+                },
+                {
+                    "node": "ALAS_UI_REWARD_GOTO_TACTICAL",
+                    "expect": "page_tactical",
+                    "intent": "奖励页进战术"
+                }
+            ],
+            "exit": [],
+            "empty_check": [],
+            "empty_reason": null,
+            "evidence": {
+                "support": 3,
+                "contradict": 0,
+                "support_total": 3,
+                "contradict_total": 0,
+                "outcomes": {
+                    "claimed": 0,
+                    "empty": 0,
+                    "reached": 3,
+                    "rejected": 0,
+                    "failed": 0
+                },
+                "last_ok": "2026-11-14",
+                "last_claimed": null,
+                "since": null
+            },
+            "proposal": "tasks/proposals/TASK_TACTICAL_OPEN.json"
+        }
+    }
+}

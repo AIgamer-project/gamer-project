@@ -1,0 +1,1202 @@
+{
+    "ALAS_EQUIPMENT_EMPTY_SHIP_R": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EMPTY_SHIP_R.png"
+        ],
+        "roi": [
+            162,
+            329,
+            136,
+            136
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            192,
+            359,
+            76,
+            76
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CLOSE.png"
+        ],
+        "roi": [
+            1109,
+            57,
+            152,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1139,
+            87,
+            92,
+            24
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_CLEAR.png"
+        ],
+        "roi": [
+            969,
+            447,
+            182,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            999,
+            477,
+            122,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_CONFIRM.png"
+        ],
+        "roi": [
+            969,
+            514,
+            183,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            999,
+            544,
+            123,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_ENTER.png"
+        ],
+        "roi": [
+            845,
+            637,
+            189,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            875,
+            667,
+            129,
+            40
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_ENTRANCE.png"
+        ],
+        "roi": [
+            906,
+            58,
+            152,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            936,
+            88,
+            92,
+            23
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_0": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_0.png"
+        ],
+        "roi": [
+            294,
+            326,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            324,
+            356,
+            83,
+            83
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_1.png"
+        ],
+        "roi": [
+            394,
+            326,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            424,
+            356,
+            83,
+            83
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_2.png"
+        ],
+        "roi": [
+            494,
+            326,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            524,
+            356,
+            83,
+            83
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_3.png"
+        ],
+        "roi": [
+            594,
+            326,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            624,
+            356,
+            83,
+            83
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_4.png"
+        ],
+        "roi": [
+            694,
+            326,
+            143,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            724,
+            356,
+            83,
+            83
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_5.png"
+        ],
+        "roi": [
+            793,
+            325,
+            153,
+            145
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            823,
+            355,
+            93,
+            85
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5_LOCKED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EQUIP_5_LOCKED.png"
+        ],
+        "roi": [
+            793,
+            325,
+            153,
+            145
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            823,
+            355,
+            93,
+            85
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_EXPORT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_EXPORT.png"
+        ],
+        "roi": [
+            970,
+            170,
+            181,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            200,
+            121,
+            41
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_PAGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_PAGE_CHECK.png"
+        ],
+        "roi": [
+            970,
+            83,
+            110,
+            107
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            113,
+            50,
+            47
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_CODE_TEXTBOX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_CODE_TEXTBOX.png"
+        ],
+        "roi": [
+            416,
+            638,
+            448,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            446,
+            668,
+            388,
+            38
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_OPEN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_OPEN.png"
+        ],
+        "roi": [
+            1136,
+            61,
+            97,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            91,
+            37,
+            19
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_SCROLL_BOTTOM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPMENT_SCROLL_BOTTOM.png"
+        ],
+        "roi": [
+            1226,
+            545,
+            54,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1256,
+            575,
+            8,
+            8
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPPING_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPPING_OFF.png"
+        ],
+        "roi": [
+            0,
+            535,
+            90,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            25,
+            565,
+            35,
+            24
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPPING_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIPPING_ON.png"
+        ],
+        "roi": [
+            0,
+            480,
+            87,
+            134
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            26,
+            510,
+            31,
+            74
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_1.png"
+        ],
+        "roi": [
+            1181,
+            244,
+            79,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1211,
+            274,
+            19,
+            41
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_2.png"
+        ],
+        "roi": [
+            1181,
+            344,
+            79,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1211,
+            374,
+            19,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_3.png"
+        ],
+        "roi": [
+            1181,
+            445,
+            79,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1211,
+            475,
+            19,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_CONFIRM.png"
+        ],
+        "roi": [
+            762,
+            593,
+            227,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            792,
+            623,
+            167,
+            54
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_OFF.png"
+        ],
+        "roi": [
+            877,
+            535,
+            190,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            907,
+            565,
+            130,
+            45
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_SAVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_SAVE.png"
+        ],
+        "roi": [
+            325,
+            282,
+            157,
+            181
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            355,
+            312,
+            97,
+            121
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_SCROLL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_SCROLL.png"
+        ],
+        "roi": [
+            1224,
+            56,
+            56,
+            562
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1254,
+            86,
+            12,
+            502
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_TAKE_ON_0": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_TAKE_ON_0.png"
+        ],
+        "roi": [
+            841,
+            121,
+            144,
+            153
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            871,
+            151,
+            84,
+            93
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_TAKE_ON_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_TAKE_ON_1.png"
+        ],
+        "roi": [
+            877,
+            308,
+            144,
+            153
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            907,
+            338,
+            84,
+            93
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_TAKE_ON_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_TAKE_ON_2.png"
+        ],
+        "roi": [
+            836,
+            481,
+            144,
+            153
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            866,
+            511,
+            84,
+            93
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_TAKE_ON_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_TAKE_ON_3.png"
+        ],
+        "roi": [
+            99,
+            222,
+            144,
+            153
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            129,
+            252,
+            84,
+            93
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_TAKE_ON_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/EQUIP_TAKE_ON_4.png"
+        ],
+        "roi": [
+            98,
+            402,
+            144,
+            153
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            128,
+            432,
+            84,
+            93
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_1_BACKLINE_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_1_BACKLINE_1.png"
+        ],
+        "roi": [
+            382,
+            165,
+            104,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            412,
+            195,
+            44,
+            44
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_1_BACKLINE_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_1_BACKLINE_3.png"
+        ],
+        "roi": [
+            586,
+            165,
+            103,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            616,
+            195,
+            43,
+            43
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_1_VANGUARD_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_1_VANGUARD_1.png"
+        ],
+        "roi": [
+            698,
+            165,
+            102,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            728,
+            195,
+            42,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_1_VANGUARD_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_1_VANGUARD_3.png"
+        ],
+        "roi": [
+            902,
+            165,
+            102,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            932,
+            195,
+            42,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_2_BACKLINE_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_2_BACKLINE_1.png"
+        ],
+        "roi": [
+            382,
+            279,
+            103,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            412,
+            309,
+            43,
+            43
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_2_BACKLINE_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_2_BACKLINE_3.png"
+        ],
+        "roi": [
+            586,
+            279,
+            103,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            616,
+            309,
+            43,
+            43
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_2_VANGUARD_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_2_VANGUARD_1.png"
+        ],
+        "roi": [
+            699,
+            280,
+            101,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            729,
+            310,
+            41,
+            41
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_2_VANGUARD_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_2_VANGUARD_3.png"
+        ],
+        "roi": [
+            902,
+            279,
+            102,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            932,
+            309,
+            42,
+            42
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_DETAIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_DETAIL.png"
+        ],
+        "roi": [
+            876,
+            614,
+            162,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            906,
+            644,
+            102,
+            55
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_DETAIL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_DETAIL_CHECK.png"
+        ],
+        "roi": [
+            885,
+            617,
+            125,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            915,
+            647,
+            65,
+            32
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_DETAIL_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_DETAIL_ENTER.png"
+        ],
+        "roi": [
+            699,
+            284,
+            133,
+            184
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            729,
+            314,
+            73,
+            124
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_DETAIL_ENTER_FLAGSHIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_DETAIL_ENTER_FLAGSHIP.png"
+        ],
+        "roi": [
+            73,
+            297,
+            133,
+            170
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            103,
+            327,
+            73,
+            110
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_ENTER.png"
+        ],
+        "roi": [
+            472,
+            444,
+            75,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            502,
+            474,
+            15,
+            15
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_ENTER_FLAGSHIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_ENTER_FLAGSHIP.png"
+        ],
+        "roi": [
+            547,
+            247,
+            88,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            577,
+            277,
+            28,
+            14
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_NEXT.png"
+        ],
+        "roi": [
+            1204,
+            297,
+            76,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1234,
+            327,
+            20,
+            29
+        ]
+    },
+    "ALAS_EQUIPMENT_FLEET_PREV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/FLEET_PREV.png"
+        ],
+        "roi": [
+            0,
+            297,
+            76,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            26,
+            327,
+            20,
+            29
+        ]
+    },
+    "ALAS_EQUIPMENT_OCR_FLEET_INDEX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/OCR_FLEET_INDEX.png"
+        ],
+        "roi": [
+            927,
+            83,
+            90,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            957,
+            113,
+            30,
+            50
+        ]
+    },
+    "ALAS_EQUIPMENT_SHIP_INFO_EQUIPMENT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/SHIP_INFO_EQUIPMENT_CHECK.png"
+        ],
+        "roi": [
+            1143,
+            624,
+            103,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1173,
+            654,
+            43,
+            32
+        ]
+    },
+    "ALAS_EQUIPMENT_SWIPE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/SWIPE_AREA.png"
+        ],
+        "roi": [
+            190,
+            137,
+            420,
+            420
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            220,
+            167,
+            360,
+            360
+        ]
+    },
+    "ALAS_EQUIPMENT_SWIPE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/SWIPE_CHECK.png"
+        ],
+        "roi": [
+            160,
+            323,
+            480,
+            162
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            190,
+            353,
+            420,
+            102
+        ]
+    },
+    "ALAS_EQUIPMENT_UPGRADE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/UPGRADE_ENTER.png"
+        ],
+        "roi": [
+            729,
+            594,
+            220,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            759,
+            624,
+            160,
+            50
+        ]
+    },
+    "ALAS_EQUIPMENT_UPGRADE_ENTER_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/UPGRADE_ENTER_CHECK.png"
+        ],
+        "roi": [
+            795,
+            498,
+            94,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            825,
+            528,
+            34,
+            31
+        ]
+    },
+    "ALAS_EQUIPMENT_UPGRADE_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/equipment/UPGRADE_QUIT.png"
+        ],
+        "roi": [
+            95,
+            51,
+            247,
+            618
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            125,
+            81,
+            187,
+            558
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_INFO_BAR_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            695,
+            127,
+            73,
+            73
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_INFO_BAR_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            781,
+            127,
+            73,
+            73
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_INFO_BAR_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            867,
+            127,
+            73,
+            73
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_INFO_BAR_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            953,
+            127,
+            73,
+            73
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIP_INFO_BAR_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1039,
+            127,
+            73,
+            73
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            696,
+            170,
+            32,
+            32
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            782,
+            170,
+            32,
+            32
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            868,
+            170,
+            32,
+            32
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            954,
+            170,
+            32,
+            32
+        ]
+    },
+    "ALAS_EQUIPMENT_EQUIPMENT_GRID_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1040,
+            170,
+            32,
+            32
+        ]
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "id": "PLAN_SORTIE_PREP",
+    "title": "出击准备",
+    "created": "2026-11-14",
+    "entry": "page_main_white",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_SORTIE_ENTRY",
+            "on_fail": "stop"
+        },
+        {
+            "kind": "task",
+            "ref": "TASK_EXERCISE_OPEN",
+            "optional": true,
+            "on_fail": "skip"
+        }
+    ]
+}

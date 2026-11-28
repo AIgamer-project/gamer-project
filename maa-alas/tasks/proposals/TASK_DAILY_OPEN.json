@@ -1,0 +1,42 @@
+{
+    "id": "TASK_DAILY_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+            "expect": "page_campaign_menu",
+            "intent": "主界面进活动"
+        },
+        {
+            "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_DAILY",
+            "expect": "page_daily",
+            "intent": "活动页进每日任务"
+        }
+    ],
+    "evidence": {
+        "support": 6,
+        "contradict": 1,
+        "support_total": 6,
+        "contradict_total": 1,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 6,
+            "rejected": 0,
+            "failed": 1
+        },
+        "last_ok": "2026-11-22",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_113714",
+            "ep_20261114_113724",
+            "ep_20261114_113734",
+            "ep_20261114_115108",
+            "ep_20261122_152724",
+            "ep_20261122_154004"
+        ]
+    },
+    "status": "observed"
+}

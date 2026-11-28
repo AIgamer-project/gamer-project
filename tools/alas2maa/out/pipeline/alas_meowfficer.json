@@ -1,0 +1,1236 @@
+{
+    "ALAS_MEOWFFICER_MEOWFFICER_APPLY_LOCK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_APPLY_LOCK.png"
+        ],
+        "roi": [
+            6,
+            530,
+            106,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            36,
+            560,
+            46,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_APPLY_UNLOCK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_APPLY_UNLOCK.png"
+        ],
+        "roi": [
+            5,
+            529,
+            108,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            35,
+            559,
+            48,
+            23
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BUY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_BUY.png"
+        ],
+        "roi": [
+            834,
+            431,
+            153,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            864,
+            461,
+            93,
+            32
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_BUY_ENTER.png"
+        ],
+        "roi": [
+            945,
+            550,
+            169,
+            129
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            975,
+            580,
+            109,
+            69
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BUY_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_BUY_NEXT.png"
+        ],
+        "roi": [
+            847,
+            249,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            877,
+            279,
+            25,
+            25
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BUY_PREV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_BUY_PREV.png"
+        ],
+        "roi": [
+            729,
+            249,
+            84,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            759,
+            279,
+            24,
+            23
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BUY_SKIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_BUY_SKIP.png"
+        ],
+        "roi": [
+            564,
+            432,
+            153,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            594,
+            462,
+            93,
+            32
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_CANCEL.png"
+        ],
+        "roi": [
+            443,
+            406,
+            140,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            473,
+            436,
+            80,
+            31
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_CONFIRM.png"
+        ],
+        "roi": [
+            711,
+            404,
+            146,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            741,
+            434,
+            86,
+            34
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_ENHANCE_CONFIRM.png"
+        ],
+        "roi": [
+            1105,
+            597,
+            144,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1135,
+            627,
+            84,
+            31
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_ENHANCE_ENTER.png"
+        ],
+        "roi": [
+            0,
+            178,
+            107,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            27,
+            208,
+            50,
+            51
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FEED_CANCEL.png"
+        ],
+        "roi": [
+            710,
+            571,
+            125,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            740,
+            601,
+            65,
+            25
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FEED_CONFIRM.png"
+        ],
+        "roi": [
+            1113,
+            568,
+            143,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1143,
+            598,
+            83,
+            31
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FEED_ENTER.png"
+        ],
+        "roi": [
+            736,
+            400,
+            110,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            766,
+            430,
+            50,
+            50
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FORT_CHECK.png"
+        ],
+        "roi": [
+            273,
+            90,
+            113,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            303,
+            120,
+            53,
+            27
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHORE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FORT_CHORE.png"
+        ],
+        "roi": [
+            411,
+            151,
+            87,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            105,
+            220,
+            23,
+            131
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FORT_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FORT_ENTER.png"
+        ],
+        "roi": [
+            783,
+            533,
+            143,
+            159
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            813,
+            563,
+            83,
+            99
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FORT_GET_XP_1.png"
+        ],
+        "roi": [
+            341,
+            168,
+            142,
+            140
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            371,
+            198,
+            82,
+            80
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FORT_GET_XP_2.png"
+        ],
+        "roi": [
+            290,
+            284,
+            162,
+            158
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            320,
+            314,
+            102,
+            98
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FORT_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_FORT_RED_DOT.png"
+        ],
+        "roi": [
+            888,
+            617,
+            80,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            918,
+            647,
+            20,
+            21
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_GET_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_GET_CHECK.png"
+        ],
+        "roi": [
+            6,
+            636,
+            106,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            36,
+            666,
+            46,
+            23
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_GOLD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_GOLD_CHECK.png"
+        ],
+        "roi": [
+            1087,
+            212,
+            103,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1117,
+            242,
+            43,
+            23
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_PURPLE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_PURPLE_CHECK.png"
+        ],
+        "roi": [
+            1080,
+            210,
+            98,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1110,
+            240,
+            38,
+            25
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TALENT_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TALENT_CLOSE.png"
+        ],
+        "roi": [
+            828,
+            208,
+            110,
+            119
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            858,
+            238,
+            50,
+            59
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_CLICK_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_CLICK_SAFE_AREA.png"
+        ],
+        "roi": [
+            194,
+            154,
+            78,
+            223
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            224,
+            184,
+            18,
+            163
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_COMPLETE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_COMPLETE.png"
+        ],
+        "roi": [
+            233,
+            165,
+            158,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            263,
+            195,
+            98,
+            27
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_ENTER.png"
+        ],
+        "roi": [
+            1093,
+            543,
+            176,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1123,
+            573,
+            116,
+            70
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_EVALUATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_EVALUATE.png"
+        ],
+        "roi": [
+            545,
+            0,
+            192,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            575,
+            23,
+            132,
+            44
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FILL_QUEUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_FILL_QUEUE.png"
+        ],
+        "roi": [
+            750,
+            518,
+            139,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            780,
+            548,
+            79,
+            19
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FINISH_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_FINISH_ALL.png"
+        ],
+        "roi": [
+            754,
+            521,
+            146,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            784,
+            551,
+            86,
+            25
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/MEOWFFICER_TRAIN_START.png"
+        ],
+        "roi": [
+            907,
+            523,
+            147,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            937,
+            553,
+            87,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER.png"
+        ],
+        "roi": [
+            996,
+            634,
+            106,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1026,
+            664,
+            46,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER_CAPACITY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER_CAPACITY.png"
+        ],
+        "roi": [
+            688,
+            525,
+            170,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            718,
+            555,
+            110,
+            34
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER_CHOOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER_CHOOSE.png"
+        ],
+        "roi": [
+            770,
+            249,
+            122,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            800,
+            279,
+            62,
+            26
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER_COINS.png"
+        ],
+        "roi": [
+            1131,
+            0,
+            149,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1161,
+            20,
+            100,
+            28
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER_ENHANCE_LEVEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER_ENHANCE_LEVEL.png"
+        ],
+        "roi": [
+            344,
+            569,
+            120,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            374,
+            599,
+            60,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER_FEED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER_FEED.png"
+        ],
+        "roi": [
+            1016,
+            569,
+            126,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1046,
+            599,
+            66,
+            26
+        ]
+    },
+    "ALAS_MEOWFFICER_OCR_MEOWFFICER_QUEUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/meowfficer/OCR_MEOWFFICER_QUEUE.png"
+        ],
+        "roi": [
+            282,
+            513,
+            120,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            312,
+            543,
+            60,
+            25
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TALENT_GRID_1_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            875,
+            559,
+            16,
+            16
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TALENT_GRID_1_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            980,
+            559,
+            16,
+            16
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_TALENT_GRID_1_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1085,
+            559,
+            16,
+            16
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SHIFT_DETECT": {
+        "recognition": "ColorMatch",
+        "roi": [
+            1260,
+            669,
+            20,
+            51
+        ],
+        "expected": [
+            [
+                117,
+                106,
+                84
+            ]
+        ],
+        "count": 127,
+        "action": "Click",
+        "target": [
+            1260,
+            669,
+            20,
+            51
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            751,
+            237,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            881,
+            237,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1011,
+            237,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1141,
+            237,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            751,
+            384,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            881,
+            384,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1011,
+            384,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1141,
+            384,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_0_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            751,
+            531,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_1_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            881,
+            531,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_2_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1011,
+            531,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_SELECT_GRID_3_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1141,
+            531,
+            70,
+            20
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            783,
+            189,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            913,
+            189,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1043,
+            189,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1173,
+            189,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            783,
+            337,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            913,
+            337,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1043,
+            337,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1173,
+            337,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_0_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            783,
+            485,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_1_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            913,
+            485,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_2_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1043,
+            485,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_3_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1173,
+            485,
+            46,
+            46
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            738,
+            211,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            868,
+            211,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            998,
+            211,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1128,
+            211,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            738,
+            359,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            868,
+            359,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            998,
+            359,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1128,
+            359,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_0_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            738,
+            507,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_1_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            868,
+            507,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_2_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            998,
+            507,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFICER_FEED_LEVEL_GRID_3_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1128,
+            507,
+            20,
+            22
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BOX_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            460,
+            210,
+            30,
+            30
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BOX_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            620,
+            210,
+            30,
+            30
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BOX_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            780,
+            210,
+            30,
+            30
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BOX_COUNT_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            776,
+            21,
+            65,
+            27
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BOX_COUNT_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            909,
+            21,
+            65,
+            27
+        ]
+    },
+    "ALAS_MEOWFFICER_MEOWFFICER_BOX_COUNT_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1042,
+            21,
+            65,
+            27
+        ]
+    }
+}

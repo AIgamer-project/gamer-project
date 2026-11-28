@@ -1,0 +1,162 @@
+{
+    "ALAS_OS_SHOP_OS_SHOP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/OS_SHOP_CHECK.png"
+        ],
+        "roi": [
+            316,
+            130,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            346,
+            160,
+            15,
+            23
+        ]
+    },
+    "ALAS_OS_SHOP_OS_SHOP_PURPLE_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/OS_SHOP_PURPLE_COINS.png"
+        ],
+        "roi": [
+            1013,
+            125,
+            195,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1043,
+            155,
+            135,
+            34
+        ]
+    },
+    "ALAS_OS_SHOP_OS_SHOP_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/OS_SHOP_SAFE_AREA.png"
+        ],
+        "roi": [
+            1100,
+            166,
+            102,
+            352
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1130,
+            196,
+            42,
+            292
+        ]
+    },
+    "ALAS_OS_SHOP_OS_SHOP_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/OS_SHOP_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1146,
+            180,
+            64,
+            540
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1176,
+            210,
+            4,
+            510
+        ]
+    },
+    "ALAS_OS_SHOP_PORT_SUPPLY_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/PORT_SUPPLY_CHECK.png"
+        ],
+        "roi": [
+            97,
+            0,
+            113,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            127,
+            16,
+            53,
+            25
+        ]
+    },
+    "ALAS_OS_SHOP_SHOP_BUY_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/SHOP_BUY_CONFIRM.png"
+        ],
+        "roi": [
+            674,
+            453,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            704,
+            483,
+            172,
+            57
+        ]
+    },
+    "ALAS_OS_SHOP_SHOP_PURPLE_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/SHOP_PURPLE_COINS.png"
+        ],
+        "roi": [
+            295,
+            80,
+            150,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            325,
+            110,
+            90,
+            23
+        ]
+    },
+    "ALAS_OS_SHOP_SHOP_YELLOW_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_shop/SHOP_YELLOW_COINS.png"
+        ],
+        "roi": [
+            1008,
+            0,
+            150,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1038,
+            27,
+            90,
+            21
+        ]
+    }
+}

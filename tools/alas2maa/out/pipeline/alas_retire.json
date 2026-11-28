@@ -1,0 +1,1026 @@
+{
+    "ALAS_RETIRE_COMMON_SHIP_FILTER_DISABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/COMMON_SHIP_FILTER_DISABLE.png"
+        ],
+        "roi": [
+            684,
+            0,
+            103,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            714,
+            13,
+            43,
+            28
+        ]
+    },
+    "ALAS_RETIRE_COMMON_SHIP_FILTER_ENABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/COMMON_SHIP_FILTER_ENABLE.png"
+        ],
+        "roi": [
+            683,
+            0,
+            105,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            713,
+            12,
+            45,
+            29
+        ]
+    },
+    "ALAS_RETIRE_DOCK_AMOUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_AMOUNT.png"
+        ],
+        "roi": [
+            443,
+            0,
+            198,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            473,
+            17,
+            138,
+            24
+        ]
+    },
+    "ALAS_RETIRE_DOCK_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_CHECK.png"
+        ],
+        "roi": [
+            91,
+            0,
+            114,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            121,
+            14,
+            54,
+            25
+        ]
+    },
+    "ALAS_RETIRE_DOCK_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_EMPTY.png"
+        ],
+        "roi": [
+            65,
+            317,
+            353,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            95,
+            347,
+            293,
+            31
+        ]
+    },
+    "ALAS_RETIRE_DOCK_FILTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_FILTER.png"
+        ],
+        "roi": [
+            1069,
+            0,
+            154,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1099,
+            5,
+            94,
+            43
+        ]
+    },
+    "ALAS_RETIRE_DOCK_FILTER_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_FILTER_CONFIRM.png"
+        ],
+        "roi": [
+            684,
+            583,
+            232,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            714,
+            613,
+            172,
+            58
+        ]
+    },
+    "ALAS_RETIRE_DOCK_FIRST_NPC": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_FIRST_NPC.png"
+        ],
+        "roi": [
+            66,
+            81,
+            87,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            96,
+            111,
+            27,
+            12
+        ]
+    },
+    "ALAS_RETIRE_DOCK_SCROLL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_SCROLL.png"
+        ],
+        "roi": [
+            1209,
+            46,
+            69,
+            625
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1239,
+            76,
+            9,
+            565
+        ]
+    },
+    "ALAS_RETIRE_DOCK_SELECTED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_SELECTED.png"
+        ],
+        "roi": [
+            552,
+            632,
+            125,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            582,
+            662,
+            65,
+            23
+        ]
+    },
+    "ALAS_RETIRE_DOCK_UNMOUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_UNMOUNT.png"
+        ],
+        "roi": [
+            131,
+            111,
+            124,
+            135
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            161,
+            141,
+            64,
+            75
+        ]
+    },
+    "ALAS_RETIRE_EMPTY_ENHANCE_SLOT_PLUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/EMPTY_ENHANCE_SLOT_PLUS.png"
+        ],
+        "roi": [
+            707,
+            372,
+            96,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            737,
+            402,
+            36,
+            35
+        ]
+    },
+    "ALAS_RETIRE_ENHANCE_AREA_FULL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/ENHANCE_AREA_FULL.png"
+        ],
+        "roi": [
+            683,
+            347,
+            597,
+            237
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            713,
+            377,
+            544,
+            177
+        ]
+    },
+    "ALAS_RETIRE_ENHANCE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/ENHANCE_CONFIRM.png"
+        ],
+        "roi": [
+            1096,
+            572,
+            184,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1126,
+            602,
+            130,
+            43
+        ]
+    },
+    "ALAS_RETIRE_ENHANCE_FILLED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/ENHANCE_FILLED.png"
+        ],
+        "roi": [
+            698,
+            410,
+            113,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            728,
+            440,
+            53,
+            14
+        ]
+    },
+    "ALAS_RETIRE_ENHANCE_RECOMMEND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/ENHANCE_RECOMMEND.png"
+        ],
+        "roi": [
+            929,
+            572,
+            190,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            959,
+            602,
+            130,
+            43
+        ]
+    },
+    "ALAS_RETIRE_ENHANCE_RELOAD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/ENHANCE_RELOAD.png"
+        ],
+        "roi": [
+            868,
+            247,
+            326,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            898,
+            277,
+            266,
+            14
+        ]
+    },
+    "ALAS_RETIRE_EQUIP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/EQUIP_CONFIRM.png"
+        ],
+        "roi": [
+            982,
+            557,
+            131,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1012,
+            587,
+            71,
+            30
+        ]
+    },
+    "ALAS_RETIRE_EQUIP_CONFIRM_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/EQUIP_CONFIRM_2.png"
+        ],
+        "roi": [
+            740,
+            524,
+            133,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            770,
+            554,
+            73,
+            30
+        ]
+    },
+    "ALAS_RETIRE_GET_ITEMS_1_RETIREMENT_SAVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/GET_ITEMS_1_RETIREMENT_SAVE.png"
+        ],
+        "roi": [
+            1001,
+            626,
+            92,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1031,
+            656,
+            32,
+            32
+        ]
+    },
+    "ALAS_RETIRE_IN_RETIREMENT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/IN_RETIREMENT_CHECK.png"
+        ],
+        "roi": [
+            824,
+            611,
+            233,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            854,
+            641,
+            173,
+            57
+        ]
+    },
+    "ALAS_RETIRE_ONE_CLICK_RETIREMENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/ONE_CLICK_RETIREMENT.png"
+        ],
+        "roi": [
+            609,
+            611,
+            232,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            639,
+            641,
+            172,
+            57
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_APPEAR_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_APPEAR_1.png"
+        ],
+        "roi": [
+            374,
+            471,
+            133,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            404,
+            501,
+            73,
+            31
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_APPEAR_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_APPEAR_2.png"
+        ],
+        "roi": [
+            574,
+            471,
+            133,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            604,
+            501,
+            73,
+            32
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_APPEAR_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_APPEAR_3.png"
+        ],
+        "roi": [
+            774,
+            471,
+            132,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            804,
+            501,
+            72,
+            32
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_COIN.png"
+        ],
+        "roi": [
+            277,
+            608,
+            104,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            307,
+            638,
+            44,
+            23
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_CONFIRM_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_CONFIRM_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1062,
+            84,
+            63,
+            538
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1092,
+            114,
+            3,
+            478
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_1.png"
+        ],
+        "roi": [
+            788,
+            229,
+            89,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            818,
+            259,
+            29,
+            31
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_2.png"
+        ],
+        "roi": [
+            716,
+            286,
+            89,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            746,
+            316,
+            29,
+            30
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_3.png"
+        ],
+        "roi": [
+            864,
+            342,
+            89,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            894,
+            372,
+            29,
+            32
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_4.png"
+        ],
+        "roi": [
+            940,
+            441,
+            87,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            970,
+            471,
+            27,
+            27
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_5_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_5_ALL.png"
+        ],
+        "roi": [
+            939,
+            537,
+            88,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            969,
+            567,
+            28,
+            28
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_5_PRESERVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_5_PRESERVE.png"
+        ],
+        "roi": [
+            833,
+            537,
+            87,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            863,
+            567,
+            27,
+            28
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_ENTER.png"
+        ],
+        "roi": [
+            0,
+            471,
+            80,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            20,
+            501,
+            30,
+            30
+        ]
+    },
+    "ALAS_RETIRE_RETIRE_SETTING_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/RETIRE_SETTING_QUIT.png"
+        ],
+        "roi": [
+            956,
+            110,
+            90,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            986,
+            140,
+            30,
+            29
+        ]
+    },
+    "ALAS_RETIRE_SHIP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SHIP_CONFIRM.png"
+        ],
+        "roi": [
+            1039,
+            611,
+            232,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1069,
+            641,
+            172,
+            57
+        ]
+    },
+    "ALAS_RETIRE_SHIP_CONFIRM_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SHIP_CONFIRM_2.png"
+        ],
+        "roi": [
+            898,
+            587,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            928,
+            617,
+            172,
+            57
+        ]
+    },
+    "ALAS_RETIRE_SHIP_DETAIL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SHIP_DETAIL_CHECK.png"
+        ],
+        "roi": [
+            91,
+            0,
+            169,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            121,
+            15,
+            109,
+            25
+        ]
+    },
+    "ALAS_RETIRE_SORTING_CLICK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SORTING_CLICK.png"
+        ],
+        "roi": [
+            974,
+            0,
+            152,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1004,
+            14,
+            92,
+            28
+        ]
+    },
+    "ALAS_RETIRE_SORT_ASC": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SORT_ASC.png"
+        ],
+        "roi": [
+            984,
+            0,
+            65,
+            56
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1014,
+            22,
+            5,
+            4
+        ]
+    },
+    "ALAS_RETIRE_SORT_DESC": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SORT_DESC.png"
+        ],
+        "roi": [
+            984,
+            0,
+            65,
+            63
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1014,
+            29,
+            5,
+            4
+        ]
+    },
+    "ALAS_RETIRE_SR_SSR_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/SR_SSR_CONFIRM.png"
+        ],
+        "roi": [
+            727,
+            450,
+            132,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            757,
+            480,
+            72,
+            31
+        ]
+    },
+    "ALAS_RETIRE_TEMPLATE_AULICK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_AULICK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_BOGUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_BOGUE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_CASSIN_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_CASSIN_1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_CASSIN_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_CASSIN_2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_DOWNES_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_DOWNES_1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_DOWNES_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_DOWNES_2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_ENHANCE_BOGUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_ENHANCE_BOGUE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_ENHANCE_HERMES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_ENHANCE_HERMES.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_ENHANCE_LANGLEY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_ENHANCE_LANGLEY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_ENHANCE_RANGER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_ENHANCE_RANGER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FLEET_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FLEET_1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FLEET_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FLEET_2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FLEET_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FLEET_3.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FLEET_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FLEET_4.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FLEET_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FLEET_5.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FLEET_6": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FLEET_6.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_FOOTE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_FOOTE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_HERMES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_HERMES.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_IN_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_IN_BATTLE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_IN_COMMISSION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_IN_COMMISSION.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_IN_EVENT_FLEET": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_IN_EVENT_FLEET.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_LANGLEY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_LANGLEY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RETIRE_TEMPLATE_RANGER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/TEMPLATE_RANGER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

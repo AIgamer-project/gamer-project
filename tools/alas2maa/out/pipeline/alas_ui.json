@@ -1,0 +1,2282 @@
+{
+    "ALAS_UI_ACADEMY_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ACADEMY_CHECK.png"
+        ],
+        "roi": [
+            91,
+            0,
+            114,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            121,
+            14,
+            54,
+            25
+        ]
+    },
+    "ALAS_UI_ACADEMY_GOTO_GAME_ROOM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ACADEMY_GOTO_GAME_ROOM.png"
+        ],
+        "roi": [
+            1044,
+            310,
+            89,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1074,
+            340,
+            29,
+            34
+        ]
+    },
+    "ALAS_UI_ACADEMY_GOTO_MUNITIONS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ACADEMY_GOTO_MUNITIONS.png"
+        ],
+        "roi": [
+            1016,
+            158,
+            151,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1046,
+            188,
+            91,
+            22
+        ]
+    },
+    "ALAS_UI_BACK_ARROW": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ]
+    },
+    "ALAS_UI_BATTLE_PASS_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BATTLE_PASS_CHECK.png"
+        ],
+        "roi": [
+            671,
+            644,
+            82,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            701,
+            674,
+            22,
+            25
+        ]
+    },
+    "ALAS_UI_BUILD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BUILD_CHECK.png"
+        ],
+        "roi": [
+            91,
+            0,
+            114,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            121,
+            15,
+            54,
+            25
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_CHECK.png"
+        ],
+        "roi": [
+            143,
+            48,
+            81,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            173,
+            78,
+            21,
+            20
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_GOTO_DAILY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_GOTO_DAILY.png"
+        ],
+        "roi": [
+            774,
+            618,
+            148,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            804,
+            648,
+            88,
+            55
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_GOTO_EVENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_GOTO_EVENT.png"
+        ],
+        "roi": [
+            143,
+            48,
+            81,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1178,
+            171,
+            52,
+            52
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_GOTO_EXERCISE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_GOTO_EXERCISE.png"
+        ],
+        "roi": [
+            1136,
+            618,
+            142,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            648,
+            82,
+            55
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_GOTO_WAR_ARCHIVES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_GOTO_WAR_ARCHIVES.png"
+        ],
+        "roi": [
+            157,
+            621,
+            110,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            187,
+            651,
+            50,
+            39
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_CHECK.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            355,
+            439,
+            146,
+            67
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_CAMPAIGN.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            197,
+            147,
+            305,
+            360
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_DAILY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_DAILY.png"
+        ],
+        "roi": [
+            656,
+            556,
+            162,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            686,
+            586,
+            102,
+            52
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_EVENT.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            544,
+            120,
+            422,
+            205
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_EXERCISE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_EXERCISE.png"
+        ],
+        "roi": [
+            981,
+            556,
+            155,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1011,
+            586,
+            95,
+            52
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_OS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_OS.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            543,
+            345,
+            424,
+            207
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_WAR_ARCHIVES.png"
+        ],
+        "roi": [
+            180,
+            556,
+            160,
+            112
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            210,
+            586,
+            100,
+            52
+        ]
+    },
+    "ALAS_UI_CAMPAIGN_MENU_NO_EVENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_NO_EVENT.png"
+        ],
+        "roi": [
+            651,
+            174,
+            210,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            681,
+            204,
+            150,
+            29
+        ]
+    },
+    "ALAS_UI_CHANNEL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CHANNEL_CHECK.png"
+        ],
+        "roi": [
+            755,
+            631,
+            99,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            785,
+            661,
+            39,
+            38
+        ]
+    },
+    "ALAS_UI_COMMISSION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/COMMISSION_CHECK.png"
+        ],
+        "roi": [
+            92,
+            0,
+            113,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            122,
+            16,
+            53,
+            23
+        ]
+    },
+    "ALAS_UI_DAILY_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DAILY_CHECK.png"
+        ],
+        "roi": [
+            0,
+            626,
+            97,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            23,
+            656,
+            44,
+            42
+        ]
+    },
+    "ALAS_UI_DORMMENU_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_CHECK.png"
+        ],
+        "roi": [
+            231,
+            457,
+            133,
+            160
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            261,
+            487,
+            73,
+            100
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_ACADEMY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_ACADEMY.png"
+        ],
+        "roi": [
+            231,
+            457,
+            133,
+            160
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            261,
+            487,
+            73,
+            100
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_DORM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_DORM.png"
+        ],
+        "roi": [
+            378,
+            464,
+            193,
+            153
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            408,
+            494,
+            133,
+            93
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_ISLAND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_ISLAND.png"
+        ],
+        "roi": [
+            741,
+            370,
+            239,
+            168
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            771,
+            400,
+            179,
+            108
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_MAIN.png"
+        ],
+        "roi": [
+            231,
+            457,
+            133,
+            160
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            150,
+            153,
+            287,
+            126
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_MEOWFFICER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_MEOWFFICER.png"
+        ],
+        "roi": [
+            604,
+            482,
+            175,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            634,
+            512,
+            115,
+            57
+        ]
+    },
+    "ALAS_UI_DORMMENU_GOTO_PRIVATE_QUARTERS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_PRIVATE_QUARTERS.png"
+        ],
+        "roi": [
+            968,
+            551,
+            210,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1010,
+            336,
+            130,
+            260
+        ]
+    },
+    "ALAS_UI_DORM_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_CHECK.png"
+        ],
+        "roi": [
+            919,
+            570,
+            116,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            949,
+            600,
+            56,
+            54
+        ]
+    },
+    "ALAS_UI_DORM_FEED_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_FEED_CANCEL.png"
+        ],
+        "roi": [
+            464,
+            480,
+            113,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            494,
+            510,
+            53,
+            26
+        ]
+    },
+    "ALAS_UI_DORM_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_GOTO_MAIN.png"
+        ],
+        "roi": [
+            10,
+            0,
+            82,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            40,
+            30,
+            22,
+            30
+        ]
+    },
+    "ALAS_UI_DORM_INFO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_INFO.png"
+        ],
+        "roi": [
+            1041,
+            579,
+            131,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1071,
+            609,
+            71,
+            31
+        ]
+    },
+    "ALAS_UI_DORM_TROPHY_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_TROPHY_CONFIRM.png"
+        ],
+        "roi": [
+            560,
+            443,
+            160,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            590,
+            473,
+            100,
+            35
+        ]
+    },
+    "ALAS_UI_EVENT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/EVENT_CHECK.png"
+        ],
+        "roi": [
+            93,
+            33,
+            143,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            123,
+            63,
+            83,
+            46
+        ]
+    },
+    "ALAS_UI_EVENT_LIST_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/EVENT_LIST_CHECK.png"
+        ],
+        "roi": [
+            93,
+            0,
+            169,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            123,
+            15,
+            109,
+            24
+        ]
+    },
+    "ALAS_UI_EXERCISE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/EXERCISE_CHECK.png"
+        ],
+        "roi": [
+            1035,
+            310,
+            199,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1065,
+            340,
+            139,
+            42
+        ]
+    },
+    "ALAS_UI_FLEET_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/FLEET_CHECK.png"
+        ],
+        "roi": [
+            1014,
+            611,
+            259,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1044,
+            641,
+            199,
+            61
+        ]
+    },
+    "ALAS_UI_GAME_ROOM_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GAME_ROOM_CHECK.png"
+        ],
+        "roi": [
+            953,
+            0,
+            99,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            983,
+            17,
+            39,
+            36
+        ]
+    },
+    "ALAS_UI_GAME_ROOM_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GAME_ROOM_GOTO_MAIN.png"
+        ],
+        "roi": [
+            1180,
+            0,
+            97,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1210,
+            16,
+            37,
+            35
+        ]
+    },
+    "ALAS_UI_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GOTO_MAIN.png"
+        ],
+        "roi": [
+            1200,
+            0,
+            80,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1228,
+            18,
+            27,
+            31
+        ]
+    },
+    "ALAS_UI_GUILD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GUILD_CHECK.png"
+        ],
+        "roi": [
+            91,
+            0,
+            138,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            121,
+            15,
+            78,
+            24
+        ]
+    },
+    "ALAS_UI_IDLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/IDLE.png"
+        ],
+        "roi": [
+            834,
+            642,
+            69,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            864,
+            672,
+            9,
+            16
+        ]
+    },
+    "ALAS_UI_IDLE_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/IDLE_2.png"
+        ],
+        "roi": [
+            834,
+            642,
+            69,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            864,
+            672,
+            9,
+            16
+        ]
+    },
+    "ALAS_UI_IDLE_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/IDLE_3.png"
+        ],
+        "roi": [
+            834,
+            642,
+            69,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            864,
+            672,
+            9,
+            16
+        ]
+    },
+    "ALAS_UI_ISLAND_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_CHECK.png"
+        ],
+        "roi": [
+            1178,
+            0,
+            100,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1208,
+            24,
+            40,
+            40
+        ]
+    },
+    "ALAS_UI_ISLAND_GOTO_ISLAND_MAP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_MAP.png"
+        ],
+        "roi": [
+            810,
+            0,
+            100,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            840,
+            23,
+            40,
+            40
+        ]
+    },
+    "ALAS_UI_ISLAND_GOTO_ISLAND_PHONE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_PHONE.png"
+        ],
+        "roi": [
+            1178,
+            0,
+            100,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1208,
+            24,
+            40,
+            40
+        ]
+    },
+    "ALAS_UI_ISLAND_GOTO_ISLAND_SEASON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_SEASON.png"
+        ],
+        "roi": [
+            901,
+            0,
+            100,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            931,
+            24,
+            40,
+            40
+        ]
+    },
+    "ALAS_UI_ISLAND_GOTO_ISLAND_SHOP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_SHOP.png"
+        ],
+        "roi": [
+            717,
+            0,
+            100,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            747,
+            25,
+            40,
+            40
+        ]
+    },
+    "ALAS_UI_ISLAND_GOTO_ISLAND_TECHNOLOGY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_TECHNOLOGY.png"
+        ],
+        "roi": [
+            995,
+            0,
+            103,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1025,
+            26,
+            43,
+            39
+        ]
+    },
+    "ALAS_UI_ISLAND_MANAGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_MANAGE_CHECK.png"
+        ],
+        "roi": [
+            93,
+            0,
+            155,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            123,
+            20,
+            95,
+            24
+        ]
+    },
+    "ALAS_UI_ISLAND_MAP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_MAP_CHECK.png"
+        ],
+        "roi": [
+            94,
+            0,
+            153,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            124,
+            20,
+            93,
+            26
+        ]
+    },
+    "ALAS_UI_ISLAND_ORDER_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_ORDER_CHECK.png"
+        ],
+        "roi": [
+            95,
+            0,
+            155,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            125,
+            20,
+            95,
+            26
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_CHECK.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1033,
+            638,
+            47,
+            46
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            0,
+            0,
+            829,
+            720
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_MANAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_MANAGE.png"
+        ],
+        "roi": [
+            1042,
+            455,
+            113,
+            113
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1072,
+            485,
+            53,
+            53
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_ORDER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_ORDER.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            900,
+            200,
+            312,
+            100
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_STORAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_STORAGE.png"
+        ],
+        "roi": [
+            869,
+            454,
+            116,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            899,
+            484,
+            56,
+            55
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_GOTO_ISLAND_TRANSPORT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_TRANSPORT.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            897,
+            329,
+            135,
+            129
+        ]
+    },
+    "ALAS_UI_ISLAND_PHONE_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_MAIN.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1033,
+            638,
+            47,
+            46
+        ]
+    },
+    "ALAS_UI_ISLAND_SEASON_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_SEASON_CHECK.png"
+        ],
+        "roi": [
+            94,
+            0,
+            132,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            124,
+            19,
+            72,
+            27
+        ]
+    },
+    "ALAS_UI_ISLAND_SHOP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_SHOP_CHECK.png"
+        ],
+        "roi": [
+            964,
+            0,
+            82,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            994,
+            25,
+            22,
+            21
+        ]
+    },
+    "ALAS_UI_ISLAND_STORAGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_STORAGE_CHECK.png"
+        ],
+        "roi": [
+            131,
+            69,
+            94,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            161,
+            99,
+            34,
+            18
+        ]
+    },
+    "ALAS_UI_ISLAND_STORAGE_EXIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_STORAGE_EXIT.png"
+        ],
+        "roi": [
+            1094,
+            56,
+            99,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1124,
+            86,
+            39,
+            37
+        ]
+    },
+    "ALAS_UI_ISLAND_TECHNOLOGY_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_TECHNOLOGY_CHECK.png"
+        ],
+        "roi": [
+            94,
+            0,
+            154,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            124,
+            20,
+            94,
+            25
+        ]
+    },
+    "ALAS_UI_ISLAND_TRANSPORT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_TRANSPORT_CHECK.png"
+        ],
+        "roi": [
+            172,
+            105,
+            230,
+            107
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            202,
+            135,
+            170,
+            47
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_BUILD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_BUILD.png"
+        ],
+        "roi": [
+            928,
+            635,
+            215,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            958,
+            665,
+            155,
+            49
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_CAMPAIGN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_CAMPAIGN.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1021,
+            292,
+            139,
+            140
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_DOCK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_DOCK.png"
+        ],
+        "roi": [
+            142,
+            638,
+            214,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            172,
+            668,
+            154,
+            47
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_DORMMENU": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_DORMMENU.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            488,
+            667,
+            150,
+            45
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_EVENT_LIST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_EVENT_LIST.png"
+        ],
+        "roi": [
+            577,
+            111,
+            110,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            607,
+            141,
+            50,
+            50
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_FLEET": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_FLEET.png"
+        ],
+        "roi": [
+            829,
+            342,
+            137,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            749,
+            364,
+            243,
+            66
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_GUILD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_GUILD.png"
+        ],
+        "roi": [
+            1086,
+            636,
+            185,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1116,
+            666,
+            125,
+            47
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_MISSION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_MISSION.png"
+        ],
+        "roi": [
+            786,
+            636,
+            176,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            816,
+            666,
+            116,
+            47
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_RAID": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_RAID.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            610,
+            264,
+            44,
+            41
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_RESHMENU": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_RESHMENU.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            644,
+            666,
+            154,
+            47
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_REWARD.png"
+        ],
+        "roi": [
+            0,
+            109,
+            60,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            11,
+            139,
+            19,
+            50
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_SHOP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_SHOP.png"
+        ],
+        "roi": [
+            0,
+            632,
+            195,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            11,
+            662,
+            154,
+            51
+        ]
+    },
+    "ALAS_UI_MAIN_GOTO_STORAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_STORAGE.png"
+        ],
+        "roi": [
+            310,
+            643,
+            193,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            340,
+            673,
+            133,
+            37
+        ]
+    },
+    "ALAS_UI_MEOWFFICER_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MEOWFFICER_CHECK.png"
+        ],
+        "roi": [
+            112,
+            0,
+            130,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            142,
+            16,
+            70,
+            22
+        ]
+    },
+    "ALAS_UI_MEOWFFICER_GOTO_DORMMENU": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MEOWFFICER_GOTO_DORMMENU.png"
+        ],
+        "roi": [
+            0,
+            0,
+            79,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            24,
+            7,
+            25,
+            38
+        ]
+    },
+    "ALAS_UI_MEOWFFICER_INFO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MEOWFFICER_INFO.png"
+        ],
+        "roi": [
+            1060,
+            573,
+            211,
+            107
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1090,
+            603,
+            151,
+            47
+        ]
+    },
+    "ALAS_UI_META_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/META_CHECK.png"
+        ],
+        "roi": [
+            90,
+            0,
+            149,
+            65
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            120,
+            14,
+            89,
+            21
+        ]
+    },
+    "ALAS_UI_MISSION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MISSION_CHECK.png"
+        ],
+        "roi": [
+            90,
+            0,
+            113,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            120,
+            15,
+            53,
+            25
+        ]
+    },
+    "ALAS_UI_MUNITIONS_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MUNITIONS_CHECK.png"
+        ],
+        "roi": [
+            30,
+            331,
+            104,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            60,
+            361,
+            44,
+            34
+        ]
+    },
+    "ALAS_UI_OS_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/OS_CHECK.png"
+        ],
+        "roi": [
+            583,
+            0,
+            74,
+            64
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            613,
+            17,
+            14,
+            17
+        ]
+    },
+    "ALAS_UI_PLAYER_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/PLAYER_CHECK.png"
+        ],
+        "roi": [
+            0,
+            638,
+            169,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            28,
+            668,
+            111,
+            20
+        ]
+    },
+    "ALAS_UI_PQ_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/PQ_GOTO_MAIN.png"
+        ],
+        "roi": [
+            1077,
+            0,
+            96,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1107,
+            19,
+            36,
+            32
+        ]
+    },
+    "ALAS_UI_PRIVATE_QUARTERS_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/PRIVATE_QUARTERS_CHECK.png"
+        ],
+        "roi": [
+            93,
+            0,
+            155,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            123,
+            18,
+            95,
+            29
+        ]
+    },
+    "ALAS_UI_RAID_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RAID_CHECK.png"
+        ],
+        "roi": [
+            77,
+            0,
+            169,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            107,
+            13,
+            109,
+            25
+        ]
+    },
+    "ALAS_UI_RAID_CHECK_20260827": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RAID_CHECK_20260827.png"
+        ],
+        "roi": [
+            101,
+            0,
+            137,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            131,
+            23,
+            77,
+            20
+        ]
+    },
+    "ALAS_UI_RESEARCH_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESEARCH_CHECK.png"
+        ],
+        "roi": [
+            88,
+            0,
+            112,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            118,
+            15,
+            52,
+            24
+        ]
+    },
+    "ALAS_UI_RESHMENU_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_CHECK.png"
+        ],
+        "roi": [
+            91,
+            0,
+            113,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            121,
+            15,
+            53,
+            24
+        ]
+    },
+    "ALAS_UI_RESHMENU_GOTO_META": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_GOTO_META.png"
+        ],
+        "roi": [
+            1046,
+            224,
+            139,
+            140
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1076,
+            254,
+            79,
+            80
+        ]
+    },
+    "ALAS_UI_RESHMENU_GOTO_RESEARCH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_GOTO_RESEARCH.png"
+        ],
+        "roi": [
+            278,
+            238,
+            218,
+            214
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            308,
+            268,
+            158,
+            154
+        ]
+    },
+    "ALAS_UI_RESHMENU_GOTO_SHIPYARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_GOTO_SHIPYARD.png"
+        ],
+        "roi": [
+            537,
+            245,
+            224,
+            182
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            567,
+            275,
+            164,
+            122
+        ]
+    },
+    "ALAS_UI_REWARD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_CHECK.png"
+        ],
+        "roi": [
+            189,
+            77,
+            108,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            219,
+            107,
+            48,
+            51
+        ]
+    },
+    "ALAS_UI_REWARD_GOTO_BATTLE_PASS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_BATTLE_PASS.png"
+        ],
+        "roi": [
+            550,
+            87,
+            100,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            580,
+            117,
+            40,
+            38
+        ]
+    },
+    "ALAS_UI_REWARD_GOTO_COMMISSION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_COMMISSION.png"
+        ],
+        "roi": [
+            402,
+            249,
+            128,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            432,
+            279,
+            68,
+            17
+        ]
+    },
+    "ALAS_UI_REWARD_GOTO_MAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_MAIN.png"
+        ],
+        "roi": [
+            189,
+            77,
+            108,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            787,
+            602,
+            80,
+            40
+        ]
+    },
+    "ALAS_UI_REWARD_GOTO_TACTICAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_TACTICAL.png"
+        ],
+        "roi": [
+            405,
+            390,
+            123,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            435,
+            420,
+            63,
+            28
+        ]
+    },
+    "ALAS_UI_SHIPYARD_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHIPYARD_CHECK.png"
+        ],
+        "roi": [
+            0,
+            101,
+            112,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            9,
+            131,
+            73,
+            17
+        ]
+    },
+    "ALAS_UI_SHOP_BACK_ARROW": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHOP_BACK_ARROW.png"
+        ],
+        "roi": [
+            13,
+            5,
+            74,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            43,
+            35,
+            14,
+            21
+        ]
+    },
+    "ALAS_UI_SHOP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHOP_CHECK.png"
+        ],
+        "roi": [
+            119,
+            0,
+            103,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            149,
+            23,
+            43,
+            21
+        ]
+    },
+    "ALAS_UI_SHOP_GOTO_MUNITIONS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHOP_GOTO_MUNITIONS.png"
+        ],
+        "roi": [
+            933,
+            509,
+            338,
+            156
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            963,
+            539,
+            278,
+            96
+        ]
+    },
+    "ALAS_UI_SHOP_GOTO_SUPPLY_PACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHOP_GOTO_SUPPLY_PACK.png"
+        ],
+        "roi": [
+            1014,
+            291,
+            110,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            902,
+            105,
+            309,
+            385
+        ]
+    },
+    "ALAS_UI_SP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SP_CHECK.png"
+        ],
+        "roi": [
+            93,
+            33,
+            143,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            123,
+            63,
+            83,
+            46
+        ]
+    },
+    "ALAS_UI_STORAGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/STORAGE_CHECK.png"
+        ],
+        "roi": [
+            90,
+            0,
+            115,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            120,
+            14,
+            55,
+            26
+        ]
+    },
+    "ALAS_UI_SUPPLY_PACK_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SUPPLY_PACK_CHECK.png"
+        ],
+        "roi": [
+            30,
+            202,
+            104,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            60,
+            232,
+            44,
+            33
+        ]
+    },
+    "ALAS_UI_TACTICAL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/TACTICAL_CHECK.png"
+        ],
+        "roi": [
+            92,
+            0,
+            169,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            122,
+            14,
+            109,
+            24
+        ]
+    },
+    "ALAS_UI_TACTICAL_CHECK_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/TACTICAL_CHECK_2.png"
+        ],
+        "roi": [
+            84,
+            0,
+            130,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            114,
+            16,
+            70,
+            23
+        ]
+    },
+    "ALAS_UI_WAR_ARCHIVES_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/WAR_ARCHIVES_CHECK.png"
+        ],
+        "roi": [
+            65,
+            11,
+            79,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            95,
+            41,
+            19,
+            29
+        ]
+    },
+    "ALAS_UI_WAR_ARCHIVES_GOTO_CAMPAIGN_MENU": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/WAR_ARCHIVES_GOTO_CAMPAIGN_MENU.png"
+        ],
+        "roi": [
+            65,
+            11,
+            79,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            14,
+            312,
+            55,
+            155
+        ]
+    }
+}

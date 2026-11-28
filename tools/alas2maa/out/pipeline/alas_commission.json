@@ -1,0 +1,202 @@
+{
+    "ALAS_COMMISSION_COMMISSION_ADVICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/COMMISSION_ADVICE.png"
+        ],
+        "roi": [
+            841,
+            292,
+            188,
+            121
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            871,
+            322,
+            128,
+            61
+        ]
+    },
+    "ALAS_COMMISSION_COMMISSION_DAILY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/COMMISSION_DAILY.png"
+        ],
+        "roi": [
+            5,
+            102,
+            92,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            35,
+            132,
+            32,
+            54
+        ]
+    },
+    "ALAS_COMMISSION_COMMISSION_HAS_PENDING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/COMMISSION_HAS_PENDING.png"
+        ],
+        "roi": [
+            290,
+            258,
+            120,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            320,
+            288,
+            60,
+            50
+        ]
+    },
+    "ALAS_COMMISSION_COMMISSION_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/COMMISSION_SCROLL_AREA.png"
+        ],
+        "roi": [
+            1224,
+            47,
+            56,
+            659
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1254,
+            77,
+            7,
+            599
+        ]
+    },
+    "ALAS_COMMISSION_COMMISSION_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/COMMISSION_START.png"
+        ],
+        "roi": [
+            998,
+            292,
+            188,
+            121
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1028,
+            322,
+            128,
+            61
+        ]
+    },
+    "ALAS_COMMISSION_COMMISSION_URGENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/COMMISSION_URGENT.png"
+        ],
+        "roi": [
+            5,
+            201,
+            93,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            35,
+            231,
+            33,
+            50
+        ]
+    },
+    "ALAS_COMMISSION_EXP_INFO_S_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/EXP_INFO_S_REWARD.png"
+        ],
+        "roi": [
+            468,
+            110,
+            119,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            498,
+            140,
+            59,
+            14
+        ]
+    },
+    "ALAS_COMMISSION_OIL_MAXED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/OIL_MAXED.png"
+        ],
+        "roi": [
+            398,
+            280,
+            166,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            428,
+            310,
+            106,
+            25
+        ]
+    },
+    "ALAS_COMMISSION_REWARD_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/REWARD_1.png"
+        ],
+        "roi": [
+            390,
+            247,
+            158,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            420,
+            277,
+            98,
+            18
+        ]
+    },
+    "ALAS_COMMISSION_REWARD_SAVE_CLICK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/commission/REWARD_SAVE_CLICK.png"
+        ],
+        "roi": [
+            385,
+            154,
+            141,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            415,
+            184,
+            81,
+            30
+        ]
+    }
+}

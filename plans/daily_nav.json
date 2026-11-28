@@ -1,0 +1,26 @@
+{
+    "id": "PLAN_DAILY_NAV",
+    "title": "日常导航",
+    "created": "2026-11-14",
+    "entry": "page_main_white",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_DAILY_OPEN",
+            "optional": true,
+            "on_fail": "skip"
+        },
+        {
+            "kind": "task",
+            "ref": "TASK_MISSION_OPEN",
+            "optional": true,
+            "on_fail": "skip"
+        },
+        {
+            "kind": "task",
+            "ref": "TASK_DORM_OPEN",
+            "optional": true,
+            "on_fail": "skip"
+        }
+    ]
+}

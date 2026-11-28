@@ -1,0 +1,11 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"maa_connect","arguments":{"controller":"adb","device":"127.0.0.1:5555","resource_path":"C:/mock/resource"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"maa_status","arguments":{}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"maa_screenshot","arguments":{"save":true}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"maa_run_task","arguments":{"entry":"StartGame","pipeline_override":{"StartGame":{"recognition":{"expected":"start"}}}}}}
+{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"maa_recognize","arguments":{"type":"OCR","param":{"expected":["start"]},"roi":[0,0,640,360]}}}
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"maa_click","arguments":{"x":100,"y":200}}}
+{"jsonrpc":"2.0","id":9,"method":"ping","params":{}}
+{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"maa_unknown","arguments":{}}}

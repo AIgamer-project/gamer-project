@@ -1,0 +1,34 @@
+{
+    "id": "TASK_SORTIE_ENTRY",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+            "expect": "page_campaign_menu",
+            "intent": "主界面进出击菜单"
+        }
+    ],
+    "evidence": {
+        "support": 3,
+        "contradict": 0,
+        "support_total": 3,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 3,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-14",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_154144",
+            "ep_20261114_154149",
+            "ep_20261114_154155"
+        ]
+    },
+    "status": "observed"
+}

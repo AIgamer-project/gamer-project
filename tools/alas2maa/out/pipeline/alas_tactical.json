@@ -1,0 +1,332 @@
+{
+    "ALAS_TACTICAL_ADD_NEW_STUDENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/ADD_NEW_STUDENT.png"
+        ],
+        "roi": [
+            387,
+            345,
+            81,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            417,
+            375,
+            21,
+            23
+        ]
+    },
+    "ALAS_TACTICAL_BOOK_EMPTY_POPUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/BOOK_EMPTY_POPUP.png"
+        ],
+        "roi": [
+            850,
+            150,
+            88,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            880,
+            180,
+            28,
+            29
+        ]
+    },
+    "ALAS_TACTICAL_OCR_SKILL_EXP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/OCR_SKILL_EXP.png"
+        ],
+        "roi": [
+            741,
+            161,
+            240,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            771,
+            191,
+            180,
+            18
+        ]
+    },
+    "ALAS_TACTICAL_RAPID_TRAINING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/RAPID_TRAINING.png"
+        ],
+        "roi": [
+            488,
+            536,
+            125,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            518,
+            566,
+            65,
+            16
+        ]
+    },
+    "ALAS_TACTICAL_REWARD_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/REWARD_2.png"
+        ],
+        "roi": [
+            408,
+            390,
+            119,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            438,
+            420,
+            59,
+            27
+        ]
+    },
+    "ALAS_TACTICAL_SKILL_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/SKILL_CONFIRM.png"
+        ],
+        "roi": [
+            545,
+            533,
+            190,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            575,
+            563,
+            130,
+            31
+        ]
+    },
+    "ALAS_TACTICAL_TACTICAL_CLASS_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/TACTICAL_CLASS_CANCEL.png"
+        ],
+        "roi": [
+            788,
+            561,
+            232,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            818,
+            591,
+            172,
+            56
+        ]
+    },
+    "ALAS_TACTICAL_TACTICAL_CLASS_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/TACTICAL_CLASS_START.png"
+        ],
+        "roi": [
+            994,
+            560,
+            233,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1024,
+            590,
+            173,
+            58
+        ]
+    },
+    "ALAS_TACTICAL_TACTICAL_META": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/tactical/TACTICAL_META.png"
+        ],
+        "roi": [
+            541,
+            523,
+            199,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            571,
+            553,
+            139,
+            44
+        ]
+    },
+    "ALAS_TACTICAL_SKILL_GRIDS_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            315,
+            140,
+            621,
+            119
+        ]
+    },
+    "ALAS_TACTICAL_SKILL_GRIDS_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            315,
+            272,
+            621,
+            119
+        ]
+    },
+    "ALAS_TACTICAL_SKILL_GRIDS_0_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            315,
+            404,
+            621,
+            119
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            213,
+            292,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            292,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            507,
+            292,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            654,
+            292,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            292,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_5_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            948,
+            292,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            213,
+            409,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            409,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            507,
+            409,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            654,
+            409,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_4_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            409,
+            98,
+            98
+        ]
+    },
+    "ALAS_TACTICAL_BOOKS_GRID_5_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            948,
+            409,
+            98,
+            98
+        ]
+    }
+}

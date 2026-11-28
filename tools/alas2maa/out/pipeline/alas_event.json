@@ -1,0 +1,82 @@
+{
+    "ALAS_EVENT_ESCORT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event/ESCORT_CHECK.png"
+        ],
+        "roi": [
+            88,
+            0,
+            169,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            118,
+            15,
+            109,
+            25
+        ]
+    },
+    "ALAS_EVENT_ESCORT_HARD_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event/ESCORT_HARD_ENTRANCE.png"
+        ],
+        "roi": [
+            88,
+            0,
+            169,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            745,
+            284,
+            141,
+            108
+        ]
+    },
+    "ALAS_EVENT_ESCORT_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event/ESCORT_REMAIN.png"
+        ],
+        "roi": [
+            25,
+            643,
+            140,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            55,
+            673,
+            80,
+            21
+        ]
+    },
+    "ALAS_EVENT_MAIN_GOTO_ESCORT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event/MAIN_GOTO_ESCORT.png"
+        ],
+        "roi": [
+            579,
+            235,
+            105,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            609,
+            265,
+            45,
+            42
+        ]
+    }
+}

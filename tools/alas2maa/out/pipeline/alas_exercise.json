@@ -1,0 +1,362 @@
+{
+    "ALAS_EXERCISE_ATTACKER_HP_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/ATTACKER_HP_AREA.png"
+        ],
+        "roi": [
+            241,
+            13,
+            375,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            271,
+            43,
+            315,
+            15
+        ]
+    },
+    "ALAS_EXERCISE_ATTACKER_HP_AREA_New": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/ATTACKER_HP_AREA_New.png"
+        ],
+        "roi": [
+            236,
+            10,
+            386,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            266,
+            40,
+            326,
+            9
+        ]
+    },
+    "ALAS_EXERCISE_CLICK_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/CLICK_SAFE_AREA.png"
+        ],
+        "roi": [
+            1185,
+            607,
+            95,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1215,
+            637,
+            45,
+            49
+        ]
+    },
+    "ALAS_EXERCISE_DEFENDER_HP_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/DEFENDER_HP_AREA.png"
+        ],
+        "roi": [
+            661,
+            13,
+            373,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            691,
+            43,
+            313,
+            15
+        ]
+    },
+    "ALAS_EXERCISE_DEFENDER_HP_AREA_New": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/DEFENDER_HP_AREA_New.png"
+        ],
+        "roi": [
+            662,
+            10,
+            387,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            692,
+            40,
+            327,
+            9
+        ]
+    },
+    "ALAS_EXERCISE_EQUIP_EDIT_ACTIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/EQUIP_EDIT_ACTIVE.png"
+        ],
+        "roi": [
+            21,
+            578,
+            254,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            51,
+            608,
+            194,
+            60
+        ]
+    },
+    "ALAS_EXERCISE_EQUIP_EDIT_INACTIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/EQUIP_EDIT_INACTIVE.png"
+        ],
+        "roi": [
+            21,
+            578,
+            255,
+            119
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            51,
+            608,
+            195,
+            59
+        ]
+    },
+    "ALAS_EXERCISE_EQUIP_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/EQUIP_ENTER.png"
+        ],
+        "roi": [
+            402,
+            253,
+            70,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            432,
+            283,
+            10,
+            10
+        ]
+    },
+    "ALAS_EXERCISE_EXERCISE_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/EXERCISE_PREPARATION.png"
+        ],
+        "roi": [
+            513,
+            509,
+            258,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            543,
+            539,
+            198,
+            60
+        ]
+    },
+    "ALAS_EXERCISE_NEW_OPPONENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/NEW_OPPONENT.png"
+        ],
+        "roi": [
+            1035,
+            310,
+            199,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1065,
+            340,
+            139,
+            42
+        ]
+    },
+    "ALAS_EXERCISE_OCR_EXERCISE_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/OCR_EXERCISE_REMAIN.png"
+        ],
+        "roi": [
+            1123,
+            110,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1153,
+            140,
+            25,
+            25
+        ]
+    },
+    "ALAS_EXERCISE_OCR_PERIOD_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/OCR_PERIOD_REMAIN.png"
+        ],
+        "roi": [
+            1059,
+            75,
+            180,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1089,
+            105,
+            120,
+            24
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/OPPONENT_1.png"
+        ],
+        "roi": [
+            74,
+            47,
+            272,
+            364
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            104,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/OPPONENT_2.png"
+        ],
+        "roi": [
+            318,
+            47,
+            272,
+            364
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            348,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/OPPONENT_3.png"
+        ],
+        "roi": [
+            562,
+            47,
+            272,
+            364
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            592,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/OPPONENT_4.png"
+        ],
+        "roi": [
+            806,
+            47,
+            272,
+            364
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            836,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            104,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            348,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            592,
+            77,
+            212,
+            304
+        ]
+    },
+    "ALAS_EXERCISE_OPPONENT_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            836,
+            77,
+            212,
+            304
+        ]
+    }
+}

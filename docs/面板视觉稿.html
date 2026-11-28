@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碧蓝航线助手 · 面板视觉稿</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#fff; --ink:#1a2230; --muted:#6b7791;
+    --line:#e6eaf2; --accent:#2f6df6; --ok:#12a150; --warn:#c9760a; --bad:#d94a4a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+
+  /* 侧栏 */
+  .side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+  .brand{display:flex;gap:10px;align-items:center;padding:4px 10px 20px}
+  .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;
+        font-weight:700;background:linear-gradient(135deg,#2f6df6,#5aa8ff);font-size:15px}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;
+         color:var(--muted);text-decoration:none;font-size:14px;transition:.15s}
+  .nav a:hover{background:#f7f9fd;color:var(--ink)}
+  .nav a.on{background:#eef3ff;color:var(--accent);font-weight:600}
+  .side .tail{margin-top:auto;font-size:11px;color:#9aa5b8;padding:0 12px}
+
+  /* 主区 */
+  .main{padding:22px 26px;display:grid;grid-template-columns:1fr 340px;
+        grid-template-areas:"head head" "hero log" "sect log" "tasks log" "plan log";
+        gap:18px;align-content:start;max-width:1440px}
+  .head{grid-area:head;display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+  .head h1{margin:0;font-size:21px;font-weight:650}
+  .head p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .pill{display:inline-flex;gap:8px;align-items:center;background:#eaf7ef;color:#0f7a3d;
+        padding:6px 12px;border-radius:999px;font-size:12.5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .hero{grid-area:hero;padding:20px;display:grid;gap:14px}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .hero h2{margin:0;font-size:19px}
+  .hero .step{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .acts{display:flex;gap:8px}
+  .btn{border:0;border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:600;
+       cursor:pointer;transition:.15s;font-family:inherit}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,109,246,.22)}
+  .btn.primary:hover{background:#245de0}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{background:#f7f9fd}
+  .bar{height:8px;background:#eef1f7;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:42%;border-radius:99px;
+         background:linear-gradient(90deg,#2f6df6,#6aa6ff);transition:width .4s}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:4px}
+  .stat{padding:12px 14px;border-radius:12px;background:#f8fafd;border:1px solid #eef1f7}
+  .stat b{display:block;font-size:17px;font-weight:650}
+  .stat span{font-size:11.5px;color:var(--muted)}
+
+  .planbar{grid-area:plan;display:flex;justify-content:space-between;align-items:center;
+           padding:16px 20px;gap:16px}
+  .planbar .name{font-size:14px;font-weight:600}
+  .planbar .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .sect{grid-area:sect;display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0}  .sect h3{margin:0;font-size:14px;font-weight:650}
+  .sect span{font-size:12px;color:var(--muted)}
+  .grid{grid-area:tasks;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .task{display:flex;gap:12px;align-items:center;padding:14px 16px}
+  .ico{width:38px;height:38px;border-radius:11px;background:#eef3ff;display:grid;
+       place-items:center;font-size:18px;flex:none}
+  .txt{flex:1;min-width:0}
+  .name{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:99px;background:#eef1f7;color:var(--muted);font-weight:500}
+  .badge.ok{background:#eaf7ef;color:#0f7a3d}
+  .badge.no{background:#fdf0f0;color:#b23a3a}
+  .switch{width:46px;height:26px;border-radius:99px;background:#d8deea;position:relative;
+          cursor:pointer;transition:.18s;flex:none}
+  .switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;
+                border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+  .switch.on{background:var(--accent)}
+  .switch.on:after{left:23px}
+  .switch.locked{background:#e9ecf2;cursor:not-allowed}
+  .switch.locked:after{left:3px;background:#f7f8fb}
+  .card.off{opacity:.62}
+
+  /* 日志 */
+  .logcard{grid-area:log;display:flex;flex-direction:column;overflow:hidden}
+  .loghead{display:flex;justify-content:space-between;align-items:center;
+           padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+  .log{flex:1;padding:12px 16px;font-family:Consolas,"Cascadia Mono",monospace;
+       font-size:11.8px;line-height:1.85;color:#3b465c;overflow:auto;max-height:560px}
+  .log b{color:var(--accent);font-weight:600}
+  .log i{color:#9aa5b8;font-style:normal}
+  .log .ok{color:var(--ok)}
+  .log .warn{color:var(--warn)}
+
+  @media (max-width:1160px){
+    .main{grid-template-columns:1fr;
+          grid-template-areas:"head" "hero" "sect" "tasks" "plan" "log"}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div><b>碧蓝航线助手</b><span>MAA · 本地面板</span></div>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#">▦ 概览</a>
+      <a href="#">☑ 任务配置</a>
+      <a href="#">⚙ 设备</a>
+      <a href="#">▤ 运行日志</a>
+      <a href="#">⚒ 设置</a>
+    </nav>
+    <div class="tail">v0.1 视觉稿 · 数据为演示</div>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <div>
+        <h1>概览</h1>
+        <p>今天 02:30 更新 · 资源包 2026.11</p>
+      </div>
+      <div class="pill"><span class="dot"></span>MuMu 12 · 1280×720 · 已连接</div>
+    </div>
+
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h2 id="heroTitle">运行中 · 日常巡航</h2>
+          <div class="step" id="heroStep">第 3/7 步 · 正在执行「演习」</div>
+        </div>
+        <div class="acts">
+          <button class="btn ghost" id="pauseBtn">暂停</button>
+          <button class="btn primary" id="stopBtn">停止</button>
+        </div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="stats">
+        <div class="stat"><b>18</b><span>今日完成步数</span></div>
+        <div class="stat"><b>3m 12s</b><span>上次用时</span></div>
+        <div class="stat"><b>96%</b><span>近 7 天成功率</span></div>
+      </div>
+    </section>
+
+    <div class="sect"><h3>任务配置</h3><span>开关决定下次运行是否包含</span></div>
+    <section class="grid" id="tasks">
+      <div class="card task"><div class="ico">⛵</div><div class="txt">
+        <div class="name">主线推进 <span class="badge ok">上次 12:04</span></div>
+        <div class="sub">TASK_MAIN_STORY · 18 步 · 约 2m40s</div></div>
+        <div class="switch on" data-on="1"></div></div>
+      <div class="card task"><div class="ico">📋</div><div class="txt">
+        <div class="name">日常任务 <span class="badge ok">上次 02:10</span></div>
+        <div class="sub">TASK_DAILY_OPEN · 6 步 · 约 40s</div></div>
+        <div class="switch on" data-on="1"></div></div>
+      <div class="card task"><div class="ico">⚔</div><div class="txt">
+        <div class="name">演习 <span class="badge">进行中</span></div>
+        <div class="sub">TASK_EXERCISE_PREPARE · 4 步 · 约 25s</div></div>
+        <div class="switch on" data-on="1"></div></div>
+      <div class="card task"><div class="ico">📦</div><div class="txt">
+        <div class="name">委托领取 <span class="badge ok">上次 02:11</span></div>
+        <div class="sub">TASK_COMMISSION_CLAIM · 5 步 · 约 30s</div></div>
+        <div class="switch on" data-on="1"></div></div>
+      <div class="card task"><div class="ico">🔬</div><div class="txt">
+        <div class="name">科研 <span class="badge">未开启</span></div>
+        <div class="sub">TASK_RESEARCH_OPEN · 3 步 · 约 20s</div></div>
+        <div class="switch" data-on="0"></div></div>
+      <div class="card task"><div class="ico">🏠</div><div class="txt">
+        <div class="name">后宅 <span class="badge">未开启</span></div>
+        <div class="sub">TASK_DORM_OPEN · 2 步 · 约 15s</div></div>
+        <div class="switch" data-on="0"></div></div>
+      <div class="card task off"><div class="ico">📮</div><div class="txt">
+        <div class="name">邮件领取 <span class="badge no">已禁用</span></div>
+        <div class="sub">安全清单：邮件会批量删除确认邮件</div></div>
+        <div class="switch locked" data-on="0" title="安全清单内，不可开启"></div></div>
+      <div class="card task off"><div class="ico">💎</div><div class="txt">
+        <div class="name">钻石/物资购买 <span class="badge no">已禁用</span></div>
+        <div class="sub">安全清单：会消耗玩家货币</div></div>
+        <div class="switch locked" data-on="0" title="安全清单内，不可开启"></div></div>
+    </section>
+
+    <section class="card planbar">
+      <div class="txt2">
+        <div class="name">下次运行：日常巡航</div>
+        <div class="sub">7 项任务 · 预计 5m 10s · 完成后回主界面</div>
+      </div>
+      <div class="acts">
+        <button class="btn ghost">保存配置</button>
+        <button class="btn primary">立即运行</button>
+      </div>
+    </section>
+
+    <section class="card logcard">
+      <div class="loghead"><span>运行日志</span><span class="badge" id="logCount">实时</span></div>
+      <div class="log" id="log">
+        <div><i>02:28:11</i> <b>connect</b> MuMu 12 · 1280×720 <span class="ok">ok</span></div>
+        <div><i>02:28:12</i> <b>page</b> page_main_white <i>score 0.94</i></div>
+        <div><i>02:28:13</i> <b>goto</b> page_campaign_menu</div>
+        <div><i>02:28:15</i> <b>task</b> TASK_DAILY_OPEN <span class="ok">done</span> <i>38s</i></div>
+        <div><i>02:29:02</i> <b>task</b> TASK_EXERCISE_PREPARE <i>running…</i></div>
+        <div><i>02:29:04</i> <b>step</b> 2/4 ALAS_EXERCISE_NEW_OPPONENT</div>
+        <div><i>02:29:04</i> <span class="warn">warn</span> 页面判定重试 1 次 <i>score 0.71</i></div>
+        <div><i>02:29:05</i> <b>step</b> 3/4 ALAS_EXERCISE_OPPONENT_0_0</div>
+        <div><i>02:29:06</i> <b>cache</b> task_index hit <i>jit 87%</i></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  // 纯演示交互：只改界面状态，不做任何执行逻辑
+  document.querySelectorAll('.switch[data-on]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (el.classList.contains('locked')) return;
+      el.classList.toggle('on');
+      el.dataset.on = el.classList.contains('on') ? '1' : '0';
+      log((el.classList.contains('on') ? 'enable' : 'disable') + ' ' +
+          el.closest('.task').querySelector('.name').textContent.trim());
+    });
+  });
+
+  var running = true;
+  var stop = document.getElementById('stopBtn');
+  var pause = document.getElementById('pauseBtn');
+  stop.addEventListener('click', function () {
+    running = !running;
+    document.getElementById('heroTitle').textContent = running ? '运行中 · 日常巡航' : '已停止';
+    document.getElementById('heroStep').textContent = running ? '第 3/7 步 · 正在执行「演习」' : '点击「开始」继续';
+    document.getElementById('bar').style.width = running ? '42%' : '0%';
+    stop.textContent = running ? '停止' : '开始';
+    stop.classList.toggle('primary', !running);
+    stop.classList.toggle('ghost', running);
+    log(running ? 'start PLAN_DAILY_NAV' : 'stop · 已回到主界面');
+  });
+
+  pause.addEventListener('click', function () {
+    pause.textContent = pause.textContent === '暂停' ? '继续' : '暂停';
+    log(pause.textContent === '暂停' ? 'resume' : 'pause');
+  });
+
+  function log(text) {
+    var box = document.getElementById('log');
+    var t = new Date().toTimeString().slice(0, 8);
+    var row = document.createElement('div');
+    row.innerHTML = '<i>' + t + '</i> <b>ui</b> ' + text;
+    box.appendChild(row);
+    box.scrollTop = box.scrollHeight;
+  }
+</script>
+</body>
+</html>

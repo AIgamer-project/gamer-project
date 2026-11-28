@@ -1,0 +1,62 @@
+{
+    "ALAS_HARD_EQUIP_ENTER_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/hard/EQUIP_ENTER_1.png"
+        ],
+        "roi": [
+            682,
+            133,
+            130,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            712,
+            163,
+            70,
+            70
+        ]
+    },
+    "ALAS_HARD_EQUIP_ENTER_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/hard/EQUIP_ENTER_2.png"
+        ],
+        "roi": [
+            683,
+            266,
+            130,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            713,
+            296,
+            70,
+            70
+        ]
+    },
+    "ALAS_HARD_OCR_HARD_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/hard/OCR_HARD_REMAIN.png"
+        ],
+        "roi": [
+            64,
+            578,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            94,
+            608,
+            15,
+            23
+        ]
+    }
+}

@@ -1,0 +1,282 @@
+{
+    "ALAS_GACHA_BUILD_CUBE_COUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_CUBE_COUNT.png"
+        ],
+        "roi": [
+            823,
+            74,
+            145,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            853,
+            104,
+            85,
+            34
+        ]
+    },
+    "ALAS_GACHA_BUILD_FINISH_ORDERS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_FINISH_ORDERS.png"
+        ],
+        "roi": [
+            1087,
+            65,
+            193,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1117,
+            95,
+            148,
+            51
+        ]
+    },
+    "ALAS_GACHA_BUILD_FINISH_RESULTS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_FINISH_RESULTS.png"
+        ],
+        "roi": [
+            510,
+            163,
+            260,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            540,
+            193,
+            200,
+            36
+        ]
+    },
+    "ALAS_GACHA_BUILD_MINUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_MINUS.png"
+        ],
+        "roi": [
+            539,
+            223,
+            104,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            569,
+            253,
+            44,
+            42
+        ]
+    },
+    "ALAS_GACHA_BUILD_PLUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_PLUS.png"
+        ],
+        "roi": [
+            718,
+            223,
+            104,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            748,
+            253,
+            44,
+            42
+        ]
+    },
+    "ALAS_GACHA_BUILD_QUEUE_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_QUEUE_EMPTY.png"
+        ],
+        "roi": [
+            609,
+            332,
+            121,
+            107
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            639,
+            362,
+            61,
+            47
+        ]
+    },
+    "ALAS_GACHA_BUILD_SUBMIT_COUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_SUBMIT_COUNT.png"
+        ],
+        "roi": [
+            598,
+            230,
+            171,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            628,
+            260,
+            111,
+            28
+        ]
+    },
+    "ALAS_GACHA_BUILD_SUBMIT_ORDERS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_SUBMIT_ORDERS.png"
+        ],
+        "roi": [
+            1002,
+            573,
+            251,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1032,
+            603,
+            191,
+            54
+        ]
+    },
+    "ALAS_GACHA_BUILD_SUBMIT_WW_COUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_SUBMIT_WW_COUNT.png"
+        ],
+        "roi": [
+            598,
+            230,
+            171,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            628,
+            260,
+            111,
+            28
+        ]
+    },
+    "ALAS_GACHA_BUILD_SUBMIT_WW_ORDERS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_SUBMIT_WW_ORDERS.png"
+        ],
+        "roi": [
+            465,
+            540,
+            270,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            495,
+            570,
+            210,
+            55
+        ]
+    },
+    "ALAS_GACHA_BUILD_TICKET_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_TICKET_CHECK.png"
+        ],
+        "roi": [
+            610,
+            80,
+            97,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            640,
+            110,
+            37,
+            21
+        ]
+    },
+    "ALAS_GACHA_BUILD_TICKET_COUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_TICKET_COUNT.png"
+        ],
+        "roi": [
+            651,
+            75,
+            167,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            681,
+            105,
+            107,
+            33
+        ]
+    },
+    "ALAS_GACHA_BUILD_WW_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/BUILD_WW_CHECK.png"
+        ],
+        "roi": [
+            590,
+            594,
+            203,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            620,
+            624,
+            143,
+            31
+        ]
+    },
+    "ALAS_GACHA_SHOP_MEDAL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/gacha/SHOP_MEDAL_CHECK.png"
+        ],
+        "roi": [
+            543,
+            72,
+            91,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            573,
+            102,
+            31,
+            43
+        ]
+    }
+}

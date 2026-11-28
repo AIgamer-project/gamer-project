@@ -1,0 +1,902 @@
+{
+    "ALAS_COMBAT_ALCHEMIST_MATERIAL_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/ALCHEMIST_MATERIAL_CONFIRM.png"
+        ],
+        "roi": [
+            1009,
+            586,
+            99,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1039,
+            616,
+            39,
+            20
+        ]
+    },
+    "ALAS_COMBAT_AUTOMATION_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/AUTOMATION_CONFIRM.png"
+        ],
+        "roi": [
+            561,
+            505,
+            155,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            591,
+            535,
+            95,
+            31
+        ]
+    },
+    "ALAS_COMBAT_AUTOMATION_CONFIRM_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/AUTOMATION_CONFIRM_CHECK.png"
+        ],
+        "roi": [
+            715,
+            393,
+            79,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            745,
+            423,
+            19,
+            16
+        ]
+    },
+    "ALAS_COMBAT_AUTOMATION_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/AUTOMATION_OFF.png"
+        ],
+        "roi": [
+            724,
+            83,
+            100,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            754,
+            113,
+            40,
+            16
+        ]
+    },
+    "ALAS_COMBAT_AUTOMATION_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/AUTOMATION_ON.png"
+        ],
+        "roi": [
+            729,
+            83,
+            91,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            759,
+            113,
+            31,
+            16
+        ]
+    },
+    "ALAS_COMBAT_AUTOMATION_SWITCH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/AUTOMATION_SWITCH.png"
+        ],
+        "roi": [
+            791,
+            76,
+            146,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            821,
+            106,
+            86,
+            30
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_PREPARATION.png"
+        ],
+        "roi": [
+            1032,
+            582,
+            87,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1043,
+            607,
+            198,
+            60
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_PREPARATION_WITH_OVERLAY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_PREPARATION_WITH_OVERLAY.png"
+        ],
+        "roi": [
+            1028,
+            592,
+            228,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1058,
+            622,
+            168,
+            30
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_STATUS_A": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_STATUS_A.png"
+        ],
+        "roi": [
+            604,
+            239,
+            156,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_STATUS_B": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_STATUS_B.png"
+        ],
+        "roi": [
+            595,
+            267,
+            147,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            999,
+            630,
+            48,
+            61
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_STATUS_C": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_STATUS_C.png"
+        ],
+        "roi": [
+            595,
+            181,
+            82,
+            146
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_STATUS_D": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_STATUS_D.png"
+        ],
+        "roi": [
+            588,
+            161,
+            81,
+            186
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_BATTLE_STATUS_S": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/BATTLE_STATUS_S.png"
+        ],
+        "roi": [
+            613,
+            267,
+            139,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_COMBAT_AUTO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/COMBAT_AUTO.png"
+        ],
+        "roi": [
+            106,
+            542,
+            91,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            136,
+            572,
+            31,
+            33
+        ]
+    },
+    "ALAS_COMBAT_COMBAT_AUTO_133": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/COMBAT_AUTO_133.png"
+        ],
+        "roi": [
+            101,
+            538,
+            99,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            131,
+            568,
+            39,
+            41
+        ]
+    },
+    "ALAS_COMBAT_COMBAT_AUTO_150": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/COMBAT_AUTO_150.png"
+        ],
+        "roi": [
+            99,
+            537,
+            103,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            129,
+            567,
+            43,
+            44
+        ]
+    },
+    "ALAS_COMBAT_COMBAT_AUTO_SWITCH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/COMBAT_AUTO_SWITCH.png"
+        ],
+        "roi": [
+            0,
+            8,
+            66,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            18,
+            38,
+            18,
+            18
+        ]
+    },
+    "ALAS_COMBAT_COMBAT_OIL_LOADING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/COMBAT_OIL_LOADING.png"
+        ],
+        "roi": [
+            1127,
+            536,
+            117,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1157,
+            566,
+            57,
+            28
+        ]
+    },
+    "ALAS_COMBAT_EMERGENCY_REPAIR_AVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EMERGENCY_REPAIR_AVAILABLE.png"
+        ],
+        "roi": [
+            76,
+            503,
+            73,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            97,
+            512,
+            44,
+            45
+        ]
+    },
+    "ALAS_COMBAT_EMERGENCY_REPAIR_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EMERGENCY_REPAIR_CONFIRM.png"
+        ],
+        "roi": [
+            639,
+            388,
+            233,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            669,
+            418,
+            173,
+            57
+        ]
+    },
+    "ALAS_COMBAT_EXP_INFO_A": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EXP_INFO_A.png"
+        ],
+        "roi": [
+            307,
+            60,
+            117,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1133,
+            634,
+            129,
+            16
+        ]
+    },
+    "ALAS_COMBAT_EXP_INFO_B": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EXP_INFO_B.png"
+        ],
+        "roi": [
+            302,
+            77,
+            115,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1133,
+            634,
+            129,
+            16
+        ]
+    },
+    "ALAS_COMBAT_EXP_INFO_C": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EXP_INFO_C.png"
+        ],
+        "roi": [
+            302,
+            26,
+            73,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1133,
+            634,
+            129,
+            16
+        ]
+    },
+    "ALAS_COMBAT_EXP_INFO_D": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EXP_INFO_D.png"
+        ],
+        "roi": [
+            298,
+            15,
+            73,
+            134
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1133,
+            634,
+            129,
+            16
+        ]
+    },
+    "ALAS_COMBAT_EXP_INFO_S": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/EXP_INFO_S.png"
+        ],
+        "roi": [
+            312,
+            77,
+            107,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1133,
+            634,
+            129,
+            16
+        ]
+    },
+    "ALAS_COMBAT_GET_ITEMS_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/GET_ITEMS_1.png"
+        ],
+        "roi": [
+            508,
+            187,
+            263,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_GET_ITEMS_1_RYZA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/GET_ITEMS_1_RYZA.png"
+        ],
+        "roi": [
+            534,
+            187,
+            217,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_GET_ITEMS_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/GET_ITEMS_2.png"
+        ],
+        "roi": [
+            508,
+            116,
+            264,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_GET_ITEMS_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/GET_ITEMS_3.png"
+        ],
+        "roi": [
+            509,
+            113,
+            263,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_GET_ITEMS_3_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/GET_ITEMS_3_CHECK.png"
+        ],
+        "roi": [
+            305,
+            154,
+            672,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            335,
+            184,
+            612,
+            19
+        ]
+    },
+    "ALAS_COMBAT_GET_SHIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/GET_SHIP.png"
+        ],
+        "roi": [
+            1052,
+            580,
+            89,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1000,
+            631,
+            55,
+            58
+        ]
+    },
+    "ALAS_COMBAT_LOADING_BAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/LOADING_BAR.png"
+        ],
+        "roi": [
+            3,
+            646,
+            1274,
+            64
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            33,
+            676,
+            1214,
+            4
+        ]
+    },
+    "ALAS_COMBAT_MAIN_FLEET_POWER_ZERO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/MAIN_FLEET_POWER_ZERO.png"
+        ],
+        "roi": [
+            101,
+            121,
+            161,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            131,
+            151,
+            101,
+            55
+        ]
+    },
+    "ALAS_COMBAT_MOVE_DOWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/MOVE_DOWN.png"
+        ],
+        "roi": [
+            118,
+            617,
+            67,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            148,
+            647,
+            7,
+            22
+        ]
+    },
+    "ALAS_COMBAT_MOVE_LEFT_DOWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/MOVE_LEFT_DOWN.png"
+        ],
+        "roi": [
+            37,
+            638,
+            105,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            67,
+            668,
+            45,
+            39
+        ]
+    },
+    "ALAS_COMBAT_MOVE_LEFT_UP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/MOVE_LEFT_UP.png"
+        ],
+        "roi": [
+            71,
+            509,
+            95,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            101,
+            539,
+            35,
+            35
+        ]
+    },
+    "ALAS_COMBAT_NEW_SHIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/NEW_SHIP.png"
+        ],
+        "roi": [
+            176,
+            57,
+            67,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            206,
+            87,
+            7,
+            6
+        ]
+    },
+    "ALAS_COMBAT_OPTS_INFO_D": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/OPTS_INFO_D.png"
+        ],
+        "roi": [
+            572,
+            121,
+            161,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            583,
+            605,
+            94,
+            23
+        ]
+    },
+    "ALAS_COMBAT_QUIT_RECONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/QUIT_RECONFIRM.png"
+        ],
+        "roi": [
+            719,
+            471,
+            139,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            749,
+            501,
+            79,
+            39
+        ]
+    },
+    "ALAS_COMBAT_READY_AIR_RAID": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/READY_AIR_RAID.png"
+        ],
+        "roi": [
+            857,
+            588,
+            80,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            887,
+            618,
+            20,
+            10
+        ]
+    },
+    "ALAS_COMBAT_READY_TORPEDO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/READY_TORPEDO.png"
+        ],
+        "roi": [
+            1008,
+            581,
+            68,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1038,
+            611,
+            8,
+            8
+        ]
+    },
+    "ALAS_COMBAT_SUBMARINE_AVAILABLE_CHECK_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/SUBMARINE_AVAILABLE_CHECK_1.png"
+        ],
+        "roi": [
+            677,
+            630,
+            65,
+            65
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            707,
+            660,
+            5,
+            5
+        ]
+    },
+    "ALAS_COMBAT_SUBMARINE_AVAILABLE_CHECK_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/SUBMARINE_AVAILABLE_CHECK_2.png"
+        ],
+        "roi": [
+            760,
+            601,
+            65,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            790,
+            631,
+            5,
+            10
+        ]
+    },
+    "ALAS_COMBAT_SUBMARINE_CALLED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/SUBMARINE_CALLED.png"
+        ],
+        "roi": [
+            707,
+            578,
+            73,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            737,
+            608,
+            13,
+            18
+        ]
+    },
+    "ALAS_COMBAT_SUBMARINE_READY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat/SUBMARINE_READY.png"
+        ],
+        "roi": [
+            707,
+            578,
+            75,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            737,
+            608,
+            15,
+            17
+        ]
+    }
+}

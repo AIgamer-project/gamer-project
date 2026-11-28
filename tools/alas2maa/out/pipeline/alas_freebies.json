@@ -1,0 +1,422 @@
+{
+    "ALAS_FREEBIES_BATTLE_PASS_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/BATTLE_PASS_RED_DOT.png"
+        ],
+        "roi": [
+            593,
+            75,
+            66,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            623,
+            105,
+            6,
+            8
+        ]
+    },
+    "ALAS_FREEBIES_BUY_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/BUY_CONFIRM.png"
+        ],
+        "roi": [
+            668,
+            549,
+            233,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            698,
+            579,
+            173,
+            57
+        ]
+    },
+    "ALAS_FREEBIES_DATA_KEY_COLLECT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/DATA_KEY_COLLECT.png"
+        ],
+        "roi": [
+            221,
+            8,
+            148,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            251,
+            38,
+            88,
+            35
+        ]
+    },
+    "ALAS_FREEBIES_DATA_KEY_COLLECTED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/DATA_KEY_COLLECTED.png"
+        ],
+        "roi": [
+            221,
+            8,
+            148,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            251,
+            38,
+            88,
+            35
+        ]
+    },
+    "ALAS_FREEBIES_FREE_SUPPLY_PACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/FREE_SUPPLY_PACK.png"
+        ],
+        "roi": [
+            234,
+            585,
+            108,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            234,
+            302,
+            114,
+            94
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_BATCH_CLAIM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_BATCH_CLAIM.png"
+        ],
+        "roi": [
+            563,
+            494,
+            154,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            593,
+            524,
+            94,
+            22
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_BATCH_DELETE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_BATCH_DELETE.png"
+        ],
+        "roi": [
+            740,
+            493,
+            155,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            770,
+            523,
+            95,
+            24
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_ENTER.png"
+        ],
+        "roi": [
+            1177,
+            363,
+            103,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1207,
+            393,
+            46,
+            36
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_MANAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_MANAGE.png"
+        ],
+        "roi": [
+            385,
+            609,
+            130,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            415,
+            639,
+            70,
+            19
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_SELECT_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_SELECT_ALL.png"
+        ],
+        "roi": [
+            360,
+            289,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            390,
+            319,
+            20,
+            20
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_SELECT_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_SELECT_COINS.png"
+        ],
+        "roi": [
+            532,
+            371,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            562,
+            401,
+            20,
+            20
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_SELECT_CUBE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_SELECT_CUBE.png"
+        ],
+        "roi": [
+            412,
+            371,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            442,
+            401,
+            20,
+            20
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_SELECT_GEMS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_SELECT_GEMS.png"
+        ],
+        "roi": [
+            412,
+            411,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            442,
+            441,
+            20,
+            20
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_SELECT_MERIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_SELECT_MERIT.png"
+        ],
+        "roi": [
+            772,
+            371,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            802,
+            401,
+            20,
+            20
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_SELECT_OIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_SELECT_OIL.png"
+        ],
+        "roi": [
+            652,
+            371,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            682,
+            401,
+            20,
+            20
+        ]
+    },
+    "ALAS_FREEBIES_MAIL_WHITE_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_WHITE_EMPTY.png"
+        ],
+        "roi": [
+            148,
+            345,
+            148,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            178,
+            375,
+            88,
+            25
+        ]
+    },
+    "ALAS_FREEBIES_OCR_DATA_KEY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/OCR_DATA_KEY.png"
+        ],
+        "roi": [
+            103,
+            9,
+            177,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            133,
+            39,
+            117,
+            33
+        ]
+    },
+    "ALAS_FREEBIES_PURCHASE_POPUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/PURCHASE_POPUP.png"
+        ],
+        "roi": [
+            877,
+            174,
+            87,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            907,
+            204,
+            27,
+            25
+        ]
+    },
+    "ALAS_FREEBIES_REWARD_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/REWARD_RECEIVE.png"
+        ],
+        "roi": [
+            1162,
+            490,
+            118,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1192,
+            520,
+            63,
+            16
+        ]
+    },
+    "ALAS_FREEBIES_REWARD_RECEIVE_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/REWARD_RECEIVE_SP.png"
+        ],
+        "roi": [
+            1075,
+            549,
+            139,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1105,
+            579,
+            79,
+            18
+        ]
+    },
+    "ALAS_FREEBIES_REWARD_RECEIVE_WHITE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/REWARD_RECEIVE_WHITE.png"
+        ],
+        "roi": [
+            1089,
+            573,
+            139,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1119,
+            603,
+            79,
+            19
+        ]
+    }
+}

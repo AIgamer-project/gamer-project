@@ -1,0 +1,1602 @@
+{
+    "ALAS_OS_HANDLER_ACTION_POINT_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            323,
+            274,
+            115,
+            115
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            496,
+            274,
+            115,
+            115
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            669,
+            274,
+            115,
+            115
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            842,
+            274,
+            115,
+            115
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_BUY_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ACTION_POINT_BUY_REMAIN.png"
+        ],
+        "roi": [
+            773,
+            428,
+            90,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            803,
+            458,
+            30,
+            24
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ACTION_POINT_CANCEL.png"
+        ],
+        "roi": [
+            340,
+            498,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            370,
+            528,
+            172,
+            57
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ACTION_POINT_REMAIN.png"
+        ],
+        "roi": [
+            862,
+            190,
+            120,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            892,
+            220,
+            60,
+            21
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_REMAIN_OS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ACTION_POINT_REMAIN_OS.png"
+        ],
+        "roi": [
+            848,
+            0,
+            110,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            878,
+            28,
+            50,
+            18
+        ]
+    },
+    "ALAS_OS_HANDLER_ACTION_POINT_USE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ACTION_POINT_USE.png"
+        ],
+        "roi": [
+            708,
+            498,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            738,
+            528,
+            172,
+            57
+        ]
+    },
+    "ALAS_OS_HANDLER_ASH_POPUP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ASH_POPUP_CHECK.png"
+        ],
+        "roi": [
+            635,
+            288,
+            154,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            665,
+            318,
+            94,
+            22
+        ]
+    },
+    "ALAS_OS_HANDLER_AUTO_SEARCH_OS_MAP_OPTION_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/AUTO_SEARCH_OS_MAP_OPTION_OFF.png"
+        ],
+        "roi": [
+            1175,
+            519,
+            105,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1205,
+            549,
+            70,
+            17
+        ]
+    },
+    "ALAS_OS_HANDLER_AUTO_SEARCH_OS_MAP_OPTION_OFF_DISABLED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/AUTO_SEARCH_OS_MAP_OPTION_OFF_DISABLED.png"
+        ],
+        "roi": [
+            1175,
+            501,
+            105,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1205,
+            531,
+            70,
+            16
+        ]
+    },
+    "ALAS_OS_HANDLER_AUTO_SEARCH_OS_MAP_OPTION_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/AUTO_SEARCH_OS_MAP_OPTION_ON.png"
+        ],
+        "roi": [
+            1175,
+            519,
+            105,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1205,
+            549,
+            70,
+            17
+        ]
+    },
+    "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/AUTO_SEARCH_REWARD.png"
+        ],
+        "roi": [
+            545,
+            568,
+            206,
+            108
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            575,
+            598,
+            146,
+            48
+        ]
+    },
+    "ALAS_OS_HANDLER_CLICK_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/CLICK_SAFE_AREA.png"
+        ],
+        "roi": [
+            1074,
+            139,
+            170,
+            175
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1104,
+            169,
+            110,
+            115
+        ]
+    },
+    "ALAS_OS_HANDLER_CURRENT_AP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/CURRENT_AP_CHECK.png"
+        ],
+        "roi": [
+            807,
+            198,
+            90,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            837,
+            228,
+            30,
+            24
+        ]
+    },
+    "ALAS_OS_HANDLER_EXCHANGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/EXCHANGE_CHECK.png"
+        ],
+        "roi": [
+            114,
+            0,
+            165,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            144,
+            17,
+            105,
+            24
+        ]
+    },
+    "ALAS_OS_HANDLER_EXCHANGE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/EXCHANGE_ENTER.png"
+        ],
+        "roi": [
+            165,
+            599,
+            209,
+            121
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            195,
+            629,
+            149,
+            64
+        ]
+    },
+    "ALAS_OS_HANDLER_GET_ADAPTABILITY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/GET_ADAPTABILITY.png"
+        ],
+        "roi": [
+            508,
+            161,
+            264,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            538,
+            191,
+            204,
+            36
+        ]
+    },
+    "ALAS_OS_HANDLER_GET_MEOWFFICER_ITEMS_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/GET_MEOWFFICER_ITEMS_1.png"
+        ],
+        "roi": [
+            528,
+            181,
+            232,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            558,
+            211,
+            172,
+            31
+        ]
+    },
+    "ALAS_OS_HANDLER_GET_MEOWFFICER_ITEMS_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/GET_MEOWFFICER_ITEMS_2.png"
+        ],
+        "roi": [
+            528,
+            110,
+            232,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            558,
+            140,
+            172,
+            31
+        ]
+    },
+    "ALAS_OS_HANDLER_IN_MAP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/IN_MAP.png"
+        ],
+        "roi": [
+            895,
+            614,
+            121,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            925,
+            644,
+            61,
+            30
+        ]
+    },
+    "ALAS_OS_HANDLER_MAP_ARCHIVES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MAP_ARCHIVES.png"
+        ],
+        "roi": [
+            1150,
+            323,
+            130,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1180,
+            353,
+            100,
+            58
+        ]
+    },
+    "ALAS_OS_HANDLER_MAP_WORLD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MAP_WORLD.png"
+        ],
+        "roi": [
+            913,
+            469,
+            165,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            578,
+            675,
+            124,
+            16
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_CHECK.png"
+        ],
+        "roi": [
+            90,
+            92,
+            169,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            120,
+            122,
+            109,
+            26
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_CHECKOUT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_CHECKOUT.png"
+        ],
+        "roi": [
+            996,
+            174,
+            148,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1026,
+            204,
+            88,
+            30
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_ENTER.png"
+        ],
+        "roi": [
+            737,
+            609,
+            146,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            767,
+            639,
+            86,
+            56
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_FINISH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_FINISH.png"
+        ],
+        "roi": [
+            998,
+            175,
+            144,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1028,
+            205,
+            84,
+            27
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_MAP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_MAP_CHECK.png"
+        ],
+        "roi": [
+            913,
+            469,
+            165,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            943,
+            499,
+            105,
+            13
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_MONTHLY_BOSS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_MONTHLY_BOSS.png"
+        ],
+        "roi": [
+            639,
+            158,
+            138,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            669,
+            188,
+            78,
+            18
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_OVERVIEW_ACCEPT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_OVERVIEW_ACCEPT.png"
+        ],
+        "roi": [
+            1042,
+            0,
+            118,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1072,
+            12,
+            58,
+            28
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_OVERVIEW_ACCEPT_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_OVERVIEW_ACCEPT_SINGLE.png"
+        ],
+        "roi": [
+            1036,
+            91,
+            132,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1066,
+            121,
+            72,
+            28
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_OVERVIEW_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_OVERVIEW_CHECK.png"
+        ],
+        "roi": [
+            97,
+            0,
+            195,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            127,
+            17,
+            135,
+            25
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_OVERVIEW_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_OVERVIEW_EMPTY.png"
+        ],
+        "roi": [
+            1022,
+            290,
+            75,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1052,
+            320,
+            15,
+            70
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_OVERVIEW_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_OVERVIEW_ENTER.png"
+        ],
+        "roi": [
+            1081,
+            642,
+            156,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1105,
+            629,
+            150,
+            64
+        ]
+    },
+    "ALAS_OS_HANDLER_MISSION_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/MISSION_QUIT.png"
+        ],
+        "roi": [
+            1056,
+            81,
+            126,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1086,
+            111,
+            66,
+            44
+        ]
+    },
+    "ALAS_OS_HANDLER_ORDER_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ORDER_CHECK.png"
+        ],
+        "roi": [
+            30,
+            593,
+            98,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            106,
+            77,
+            118,
+            17
+        ]
+    },
+    "ALAS_OS_HANDLER_ORDER_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ORDER_ENTER.png"
+        ],
+        "roi": [
+            982,
+            135,
+            92,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1012,
+            165,
+            32,
+            29
+        ]
+    },
+    "ALAS_OS_HANDLER_ORDER_SCAN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ORDER_SCAN.png"
+        ],
+        "roi": [
+            963,
+            361,
+            183,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            920,
+            375,
+            300,
+            96
+        ]
+    },
+    "ALAS_OS_HANDLER_ORDER_SUBMARINE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/ORDER_SUBMARINE.png"
+        ],
+        "roi": [
+            963,
+            488,
+            182,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            920,
+            502,
+            300,
+            96
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_ADAPTABILITY_ATTACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_ADAPTABILITY_ATTACK.png"
+        ],
+        "roi": [
+            1132,
+            200,
+            136,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1162,
+            230,
+            76,
+            28
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_ADAPTABILITY_DURABILITY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_ADAPTABILITY_DURABILITY.png"
+        ],
+        "roi": [
+            1131,
+            253,
+            136,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1161,
+            283,
+            76,
+            28
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_ADAPTABILITY_RECOVER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_ADAPTABILITY_RECOVER.png"
+        ],
+        "roi": [
+            1132,
+            306,
+            136,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1162,
+            336,
+            76,
+            28
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_FLEET_LOCKED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_FLEET_LOCKED.png"
+        ],
+        "roi": [
+            1157,
+            501,
+            66,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1187,
+            531,
+            6,
+            17
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_FLEET_UNLOCKED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_FLEET_UNLOCKED.png"
+        ],
+        "roi": [
+            1156,
+            493,
+            67,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1186,
+            523,
+            7,
+            30
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_GAME_TIPS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_GAME_TIPS.png"
+        ],
+        "roi": [
+            23,
+            21,
+            102,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            53,
+            51,
+            42,
+            17
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_MONTHBOSS_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_MONTHBOSS_HARD.png"
+        ],
+        "roi": [
+            534,
+            153,
+            158,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            564,
+            183,
+            98,
+            26
+        ]
+    },
+    "ALAS_OS_HANDLER_OS_MONTHBOSS_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/OS_MONTHBOSS_NORMAL.png"
+        ],
+        "roi": [
+            537,
+            154,
+            155,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            567,
+            184,
+            95,
+            27
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_DOCK_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_DOCK_CHECK.png"
+        ],
+        "roi": [
+            152,
+            615,
+            242,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            182,
+            645,
+            182,
+            52
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_ENTER.png"
+        ],
+        "roi": [
+            1118,
+            610,
+            162,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1148,
+            640,
+            132,
+            58
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_GOTO_DOCK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_GOTO_DOCK.png"
+        ],
+        "roi": [
+            1039,
+            610,
+            241,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1069,
+            640,
+            191,
+            55
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_GOTO_MISSION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_GOTO_MISSION.png"
+        ],
+        "roi": [
+            576,
+            611,
+            237,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            606,
+            641,
+            177,
+            54
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_GOTO_SUPPLY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_GOTO_SUPPLY.png"
+        ],
+        "roi": [
+            807,
+            610,
+            252,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            837,
+            640,
+            192,
+            55
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_MISSION_ACCEPT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_MISSION_ACCEPT.png"
+        ],
+        "roi": [
+            1102,
+            117,
+            133,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1132,
+            147,
+            73,
+            29
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_MISSION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_MISSION_CHECK.png"
+        ],
+        "roi": [
+            97,
+            0,
+            112,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            127,
+            17,
+            52,
+            25
+        ]
+    },
+    "ALAS_OS_HANDLER_PORT_MISSION_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/PORT_MISSION_RED_DOT.png"
+        ],
+        "roi": [
+            761,
+            609,
+            68,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            791,
+            639,
+            8,
+            8
+        ]
+    },
+    "ALAS_OS_HANDLER_RESET_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/RESET_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            98,
+            592,
+            125,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            968,
+            581,
+            192,
+            54
+        ]
+    },
+    "ALAS_OS_HANDLER_RESET_TICKET_POPUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/RESET_TICKET_POPUP.png"
+        ],
+        "roi": [
+            333,
+            210,
+            152,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            863,
+            173,
+            66,
+            44
+        ]
+    },
+    "ALAS_OS_HANDLER_STORAGE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STORAGE_CHECK.png"
+        ],
+        "roi": [
+            92,
+            0,
+            141,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            122,
+            15,
+            81,
+            25
+        ]
+    },
+    "ALAS_OS_HANDLER_STORAGE_COORDINATE_CHECKOUT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STORAGE_COORDINATE_CHECKOUT.png"
+        ],
+        "roi": [
+            524,
+            463,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            554,
+            493,
+            172,
+            57
+        ]
+    },
+    "ALAS_OS_HANDLER_STORAGE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STORAGE_ENTER.png"
+        ],
+        "roi": [
+            740,
+            606,
+            170,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            770,
+            636,
+            110,
+            63
+        ]
+    },
+    "ALAS_OS_HANDLER_STORAGE_USE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STORAGE_USE.png"
+        ],
+        "roi": [
+            679,
+            476,
+            120,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            687,
+            493,
+            173,
+            57
+        ]
+    },
+    "ALAS_OS_HANDLER_STORATE_SCROLL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STORATE_SCROLL.png"
+        ],
+        "roi": [
+            1226,
+            72,
+            54,
+            547
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1256,
+            102,
+            8,
+            487
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_DEVICE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_DEVICE_CHECK.png"
+        ],
+        "roi": [
+            441,
+            310,
+            142,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            471,
+            340,
+            82,
+            20
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_DEVICE_CONTINUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_DEVICE_CONTINUE.png"
+        ],
+        "roi": [
+            486,
+            350,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            516,
+            380,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_DEVICE_STOP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_DEVICE_STOP.png"
+        ],
+        "roi": [
+            413,
+            350,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            443,
+            380,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_MAP_OPTION_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_MAP_OPTION_OFF.png"
+        ],
+        "roi": [
+            1148,
+            546,
+            132,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1178,
+            576,
+            100,
+            41
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_MERCHANT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_MERCHANT_CHECK.png"
+        ],
+        "roi": [
+            377,
+            373,
+            250,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            407,
+            403,
+            190,
+            22
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_MERCHANT_CONTINUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_MERCHANT_CONTINUE.png"
+        ],
+        "roi": [
+            486,
+            413,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            516,
+            443,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_MERCHANT_STOP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_MERCHANT_STOP.png"
+        ],
+        "roi": [
+            413,
+            413,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            443,
+            443,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_POPUP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_POPUP_CHECK.png"
+        ],
+        "roi": [
+            340,
+            136,
+            256,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            370,
+            166,
+            196,
+            32
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_SCROLL_AREA.png"
+        ],
+        "roi": [
+            872,
+            247,
+            68,
+            253
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            902,
+            277,
+            8,
+            193
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_SUBMIT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_SUBMIT_CHECK.png"
+        ],
+        "roi": [
+            443,
+            357,
+            140,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            473,
+            387,
+            80,
+            20
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_SUBMIT_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_SUBMIT_OFF.png"
+        ],
+        "roi": [
+            413,
+            397,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            443,
+            427,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_SUBMIT_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_SUBMIT_ON.png"
+        ],
+        "roi": [
+            486,
+            397,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            516,
+            427,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_TAB_SECURED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_TAB_SECURED.png"
+        ],
+        "roi": [
+            532,
+            197,
+            216,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            562,
+            227,
+            156,
+            33
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_ZONEMODE_RANDOM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_ZONEMODE_RANDOM.png"
+        ],
+        "roi": [
+            717,
+            305,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            747,
+            335,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_STRATEGIC_SEARCH_ZONEMODE_REPEAT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/STRATEGIC_SEARCH_ZONEMODE_REPEAT.png"
+        ],
+        "roi": [
+            518,
+            305,
+            80,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            548,
+            335,
+            20,
+            14
+        ]
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_ABYSSAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_ABYSSAL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_COMBAT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_COMBAT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_LOGGER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_LOGGER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_LOGGER_UNLOCK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_LOGGER_UNLOCK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OBSCURE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_OBSCURE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OFFENSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_OFFENSE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_COMBAT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_QUALITY_COMBAT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_OFFENSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_QUALITY_OFFENSE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_SURVIVAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_QUALITY_SURVIVAL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_OS_HANDLER_TEMPLATE_STORAGE_SURVIVAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_handler/TEMPLATE_STORAGE_SURVIVAL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

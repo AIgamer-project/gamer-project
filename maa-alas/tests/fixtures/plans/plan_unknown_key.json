@@ -1,0 +1,13 @@
+{
+    "id": "PLAN_PARITY_UNKNOWN_KEY",
+    "title": "parity unknown key",
+    "created": "2026-11-14",
+    "entry": "page_main_white",
+    "notes": "this key is not in the whitelist",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_DAILY_OPEN"
+        }
+    ]
+}

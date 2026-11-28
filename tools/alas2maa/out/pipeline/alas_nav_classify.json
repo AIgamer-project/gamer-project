@@ -1,0 +1,1081 @@
+{
+    "PAGE_CLASSIFY": {
+        "recognition": "DirectHit",
+        "next": [
+            "PAGE_page_main_white",
+            "PAGE_page_main",
+            "PAGE_page_fleet",
+            "PAGE_page_campaign_menu",
+            "PAGE_page_campaign",
+            "PAGE_page_exercise",
+            "PAGE_page_exercise_prepare",
+            "PAGE_page_daily",
+            "PAGE_page_event",
+            "PAGE_page_sp",
+            "PAGE_page_coalition",
+            "PAGE_page_os",
+            "PAGE_page_archives",
+            "PAGE_page_reward",
+            "PAGE_page_mission",
+            "PAGE_page_guild",
+            "PAGE_page_commission",
+            "PAGE_page_tactical",
+            "PAGE_page_battle_pass",
+            "PAGE_page_event_list",
+            "PAGE_page_raid",
+            "PAGE_page_shipyard",
+            "PAGE_page_dock",
+            "PAGE_page_research",
+            "PAGE_page_meta",
+            "PAGE_page_storage",
+            "PAGE_page_reshmenu",
+            "PAGE_page_dormmenu",
+            "PAGE_page_dorm",
+            "PAGE_page_meowfficer",
+            "PAGE_page_academy",
+            "PAGE_page_private_quarters",
+            "PAGE_page_island",
+            "PAGE_page_island_shop",
+            "PAGE_page_island_map",
+            "PAGE_page_island_season",
+            "PAGE_page_island_technology",
+            "PAGE_page_island_phone",
+            "PAGE_page_island_order",
+            "PAGE_page_island_transport",
+            "PAGE_page_island_storage",
+            "PAGE_page_island_manage",
+            "PAGE_page_game_room",
+            "PAGE_page_shop",
+            "PAGE_page_munitions",
+            "PAGE_page_supply_pack",
+            "PAGE_page_build",
+            "PAGE_page_mail",
+            "PAGE_page_channel",
+            "PAGE_page_rpg_stage",
+            "PAGE_page_rpg_story",
+            "PAGE_page_rpg_city",
+            "PAGE_page_hospital",
+            "PAGE_UNKNOWN"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0
+    },
+    "PAGE_page_main_white": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_CAMPAIGN_WHITE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            1072,
+            469,
+            175,
+            148
+        ]
+    },
+    "PAGE_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_FLEET.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            799,
+            312,
+            197,
+            158
+        ]
+    },
+    "PAGE_page_fleet": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/FLEET_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            984,
+            581,
+            319,
+            169
+        ]
+    },
+    "PAGE_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            295,
+            379,
+            266,
+            187
+        ]
+    },
+    "PAGE_page_campaign": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            113,
+            18,
+            141,
+            140
+        ]
+    },
+    "PAGE_page_exercise": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/EXERCISE_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            1005,
+            280,
+            259,
+            162
+        ]
+    },
+    "PAGE_page_exercise_prepare": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/EXERCISE_PREPARATION.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            513,
+            509,
+            258,
+            120
+        ]
+    },
+    "PAGE_page_daily": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DAILY_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            596,
+            157,
+            154
+        ]
+    },
+    "PAGE_page_event": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/EVENT_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            63,
+            3,
+            203,
+            166
+        ]
+    },
+    "PAGE_page_sp": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SP_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            63,
+            3,
+            203,
+            166
+        ]
+    },
+    "PAGE_page_coalition": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_COALITION_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            144,
+            0,
+            166,
+            141
+        ]
+    },
+    "PAGE_page_os": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/OS_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            553,
+            0,
+            134,
+            124
+        ]
+    },
+    "PAGE_page_archives": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/WAR_ARCHIVES_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            35,
+            0,
+            139,
+            149
+        ]
+    },
+    "PAGE_page_reward": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            159,
+            47,
+            168,
+            171
+        ]
+    },
+    "PAGE_page_mission": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MISSION_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            60,
+            0,
+            173,
+            130
+        ]
+    },
+    "PAGE_page_guild": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GUILD_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            61,
+            0,
+            198,
+            129
+        ]
+    },
+    "PAGE_page_commission": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/COMMISSION_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            62,
+            0,
+            173,
+            129
+        ]
+    },
+    "PAGE_page_tactical": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/TACTICAL_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            62,
+            0,
+            229,
+            128
+        ]
+    },
+    "PAGE_page_battle_pass": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "local/battle_pass.png"
+        ],
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            90,
+            0,
+            180,
+            70
+        ]
+    },
+    "PAGE_page_event_list": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/EVENT_LIST_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            63,
+            0,
+            229,
+            129
+        ]
+    },
+    "PAGE_page_raid": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RAID_CHECK_20260827.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            71,
+            0,
+            197,
+            133
+        ]
+    },
+    "PAGE_page_shipyard": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHIPYARD_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            71,
+            172,
+            137
+        ]
+    },
+    "PAGE_page_dock": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/retire/DOCK_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            61,
+            0,
+            174,
+            129
+        ]
+    },
+    "PAGE_page_research": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESEARCH_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            58,
+            0,
+            172,
+            129
+        ]
+    },
+    "PAGE_page_meta": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/META_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            60,
+            0,
+            209,
+            125
+        ]
+    },
+    "PAGE_page_storage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/STORAGE_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            60,
+            0,
+            175,
+            130
+        ]
+    },
+    "PAGE_page_reshmenu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            61,
+            0,
+            173,
+            129
+        ]
+    },
+    "PAGE_page_dormmenu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            201,
+            427,
+            193,
+            220
+        ]
+    },
+    "PAGE_page_dorm": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            889,
+            540,
+            176,
+            174
+        ]
+    },
+    "PAGE_page_meowfficer": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MEOWFFICER_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            82,
+            0,
+            190,
+            128
+        ]
+    },
+    "PAGE_page_academy": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ACADEMY_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            61,
+            0,
+            174,
+            129
+        ]
+    },
+    "PAGE_page_private_quarters": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "local/private_quarters.png"
+        ],
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            80,
+            0,
+            280,
+            70
+        ]
+    },
+    "PAGE_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            1148,
+            0,
+            160,
+            154
+        ]
+    },
+    "PAGE_page_island_shop": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_SHOP_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            934,
+            0,
+            142,
+            136
+        ]
+    },
+    "PAGE_page_island_map": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_MAP_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            64,
+            0,
+            213,
+            136
+        ]
+    },
+    "PAGE_page_island_season": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_SEASON_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            64,
+            0,
+            192,
+            136
+        ]
+    },
+    "PAGE_page_island_technology": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_TECHNOLOGY_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            64,
+            0,
+            214,
+            135
+        ]
+    },
+    "PAGE_page_island_phone": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            973,
+            578,
+            167,
+            166
+        ]
+    },
+    "PAGE_page_island_order": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_ORDER_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            65,
+            0,
+            215,
+            136
+        ]
+    },
+    "PAGE_page_island_transport": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_TRANSPORT_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            142,
+            75,
+            290,
+            167
+        ]
+    },
+    "PAGE_page_island_storage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_STORAGE_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            101,
+            39,
+            154,
+            138
+        ]
+    },
+    "PAGE_page_island_manage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_MANAGE_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            63,
+            0,
+            215,
+            134
+        ]
+    },
+    "PAGE_page_game_room": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GAME_ROOM_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            923,
+            0,
+            159,
+            143
+        ]
+    },
+    "PAGE_page_shop": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHOP_CHECK.png"
+        ],
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            89,
+            0,
+            163,
+            134
+        ]
+    },
+    "PAGE_page_munitions": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MUNITIONS_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            301,
+            164,
+            154
+        ]
+    },
+    "PAGE_page_supply_pack": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SUPPLY_PACK_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            172,
+            164,
+            153
+        ]
+    },
+    "PAGE_page_build": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BUILD_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            61,
+            0,
+            174,
+            130
+        ]
+    },
+    "PAGE_page_mail": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIL_CHECK.png"
+        ],
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            81,
+            0,
+            160,
+            131
+        ]
+    },
+    "PAGE_page_channel": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CHANNEL_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            725,
+            601,
+            159,
+            149
+        ]
+    },
+    "PAGE_page_rpg_stage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_GOTO_STORY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            431,
+            145,
+            145
+        ]
+    },
+    "PAGE_page_rpg_story": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_GOTO_STAGE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            435,
+            145,
+            145
+        ]
+    },
+    "PAGE_page_rpg_city": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_LEAVE_CITY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            628,
+            582,
+            143,
+            142
+        ]
+    },
+    "PAGE_page_hospital": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSIPITAL_CHECK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0,
+        "roi": [
+            0,
+            0,
+            157,
+            150
+        ]
+    },
+    "PAGE_UNKNOWN": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "pre_wait_freezes": 0,
+        "post_wait_freezes": 0
+    }
+}

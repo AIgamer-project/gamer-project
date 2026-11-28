@@ -1,0 +1,702 @@
+{
+    "ALAS_GUILD_BATTLE_STATUS_CF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/BATTLE_STATUS_CF.png"
+        ],
+        "roi": [
+            230,
+            166,
+            76,
+            152
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            646,
+            78,
+            36
+        ]
+    },
+    "ALAS_GUILD_EXP_INFO_CF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/EXP_INFO_CF.png"
+        ],
+        "roi": [
+            108,
+            33,
+            70,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            646,
+            78,
+            36
+        ]
+    },
+    "ALAS_GUILD_GUILD_BOSS_AVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_BOSS_AVAILABLE.png"
+        ],
+        "roi": [
+            1199,
+            584,
+            73,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1229,
+            614,
+            13,
+            18
+        ]
+    },
+    "ALAS_GUILD_GUILD_BOSS_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_BOSS_ENTER.png"
+        ],
+        "roi": [
+            1102,
+            612,
+            178,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1132,
+            642,
+            129,
+            45
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_CLOSE.png"
+        ],
+        "roi": [
+            1206,
+            72,
+            74,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1236,
+            102,
+            30,
+            31
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_FLEET": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_FLEET.png"
+        ],
+        "roi": [
+            952,
+            615,
+            201,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            982,
+            645,
+            141,
+            25
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_FLEET_UNFILLED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_FLEET_UNFILLED.png"
+        ],
+        "roi": [
+            952,
+            615,
+            200,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            982,
+            645,
+            140,
+            25
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_IN_PROGRESS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_IN_PROGRESS.png"
+        ],
+        "roi": [
+            1059,
+            608,
+            221,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1089,
+            638,
+            191,
+            15
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_QUICK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_QUICK.png"
+        ],
+        "roi": [
+            943,
+            609,
+            200,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            973,
+            639,
+            140,
+            25
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_RECOMMEND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_RECOMMEND.png"
+        ],
+        "roi": [
+            1167,
+            201,
+            113,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1197,
+            231,
+            62,
+            56
+        ]
+    },
+    "ALAS_GUILD_GUILD_DISPATCH_RECOMMEND_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_DISPATCH_RECOMMEND_2.png"
+        ],
+        "roi": [
+            110,
+            402,
+            113,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            140,
+            432,
+            53,
+            56
+        ]
+    },
+    "ALAS_GUILD_GUILD_LOGISTICS_ENSURE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_LOGISTICS_ENSURE_CHECK.png"
+        ],
+        "roi": [
+            360,
+            352,
+            186,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            390,
+            382,
+            126,
+            11
+        ]
+    },
+    "ALAS_GUILD_GUILD_MISSION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_MISSION.png"
+        ],
+        "roi": [
+            1038,
+            249,
+            216,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1068,
+            279,
+            156,
+            41
+        ]
+    },
+    "ALAS_GUILD_GUILD_MISSION_CHOOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_MISSION_CHOOSE.png"
+        ],
+        "roi": [
+            376,
+            164,
+            219,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            406,
+            194,
+            159,
+            41
+        ]
+    },
+    "ALAS_GUILD_GUILD_MISSION_NEW": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_MISSION_NEW.png"
+        ],
+        "roi": [
+            384,
+            169,
+            197,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            414,
+            199,
+            137,
+            31
+        ]
+    },
+    "ALAS_GUILD_GUILD_MISSION_SELECT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_MISSION_SELECT.png"
+        ],
+        "roi": [
+            993,
+            101,
+            89,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            912,
+            532,
+            63,
+            33
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_ACTIVE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_ACTIVE_CHECK.png"
+        ],
+        "roi": [
+            937,
+            610,
+            171,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            967,
+            640,
+            111,
+            27
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_CLICK_SAFE_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_CLICK_SAFE_AREA.png"
+        ],
+        "roi": [
+            241,
+            650,
+            109,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            271,
+            680,
+            49,
+            24
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_INACTIVE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_INACTIVE_CHECK.png"
+        ],
+        "roi": [
+            162,
+            89,
+            108,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            192,
+            119,
+            48,
+            22
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_JOIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_JOIN.png"
+        ],
+        "roi": [
+            909,
+            509,
+            242,
+            100
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            939,
+            539,
+            182,
+            40
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_MONTHLY_COUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_MONTHLY_COUNT.png"
+        ],
+        "roi": [
+            1207,
+            470,
+            73,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1237,
+            500,
+            41,
+            22
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_NEW": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_NEW.png"
+        ],
+        "roi": [
+            930,
+            512,
+            136,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            960,
+            542,
+            76,
+            34
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATIONS_SOLOMON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATIONS_SOLOMON.png"
+        ],
+        "roi": [
+            1095,
+            126,
+            183,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1125,
+            153,
+            155,
+            382
+        ]
+    },
+    "ALAS_GUILD_GUILD_OPERATION_FUND_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_OPERATION_FUND_CHECK.png"
+        ],
+        "roi": [
+            1034,
+            451,
+            246,
+            100
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1064,
+            481,
+            201,
+            40
+        ]
+    },
+    "ALAS_GUILD_GUILD_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_RED_DOT.png"
+        ],
+        "roi": [
+            1220,
+            635,
+            60,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1250,
+            665,
+            23,
+            23
+        ]
+    },
+    "ALAS_GUILD_GUILD_REPORT_AVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_REPORT_AVAILABLE.png"
+        ],
+        "roi": [
+            87,
+            577,
+            378,
+            143
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            117,
+            607,
+            318,
+            106
+        ]
+    },
+    "ALAS_GUILD_GUILD_REPORT_CLAIM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_REPORT_CLAIM.png"
+        ],
+        "roi": [
+            709,
+            565,
+            399,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            739,
+            595,
+            339,
+            42
+        ]
+    },
+    "ALAS_GUILD_GUILD_REPORT_CLAIMED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_REPORT_CLAIMED.png"
+        ],
+        "roi": [
+            708,
+            565,
+            400,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            738,
+            595,
+            340,
+            42
+        ]
+    },
+    "ALAS_GUILD_GUILD_REPORT_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_REPORT_CLOSE.png"
+        ],
+        "roi": [
+            1029,
+            63,
+            103,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1059,
+            93,
+            43,
+            43
+        ]
+    },
+    "ALAS_GUILD_GUILD_SUPPLY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/GUILD_SUPPLY.png"
+        ],
+        "roi": [
+            1047,
+            587,
+            216,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1077,
+            617,
+            156,
+            41
+        ]
+    },
+    "ALAS_GUILD_OCR_GUILD_EXCHANGE_LIMIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/OCR_GUILD_EXCHANGE_LIMIT.png"
+        ],
+        "roi": [
+            930,
+            353,
+            75,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            960,
+            383,
+            15,
+            20
+        ]
+    },
+    "ALAS_GUILD_OCR_GUILD_OPERATIONS_PROGRESS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/guild/OCR_GUILD_OPERATIONS_PROGRESS.png"
+        ],
+        "roi": [
+            1034,
+            471,
+            110,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1064,
+            501,
+            50,
+            20
+        ]
+    },
+    "ALAS_GUILD_EXCHANGE_GRIDS_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            470,
+            470,
+            83,
+            83
+        ]
+    },
+    "ALAS_GUILD_EXCHANGE_GRIDS_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            668,
+            470,
+            83,
+            83
+        ]
+    },
+    "ALAS_GUILD_EXCHANGE_GRIDS_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            866,
+            470,
+            83,
+            83
+        ]
+    },
+    "ALAS_GUILD_EXCHANGE_BUTTONS_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            440,
+            609,
+            144,
+            31
+        ]
+    },
+    "ALAS_GUILD_EXCHANGE_BUTTONS_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            638,
+            609,
+            144,
+            31
+        ]
+    },
+    "ALAS_GUILD_EXCHANGE_BUTTONS_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            836,
+            609,
+            144,
+            31
+        ]
+    }
+}

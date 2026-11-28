@@ -1,0 +1,13 @@
+{
+    "id": "PLAN_PARITY_BAD_OUTCOME",
+    "title": "parity bad expect_outcome",
+    "created": "2026-11-14",
+    "entry": "page_main_white",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_DAILY_OPEN",
+            "expect_outcome": "done"
+        }
+    ]
+}

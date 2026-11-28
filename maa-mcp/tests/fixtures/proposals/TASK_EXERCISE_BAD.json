@@ -1,0 +1,19 @@
+{
+    "id": "TASK_EXERCISE_BAD",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+            "expect": "page_fleet",
+            "timeout_ms": 5000,
+            "intent": "故意写错的期望，用于验证降级与续跑"
+        }
+    ],
+    "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "last_ok": null
+    },
+    "status": "observed"
+}

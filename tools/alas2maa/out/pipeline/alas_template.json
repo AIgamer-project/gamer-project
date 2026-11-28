@@ -1,0 +1,2298 @@
+{
+    "ALAS_TEMPLATE_TEMPLATE_AIR_STRIKE_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_AIR_STRIKE_ICON.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_AMBUSH_EVADE_FAILED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_AMBUSH_EVADE_FAILED.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_AMBUSH_EVADE_SUCCESS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_AMBUSH_EVADE_SUCCESS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_CAUGHT_BY_SIREN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_CAUGHT_BY_SIREN.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_COMBAT_LOADING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_COMBAT_LOADING.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_DORM_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_DORM_COIN.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_DORM_LOVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_DORM_LOVE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_BOSS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_BOSS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Carrier": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Carrier.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Carrier20221222": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Carrier20221222.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_CarrierInvertedOrthant": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_CarrierInvertedOrthant.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_CarrierPurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_CarrierPurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_CarrierSpecial": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_CarrierSpecial.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_L": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_L.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Light": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Light.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Light20221222": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Light20221222.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_LightInvertedOrthant": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_LightInvertedOrthant.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_M": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_M.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Main.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Main20221222": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Main20221222.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_MainInvertedOrthant": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_MainInvertedOrthant.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_MainPurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_MainPurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_S": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_S.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Treasure": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Treasure.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_ENEMY_Vestal_ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_ENEMY_Vestal_ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_FLEET_AMMO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_FLEET_AMMO.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_FLEET_CURRENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_FLEET_CURRENT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_FORMATION_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_FORMATION_1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_FORMATION_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_FORMATION_2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_FORMATION_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_FORMATION_3.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_MAP_WALK_OUT_OF_STEP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_MAP_WALK_OUT_OF_STEP.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_MOB_MOVE_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_MOB_MOVE_ICON.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_OPERATIONS_ADD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_OPERATIONS_ADD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_OPERATIONS_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_OPERATIONS_RED_DOT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_OS_AllyCargo": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_OS_AllyCargo.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_OS_Meowfficer": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_OS_Meowfficer.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_OS_Resource": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_OS_Resource.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_AbyssalBoss4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_AbyssalBoss4.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_AbyssalBoss5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_AbyssalBoss5.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Akagi": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Akagi.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Akashi": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Akashi.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_AlbacoreIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_AlbacoreIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_AlfredoOriani": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_AlfredoOriani.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Algerie": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Algerie.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_AmagiMasked": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_AmagiMasked.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Amazon": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Amazon.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Amity": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Amity.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Arethusa": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Arethusa.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Arizona": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Arizona.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ArkRoyal": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ArkRoyal.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ArkRoyalG": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ArkRoyalG.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Asanagi": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Asanagi.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Atlanta": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Atlanta.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_August": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_August.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_AzusaMiura": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_AzusaMiura.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BB": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BB.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BBalchemist": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BBalchemist.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BBalchemist2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BBalchemist2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BBlightning": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BBlightning.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BBpurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BBpurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BBred": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BBred.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BaltimoreIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BaltimoreIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Bellona": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Bellona.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BlackDragonBoss01": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BlackDragonBoss01.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BlackDragonBoss02": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BlackDragonBoss02.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BolzanoAlter": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BolzanoAlter.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BonhommeRichard_BB": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BonhommeRichard_BB.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BonhommeRichard_CV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BonhommeRichard_CV.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_BonhommeRichard_SS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_BonhommeRichard_SS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Bremerton": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Bremerton.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CAalchemist": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CAalchemist.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CAalchemist2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CAalchemist2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CAgreen": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CAgreen.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CAlightning": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CAlightning.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CApurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CApurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CAred": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CAred.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CLalchemist": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CLalchemist.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CLalchemist2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CLalchemist2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CLpurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CLpurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CV.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CValchemist": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CValchemist.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CValchemist2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CValchemist2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CVlightning": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CVlightning.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CVpurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CVpurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Carabiniere": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Carabiniere.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_CesareAlter": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_CesareAlter.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Champagne": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Champagne.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Cheshire": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Cheshire.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ChihayaKisaragi": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ChihayaKisaragi.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Chitose": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Chitose.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Chiyoda": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Chiyoda.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Choukai": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Choukai.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ClevelandIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ClevelandIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Compiler": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Compiler.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DDalchemist": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DDalchemist.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DDalchemist2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DDalchemist2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DDpurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DDpurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Dace": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Dace.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Deutschland": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Deutschland.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Dewey": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Dewey.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Dido": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Dido.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DidoIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DidoIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DidoIdol2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DidoIdol2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Dilloy": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Dilloy.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DogPink": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DogPink.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Dorsetshire": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Dorsetshire.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_DukeOfYork": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_DukeOfYork.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Dupleix": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Dupleix.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ELpurple": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ELpurple.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Elizabeth3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Elizabeth3.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Formidable": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Formidable.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Fox": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Fox.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_FuShunG": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_FuShunG.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Gascogne": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Gascogne.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_GascogneIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_GascogneIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Gloucester": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Gloucester.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Gneisenau": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Gneisenau.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_GrafZeppelin": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_GrafZeppelin.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_GridmanCA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_GridmanCA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_GridmanCL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_GridmanCL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Haguro": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Haguro.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Hammann": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Hammann.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_HarukaAmami": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_HarukaAmami.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Haruna": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Haruna.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Harutsuki": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Harutsuki.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Hatakaze": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Hatakaze.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Hatsuzuki": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Hatsuzuki.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Hermes_ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Hermes_ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Hibiki": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Hibiki.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Hiei": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Hiei.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_HipperIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_HipperIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Howe": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Howe.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Illustrious": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Illustrious.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_IllustriousIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_IllustriousIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Intruder": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Intruder.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_IoriMinase": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_IoriMinase.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Ise": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Ise.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Jintsuu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Jintsuu.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Jiulaimu_Demon": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Jiulaimu_Demon.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Jiulaimu_Ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Jiulaimu_Ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Jiulaimu_Mud": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Jiulaimu_Mud.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Jiulaimu_Statue": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Jiulaimu_Statue.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Joffre": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Joffre.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Juno_ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Juno_ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Junyo": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Junyo.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Jupiter_ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Jupiter_ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kaga": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kaga.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kasumi": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kasumi.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_KasumiDOA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_KasumiDOA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kawakaze": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kawakaze.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kiev": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kiev.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_KingGeorgeV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_KingGeorgeV.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kinu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kinu.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kirishima": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kirishima.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Kongo": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Kongo.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_LAudacieux": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_LAudacieux.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_LaGalissonniere": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_LaGalissonniere.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Laffey6": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Laffey6.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_LeMalinIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_LeMalinIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_LeMars": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_LeMars.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_LeMars_ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_LeMars_ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Leipzig": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Leipzig.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Leipzig_g": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Leipzig_g.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Lexington": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Lexington.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Lexington2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Lexington2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Littorio": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Littorio.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Lover": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Lover.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Magdeburg": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Magdeburg.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Mainz": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Mainz.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_MarieRoseDOA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_MarieRoseDOA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_MaryCeleste": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_MaryCeleste.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Maya": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Maya.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_MeowfficerBust_Hobbies": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_MeowfficerBust_Hobbies.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_MeowfficerBust_Playtime": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_MeowfficerBust_Playtime.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_MeowfficerBust_Studying": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_MeowfficerBust_Studying.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Mikasa": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Mikasa.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_MisakiDOA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_MisakiDOA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Miyuki": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Miyuki.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Nagato": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Nagato.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_NagisaDOA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_NagisaDOA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Nakhimov": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Nakhimov.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Nelson": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Nelson.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Neptune_ghost": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Neptune_ghost.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Northampton": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Northampton.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Nuremberg": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Nuremberg.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_NyotenguDOA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_NyotenguDOA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Odin": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Odin.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_PeterStrasser": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_PeterStrasser.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_PompeoMagno": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_PompeoMagno.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Portsmouth": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Portsmouth.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_PrinceOfWales": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_PrinceOfWales.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_PrinzAdalbert": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_PrinzAdalbert.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_PrinzEugen": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_PrinzEugen.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_PrinzHeinrich": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_PrinzHeinrich.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Raffaello": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Raffaello.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Renown": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Renown.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Revenge": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Revenge.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Rodney": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Rodney.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Roon": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Roon.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_RoonIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_RoonIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_RoonIdol2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_RoonIdol2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_RoyalOak": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_RoyalOak.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Ryuuhou": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Ryuuhou.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SK_BB": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SK_BB.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SK_CA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SK_CA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SK_CL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SK_CL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SK_CV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SK_CV.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SK_DD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SK_DD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Sakawa": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Sakawa.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SanDiego": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SanDiego.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Scharnhorst": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Scharnhorst.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Sheffield": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Sheffield.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SheffieldIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SheffieldIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Shokaku": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Shokaku.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss15": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss15.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss16": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss16.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss18": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss18.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss182": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss182.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss19": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss19.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss25": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss25.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SirenBoss26": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SirenBoss26.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Sirenboss10": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Sirenboss10.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Sirius": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Sirius.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Soobrazitelny": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Soobrazitelny.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Spee": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Spee.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_SpeeIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_SpeeIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Suzutsuki": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Suzutsuki.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Swordfish": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Swordfish.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_TaihouIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_TaihouIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_TashkentIdol": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_TashkentIdol.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_TempestaGhostBoss02": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_TempestaGhostBoss02.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Tirpitz": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Tirpitz.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ToLoveGoldenDarkness05": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ToLoveGoldenDarkness05.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ToLoveHaruna04": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ToLoveHaruna04.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ToLoveNana01": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ToLoveNana01.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ToLoveNana03": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ToLoveNana03.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_ToLoveYui02": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_ToLoveYui02.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Trento": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Trento.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_TrentoAlter": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_TrentoAlter.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_U101": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_U101.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_U522": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_U522.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_U73": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_U73.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_U81": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_U81.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_UDFFortress2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_UDFFortress2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_UlrichVonHutten": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_UlrichVonHutten.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Vauquelin": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Vauquelin.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Vboss_Chariot": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Vboss_Chariot.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Vboss_Hermit": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Vboss_Hermit.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Vboss_Lovers": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Vboss_Lovers.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Vboss_Star": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Vboss_Star.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Victorious": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Victorious.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Volga": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Volga.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Wakaba": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Wakaba.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Warspite": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Warspite.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Weser": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Weser.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Wichita": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Wichita.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Yamashiro": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Yamashiro.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_York": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_York.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Yorktown2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Yorktown2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Yuudachi": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Yuudachi.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z18": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z18.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z19": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z19.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z23_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z23_5.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z23_g": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z23_g.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z24": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z24.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Z46": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Z46.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Zuiho": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Zuiho.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_Zuikaku": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_Zuikaku.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_fengfanhaigu03": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_fengfanhaigu03.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_huiguangzhihe": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_huiguangzhihe.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_shuguangjixie_huixing": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_shuguangjixie_huixing.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SIREN_shuguangjixie_shanliu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SIREN_shuguangjixie_shanliu.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_BLUE_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_BLUE_CLEAR.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_BLUE_PERCENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_BLUE_PERCENT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_CLEAR.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_CLEAR_20240725": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_CLEAR_20240725.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_CLEAR_SMALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_CLEAR_SMALL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_GREEN_CLEAR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_GREEN_CLEAR.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_HALF_PERCENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_HALF_PERCENT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_PERCENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_PERCENT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_STAGE_SOS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_STAGE_SOS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_TEMPLATE_TEMPLATE_SUBMARINE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/template/TEMPLATE_SUBMARINE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

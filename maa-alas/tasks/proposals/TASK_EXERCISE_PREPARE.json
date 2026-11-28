@@ -1,0 +1,82 @@
+{
+    "id": "TASK_EXERCISE_PREPARE",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+            "expect": "page_campaign_menu",
+            "intent": "主界面进活动"
+        },
+        {
+            "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_EXERCISE",
+            "expect": "page_exercise",
+            "intent": "活动页进演习"
+        },
+        {
+            "node": "ALAS_EXERCISE_NEW_OPPONENT",
+            "mode": "click_if_present",
+            "optional": true,
+            "expect": "page_exercise",
+            "intent": "换一批对手（可选，自环）"
+        },
+        {
+            "node": "ALAS_EXERCISE_OPPONENT_0_0",
+            "expect": "page_exercise_prepare",
+            "intent": "选第一个对手进准备页"
+        }
+    ],
+    "exit": [
+        {
+            "node": "ALAS_EXERCISE_BACK_TO_LIST",
+            "intent": "退出演习准备页"
+        }
+    ],
+    "evidence": {
+        "support": 28,
+        "contradict": 0,
+        "support_total": 28,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 28,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-22",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261113_234954",
+            "ep_20261113_235028",
+            "ep_20261113_235046",
+            "ep_20261113_235105",
+            "ep_20261113_235122",
+            "ep_20261113_235140",
+            "ep_20261113_235158",
+            "ep_20261113_235216",
+            "ep_20261113_235234",
+            "ep_20261113_235251",
+            "ep_20261121_011625",
+            "ep_20261121_011652",
+            "ep_20261121_160325",
+            "ep_20261121_160356",
+            "ep_20261121_160425",
+            "ep_20261121_160457",
+            "ep_20261121_160602",
+            "ep_20261121_160631",
+            "ep_20261121_160659",
+            "ep_20261121_160728",
+            "ep_20261121_160757",
+            "ep_20261121_160826",
+            "ep_20261121_160855",
+            "ep_20261121_160923",
+            "ep_20261121_160951",
+            "ep_20261121_161020",
+            "ep_20261122_154802",
+            "ep_20261122_155009"
+        ]
+    },
+    "status": "observed"
+}

@@ -1,0 +1,682 @@
+{
+    "ALAS_OS_ASH_ASH_COLLECT_STATUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/ASH_COLLECT_STATUS.png"
+        ],
+        "roi": [
+            610,
+            0,
+            140,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            640,
+            27,
+            80,
+            22
+        ]
+    },
+    "ALAS_OS_ASH_ASH_DAILY_STATUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/ASH_DAILY_STATUS.png"
+        ],
+        "roi": [
+            607,
+            0,
+            164,
+            49
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            637,
+            0,
+            104,
+            19
+        ]
+    },
+    "ALAS_OS_ASH_ASH_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/ASH_QUIT.png"
+        ],
+        "roi": [
+            0,
+            0,
+            89,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            29,
+            25,
+            30,
+            24
+        ]
+    },
+    "ALAS_OS_ASH_ASH_SHOWDOWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/ASH_SHOWDOWN.png"
+        ],
+        "roi": [
+            90,
+            0,
+            202,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            120,
+            14,
+            142,
+            24
+        ]
+    },
+    "ALAS_OS_ASH_ASH_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/ASH_START.png"
+        ],
+        "roi": [
+            1031,
+            605,
+            249,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1061,
+            635,
+            198,
+            60
+        ]
+    },
+    "ALAS_OS_ASH_BATTLE_STATUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BATTLE_STATUS.png"
+        ],
+        "roi": [
+            1021,
+            614,
+            132,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1051,
+            644,
+            72,
+            31
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_EMPTY.png"
+        ],
+        "roi": [
+            505,
+            258,
+            172,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            535,
+            288,
+            112,
+            28
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_LIST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_LIST.png"
+        ],
+        "roi": [
+            0,
+            619,
+            248,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            26,
+            649,
+            192,
+            54
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_MY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_MY.png"
+        ],
+        "roi": [
+            0,
+            617,
+            248,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            25,
+            647,
+            193,
+            55
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_NEXT.png"
+        ],
+        "roi": [
+            99,
+            339,
+            371,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            129,
+            369,
+            311,
+            70
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_REMAIN.png"
+        ],
+        "roi": [
+            984,
+            0,
+            119,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1014,
+            25,
+            59,
+            23
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_REWARD.png"
+        ],
+        "roi": [
+            1021,
+            613,
+            188,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1049,
+            640,
+            190,
+            55
+        ]
+    },
+    "ALAS_OS_ASH_BEACON_TIER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/BEACON_TIER.png"
+        ],
+        "roi": [
+            70,
+            532,
+            160,
+            135
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            100,
+            562,
+            100,
+            75
+        ]
+    },
+    "ALAS_OS_ASH_DOSSIER_LIST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/DOSSIER_LIST.png"
+        ],
+        "roi": [
+            0,
+            616,
+            251,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            22,
+            646,
+            199,
+            60
+        ]
+    },
+    "ALAS_OS_ASH_HELP_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/HELP_1.png"
+        ],
+        "roi": [
+            361,
+            240,
+            226,
+            229
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            391,
+            270,
+            166,
+            169
+        ]
+    },
+    "ALAS_OS_ASH_HELP_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/HELP_2.png"
+        ],
+        "roi": [
+            554,
+            240,
+            226,
+            229
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            584,
+            270,
+            166,
+            169
+        ]
+    },
+    "ALAS_OS_ASH_HELP_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/HELP_3.png"
+        ],
+        "roi": [
+            748,
+            241,
+            223,
+            227
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            778,
+            271,
+            163,
+            167
+        ]
+    },
+    "ALAS_OS_ASH_HELP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/HELP_CONFIRM.png"
+        ],
+        "roi": [
+            712,
+            470,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            742,
+            500,
+            172,
+            57
+        ]
+    },
+    "ALAS_OS_ASH_HELP_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/HELP_ENTER.png"
+        ],
+        "roi": [
+            864,
+            605,
+            179,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            894,
+            635,
+            119,
+            64
+        ]
+    },
+    "ALAS_OS_ASH_META_AUTO_ATTACKING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_AUTO_ATTACKING.png"
+        ],
+        "roi": [
+            716,
+            619,
+            92,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            746,
+            649,
+            32,
+            31
+        ]
+    },
+    "ALAS_OS_ASH_META_AUTO_ATTACK_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_AUTO_ATTACK_CONFIRM.png"
+        ],
+        "roi": [
+            687,
+            463,
+            227,
+            114
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            717,
+            493,
+            167,
+            54
+        ]
+    },
+    "ALAS_OS_ASH_META_AUTO_ATTACK_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_AUTO_ATTACK_START.png"
+        ],
+        "roi": [
+            716,
+            618,
+            91,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            746,
+            648,
+            31,
+            35
+        ]
+    },
+    "ALAS_OS_ASH_META_AUTO_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_AUTO_CONFIRM.png"
+        ],
+        "roi": [
+            578,
+            476,
+            126,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            608,
+            506,
+            66,
+            29
+        ]
+    },
+    "ALAS_OS_ASH_META_BEACON_DATA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_BEACON_DATA.png"
+        ],
+        "roi": [
+            810,
+            0,
+            171,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            840,
+            22,
+            111,
+            23
+        ]
+    },
+    "ALAS_OS_ASH_META_BEACON_FLAG": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_BEACON_FLAG.png"
+        ],
+        "roi": [
+            758,
+            0,
+            83,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            788,
+            22,
+            23,
+            23
+        ]
+    },
+    "ALAS_OS_ASH_META_BEGIN_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_BEGIN_ENTRANCE.png"
+        ],
+        "roi": [
+            621,
+            318,
+            115,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            546,
+            115,
+            202,
+            388
+        ]
+    },
+    "ALAS_OS_ASH_META_DAMAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_DAMAGE.png"
+        ],
+        "roi": [
+            1166,
+            350,
+            114,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1196,
+            380,
+            80,
+            36
+        ]
+    },
+    "ALAS_OS_ASH_META_DOSSIER_DATA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_DOSSIER_DATA.png"
+        ],
+        "roi": [
+            1020,
+            0,
+            171,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1050,
+            22,
+            111,
+            24
+        ]
+    },
+    "ALAS_OS_ASH_META_DOSSIER_FLAG": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_DOSSIER_FLAG.png"
+        ],
+        "roi": [
+            969,
+            0,
+            83,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            999,
+            22,
+            23,
+            23
+        ]
+    },
+    "ALAS_OS_ASH_META_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_ENTRANCE.png"
+        ],
+        "roi": [
+            548,
+            433,
+            105,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            578,
+            463,
+            45,
+            30
+        ]
+    },
+    "ALAS_OS_ASH_META_INNER_PAGE_DAMAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_INNER_PAGE_DAMAGE.png"
+        ],
+        "roi": [
+            906,
+            75,
+            153,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            936,
+            105,
+            93,
+            23
+        ]
+    },
+    "ALAS_OS_ASH_META_INNER_PAGE_NOT_DAMAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_INNER_PAGE_NOT_DAMAGE.png"
+        ],
+        "roi": [
+            906,
+            75,
+            153,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            936,
+            105,
+            93,
+            23
+        ]
+    },
+    "ALAS_OS_ASH_META_MAIN_BEACON_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_MAIN_BEACON_ENTRANCE.png"
+        ],
+        "roi": [
+            245,
+            132,
+            352,
+            455
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            275,
+            162,
+            292,
+            395
+        ]
+    },
+    "ALAS_OS_ASH_META_MAIN_DOSSIER_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/os_ash/META_MAIN_DOSSIER_ENTRANCE.png"
+        ],
+        "roi": [
+            870,
+            496,
+            85,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            706,
+            163,
+            292,
+            394
+        ]
+    }
+}

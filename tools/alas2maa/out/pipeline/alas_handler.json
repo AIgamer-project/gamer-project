@@ -1,0 +1,1990 @@
+{
+    "ALAS_HANDLER_AIR_STRIKE_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AIR_STRIKE_CANCEL.png"
+        ],
+        "roi": [
+            857,
+            614,
+            121,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            887,
+            644,
+            61,
+            32
+        ]
+    },
+    "ALAS_HANDLER_AIR_STRIKE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AIR_STRIKE_CONFIRM.png"
+        ],
+        "roi": [
+            1070,
+            614,
+            121,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1100,
+            644,
+            61,
+            31
+        ]
+    },
+    "ALAS_HANDLER_AIR_STRIKE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AIR_STRIKE_ENTER.png"
+        ],
+        "roi": [
+            1164,
+            426,
+            115,
+            134
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1194,
+            456,
+            55,
+            74
+        ]
+    },
+    "ALAS_HANDLER_ANDROID_NO_RESPOND": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/ANDROID_NO_RESPOND.png"
+        ],
+        "roi": [
+            311,
+            403,
+            110,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            341,
+            433,
+            50,
+            39
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_CHECK.png"
+        ],
+        "roi": [
+            893,
+            558,
+            76,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            923,
+            588,
+            16,
+            16
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_MAP_OPTION_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_MAP_OPTION_OFF.png"
+        ],
+        "roi": [
+            1175,
+            519,
+            105,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1205,
+            549,
+            70,
+            17
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_MAP_OPTION_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_MAP_OPTION_ON.png"
+        ],
+        "roi": [
+            1175,
+            519,
+            105,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1205,
+            549,
+            70,
+            17
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_MENU_CONTINUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_MENU_CONTINUE.png"
+        ],
+        "roi": [
+            759,
+            580,
+            174,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            773,
+            598,
+            146,
+            48
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_MENU_EXIT.png"
+        ],
+        "roi": [
+            389,
+            579,
+            116,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            373,
+            598,
+            147,
+            49
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_SET_ALL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_SET_ALL.png"
+        ],
+        "roi": [
+            802,
+            177,
+            79,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            832,
+            207,
+            19,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_SET_BOSS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_SET_BOSS.png"
+        ],
+        "roi": [
+            605,
+            177,
+            78,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            635,
+            207,
+            18,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_SET_MOB": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_SET_MOB.png"
+        ],
+        "roi": [
+            466,
+            177,
+            79,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            496,
+            207,
+            19,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_SET_STANDBY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_SET_STANDBY.png"
+        ],
+        "roi": [
+            902,
+            177,
+            78,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            932,
+            207,
+            18,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_SET_SUB_AUTO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_SET_SUB_AUTO.png"
+        ],
+        "roi": [
+            548,
+            427,
+            79,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            578,
+            457,
+            19,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_SET_SUB_STANDBY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_SET_SUB_STANDBY.png"
+        ],
+        "roi": [
+            864,
+            427,
+            79,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            894,
+            457,
+            19,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_TITLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_TITLE.png"
+        ],
+        "roi": [
+            818,
+            556,
+            129,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            848,
+            586,
+            69,
+            20
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_TITLE2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_TITLE2.png"
+        ],
+        "roi": [
+            804,
+            557,
+            125,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            834,
+            587,
+            65,
+            20
+        ]
+    },
+    "ALAS_HANDLER_AUTO_SEARCH_TITLE3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AUTO_SEARCH_TITLE3.png"
+        ],
+        "roi": [
+            804,
+            555,
+            127,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            834,
+            585,
+            67,
+            19
+        ]
+    },
+    "ALAS_HANDLER_AVATAR_EXPIRED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/AVATAR_EXPIRED.png"
+        ],
+        "roi": [
+            611,
+            537,
+            132,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            641,
+            567,
+            72,
+            31
+        ]
+    },
+    "ALAS_HANDLER_BATTLE_PASS_NEW_SEASON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BATTLE_PASS_NEW_SEASON.png"
+        ],
+        "roi": [
+            912,
+            499,
+            80,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            942,
+            529,
+            20,
+            21
+        ]
+    },
+    "ALAS_HANDLER_BATTLE_PASS_NOTICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BATTLE_PASS_NOTICE.png"
+        ],
+        "roi": [
+            524,
+            453,
+            232,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            863,
+            173,
+            66,
+            44
+        ]
+    },
+    "ALAS_HANDLER_BOOK_BOX_AUTO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BOOK_BOX_AUTO.png"
+        ],
+        "roi": [
+            707,
+            584,
+            79,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            737,
+            614,
+            19,
+            17
+        ]
+    },
+    "ALAS_HANDLER_BOOK_BOX_PREP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BOOK_BOX_PREP.png"
+        ],
+        "roi": [
+            892,
+            570,
+            78,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            922,
+            600,
+            18,
+            17
+        ]
+    },
+    "ALAS_HANDLER_BOOK_CHECK_AUTO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BOOK_CHECK_AUTO.png"
+        ],
+        "roi": [
+            570,
+            569,
+            108,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            600,
+            599,
+            48,
+            36
+        ]
+    },
+    "ALAS_HANDLER_BOOK_CHECK_PREP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BOOK_CHECK_PREP.png"
+        ],
+        "roi": [
+            705,
+            558,
+            86,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            735,
+            588,
+            26,
+            30
+        ]
+    },
+    "ALAS_HANDLER_BOOK_POPUP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/BOOK_POPUP_CHECK.png"
+        ],
+        "roi": [
+            390,
+            274,
+            115,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            420,
+            304,
+            55,
+            50
+        ]
+    },
+    "ALAS_HANDLER_CLEAR_MODE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/CLEAR_MODE_CHECK.png"
+        ],
+        "roi": [
+            1009,
+            557,
+            100,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1039,
+            587,
+            40,
+            18
+        ]
+    },
+    "ALAS_HANDLER_CLEAR_MODE_TITLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/CLEAR_MODE_TITLE.png"
+        ],
+        "roi": [
+            930,
+            556,
+            136,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            960,
+            586,
+            76,
+            20
+        ]
+    },
+    "ALAS_HANDLER_FLEET_LOCKED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/FLEET_LOCKED.png"
+        ],
+        "roi": [
+            1155,
+            471,
+            67,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1185,
+            501,
+            7,
+            18
+        ]
+    },
+    "ALAS_HANDLER_FLEET_UNLOCKED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/FLEET_UNLOCKED.png"
+        ],
+        "roi": [
+            1155,
+            462,
+            67,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1185,
+            492,
+            7,
+            33
+        ]
+    },
+    "ALAS_HANDLER_FORMATION_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/FORMATION_1.png"
+        ],
+        "roi": [
+            1078,
+            416,
+            122,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1108,
+            415,
+            62,
+            62
+        ]
+    },
+    "ALAS_HANDLER_FORMATION_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/FORMATION_2.png"
+        ],
+        "roi": [
+            1078,
+            416,
+            122,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1108,
+            415,
+            62,
+            62
+        ]
+    },
+    "ALAS_HANDLER_FORMATION_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/FORMATION_3.png"
+        ],
+        "roi": [
+            1078,
+            416,
+            122,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1108,
+            415,
+            62,
+            62
+        ]
+    },
+    "ALAS_HANDLER_FORMATION_LOCATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/FORMATION_LOCATION.png"
+        ],
+        "roi": [
+            115,
+            85,
+            352,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            145,
+            115,
+            292,
+            44
+        ]
+    },
+    "ALAS_HANDLER_GAME_TIPS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GAME_TIPS.png"
+        ],
+        "roi": [
+            979,
+            556,
+            79,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            924,
+            653,
+            19,
+            19
+        ]
+    },
+    "ALAS_HANDLER_GAME_TIPS3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GAME_TIPS3.png"
+        ],
+        "roi": [
+            978,
+            556,
+            80,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1008,
+            586,
+            20,
+            28
+        ]
+    },
+    "ALAS_HANDLER_GAME_TIPS4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GAME_TIPS4.png"
+        ],
+        "roi": [
+            978,
+            557,
+            80,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1008,
+            587,
+            20,
+            27
+        ]
+    },
+    "ALAS_HANDLER_GET_AMMO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GET_AMMO.png"
+        ],
+        "roi": [
+            762,
+            285,
+            62,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            792,
+            315,
+            2,
+            18
+        ]
+    },
+    "ALAS_HANDLER_GET_ITEMS_SHIP_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GET_ITEMS_SHIP_1.png"
+        ],
+        "roi": [
+            533,
+            163,
+            217,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            563,
+            193,
+            157,
+            26
+        ]
+    },
+    "ALAS_HANDLER_GET_MISSION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GET_MISSION.png"
+        ],
+        "roi": [
+            574,
+            465,
+            132,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            604,
+            495,
+            72,
+            30
+        ]
+    },
+    "ALAS_HANDLER_GET_SKIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GET_SKIN.png"
+        ],
+        "roi": [
+            960,
+            520,
+            92,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            990,
+            550,
+            32,
+            15
+        ]
+    },
+    "ALAS_HANDLER_GUILD_POPUP_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GUILD_POPUP_CANCEL.png"
+        ],
+        "roi": [
+            392,
+            419,
+            261,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            422,
+            449,
+            201,
+            37
+        ]
+    },
+    "ALAS_HANDLER_GUILD_POPUP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/GUILD_POPUP_CONFIRM.png"
+        ],
+        "roi": [
+            625,
+            420,
+            261,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            655,
+            450,
+            201,
+            37
+        ]
+    },
+    "ALAS_HANDLER_INFO_BAR_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/INFO_BAR_1.png"
+        ],
+        "roi": [
+            172,
+            267,
+            936,
+            62
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            202,
+            297,
+            876,
+            2
+        ]
+    },
+    "ALAS_HANDLER_INFO_BAR_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/INFO_BAR_2.png"
+        ],
+        "roi": [
+            172,
+            211,
+            936,
+            62
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            202,
+            241,
+            876,
+            2
+        ]
+    },
+    "ALAS_HANDLER_INFO_BAR_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/INFO_BAR_3.png"
+        ],
+        "roi": [
+            172,
+            155,
+            936,
+            62
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            202,
+            185,
+            876,
+            2
+        ]
+    },
+    "ALAS_HANDLER_INFO_BAR_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/INFO_BAR_AREA.png"
+        ],
+        "roi": [
+            170,
+            143,
+            940,
+            235
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            200,
+            173,
+            880,
+            175
+        ]
+    },
+    "ALAS_HANDLER_INFO_BAR_DETECT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/INFO_BAR_DETECT.png"
+        ],
+        "roi": [
+            164,
+            269,
+            952,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            194,
+            299,
+            892,
+            49
+        ]
+    },
+    "ALAS_HANDLER_IN_MAP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/IN_MAP.png"
+        ],
+        "roi": [
+            719,
+            624,
+            232,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            749,
+            654,
+            172,
+            53
+        ]
+    },
+    "ALAS_HANDLER_IN_STAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/IN_STAGE.png"
+        ],
+        "roi": [
+            92,
+            0,
+            110,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            122,
+            16,
+            50,
+            23
+        ]
+    },
+    "ALAS_HANDLER_LOGIN_ANNOUNCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/LOGIN_ANNOUNCE.png"
+        ],
+        "roi": [
+            1130,
+            15,
+            127,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1160,
+            61,
+            30,
+            29
+        ]
+    },
+    "ALAS_HANDLER_LOGIN_ANNOUNCE_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/LOGIN_ANNOUNCE_2.png"
+        ],
+        "roi": [
+            1163,
+            53,
+            82,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1171,
+            83,
+            22,
+            22
+        ]
+    },
+    "ALAS_HANDLER_LOGIN_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/LOGIN_CHECK.png"
+        ],
+        "roi": [
+            1184,
+            623,
+            96,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            416,
+            294,
+            118,
+            106
+        ]
+    },
+    "ALAS_HANDLER_LOGIN_GAME_UPDATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/LOGIN_GAME_UPDATE.png"
+        ],
+        "roi": [
+            670,
+            441,
+            233,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            700,
+            471,
+            173,
+            58
+        ]
+    },
+    "ALAS_HANDLER_LOGIN_RETURN_INFO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/LOGIN_RETURN_INFO.png"
+        ],
+        "roi": [
+            930,
+            93,
+            258,
+            270
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            960,
+            123,
+            198,
+            210
+        ]
+    },
+    "ALAS_HANDLER_LOGIN_RETURN_SIGN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/LOGIN_RETURN_SIGN.png"
+        ],
+        "roi": [
+            0,
+            0,
+            134,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1,
+            7,
+            103,
+            40
+        ]
+    },
+    "ALAS_HANDLER_MAINTENANCE_ANNOUNCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAINTENANCE_ANNOUNCE.png"
+        ],
+        "roi": [
+            893,
+            111,
+            127,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            923,
+            141,
+            67,
+            45
+        ]
+    },
+    "ALAS_HANDLER_MANJUU_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MANJUU_AREA.png"
+        ],
+        "roi": [
+            490,
+            210,
+            300,
+            220
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            520,
+            240,
+            240,
+            160
+        ]
+    },
+    "ALAS_HANDLER_MAP_AIR_RAID": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_AIR_RAID.png"
+        ],
+        "roi": [
+            320,
+            417,
+            960,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            350,
+            447,
+            930,
+            25
+        ]
+    },
+    "ALAS_HANDLER_MAP_AIR_STRIKE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_AIR_STRIKE.png"
+        ],
+        "roi": [
+            321,
+            423,
+            959,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            351,
+            453,
+            929,
+            24
+        ]
+    },
+    "ALAS_HANDLER_MAP_AMBUSH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_AMBUSH.png"
+        ],
+        "roi": [
+            231,
+            403,
+            1049,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            261,
+            433,
+            1019,
+            16
+        ]
+    },
+    "ALAS_HANDLER_MAP_AMBUSH_ATTACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_AMBUSH_ATTACK.png"
+        ],
+        "roi": [
+            774,
+            427,
+            132,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            755,
+            446,
+            170,
+            55
+        ]
+    },
+    "ALAS_HANDLER_MAP_AMBUSH_EVADE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_AMBUSH_EVADE.png"
+        ],
+        "roi": [
+            999,
+            427,
+            132,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            979,
+            444,
+            173,
+            58
+        ]
+    },
+    "ALAS_HANDLER_MAP_BUFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_BUFF.png"
+        ],
+        "roi": [
+            115,
+            85,
+            352,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            145,
+            115,
+            292,
+            44
+        ]
+    },
+    "ALAS_HANDLER_MAP_CLEAR_PERCENTAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_CLEAR_PERCENTAGE.png"
+        ],
+        "roi": [
+            652,
+            155,
+            404,
+            65
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            682,
+            185,
+            344,
+            5
+        ]
+    },
+    "ALAS_HANDLER_MAP_ENEMY_SEARCHING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_ENEMY_SEARCHING.png"
+        ],
+        "roi": [
+            587,
+            329,
+            94,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            617,
+            359,
+            34,
+            14
+        ]
+    },
+    "ALAS_HANDLER_MAP_GREEN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_GREEN.png"
+        ],
+        "roi": [
+            152,
+            236,
+            146,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            182,
+            266,
+            86,
+            22
+        ]
+    },
+    "ALAS_HANDLER_MAP_STAR_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_STAR_1.png"
+        ],
+        "roi": [
+            148,
+            336,
+            90,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            178,
+            366,
+            30,
+            26
+        ]
+    },
+    "ALAS_HANDLER_MAP_STAR_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_STAR_2.png"
+        ],
+        "roi": [
+            495,
+            335,
+            87,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            525,
+            365,
+            27,
+            27
+        ]
+    },
+    "ALAS_HANDLER_MAP_STAR_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_STAR_3.png"
+        ],
+        "roi": [
+            839,
+            335,
+            89,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            869,
+            365,
+            29,
+            27
+        ]
+    },
+    "ALAS_HANDLER_MAP_WALK_OUT_OF_STEP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_WALK_OUT_OF_STEP.png"
+        ],
+        "roi": [
+            624,
+            282,
+            110,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            654,
+            312,
+            50,
+            23
+        ]
+    },
+    "ALAS_HANDLER_MAP_WALK_SPEEDUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MAP_WALK_SPEEDUP.png"
+        ],
+        "roi": [
+            1051,
+            376,
+            90,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1081,
+            406,
+            30,
+            30
+        ]
+    },
+    "ALAS_HANDLER_MISSION_POPUP_ACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MISSION_POPUP_ACK.png"
+        ],
+        "roi": [
+            402,
+            463,
+            171,
+            100
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            432,
+            493,
+            111,
+            40
+        ]
+    },
+    "ALAS_HANDLER_MISSION_POPUP_GO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MISSION_POPUP_GO.png"
+        ],
+        "roi": [
+            689,
+            463,
+            202,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            719,
+            493,
+            142,
+            41
+        ]
+    },
+    "ALAS_HANDLER_MOB_MOVE_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MOB_MOVE_CANCEL.png"
+        ],
+        "roi": [
+            1132,
+            616,
+            118,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1162,
+            646,
+            58,
+            28
+        ]
+    },
+    "ALAS_HANDLER_MOB_MOVE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MOB_MOVE_ENTER.png"
+        ],
+        "roi": [
+            1072,
+            474,
+            115,
+            134
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1102,
+            504,
+            55,
+            74
+        ]
+    },
+    "ALAS_HANDLER_MONTHLY_PASS_NOTICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MONTHLY_PASS_NOTICE.png"
+        ],
+        "roi": [
+            524,
+            475,
+            232,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            872,
+            152,
+            67,
+            44
+        ]
+    },
+    "ALAS_HANDLER_MYSTERY_ITEM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/MYSTERY_ITEM.png"
+        ],
+        "roi": [
+            559,
+            264,
+            162,
+            193
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            588,
+            478,
+            110,
+            18
+        ]
+    },
+    "ALAS_HANDLER_POPUP_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/POPUP_CANCEL.png"
+        ],
+        "roi": [
+            423,
+            476,
+            132,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            453,
+            506,
+            72,
+            30
+        ]
+    },
+    "ALAS_HANDLER_POPUP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/POPUP_CONFIRM.png"
+        ],
+        "roi": [
+            724,
+            472,
+            131,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            754,
+            502,
+            71,
+            30
+        ]
+    },
+    "ALAS_HANDLER_STORY_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STORY_CLOSE.png"
+        ],
+        "roi": [
+            1197,
+            0,
+            83,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1227,
+            28,
+            25,
+            25
+        ]
+    },
+    "ALAS_HANDLER_STORY_LETTERS_ONLY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STORY_LETTERS_ONLY.png"
+        ],
+        "roi": [
+            1129,
+            0,
+            151,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1159,
+            26,
+            105,
+            26
+        ]
+    },
+    "ALAS_HANDLER_STORY_LETTER_BLACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STORY_LETTER_BLACK.png"
+        ],
+        "roi": [
+            1115,
+            555,
+            165,
+            165
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1145,
+            585,
+            135,
+            135
+        ]
+    },
+    "ALAS_HANDLER_STORY_SKIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STORY_SKIP.png"
+        ],
+        "roi": [
+            1186,
+            646,
+            94,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1178,
+            25,
+            18,
+            29
+        ]
+    },
+    "ALAS_HANDLER_STORY_SKIP_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STORY_SKIP_2.png"
+        ],
+        "roi": [
+            1151,
+            0,
+            104,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1181,
+            26,
+            44,
+            14
+        ]
+    },
+    "ALAS_HANDLER_STORY_SKIP_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STORY_SKIP_3.png"
+        ],
+        "roi": [
+            0,
+            0,
+            85,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            28,
+            23,
+            27,
+            27
+        ]
+    },
+    "ALAS_HANDLER_STRATEGY_OPEN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STRATEGY_OPEN.png"
+        ],
+        "roi": [
+            1168,
+            381,
+            112,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1198,
+            411,
+            71,
+            60
+        ]
+    },
+    "ALAS_HANDLER_STRATEGY_OPENED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/STRATEGY_OPENED.png"
+        ],
+        "roi": [
+            1146,
+            336,
+            134,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            968,
+            403,
+            26,
+            85
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_HUNT_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_HUNT_OFF.png"
+        ],
+        "roi": [
+            1170,
+            385,
+            110,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1200,
+            415,
+            62,
+            62
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_HUNT_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_HUNT_ON.png"
+        ],
+        "roi": [
+            1170,
+            385,
+            110,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1200,
+            415,
+            62,
+            62
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_MOVE_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_MOVE_CANCEL.png"
+        ],
+        "roi": [
+            861,
+            617,
+            174,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            891,
+            647,
+            114,
+            26
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_MOVE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_MOVE_CONFIRM.png"
+        ],
+        "roi": [
+            1073,
+            616,
+            175,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1103,
+            646,
+            115,
+            28
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_MOVE_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_MOVE_ENTER.png"
+        ],
+        "roi": [
+            1079,
+            481,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1109,
+            511,
+            60,
+            60
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_VIEW_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_VIEW_OFF.png"
+        ],
+        "roi": [
+            1110,
+            405,
+            90,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1140,
+            435,
+            30,
+            33
+        ]
+    },
+    "ALAS_HANDLER_SUBMARINE_VIEW_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/SUBMARINE_VIEW_ON.png"
+        ],
+        "roi": [
+            1110,
+            405,
+            90,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1140,
+            435,
+            30,
+            33
+        ]
+    },
+    "ALAS_HANDLER_TEMPLATE_MANJUU": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/TEMPLATE_MANJUU.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_HANDLER_USER_AGREEMENT_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/USER_AGREEMENT_CONFIRM.png"
+        ],
+        "roi": [
+            679,
+            496,
+            93,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            709,
+            526,
+            33,
+            16
+        ]
+    },
+    "ALAS_HANDLER_USE_DATA_KEY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/USE_DATA_KEY.png"
+        ],
+        "roi": [
+            658,
+            286,
+            153,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            688,
+            316,
+            93,
+            22
+        ]
+    },
+    "ALAS_HANDLER_USE_DATA_KEY_NOTIFIED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/USE_DATA_KEY_NOTIFIED.png"
+        ],
+        "roi": [
+            660,
+            155,
+            83,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            690,
+            185,
+            23,
+            22
+        ]
+    },
+    "ALAS_HANDLER_VOTE_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/handler/VOTE_CANCEL.png"
+        ],
+        "roi": [
+            374,
+            453,
+            232,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            404,
+            483,
+            172,
+            56
+        ]
+    }
+}

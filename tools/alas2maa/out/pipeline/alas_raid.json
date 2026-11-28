@@ -1,0 +1,2002 @@
+{
+    "ALAS_RAID_ALBION_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_OCR_PT.png"
+        ],
+        "roi": [
+            1136,
+            574,
+            144,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            604,
+            113,
+            31
+        ]
+    },
+    "ALAS_RAID_ALBION_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1117,
+            475,
+            117,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1147,
+            505,
+            57,
+            26
+        ]
+    },
+    "ALAS_RAID_ALBION_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1122,
+            305,
+            117,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1152,
+            335,
+            57,
+            28
+        ]
+    },
+    "ALAS_RAID_ALBION_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1158,
+            393,
+            120,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1188,
+            423,
+            60,
+            25
+        ]
+    },
+    "ALAS_RAID_ALBION_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_RAID_EASY.png"
+        ],
+        "roi": [
+            984,
+            474,
+            112,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1014,
+            504,
+            52,
+            29
+        ]
+    },
+    "ALAS_RAID_ALBION_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_RAID_HARD.png"
+        ],
+        "roi": [
+            985,
+            306,
+            117,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1015,
+            336,
+            57,
+            27
+        ]
+    },
+    "ALAS_RAID_ALBION_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ALBION_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1026,
+            391,
+            113,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1056,
+            421,
+            53,
+            30
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_OCR_PT.png"
+        ],
+        "roi": [
+            1126,
+            576,
+            154,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1156,
+            606,
+            120,
+            32
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1011,
+            522,
+            120,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1041,
+            552,
+            60,
+            22
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_OCR_REMAIN_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_OCR_REMAIN_EX.png"
+        ],
+        "roi": [
+            1103,
+            0,
+            120,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1133,
+            30,
+            60,
+            22
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1099,
+            370,
+            120,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1129,
+            400,
+            60,
+            22
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1055,
+            441,
+            120,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1085,
+            471,
+            60,
+            22
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_RAID_EASY.png"
+        ],
+        "roi": [
+            908,
+            519,
+            108,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            938,
+            549,
+            48,
+            25
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_RAID_EX.png"
+        ],
+        "roi": [
+            1015,
+            185,
+            130,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1045,
+            215,
+            70,
+            33
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_RAID_HARD.png"
+        ],
+        "roi": [
+            997,
+            369,
+            108,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1027,
+            399,
+            48,
+            24
+        ]
+    },
+    "ALAS_RAID_BIGSHOT_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BIGSHOT_RAID_NORMAL.png"
+        ],
+        "roi": [
+            953,
+            439,
+            108,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            983,
+            469,
+            48,
+            24
+        ]
+    },
+    "ALAS_RAID_BRISTOL_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BRISTOL_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1105,
+            506,
+            120,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1135,
+            536,
+            60,
+            18
+        ]
+    },
+    "ALAS_RAID_BRISTOL_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BRISTOL_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1133,
+            262,
+            120,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1163,
+            292,
+            60,
+            18
+        ]
+    },
+    "ALAS_RAID_BRISTOL_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BRISTOL_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1059,
+            384,
+            119,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1089,
+            414,
+            59,
+            18
+        ]
+    },
+    "ALAS_RAID_BRISTOL_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BRISTOL_RAID_EASY.png"
+        ],
+        "roi": [
+            1121,
+            460,
+            112,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1151,
+            490,
+            52,
+            38
+        ]
+    },
+    "ALAS_RAID_BRISTOL_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BRISTOL_RAID_HARD.png"
+        ],
+        "roi": [
+            1137,
+            216,
+            113,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1167,
+            246,
+            53,
+            39
+        ]
+    },
+    "ALAS_RAID_BRISTOL_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/BRISTOL_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1068,
+            337,
+            112,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1098,
+            367,
+            52,
+            37
+        ]
+    },
+    "ALAS_RAID_CHANGWU_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_OCR_PT.png"
+        ],
+        "roi": [
+            1144,
+            573,
+            136,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1174,
+            603,
+            106,
+            29
+        ]
+    },
+    "ALAS_RAID_CHANGWU_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1027,
+            535,
+            119,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1057,
+            565,
+            59,
+            20
+        ]
+    },
+    "ALAS_RAID_CHANGWU_OCR_REMAIN_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_OCR_REMAIN_EX.png"
+        ],
+        "roi": [
+            1108,
+            0,
+            107,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            26,
+            47,
+            23
+        ]
+    },
+    "ALAS_RAID_CHANGWU_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1139,
+            379,
+            120,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1169,
+            409,
+            60,
+            20
+        ]
+    },
+    "ALAS_RAID_CHANGWU_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1082,
+            457,
+            118,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1112,
+            487,
+            58,
+            19
+        ]
+    },
+    "ALAS_RAID_CHANGWU_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_RAID_EASY.png"
+        ],
+        "roi": [
+            946,
+            529,
+            116,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            976,
+            559,
+            56,
+            31
+        ]
+    },
+    "ALAS_RAID_CHANGWU_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_RAID_EX.png"
+        ],
+        "roi": [
+            1105,
+            266,
+            134,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1135,
+            296,
+            74,
+            35
+        ]
+    },
+    "ALAS_RAID_CHANGWU_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_RAID_HARD.png"
+        ],
+        "roi": [
+            1057,
+            373,
+            119,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1087,
+            403,
+            59,
+            30
+        ]
+    },
+    "ALAS_RAID_CHANGWU_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHANGWU_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1002,
+            450,
+            119,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1032,
+            480,
+            59,
+            31
+        ]
+    },
+    "ALAS_RAID_CHIENWU_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_OCR_PT.png"
+        ],
+        "roi": [
+            1136,
+            574,
+            144,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            604,
+            113,
+            28
+        ]
+    },
+    "ALAS_RAID_CHIENWU_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1081,
+            498,
+            112,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1111,
+            528,
+            52,
+            21
+        ]
+    },
+    "ALAS_RAID_CHIENWU_OCR_REMAIN_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_OCR_REMAIN_EX.png"
+        ],
+        "roi": [
+            1056,
+            0,
+            126,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1086,
+            16,
+            66,
+            28
+        ]
+    },
+    "ALAS_RAID_CHIENWU_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1076,
+            360,
+            112,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1106,
+            390,
+            52,
+            21
+        ]
+    },
+    "ALAS_RAID_CHIENWU_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1114,
+            429,
+            112,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1144,
+            459,
+            52,
+            21
+        ]
+    },
+    "ALAS_RAID_CHIENWU_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_RAID_EASY.png"
+        ],
+        "roi": [
+            1026,
+            498,
+            99,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1056,
+            528,
+            39,
+            22
+        ]
+    },
+    "ALAS_RAID_CHIENWU_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_RAID_EX.png"
+        ],
+        "roi": [
+            1038,
+            221,
+            117,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1068,
+            251,
+            57,
+            35
+        ]
+    },
+    "ALAS_RAID_CHIENWU_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_RAID_HARD.png"
+        ],
+        "roi": [
+            1019,
+            360,
+            102,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1049,
+            390,
+            42,
+            21
+        ]
+    },
+    "ALAS_RAID_CHIENWU_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/CHIENWU_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1057,
+            429,
+            102,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1087,
+            459,
+            42,
+            22
+        ]
+    },
+    "ALAS_RAID_ESSEX_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ESSEX_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1041,
+            473,
+            110,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1071,
+            503,
+            50,
+            15
+        ]
+    },
+    "ALAS_RAID_ESSEX_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ESSEX_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1058,
+            243,
+            110,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1088,
+            273,
+            50,
+            14
+        ]
+    },
+    "ALAS_RAID_ESSEX_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ESSEX_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1019,
+            357,
+            110,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1049,
+            387,
+            50,
+            15
+        ]
+    },
+    "ALAS_RAID_ESSEX_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ESSEX_RAID_EASY.png"
+        ],
+        "roi": [
+            1106,
+            471,
+            123,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1136,
+            501,
+            63,
+            43
+        ]
+    },
+    "ALAS_RAID_ESSEX_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ESSEX_RAID_HARD.png"
+        ],
+        "roi": [
+            1125,
+            241,
+            120,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1155,
+            271,
+            60,
+            42
+        ]
+    },
+    "ALAS_RAID_ESSEX_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/ESSEX_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1081,
+            355,
+            125,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1111,
+            385,
+            65,
+            43
+        ]
+    },
+    "ALAS_RAID_GORIZIA_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_OCR_PT.png"
+        ],
+        "roi": [
+            1130,
+            575,
+            150,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1160,
+            605,
+            120,
+            32
+        ]
+    },
+    "ALAS_RAID_GORIZIA_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1108,
+            483,
+            116,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            513,
+            56,
+            26
+        ]
+    },
+    "ALAS_RAID_GORIZIA_OCR_REMAIN_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_OCR_REMAIN_EX.png"
+        ],
+        "roi": [
+            1052,
+            0,
+            129,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1082,
+            16,
+            69,
+            26
+        ]
+    },
+    "ALAS_RAID_GORIZIA_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1108,
+            316,
+            117,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            346,
+            57,
+            26
+        ]
+    },
+    "ALAS_RAID_GORIZIA_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1144,
+            398,
+            117,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1174,
+            428,
+            57,
+            27
+        ]
+    },
+    "ALAS_RAID_GORIZIA_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_RAID_EASY.png"
+        ],
+        "roi": [
+            1041,
+            485,
+            107,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1071,
+            515,
+            47,
+            23
+        ]
+    },
+    "ALAS_RAID_GORIZIA_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_RAID_EX.png"
+        ],
+        "roi": [
+            948,
+            180,
+            132,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            978,
+            210,
+            72,
+            32
+        ]
+    },
+    "ALAS_RAID_GORIZIA_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_RAID_HARD.png"
+        ],
+        "roi": [
+            1042,
+            318,
+            106,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1072,
+            348,
+            46,
+            22
+        ]
+    },
+    "ALAS_RAID_GORIZIA_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/GORIZIA_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1078,
+            400,
+            105,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1108,
+            430,
+            45,
+            23
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_OCR_PT.png"
+        ],
+        "roi": [
+            1136,
+            574,
+            144,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            604,
+            113,
+            31
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            931,
+            518,
+            82,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            961,
+            548,
+            22,
+            19
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_OCR_REMAIN_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_OCR_REMAIN_EX.png"
+        ],
+        "roi": [
+            1052,
+            0,
+            129,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1082,
+            16,
+            69,
+            26
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1116,
+            518,
+            82,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1146,
+            548,
+            22,
+            19
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1024,
+            518,
+            82,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1054,
+            548,
+            22,
+            19
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_RAID_EASY.png"
+        ],
+        "roi": [
+            921,
+            457,
+            104,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            951,
+            487,
+            44,
+            49
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_RAID_EX.png"
+        ],
+        "roi": [
+            1081,
+            322,
+            119,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1111,
+            352,
+            59,
+            29
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_RAID_HARD.png"
+        ],
+        "roi": [
+            1105,
+            457,
+            103,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1135,
+            487,
+            43,
+            49
+        ]
+    },
+    "ALAS_RAID_HUANCHANG_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/HUANCHANG_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1014,
+            457,
+            104,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1044,
+            487,
+            44,
+            49
+        ]
+    },
+    "ALAS_RAID_IRIS_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_OCR_PT.png"
+        ],
+        "roi": [
+            1110,
+            577,
+            170,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1140,
+            607,
+            140,
+            34
+        ]
+    },
+    "ALAS_RAID_IRIS_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1017,
+            484,
+            116,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1047,
+            514,
+            56,
+            20
+        ]
+    },
+    "ALAS_RAID_IRIS_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1136,
+            282,
+            115,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1166,
+            312,
+            55,
+            20
+        ]
+    },
+    "ALAS_RAID_IRIS_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1100,
+            383,
+            115,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1130,
+            413,
+            55,
+            20
+        ]
+    },
+    "ALAS_RAID_IRIS_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_RAID_EASY.png"
+        ],
+        "roi": [
+            938,
+            474,
+            115,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            968,
+            504,
+            55,
+            27
+        ]
+    },
+    "ALAS_RAID_IRIS_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_RAID_HARD.png"
+        ],
+        "roi": [
+            1059,
+            272,
+            114,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1089,
+            302,
+            54,
+            27
+        ]
+    },
+    "ALAS_RAID_IRIS_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/IRIS_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1022,
+            373,
+            115,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1052,
+            403,
+            55,
+            27
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_OCR_PT.png"
+        ],
+        "roi": [
+            1150,
+            576,
+            130,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1180,
+            606,
+            100,
+            28
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1108,
+            474,
+            120,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            504,
+            60,
+            24
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_OCR_REMAIN_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_OCR_REMAIN_EX.png"
+        ],
+        "roi": [
+            1073,
+            0,
+            108,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1103,
+            17,
+            48,
+            24
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1108,
+            317,
+            120,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1138,
+            347,
+            60,
+            24
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1077,
+            396,
+            120,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1107,
+            426,
+            60,
+            24
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_RAID_EASY.png"
+        ],
+        "roi": [
+            1043,
+            473,
+            111,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1073,
+            503,
+            51,
+            26
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_RAID_EX.png"
+        ],
+        "roi": [
+            1052,
+            159,
+            124,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1082,
+            189,
+            64,
+            28
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_RAID_HARD.png"
+        ],
+        "roi": [
+            1043,
+            315,
+            112,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1073,
+            345,
+            52,
+            26
+        ]
+    },
+    "ALAS_RAID_KUYBYSHEY_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/KUYBYSHEY_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1015,
+            393,
+            112,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1045,
+            423,
+            52,
+            28
+        ]
+    },
+    "ALAS_RAID_RAID_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RAID_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            953,
+            547,
+            258,
+            121
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            983,
+            577,
+            198,
+            61
+        ]
+    },
+    "ALAS_RAID_RAID_REWARDS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RAID_REWARDS.png"
+        ],
+        "roi": [
+            806,
+            97,
+            124,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            836,
+            127,
+            64,
+            42
+        ]
+    },
+    "ALAS_RAID_RPG_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_BACK.png"
+        ],
+        "roi": [
+            10,
+            0,
+            79,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            40,
+            30,
+            19,
+            27
+        ]
+    },
+    "ALAS_RAID_RPG_GOTO_STAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_GOTO_STAGE.png"
+        ],
+        "roi": [
+            25,
+            465,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            55,
+            495,
+            25,
+            25
+        ]
+    },
+    "ALAS_RAID_RPG_GOTO_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_GOTO_STORY.png"
+        ],
+        "roi": [
+            29,
+            461,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            59,
+            491,
+            25,
+            25
+        ]
+    },
+    "ALAS_RAID_RPG_HOME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_HOME.png"
+        ],
+        "roi": [
+            1192,
+            0,
+            78,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1222,
+            29,
+            18,
+            22
+        ]
+    },
+    "ALAS_RAID_RPG_LEAVE_CITY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_LEAVE_CITY.png"
+        ],
+        "roi": [
+            658,
+            612,
+            83,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            688,
+            642,
+            23,
+            22
+        ]
+    },
+    "ALAS_RAID_RPG_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_RAID_EASY.png"
+        ],
+        "roi": [
+            119,
+            531,
+            90,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            149,
+            561,
+            30,
+            30
+        ]
+    },
+    "ALAS_RAID_RPG_RAID_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_RAID_EX.png"
+        ],
+        "roi": [
+            949,
+            193,
+            80,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            979,
+            223,
+            20,
+            35
+        ]
+    },
+    "ALAS_RAID_RPG_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_RAID_HARD.png"
+        ],
+        "roi": [
+            445,
+            78,
+            90,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            475,
+            108,
+            30,
+            30
+        ]
+    },
+    "ALAS_RAID_RPG_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_RAID_NORMAL.png"
+        ],
+        "roi": [
+            283,
+            229,
+            90,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            313,
+            259,
+            30,
+            30
+        ]
+    },
+    "ALAS_RAID_RPG_STATUS_POPUP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_STATUS_POPUP.png"
+        ],
+        "roi": [
+            1090,
+            67,
+            84,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1120,
+            97,
+            24,
+            24
+        ]
+    },
+    "ALAS_RAID_SURUGA_OCR_REMAIN_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/SURUGA_OCR_REMAIN_EASY.png"
+        ],
+        "roi": [
+            1063,
+            519,
+            108,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1093,
+            549,
+            48,
+            14
+        ]
+    },
+    "ALAS_RAID_SURUGA_OCR_REMAIN_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/SURUGA_OCR_REMAIN_HARD.png"
+        ],
+        "roi": [
+            1041,
+            288,
+            107,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1071,
+            318,
+            47,
+            14
+        ]
+    },
+    "ALAS_RAID_SURUGA_OCR_REMAIN_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/SURUGA_OCR_REMAIN_NORMAL.png"
+        ],
+        "roi": [
+            1107,
+            396,
+            108,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1137,
+            426,
+            48,
+            13
+        ]
+    },
+    "ALAS_RAID_SURUGA_RAID_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/SURUGA_RAID_EASY.png"
+        ],
+        "roi": [
+            1113,
+            506,
+            111,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1143,
+            536,
+            51,
+            44
+        ]
+    },
+    "ALAS_RAID_SURUGA_RAID_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/SURUGA_RAID_HARD.png"
+        ],
+        "roi": [
+            1090,
+            274,
+            111,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1120,
+            304,
+            51,
+            45
+        ]
+    },
+    "ALAS_RAID_SURUGA_RAID_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/SURUGA_RAID_NORMAL.png"
+        ],
+        "roi": [
+            1157,
+            381,
+            111,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1187,
+            411,
+            51,
+            46
+        ]
+    },
+    "ALAS_RAID_TICKET_USE_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/TICKET_USE_CANCEL.png"
+        ],
+        "roi": [
+            374,
+            453,
+            232,
+            116
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            404,
+            483,
+            172,
+            56
+        ]
+    },
+    "ALAS_RAID_TICKET_USE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/TICKET_USE_CONFIRM.png"
+        ],
+        "roi": [
+            709,
+            484,
+            123,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            704,
+            483,
+            172,
+            57
+        ]
+    }
+}

@@ -1,0 +1,37 @@
+{
+    "evidence": {
+        "support": 6,
+        "contradict": 0,
+        "support_total": 6,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 6,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-22",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_170322",
+            "ep_20261114_170328",
+            "ep_20261114_170333",
+            "ep_20261122_151015",
+            "ep_20261122_152724",
+            "ep_20261122_154004"
+        ]
+    },
+    "status": "observed",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "id": "TASK_MISSION_OPEN",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
+            "expect": "page_mission",
+            "intent": "主界面进任务页"
+        }
+    ]
+}

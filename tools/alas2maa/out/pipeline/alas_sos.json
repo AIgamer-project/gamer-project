@@ -1,0 +1,126 @@
+{
+    "ALAS_SOS_OCR_SIGNAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/OCR_SIGNAL.png"
+        ],
+        "roi": [
+            1159,
+            480,
+            86,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1189,
+            510,
+            26,
+            32
+        ]
+    },
+    "ALAS_SOS_SIGNAL_LIST_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/SIGNAL_LIST_CHECK.png"
+        ],
+        "roi": [
+            321,
+            134,
+            191,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            351,
+            164,
+            131,
+            34
+        ]
+    },
+    "ALAS_SOS_SIGNAL_SEARCH_CLOSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/SIGNAL_SEARCH_CLOSE.png"
+        ],
+        "roi": [
+            866,
+            127,
+            103,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            896,
+            157,
+            43,
+            37
+        ]
+    },
+    "ALAS_SOS_SIGNAL_SEARCH_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/SIGNAL_SEARCH_ENTER.png"
+        ],
+        "roi": [
+            1145,
+            469,
+            115,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1175,
+            499,
+            55,
+            55
+        ]
+    },
+    "ALAS_SOS_SOS_SCROLL_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/SOS_SCROLL_AREA.png"
+        ],
+        "roi": [
+            905,
+            227,
+            66,
+            319
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            935,
+            257,
+            6,
+            259
+        ]
+    },
+    "ALAS_SOS_TEMPLATE_SIGNAL_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/TEMPLATE_SIGNAL_CONFIRM.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_SOS_TEMPLATE_SIGNAL_GOTO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/TEMPLATE_SIGNAL_GOTO.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_SOS_TEMPLATE_SIGNAL_SEARCH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/sos/TEMPLATE_SIGNAL_SEARCH.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

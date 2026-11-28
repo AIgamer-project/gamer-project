@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA · 四宿主 + JIT 固化闭环（15 节点）</title>
+<style>
+  :root { --bg:#0b1017; --fg:#e6edf6; --dim:#8b9bb0; --box:#151e2a; --line:#2b3a4d; --edge:#5d7290; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif; }
+  .wrap { max-width:1060px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { margin:0 0 4px; font-size:18px; font-weight:600; letter-spacing:.3px; }
+  .sub { margin:0 0 14px; color:var(--dim); font-size:12px; }
+  svg { display:block; width:100%; height:auto; }
+
+  .node rect { fill:var(--box); stroke:var(--line); stroke-width:1.2; }
+  .node.agent rect { stroke:#3f6ea8; }
+  .node.loop  rect { stroke:#3f6ea8; }
+  .node.core  rect { stroke:#2e7d6f; }
+  .node.jit   rect { stroke:#9a7b3f; }
+  .node.dev   rect { stroke:#8a5a3c; }
+  .node.art   rect { stroke:#6b5b8f; }
+  .node.plan  rect { stroke:#6b5b8f; stroke-dasharray:4 3; }
+  .node text.title { font-size:13px; fill:var(--fg); }
+  .node text.desc  { font-size:10.5px; fill:var(--dim); }
+  .node.plan text.title { fill:#b9a9d8; }
+  .node.jit text.title { fill:#e0c48a; }
+  text { dominant-baseline:middle; }
+
+  .edge { fill:none; stroke:var(--edge); stroke-width:1.4; marker-end:url(#arrow); }
+  .edge.data { stroke-dasharray:5 4; }
+  .edge.jit  { stroke:#9a7b3f; marker-end:url(#arrowJit); }
+  .edge.plan { stroke:#7b6a9e; stroke-dasharray:4 4; marker-end:url(#arrowPlan); }
+  text.tag { font-size:10.5px; fill:#93a4bb; }
+  text.tag.jit { fill:#c2a86a; }
+
+  .legend { margin-top:8px; color:var(--dim); font-size:11.5px; display:flex; gap:20px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:34px; height:0; border-top:2px solid var(--edge); vertical-align:middle; margin-right:6px; }
+  .legend i.dash { border-top-style:dashed; }
+  .legend i.jit { border-top-color:#9a7b3f; }
+  .legend i.plan { border-top-style:dashed; border-top-color:#7b6a9e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MAA · 四宿主 + JIT 固化闭环</h1>
+  <p class="sub">15 个节点 · 1 期已实现　1.5 期 Agent Loop　2 期状态级派发　实线＝已实现／灰虚线＝数据回读／棕实线＝JIT 环／紫虚线＝未开工</p>
+  <svg viewBox="0 0 1040 760" role="img" aria-label="MAA 四宿主与 JIT 固化闭环，15 个节点">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#5d7290"/>
+      </marker>
+      <marker id="arrowJit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#9a7b3f"/>
+      </marker>
+      <marker id="arrowPlan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#7b6a9e"/>
+      </marker>
+    </defs>
+    <!-- 四种 agent 宿主（并排） -->
+    <g class="node plan">
+      <rect x="40" y="40" width="190" height="56" rx="10"/>
+      <text class="title" x="135" y="62" text-anchor="middle">进程内 Agent</text>
+      <text class="desc"  x="135" y="81" text-anchor="middle">宿主内嵌 · 1.5 期</text>
+    </g>
+    <g class="node plan">
+      <rect x="250" y="40" width="190" height="56" rx="10"/>
+      <text class="title" x="345" y="62" text-anchor="middle">CLI Agent</text>
+      <text class="desc"  x="345" y="81" text-anchor="middle">headless · 1.5 期</text>
+    </g>
+    <g class="node plan">
+      <rect x="460" y="40" width="190" height="56" rx="10"/>
+      <text class="title" x="555" y="62" text-anchor="middle">TUI Agent</text>
+      <text class="desc"  x="555" y="81" text-anchor="middle">终端 · 交互 · 1.5 期</text>
+    </g>
+    <g class="node agent">
+      <rect x="700" y="40" width="190" height="56" rx="10"/>
+      <text class="title" x="795" y="62" text-anchor="middle">外部 Agent</text>
+      <text class="desc"  x="795" y="81" text-anchor="middle">自带循环 · 1 期 ✅</text>
+    </g>
+    <g class="node plan">
+      <rect x="150" y="140" width="400" height="52" rx="10"/>
+      <text class="title" x="350" y="160" text-anchor="middle">Agent Loop（冷路径 · 1.5 期）</text>
+      <text class="desc"  x="350" y="178" text-anchor="middle">规划 → 选工具 → 校验（三宿主共用）</text>
+    </g>
+    <g class="node agent">
+      <rect x="700" y="140" width="190" height="52" rx="10"/>
+      <text class="title" x="795" y="160" text-anchor="middle">MCP 协议</text>
+      <text class="desc"  x="795" y="178" text-anchor="middle">stdio JSON-RPC</text>
+    </g>
+    <!-- 唯一执行入口 -->
+    <g class="node core">
+      <rect x="150" y="240" width="400" height="56" rx="10"/>
+      <text class="title" x="350" y="262" text-anchor="middle">mcp_tools ×34</text>
+      <text class="desc"  x="350" y="281" text-anchor="middle">同进程 C++ 实现 · 唯一执行入口</text>
+    </g>
+    <g class="node core">
+      <rect x="150" y="340" width="200" height="56" rx="10"/>
+      <text class="title" x="250" y="362" text-anchor="middle">Progressive</text>
+      <text class="desc"  x="250" y="381" text-anchor="middle">状态机 · 判定与执行</text>
+    </g>
+    <g class="node art">
+      <rect x="600" y="340" width="240" height="56" rx="10"/>
+      <text class="title" x="720" y="362" text-anchor="middle">产物库</text>
+      <text class="desc"  x="720" y="381" text-anchor="middle">episodes · graph · usage</text>
+    </g>
+    <g class="node core">
+      <rect x="150" y="440" width="200" height="56" rx="10"/>
+      <text class="title" x="250" y="462" text-anchor="middle">Session</text>
+      <text class="desc"  x="250" y="481" text-anchor="middle">maa_api 封装</text>
+    </g>
+    <g class="node jit">
+      <rect x="600" y="440" width="240" height="56" rx="10"/>
+      <text class="title" x="720" y="462" text-anchor="middle">归纳 + 编译</text>
+      <text class="desc"  x="720" y="481" text-anchor="middle">induct → compile.py（support ≥ 3）</text>
+    </g>
+    <g class="node core">
+      <rect x="150" y="540" width="200" height="56" rx="10"/>
+      <text class="title" x="250" y="562" text-anchor="middle">MaaFramework.dll</text>
+      <text class="desc"  x="250" y="581" text-anchor="middle">LoadLibraryA · Resource bundle</text>
+    </g>
+    <g class="node jit">
+      <rect x="600" y="540" width="240" height="56" rx="10"/>
+      <text class="title" x="720" y="562" text-anchor="middle">固化索引 / 缓存</text>
+      <text class="desc"  x="720" y="581" text-anchor="middle">task_index · node_cache（L-A）</text>
+    </g>
+    <g class="node dev">
+      <rect x="150" y="640" width="200" height="56" rx="10"/>
+      <text class="title" x="250" y="662" text-anchor="middle">Controller</text>
+      <text class="desc"  x="250" y="681" text-anchor="middle">ADB 127.0.0.1:16384</text>
+    </g>
+    <g class="node dev">
+      <rect x="400" y="640" width="170" height="56" rx="10"/>
+      <text class="title" x="485" y="662" text-anchor="middle">游戏</text>
+      <text class="desc"  x="485" y="681" text-anchor="middle">碧蓝航线 · MuMu</text>
+    </g>
+<!--C-->
+    <!-- 宿主 → 冷路径 / MCP -->
+    <path class="edge plan" d="M135,96 V118 H175 V140"/>
+    <path class="edge plan" d="M345,96 V140"/>
+    <path class="edge plan" d="M555,96 V118 H525 V140"/>
+    <path class="edge" d="M795,96 V140"/>
+    <path class="edge plan" d="M350,192 V240"/>
+    <path class="edge" d="M795,192 V216 H480 V240"/>
+    <!-- 执行链 -->
+    <path class="edge" d="M250,296 V340"/>
+    <path class="edge" d="M250,396 V440"/>
+    <path class="edge" d="M250,496 V540"/>
+    <path class="edge" d="M250,596 V640"/>
+    <path class="edge" d="M350,668 H400"/>
+    <path class="edge data" d="M485,696 C485,722 250,722 250,698"/>
+    <text class="tag" x="368" y="716" text-anchor="middle">截图</text>
+    <!-- JIT 固化闭环 -->
+    <path class="edge data" d="M350,368 H600"/>
+    <text class="tag" x="475" y="356" text-anchor="middle">trace 落盘</text>
+    <path class="edge jit" d="M840,368 H872 V468 H840"/>
+    <text class="tag jit" x="880" y="434" text-anchor="start">episodes</text>
+    <path class="edge jit" d="M720,496 V540"/>
+    <text class="tag jit" x="732" y="520" text-anchor="start">编译产物</text>
+    <path class="edge jit" d="M600,568 H520 V420 H310 V396"/>
+    <text class="tag jit" x="530" y="500" text-anchor="start">命中（L-A 任务级）→ 机械执行</text>
+  </svg>
+  <div class="legend">
+    <span><i></i>已实现链路</span>
+    <span><i class="dash"></i>数据回读</span>
+    <span><i class="jit"></i>JIT 固化环</span>
+    <span><i class="plan"></i>二期 / 设计</span>
+    <span>节点数 15（要求 8–15）</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# 大体积运行时状态 / 证据库（不进版本库；来源见 ADR-001 §5.1 #7）
+/maa-alas/graph/failed_clicks/
+/episodes/
+/maa-mcp/episodes/
+/maa-alas/eval/
+/.screenshots/
+/plans/ledger/
+
+# Python
+__pycache__/
+*.py[cod]
+/.venv-orchestrator/
+/.venv*/
+venv/
+
+# 构建产物 / 二进制
+/maa-mcp/build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.o
+*.obj
+*.lib
+*.ilk
+
+# 压缩包 / 临时 / 备份
+*.zip
+*.7z
+*.tmp
+*.log
+*.bak
+*.bak-*

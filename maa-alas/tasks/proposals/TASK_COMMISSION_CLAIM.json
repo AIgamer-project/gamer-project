@@ -1,0 +1,47 @@
+{
+    "id": "TASK_COMMISSION_CLAIM",
+    "entry": "page_main_white",
+    "success_outcome": "claimed",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_REWARD_WHITE",
+            "expect": "page_reward",
+            "intent": "主界面进奖励页"
+        },
+        {
+            "node": "ALAS_COMMISSION_REWARD_1",
+            "expect_node": "ALAS_COMMISSION_EXP_INFO_S_REWARD",
+            "intent": "点军事委托行的橙色完成，领取已完成委托",
+            "goal": true,
+            "reject_if_node": "ALAS_UI_REWARD_GOTO_COMMISSION"
+        },
+        {
+            "node": "ALAS_COMMISSION_EXP_INFO_S_REWARD",
+            "expect_node": "ALAS_COMMISSION_REWARD_SAVE_CLICK",
+            "intent": "点委托成功 S 结算页继续"
+        },
+        {
+            "node": "ALAS_COMMISSION_REWARD_SAVE_CLICK",
+            "expect": "page_reward",
+            "intent": "点获得道具的点击继续，回到奖励页"
+        }
+    ],
+    "evidence": {
+        "support": 0,
+        "contradict": 7,
+        "support_total": 0,
+        "contradict_total": 7,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 0,
+            "rejected": 68,
+            "failed": 7
+        },
+        "last_ok": null,
+        "last_claimed": null,
+        "episodes": []
+    },
+    "status": "observed"
+}

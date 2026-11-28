@@ -1,0 +1,16 @@
+{
+    "id": "PLAN_EXERCISE",
+    "title": "演习",
+    "created": "2026-11-22",
+    "entry": "page_main_white",
+    "steps": [
+        {
+            "kind": "task",
+            "ref": "TASK_EXERCISE_RUN",
+            "optional": true,
+            "on_fail": "skip",
+            "repeat": 3,
+            "once_per_day": true
+        }
+    ]
+}

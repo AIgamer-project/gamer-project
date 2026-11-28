@@ -1,0 +1,678 @@
+{
+    "ALAS_CAMPAIGN_CHAPTER_20241219_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/CHAPTER_20241219_EX.png"
+        ],
+        "roi": [
+            0,
+            416,
+            64,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            17,
+            446,
+            17,
+            15
+        ]
+    },
+    "ALAS_CAMPAIGN_CHAPTER_20241219_PART1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/CHAPTER_20241219_PART1.png"
+        ],
+        "roi": [
+            0,
+            196,
+            64,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            17,
+            226,
+            17,
+            15
+        ]
+    },
+    "ALAS_CAMPAIGN_CHAPTER_20241219_PART2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/CHAPTER_20241219_PART2.png"
+        ],
+        "roi": [
+            0,
+            269,
+            64,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            17,
+            299,
+            17,
+            15
+        ]
+    },
+    "ALAS_CAMPAIGN_CHAPTER_20241219_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/CHAPTER_20241219_SP.png"
+        ],
+        "roi": [
+            0,
+            342,
+            64,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            17,
+            372,
+            17,
+            16
+        ]
+    },
+    "ALAS_CAMPAIGN_CHAPTER_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/CHAPTER_NEXT.png"
+        ],
+        "roi": [
+            1186,
+            332,
+            76,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1216,
+            362,
+            16,
+            26
+        ]
+    },
+    "ALAS_CAMPAIGN_CHAPTER_PREV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/CHAPTER_PREV.png"
+        ],
+        "roi": [
+            12,
+            330,
+            76,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            42,
+            360,
+            16,
+            27
+        ]
+    },
+    "ALAS_CAMPAIGN_COMMISSION_NOTICE_AT_CAMPAIGN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/COMMISSION_NOTICE_AT_CAMPAIGN.png"
+        ],
+        "roi": [
+            1047,
+            607,
+            66,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1077,
+            637,
+            6,
+            6
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20201126_DETAIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20201126_DETAIL.png"
+        ],
+        "roi": [
+            587,
+            440,
+            102,
+            100
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            617,
+            470,
+            42,
+            40
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20201126_DETAIL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20201126_DETAIL_CHECK.png"
+        ],
+        "roi": [
+            1168,
+            0,
+            106,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1198,
+            20,
+            46,
+            45
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20201126_DETAIL_WHITE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20201126_DETAIL_WHITE.png"
+        ],
+        "roi": [
+            939,
+            64,
+            121,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            969,
+            94,
+            61,
+            62
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20201126_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20201126_ENTRANCE.png"
+        ],
+        "roi": [
+            897,
+            569,
+            187,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            927,
+            599,
+            127,
+            32
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20201126_ENTRANCE_TEMP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20201126_ENTRANCE_TEMP.png"
+        ],
+        "roi": [
+            992,
+            345,
+            138,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1022,
+            375,
+            78,
+            23
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20201126_PT_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20201126_PT_ICON.png"
+        ],
+        "roi": [
+            1078,
+            72,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1108,
+            102,
+            25,
+            25
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20221124_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20221124_ENTRANCE.png"
+        ],
+        "roi": [
+            1007,
+            132,
+            100,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1037,
+            162,
+            40,
+            33
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20221124_PT_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20221124_PT_ICON.png"
+        ],
+        "roi": [
+            1076,
+            79,
+            89,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1106,
+            109,
+            29,
+            21
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20230817_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20230817_STORY.png"
+        ],
+        "roi": [
+            580,
+            290,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            610,
+            320,
+            60,
+            60
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20250424_PT_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20250424_PT_ICON.png"
+        ],
+        "roi": [
+            1079,
+            79,
+            84,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1109,
+            109,
+            24,
+            22
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20250724_PT_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20250724_PT_ICON.png"
+        ],
+        "roi": [
+            1072,
+            76,
+            97,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1102,
+            106,
+            37,
+            15
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20260417_DETAIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20260417_DETAIL.png"
+        ],
+        "roi": [
+            588,
+            221,
+            100,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            618,
+            251,
+            40,
+            39
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20260417_DETAIL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20260417_DETAIL_CHECK.png"
+        ],
+        "roi": [
+            409,
+            186,
+            156,
+            137
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            439,
+            216,
+            96,
+            77
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20260417_DETAIL_WHITE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20260417_DETAIL_WHITE.png"
+        ],
+        "roi": [
+            1051,
+            62,
+            120,
+            121
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1081,
+            92,
+            60,
+            61
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20260417_ENTRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20260417_ENTRANCE.png"
+        ],
+        "roi": [
+            927,
+            492,
+            194,
+            111
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            957,
+            522,
+            134,
+            51
+        ]
+    },
+    "ALAS_CAMPAIGN_EVENT_20260417_PT_ICON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/EVENT_20260417_PT_ICON.png"
+        ],
+        "roi": [
+            1080,
+            76,
+            83,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1110,
+            106,
+            23,
+            24
+        ]
+    },
+    "ALAS_CAMPAIGN_OCR_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/OCR_COIN.png"
+        ],
+        "roi": [
+            785,
+            0,
+            167,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            815,
+            23,
+            107,
+            28
+        ]
+    },
+    "ALAS_CAMPAIGN_OCR_EVENT_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/OCR_EVENT_PT.png"
+        ],
+        "roi": [
+            1166,
+            79,
+            114,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1196,
+            109,
+            84,
+            22
+        ]
+    },
+    "ALAS_CAMPAIGN_OCR_OIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/OCR_OIL.png"
+        ],
+        "roi": [
+            584,
+            0,
+            160,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            614,
+            23,
+            100,
+            28
+        ]
+    },
+    "ALAS_CAMPAIGN_OCR_OIL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/OCR_OIL_CHECK.png"
+        ],
+        "roi": [
+            543,
+            0,
+            79,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            573,
+            30,
+            19,
+            19
+        ]
+    },
+    "ALAS_CAMPAIGN_SWITCH_1_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/SWITCH_1_HARD.png"
+        ],
+        "roi": [
+            52,
+            611,
+            126,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            82,
+            641,
+            66,
+            34
+        ]
+    },
+    "ALAS_CAMPAIGN_SWITCH_1_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/SWITCH_1_NORMAL.png"
+        ],
+        "roi": [
+            50,
+            611,
+            128,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            80,
+            641,
+            68,
+            34
+        ]
+    },
+    "ALAS_CAMPAIGN_SWITCH_20241219_COMBAT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/SWITCH_20241219_COMBAT.png"
+        ],
+        "roi": [
+            9,
+            629,
+            92,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            39,
+            659,
+            32,
+            32
+        ]
+    },
+    "ALAS_CAMPAIGN_SWITCH_20241219_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/SWITCH_20241219_STORY.png"
+        ],
+        "roi": [
+            297,
+            627,
+            85,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            327,
+            657,
+            25,
+            31
+        ]
+    },
+    "ALAS_CAMPAIGN_SWITCH_2_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/SWITCH_2_EX.png"
+        ],
+        "roi": [
+            242,
+            628,
+            98,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            272,
+            658,
+            38,
+            18
+        ]
+    },
+    "ALAS_CAMPAIGN_SWITCH_2_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/SWITCH_2_HARD.png"
+        ],
+        "roi": [
+            216,
+            611,
+            125,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            246,
+            641,
+            65,
+            34
+        ]
+    },
+    "ALAS_CAMPAIGN_TEMPLATE_EVENT_20230817_STORY_E1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/TEMPLATE_EVENT_20230817_STORY_E1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_CAMPAIGN_TEMPLATE_EVENT_20230817_STORY_E2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/campaign/TEMPLATE_EVENT_20230817_STORY_E2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

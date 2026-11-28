@@ -1,0 +1,374 @@
+{
+    "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/ASIDE_NEXT_PAGE.png"
+        ],
+        "roi": [
+            137,
+            597,
+            76,
+            70
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            167,
+            627,
+            16,
+            10
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_CLUE_LIST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/CLUE_LIST.png"
+        ],
+        "roi": [
+            68,
+            126,
+            209,
+            520
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            98,
+            156,
+            149,
+            460
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_DAILY_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/DAILY_RED_DOT.png"
+        ],
+        "roi": [
+            984,
+            628,
+            97,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1014,
+            658,
+            37,
+            13
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_DAILY_REWARD_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/DAILY_REWARD_RECEIVE.png"
+        ],
+        "roi": [
+            844,
+            590,
+            343,
+            117
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            874,
+            620,
+            283,
+            57
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_GET_CLUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/GET_CLUE.png"
+        ],
+        "roi": [
+            587,
+            50,
+            96,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            570,
+            593,
+            140,
+            34
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_GET_CLUE_TEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/GET_CLUE_TEXT.png"
+        ],
+        "roi": [
+            577,
+            75,
+            104,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            607,
+            105,
+            44,
+            21
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_HOSIPITAL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSIPITAL_CHECK.png"
+        ],
+        "roi": [
+            7,
+            0,
+            97,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            37,
+            26,
+            37,
+            34
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_HOSIPITAL_CLUE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSIPITAL_CLUE_CHECK.png"
+        ],
+        "roi": [
+            1137,
+            60,
+            100,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1167,
+            90,
+            40,
+            36
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_HOSIPITAL_GOTO_CLUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSIPITAL_GOTO_CLUE.png"
+        ],
+        "roi": [
+            1057,
+            632,
+            99,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1087,
+            662,
+            39,
+            35
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_EXIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSPITAL_BATTLE_EXIT.png"
+        ],
+        "roi": [
+            1067,
+            82,
+            100,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1097,
+            112,
+            40,
+            35
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_PREPARE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSPITAL_BATTLE_PREPARE.png"
+        ],
+        "roi": [
+            934,
+            473,
+            124,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            964,
+            503,
+            64,
+            29
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_HOSPITAL_GOTO_DAILY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/HOSPITAL_GOTO_DAILY.png"
+        ],
+        "roi": [
+            870,
+            628,
+            88,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            900,
+            658,
+            28,
+            30
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_INVEST_REWARD_RECEIVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/INVEST_REWARD_RECEIVE.png"
+        ],
+        "roi": [
+            1083,
+            636,
+            183,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1113,
+            666,
+            123,
+            24
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_INVEST_SCROLL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/INVEST_SCROLL.png"
+        ],
+        "roi": [
+            1170,
+            123,
+            63,
+            549
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1200,
+            153,
+            3,
+            489
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_INVEST_SEARCH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/INVEST_SEARCH.png"
+        ],
+        "roi": [
+            231,
+            105,
+            986,
+            561
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            261,
+            135,
+            926,
+            501
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_TAB_CHARACTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/TAB_CHARACTER.png"
+        ],
+        "roi": [
+            233,
+            63,
+            206,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            263,
+            93,
+            146,
+            29
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_TAB_LOCATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/TAB_LOCATION.png"
+        ],
+        "roi": [
+            59,
+            63,
+            211,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            89,
+            93,
+            151,
+            28
+        ]
+    },
+    "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/TEMPLATE_INVEST.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/TEMPLATE_INVEST2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_EVENT_HOSPITAL_TEMPLATE_REMAIN_CURRENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/TEMPLATE_REMAIN_CURRENT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_EVENT_HOSPITAL_TEMPLATE_REMAIN_TIMES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/event_hospital/TEMPLATE_REMAIN_TIMES.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

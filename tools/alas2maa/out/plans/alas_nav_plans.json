@@ -1,0 +1,31 @@
+{
+    "schema": 1,
+    "plans": {
+        "PLAN_DAILY_ROUTINE": {
+            "id": "PLAN_DAILY_ROUTINE",
+            "title": "每日例程：委托 -> 每日任务 -> 宿舍",
+            "created": "2026-11-14",
+            "entry": "page_main_white",
+            "steps": [
+                {
+                    "kind": "task",
+                    "ref": "TASK_COMMISSION_OPEN",
+                    "optional": false,
+                    "on_fail": "skip"
+                },
+                {
+                    "kind": "task",
+                    "ref": "TASK_DAILY_OPEN",
+                    "optional": false,
+                    "on_fail": "skip"
+                },
+                {
+                    "kind": "task",
+                    "ref": "TASK_DORM_OPEN",
+                    "optional": true,
+                    "on_fail": "home"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "id": "TASK_OS_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+            "expect": "page_campaign_menu",
+            "intent": "主界面进出击菜单"
+        },
+        {
+            "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_OS",
+            "expect": "page_os",
+            "intent": "出击菜单进OS"
+        }
+    ],
+    "evidence": {
+        "support": 4,
+        "contradict": 0,
+        "support_total": 4,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 4,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-14",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_171448",
+            "ep_20261114_173057",
+            "ep_20261114_173120",
+            "ep_20261114_173130"
+        ]
+    },
+    "status": "observed",
+    "exit": [
+        {
+            "node": "ALAS_UI_BACK_ARROW",
+            "expect_node": "ALAS_HANDLER_POPUP_CONFIRM",
+            "intent": "退出大型作战：触发确认框"
+        },
+        {
+            "node": "ALAS_HANDLER_POPUP_CONFIRM",
+            "expect": "page_campaign_menu",
+            "intent": "确认离开大型作战"
+        }
+    ]
+}

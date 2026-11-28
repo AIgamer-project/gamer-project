@@ -1,0 +1,1662 @@
+{
+    "ALAS_COALITION_ACADEMY_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_EASY.png"
+        ],
+        "roi": [
+            171,
+            260,
+            102,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            201,
+            290,
+            42,
+            21
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_EX.png"
+        ],
+        "roi": [
+            682,
+            148,
+            92,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            712,
+            178,
+            32,
+            18
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_HARD.png"
+        ],
+        "roi": [
+            926,
+            473,
+            104,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            956,
+            503,
+            44,
+            21
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_MODE_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_MODE_BATTLE.png"
+        ],
+        "roi": [
+            75,
+            624,
+            137,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            105,
+            654,
+            77,
+            21
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_MODE_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_MODE_STORY.png"
+        ],
+        "roi": [
+            194,
+            624,
+            138,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            224,
+            654,
+            78,
+            21
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_NORMAL.png"
+        ],
+        "roi": [
+            574,
+            381,
+            102,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            604,
+            411,
+            42,
+            22
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_PT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_PT_OCR.png"
+        ],
+        "roi": [
+            1095,
+            178,
+            185,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1125,
+            208,
+            140,
+            17
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_SP.png"
+        ],
+        "roi": [
+            303,
+            550,
+            89,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            333,
+            580,
+            29,
+            17
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_SWITCH_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_SWITCH_MULTI.png"
+        ],
+        "roi": [
+            1058,
+            428,
+            188,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1088,
+            458,
+            128,
+            28
+        ]
+    },
+    "ALAS_COALITION_ACADEMY_SWITCH_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACADEMY_SWITCH_SINGLE.png"
+        ],
+        "roi": [
+            911,
+            428,
+            189,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            941,
+            458,
+            129,
+            28
+        ]
+    },
+    "ALAS_COALITION_ACEDEMY_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/ACEDEMY_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            995,
+            507,
+            167,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1025,
+            537,
+            107,
+            25
+        ]
+    },
+    "ALAS_COALITION_COALITION_ACADEMY_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/COALITION_ACADEMY_BACK.png"
+        ],
+        "roi": [
+            14,
+            18,
+            78,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            44,
+            48,
+            18,
+            26
+        ]
+    },
+    "ALAS_COALITION_COALITION_ACADEMY_CAMPAIGN_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/COALITION_ACADEMY_CAMPAIGN_CHECK.png"
+        ],
+        "roi": [
+            101,
+            20,
+            97,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            131,
+            50,
+            37,
+            33
+        ]
+    },
+    "ALAS_COALITION_COALITION_ACADEMY_GOTO_CAMPAIGN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/COALITION_ACADEMY_GOTO_CAMPAIGN.png"
+        ],
+        "roi": [
+            1093,
+            585,
+            96,
+            96
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1123,
+            615,
+            36,
+            36
+        ]
+    },
+    "ALAS_COALITION_COALITION_ACADEMY_HOME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/COALITION_ACADEMY_HOME.png"
+        ],
+        "roi": [
+            1191,
+            18,
+            83,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1221,
+            48,
+            23,
+            25
+        ]
+    },
+    "ALAS_COALITION_COALITION_ACADEMY_MAIN_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/COALITION_ACADEMY_MAIN_CHECK.png"
+        ],
+        "roi": [
+            102,
+            27,
+            91,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            132,
+            57,
+            31,
+            35
+        ]
+    },
+    "ALAS_COALITION_COALITION_REWARD_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/COALITION_REWARD_CONFIRM.png"
+        ],
+        "roi": [
+            784,
+            581,
+            123,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            814,
+            611,
+            63,
+            26
+        ]
+    },
+    "ALAS_COALITION_DAL_AREA1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_AREA1.png"
+        ],
+        "roi": [
+            137,
+            464,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            167,
+            494,
+            60,
+            60
+        ]
+    },
+    "ALAS_COALITION_DAL_AREA2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_AREA2.png"
+        ],
+        "roi": [
+            377,
+            348,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            407,
+            378,
+            60,
+            60
+        ]
+    },
+    "ALAS_COALITION_DAL_AREA3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_AREA3.png"
+        ],
+        "roi": [
+            757,
+            458,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            787,
+            488,
+            60,
+            60
+        ]
+    },
+    "ALAS_COALITION_DAL_AREA4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_AREA4.png"
+        ],
+        "roi": [
+            874,
+            215,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            904,
+            245,
+            60,
+            60
+        ]
+    },
+    "ALAS_COALITION_DAL_AREA5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_AREA5.png"
+        ],
+        "roi": [
+            522,
+            100,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            552,
+            130,
+            60,
+            60
+        ]
+    },
+    "ALAS_COALITION_DAL_AREA6": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_AREA6.png"
+        ],
+        "roi": [
+            626,
+            273,
+            120,
+            120
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            656,
+            303,
+            60,
+            60
+        ]
+    },
+    "ALAS_COALITION_DAL_DIFFICULTY_EXIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_DIFFICULTY_EXIT.png"
+        ],
+        "roi": [
+            1178,
+            40,
+            96,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1208,
+            70,
+            36,
+            37
+        ]
+    },
+    "ALAS_COALITION_DAL_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            986,
+            499,
+            144,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1016,
+            529,
+            84,
+            21
+        ]
+    },
+    "ALAS_COALITION_DAL_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_HARD.png"
+        ],
+        "roi": [
+            863,
+            552,
+            276,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            893,
+            582,
+            216,
+            29
+        ]
+    },
+    "ALAS_COALITION_DAL_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_NORMAL.png"
+        ],
+        "roi": [
+            570,
+            553,
+            278,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            600,
+            583,
+            218,
+            27
+        ]
+    },
+    "ALAS_COALITION_DAL_PT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_PT_OCR.png"
+        ],
+        "roi": [
+            1160,
+            100,
+            120,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1190,
+            130,
+            84,
+            31
+        ]
+    },
+    "ALAS_COALITION_DAL_SWITCH_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_SWITCH_MULTI.png"
+        ],
+        "roi": [
+            1030,
+            443,
+            204,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1060,
+            473,
+            144,
+            27
+        ]
+    },
+    "ALAS_COALITION_DAL_SWITCH_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/DAL_SWITCH_SINGLE.png"
+        ],
+        "roi": [
+            880,
+            443,
+            205,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            910,
+            473,
+            145,
+            27
+        ]
+    },
+    "ALAS_COALITION_EMPTY_FLAGSHIP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/EMPTY_FLAGSHIP.png"
+        ],
+        "roi": [
+            217,
+            207,
+            90,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            247,
+            237,
+            30,
+            30
+        ]
+    },
+    "ALAS_COALITION_EMPTY_VANGUARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/EMPTY_VANGUARD.png"
+        ],
+        "roi": [
+            485,
+            207,
+            90,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            515,
+            237,
+            30,
+            30
+        ]
+    },
+    "ALAS_COALITION_FASHION_COALITION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_COALITION_CHECK.png"
+        ],
+        "roi": [
+            72,
+            0,
+            135,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            102,
+            19,
+            75,
+            32
+        ]
+    },
+    "ALAS_COALITION_FASHION_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_EASY.png"
+        ],
+        "roi": [
+            106,
+            193,
+            123,
+            100
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            136,
+            223,
+            63,
+            40
+        ]
+    },
+    "ALAS_COALITION_FASHION_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_EX.png"
+        ],
+        "roi": [
+            814,
+            216,
+            139,
+            115
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            844,
+            246,
+            79,
+            55
+        ]
+    },
+    "ALAS_COALITION_FASHION_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_HARD.png"
+        ],
+        "roi": [
+            455,
+            137,
+            129,
+            108
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            485,
+            167,
+            69,
+            48
+        ]
+    },
+    "ALAS_COALITION_FASHION_MODE_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_MODE_BATTLE.png"
+        ],
+        "roi": [
+            122,
+            605,
+            121,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            152,
+            635,
+            61,
+            34
+        ]
+    },
+    "ALAS_COALITION_FASHION_MODE_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_MODE_STORY.png"
+        ],
+        "roi": [
+            124,
+            599,
+            126,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            154,
+            629,
+            66,
+            37
+        ]
+    },
+    "ALAS_COALITION_FASHION_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_NORMAL.png"
+        ],
+        "roi": [
+            292,
+            265,
+            130,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            322,
+            295,
+            70,
+            39
+        ]
+    },
+    "ALAS_COALITION_FASHION_PT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_PT_OCR.png"
+        ],
+        "roi": [
+            851,
+            628,
+            116,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            881,
+            658,
+            56,
+            16
+        ]
+    },
+    "ALAS_COALITION_FASHION_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_SP.png"
+        ],
+        "roi": [
+            674,
+            164,
+            118,
+            108
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            704,
+            194,
+            58,
+            48
+        ]
+    },
+    "ALAS_COALITION_FASHION_SWITCH_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_SWITCH_MULTI.png"
+        ],
+        "roi": [
+            1045,
+            427,
+            191,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1075,
+            457,
+            131,
+            28
+        ]
+    },
+    "ALAS_COALITION_FASHION_SWITCH_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FASHION_SWITCH_SINGLE.png"
+        ],
+        "roi": [
+            899,
+            427,
+            190,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            929,
+            457,
+            130,
+            28
+        ]
+    },
+    "ALAS_COALITION_FLEET_NOT_PREPARED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FLEET_NOT_PREPARED.png"
+        ],
+        "roi": [
+            978,
+            280,
+            162,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1008,
+            310,
+            102,
+            24
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_COALITION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_COALITION_CHECK.png"
+        ],
+        "roi": [
+            88,
+            0,
+            169,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            118,
+            14,
+            109,
+            25
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_EX.png"
+        ],
+        "roi": [
+            592,
+            342,
+            87,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            622,
+            372,
+            27,
+            12
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            1027,
+            497,
+            158,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1057,
+            527,
+            98,
+            21
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_MODE_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_MODE_BATTLE.png"
+        ],
+        "roi": [
+            41,
+            578,
+            126,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            71,
+            608,
+            66,
+            45
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_MODE_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_MODE_STORY.png"
+        ],
+        "roi": [
+            43,
+            580,
+            121,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            73,
+            610,
+            61,
+            42
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_OCR_PT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_OCR_PT.png"
+        ],
+        "roi": [
+            1151,
+            611,
+            129,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1181,
+            641,
+            73,
+            22
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_SP.png"
+        ],
+        "roi": [
+            475,
+            260,
+            87,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            505,
+            290,
+            27,
+            12
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_SWITCH_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_SWITCH_MULTI.png"
+        ],
+        "roi": [
+            1076,
+            419,
+            191,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1106,
+            449,
+            131,
+            29
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_SWITCH_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_SWITCH_SINGLE.png"
+        ],
+        "roi": [
+            938,
+            419,
+            190,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            968,
+            449,
+            130,
+            29
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_TC1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_TC1.png"
+        ],
+        "roi": [
+            274,
+            290,
+            86,
+            72
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            304,
+            320,
+            26,
+            12
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_TC2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_TC2.png"
+        ],
+        "roi": [
+            601,
+            130,
+            87,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            631,
+            160,
+            27,
+            13
+        ]
+    },
+    "ALAS_COALITION_FROSTFALL_TC3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/FROSTFALL_TC3.png"
+        ],
+        "roi": [
+            780,
+            332,
+            85,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            810,
+            362,
+            25,
+            11
+        ]
+    },
+    "ALAS_COALITION_HORROR_COALITION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_COALITION_CHECK.png"
+        ],
+        "roi": [
+            174,
+            19,
+            106,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            204,
+            49,
+            46,
+            21
+        ]
+    },
+    "ALAS_COALITION_HORROR_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_EASY.png"
+        ],
+        "roi": [
+            833,
+            395,
+            87,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            863,
+            425,
+            27,
+            39
+        ]
+    },
+    "ALAS_COALITION_HORROR_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_EX.png"
+        ],
+        "roi": [
+            142,
+            380,
+            88,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            172,
+            410,
+            28,
+            38
+        ]
+    },
+    "ALAS_COALITION_HORROR_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            996,
+            484,
+            173,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1026,
+            514,
+            113,
+            28
+        ]
+    },
+    "ALAS_COALITION_HORROR_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_HARD.png"
+        ],
+        "roi": [
+            629,
+            313,
+            88,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            659,
+            343,
+            28,
+            39
+        ]
+    },
+    "ALAS_COALITION_HORROR_MODE_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_MODE_BATTLE.png"
+        ],
+        "roi": [
+            46,
+            595,
+            99,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            76,
+            625,
+            39,
+            39
+        ]
+    },
+    "ALAS_COALITION_HORROR_MODE_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_MODE_STORY.png"
+        ],
+        "roi": [
+            262,
+            596,
+            97,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            292,
+            626,
+            37,
+            39
+        ]
+    },
+    "ALAS_COALITION_HORROR_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_NORMAL.png"
+        ],
+        "roi": [
+            735,
+            97,
+            88,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            765,
+            127,
+            28,
+            39
+        ]
+    },
+    "ALAS_COALITION_HORROR_PT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_PT_OCR.png"
+        ],
+        "roi": [
+            1166,
+            309,
+            114,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1196,
+            339,
+            80,
+            18
+        ]
+    },
+    "ALAS_COALITION_HORROR_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_SP.png"
+        ],
+        "roi": [
+            400,
+            100,
+            88,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            430,
+            130,
+            28,
+            38
+        ]
+    },
+    "ALAS_COALITION_HORROR_SWITCH_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_SWITCH_MULTI.png"
+        ],
+        "roi": [
+            1048,
+            428,
+            190,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1078,
+            458,
+            130,
+            29
+        ]
+    },
+    "ALAS_COALITION_HORROR_SWITCH_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/HORROR_SWITCH_SINGLE.png"
+        ],
+        "roi": [
+            909,
+            428,
+            191,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            939,
+            458,
+            131,
+            29
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_COALITION_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_COALITION_CHECK.png"
+        ],
+        "roi": [
+            200,
+            6,
+            106,
+            106
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            230,
+            36,
+            46,
+            46
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_EASY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_EASY.png"
+        ],
+        "roi": [
+            225,
+            222,
+            113,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            255,
+            252,
+            53,
+            18
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_EX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_EX.png"
+        ],
+        "roi": [
+            625,
+            323,
+            113,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            655,
+            353,
+            53,
+            17
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_FLEET_PREPARATION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_FLEET_PREPARATION.png"
+        ],
+        "roi": [
+            1004,
+            503,
+            156,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1034,
+            533,
+            96,
+            23
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_HARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_HARD.png"
+        ],
+        "roi": [
+            894,
+            519,
+            113,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            924,
+            549,
+            53,
+            18
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_MODE_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_MODE_BATTLE.png"
+        ],
+        "roi": [
+            0,
+            597,
+            116,
+            104
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            8,
+            627,
+            78,
+            44
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_MODE_STORY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_MODE_STORY.png"
+        ],
+        "roi": [
+            143,
+            597,
+            138,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            173,
+            627,
+            78,
+            41
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_NORMAL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_NORMAL.png"
+        ],
+        "roi": [
+            299,
+            423,
+            112,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            329,
+            453,
+            52,
+            19
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_PREPARATION_EXIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_PREPARATION_EXIT.png"
+        ],
+        "roi": [
+            1160,
+            22,
+            101,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1190,
+            52,
+            41,
+            41
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_PT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_PT_OCR.png"
+        ],
+        "roi": [
+            1149,
+            136,
+            131,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1179,
+            166,
+            72,
+            18
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_SP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_SP.png"
+        ],
+        "roi": [
+            791,
+            138,
+            113,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            821,
+            168,
+            53,
+            18
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_SWITCH_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_SWITCH_MULTI.png"
+        ],
+        "roi": [
+            1057,
+            428,
+            190,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1087,
+            458,
+            130,
+            28
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_SWITCH_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_SWITCH_SINGLE.png"
+        ],
+        "roi": [
+            910,
+            428,
+            191,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            940,
+            458,
+            131,
+            28
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_UI_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_UI_BACK.png"
+        ],
+        "roi": [
+            0,
+            15,
+            103,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            30,
+            45,
+            43,
+            43
+        ]
+    },
+    "ALAS_COALITION_NEONCITY_UI_HOME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/coalition/NEONCITY_UI_HOME.png"
+        ],
+        "roi": [
+            1178,
+            13,
+            102,
+            103
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1208,
+            43,
+            43,
+            43
+        ]
+    }
+}

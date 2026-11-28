@@ -1,0 +1,39 @@
+{
+    "id": "TASK_RESEARCH_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_RESHMENU_WHITE",
+            "expect": "page_reshmenu",
+            "intent": "主界面进科研菜单"
+        },
+        {
+            "node": "ALAS_UI_RESHMENU_GOTO_RESEARCH",
+            "expect": "page_research",
+            "intent": "科研菜单进科研"
+        }
+    ],
+    "evidence": {
+        "support": 3,
+        "contradict": 0,
+        "support_total": 3,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 3,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-14",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_171132",
+            "ep_20261114_171143",
+            "ep_20261114_171153"
+        ]
+    },
+    "status": "observed"
+}

@@ -1,0 +1,182 @@
+{
+    "ALAS_REWARD_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/COIN.png"
+        ],
+        "roi": [
+            249,
+            18,
+            89,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            279,
+            48,
+            29,
+            25
+        ]
+    },
+    "ALAS_REWARD_EXP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/EXP.png"
+        ],
+        "roi": [
+            419,
+            1,
+            88,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            449,
+            31,
+            28,
+            18
+        ]
+    },
+    "ALAS_REWARD_MISSION_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/MISSION_EMPTY.png"
+        ],
+        "roi": [
+            128,
+            317,
+            122,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            158,
+            347,
+            62,
+            31
+        ]
+    },
+    "ALAS_REWARD_MISSION_MULTI": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/MISSION_MULTI.png"
+        ],
+        "roi": [
+            1011,
+            0,
+            120,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1041,
+            8,
+            60,
+            31
+        ]
+    },
+    "ALAS_REWARD_MISSION_NOTICE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/MISSION_NOTICE.png"
+        ],
+        "roi": [
+            910,
+            640,
+            65,
+            71
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            940,
+            670,
+            5,
+            11
+        ]
+    },
+    "ALAS_REWARD_MISSION_SINGLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/MISSION_SINGLE.png"
+        ],
+        "roi": [
+            1066,
+            103,
+            92,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1096,
+            133,
+            32,
+            30
+        ]
+    },
+    "ALAS_REWARD_MISSION_UNFINISH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/MISSION_UNFINISH.png"
+        ],
+        "roi": [
+            1065,
+            92,
+            91,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1095,
+            122,
+            31,
+            32
+        ]
+    },
+    "ALAS_REWARD_MISSION_WEEKLY_RED_DOT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/MISSION_WEEKLY_RED_DOT.png"
+        ],
+        "roi": [
+            0,
+            470,
+            133,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            25,
+            500,
+            78,
+            31
+        ]
+    },
+    "ALAS_REWARD_OIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/reward/OIL.png"
+        ],
+        "roi": [
+            84,
+            35,
+            98,
+            73
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            114,
+            65,
+            38,
+            13
+        ]
+    }
+}

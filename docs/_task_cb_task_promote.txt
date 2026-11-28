@@ -1,0 +1,71 @@
+﻿浠诲姟锛氫换鍔℃檵鍗囷紙proposals 鈫?pipeline锛夌幇鐘朵笌闂搁棬鏍稿锛堝彧璇伙紝鍙柊寤轰竴涓枃妗ｏ級
+
+椤圭洰锛欶:\Project\maaproject
+浠ｇ爜鏍癸細F:\Project\maaproject\maa-alas
+
+## 鑳屾櫙锛堟垜宸插疄娴嬶紝鐩存帴鐢級
+
+```
+maa-alas/tasks/proposals/   鍏?37 涓枃浠?maa-alas/graph/pages.json   24,681 B锛坘eys: schema / server / pages锛?maa-alas/graph/edges.json   95,654 B锛坘eys: schema / server / edges锛?maa-alas/graph/failed_clicks 1,572,864 B锛堢害 1.5 MB锛?maa-alas/compile.py         413 琛?```
+
+`compile.py` 閲屽啓姝荤殑鏅嬪崌闂搁棬锛堟敞閲婅銆屼笉鎻愪緵閰嶇疆椤光€斺€旂幇鍦哄嚭闂灏卞幓鏀惧闃堝€硷紝绛夊悓浜庢病鏈夐椄闂ㄣ€嶏級锛?
+```python
+TASK_PROMOTE_SUPPORT = 3      # 浠诲姟鎻愯鑷冲皯 3 涓垚鍔?episode
+TASK_ALLOWED_CONTRADICT = 0   # 涓旀病鏈夋満姊板け璐?COMPILABLE = ("declared", "mechanized")
+```
+
+**杩欏闂搁棬鍒板簳璺戝嚭杩囧灏戞垚鏋滐紝浠庢潵娌℃牳瀵硅繃銆?*
+
+## 浣犺鍋氱殑瀹¤
+
+鏂板缓 `F:\Project\maaproject\docs\浠诲姟鏅嬪崌鐜扮姸.md`锛屽洓鑺傦細
+
+### 涓€銆?7 涓?proposal 鐨勭幇鐘剁洏鐐?
+閫愪釜璇?`maa-alas/tasks/proposals/*.json`锛屼骇鍑猴細
+
+| # | proposal 鏂囦欢鍚?| id | 姝ラ鏁?| 鐩爣鍦烘櫙 | 渚濊禆椤?| 鐘舵€侊紙declared/mechanized/鍏朵粬锛?| 鏄惁鏈?episode 鏀拺 |
+
+- 銆岀姸鎬併€嶇湅鏂囦欢閲屾湁娌℃湁 `status` / `declared` / `mechanized` 瀛楁锛涙病鏈夊氨鍐欍€屾棤鐘舵€佸瓧娈点€?- 銆屾槸鍚︽湁 episode 鏀拺銆嶏細鐪?`maa-alas/episodes/` 閲屾湁娌℃湁瀵瑰簲 intent 鐨?episode
+  锛坋pisode 鐨?`meta.json` 鏈?`intent` 瀛楁锛?
+### 浜屻€佹檵鍗囬椄闂ㄥ疄闄呮嫤浣忎簡澶氬皯
+
+璇?`compile.py`锛屾妸闂搁棬閫昏緫閫愭潯钀藉埌琛屽彿锛?
+1. `TASK_PROMOTE_SUPPORT` / `TASK_ALLOWED_CONTRADICT` 鍦ㄥ摢閲岃鍒わ紙鏂囦欢:琛岋級
+2. `COMPILABLE` 鍦ㄥ摢閲岃鐢紙鏂囦欢:琛岋級
+3. 涓€涓?proposal 瑕佹弧瓒充粈涔堟潯浠舵墠浼氳缂栬瘧杩?pipeline锛堟妸鍒ゅ畾閾惧啓娓呮锛?4. **褰撳墠 37 涓噷锛屾弧瓒虫潯浠剁殑鐞嗚涓婃湁鍑犱釜**锛堟寜浠ｇ爜閫昏緫鎺紝涓嶈璺戯級
+
+### 涓夈€乪pisode 涓?proposal 鐨勫搴斿叧绯?
+```
+maa-alas/episodes/  鏈?6 涓?episode
+```
+
+閫愪釜璇绘瘡涓?`episodes/*/meta.json` 鐨?`intent` / `steps`锛?鍜?37 涓?proposal 鐨?id/鎻忚堪瀵圭収锛?
+| episode | intent | 姝ユ暟 | 瀵瑰簲鍝釜 proposal | 宸嚑姝ユ墠澶?3 涓垚鍔熸牱鏈?|
+
+**缁撹瑕佸洖绛?*锛氱幇鏈?6 涓?episode 鑳戒笉鑳借浠讳綍涓€涓?proposal 杩囬椄闂紵
+
+### 鍥涖€乣graph/failed_clicks`锛?.5 MB锛夋槸浠€涔?
+1. 瀹冩槸浠€涔堟牸寮忥紙鏂囨湰/浜岃繘鍒讹紵JSON 琛岋紵锛?2. 閲岄潰璁板綍浜嗕粈涔堬紙鎶芥牱鍓?3 鏉★級
+3. 鏈夋病鏈変唬鐮佸湪璇诲畠锛坄grep failed_clicks`锛?4. 1.5 MB 鏄甯哥Н绱繕鏄病浜烘竻鐞?
+## 瑕佹眰
+
+- 鎵€鏈夈€屾枃浠?琛屻€嶈兘瀵逛笂鐪熷疄鏂囦欢
+- 绗竴鑺?37 琛屼竴涓笉鑳芥紡
+- 绗笁銆佸洓鑺傝缁欐槑纭粨璁猴紝涓嶈銆屽缓璁繘涓€姝ユ鏌ャ€?
+## 绂佹
+
+- **鍙柊寤?`docs/浠诲姟鏅嬪崌鐜扮姸.md`**
+- 涓嶆敼浠讳綍 `.py` / `.json` / pipeline
+- 涓嶆墦寮€璁惧銆佷笉璺?compile銆佷笉 git
+
+## 楠屾敹
+
+- 鏂囦欢瀛樺湪锛屽洓鑺傞綈鍏?- 绗竴鑺傝鐩栧叏閮?37 涓?proposal
+- 绗笁鑺傛槑纭洖绛斻€? 涓?episode 鑳戒笉鑳借浠讳綍涓€涓?proposal 杩囬椄闂ㄣ€?
+## 鍥炴姤
+
+鍙洖鍥涜锛?1. 鏂囦欢璺緞 + 琛屾暟
+2. 37 涓?proposal 閲屾湁鍑犱釜鏈?episode 鏀拺
+3. 鎸夐椄闂ㄩ€昏緫锛岀悊璁轰笂鏈夊嚑涓兘缂栬瘧杩?pipeline
+4. failed_clicks 鏄粈涔堬紝瑕佷笉瑕佹竻
+

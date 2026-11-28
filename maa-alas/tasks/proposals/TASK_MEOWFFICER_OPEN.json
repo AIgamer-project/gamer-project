@@ -1,0 +1,39 @@
+{
+    "id": "TASK_MEOWFFICER_OPEN",
+    "entry": "page_main_white",
+    "success_outcome": "reached",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_DORMMENU_WHITE",
+            "expect": "page_dormmenu",
+            "intent": "主界面进宿舍菜单"
+        },
+        {
+            "node": "ALAS_UI_DORMMENU_GOTO_MEOWFFICER",
+            "expect": "page_meowfficer",
+            "intent": "宿舍菜单进喵喵"
+        }
+    ],
+    "evidence": {
+        "support": 3,
+        "contradict": 0,
+        "support_total": 3,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 3,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-14",
+        "last_claimed": null,
+        "episodes": [
+            "ep_20261114_171409",
+            "ep_20261114_171429",
+            "ep_20261114_171437"
+        ]
+    },
+    "status": "observed"
+}

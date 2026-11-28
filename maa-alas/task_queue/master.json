@@ -1,0 +1,116 @@
+{
+    "schema": 1,
+    "id": "MASTER",
+    "home": "page_main_white",
+    "backoff_default_ms": 60000,
+    "units": [
+        {
+            "id": "EXERCISE",
+            "kind": "task",
+            "ref": "TASK_EXERCISE_RUN",
+            "priority": 10,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 30,
+                "max_runs": 10,
+                "max_attempts": 3,
+                "refill_min": 120,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 5
+            },
+            "snapshot": {
+                "proposal_sha": "0BB76A26C4ECB6E4098CAC3320A2104285B39D7C113D0127733BEEC91A5B6992",
+                "timeout_ms": 180000,
+                "expect_outcome": "reached",
+                "recorder": false,
+                "watch": {
+                    "done_nodes": [
+                        "ALAS_COMBAT_EXP_INFO_S",
+                        "ALAS_COMBAT_EXP_INFO_D",
+                        "ALAS_COMBAT_GET_ITEMS_1"
+                    ],
+                    "hp_node": "ALAS_EXERCISE_ATTACKER_HP_AREA_New",
+                    "hp_threshold": 0.35,
+                    "hp_confirm": 2,
+                    "hp_confirm_window_ms": 3000,
+                    "retreat_sequence": [
+                        "ALAS_COMBAT_UI_QUIT",
+                        "ALAS_COMBAT_QUIT_RECONFIRM"
+                    ],
+                    "poll_ms": 300,
+                    "timeout_ms": 180000
+                }
+            }
+        },
+        {
+            "id": "MISSION",
+            "kind": "task",
+            "ref": "TASK_MISSION_CLAIM",
+            "priority": 20,
+            "always_last": false,
+            "when": {
+                "window": [
+                    "06:00",
+                    "23:59"
+                ],
+                "every_min": 30,
+                "max_runs": 2,
+                "max_attempts": 3,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    60000,
+                    300000
+                ],
+                "home": "page_main_white",
+                "gate": "compiled",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 60000,
+                "expect_outcome": "claimed",
+                "recorder": false
+            }
+        },
+        {
+            "id": "REANCHOR",
+            "kind": "goto",
+            "ref": "page_main_white",
+            "priority": 90,
+            "always_last": true,
+            "when": {
+                "window": [
+                    "00:00",
+                    "23:59"
+                ],
+                "every_min": 60,
+                "max_runs": 9999,
+                "max_attempts": 1,
+                "refill_min": 0,
+                "backoff_ms": [
+                    0,
+                    30000
+                ],
+                "home": "page_main_white",
+                "gate": "none",
+                "preserve": 0
+            },
+            "snapshot": {
+                "proposal_sha": "",
+                "timeout_ms": 30000,
+                "recorder": false
+            }
+        }
+    ]
+}

@@ -1,0 +1,47 @@
+{
+    "id": "TASK_MISSION_CLAIM",
+    "entry": "page_main_white",
+    "success_outcome": "claimed",
+    "steps": [
+        {
+            "node": "ALAS_UI_WHITE_MAIN_GOTO_MISSION_WHITE",
+            "expect": "page_mission",
+            "intent": "主界面进任务页"
+        },
+        {
+            "node": "ALAS_REWARD_MISSION_MULTI",
+            "expect_node": "ALAS_UI_MISSION_CONTINUE",
+            "goal": true,
+            "reject_if_node": "ALAS_REWARD_MISSION_EMPTY",
+            "empty_if_missing": true,
+            "intent": "全部领取已完成的每日任务奖励"
+        },
+        {
+            "node": "ALAS_UI_MISSION_CONTINUE",
+            "expect": "page_mission",
+            "intent": "关闭获得道具弹窗"
+        }
+    ],
+    "evidence": {
+        "support": 2,
+        "contradict": 0,
+        "support_total": 2,
+        "contradict_total": 1,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 2,
+            "empty": 33,
+            "reached": 0,
+            "rejected": 0,
+            "failed": 0
+        },
+        "last_ok": "2026-11-16",
+        "last_claimed": "2026-11-16",
+        "episodes": [
+            "ep_20261116_105246",
+            "ep_20261116_105542"
+        ]
+    },
+    "status": "observed",
+    "evidence_since": "2026-11-16T00:00:00"
+}

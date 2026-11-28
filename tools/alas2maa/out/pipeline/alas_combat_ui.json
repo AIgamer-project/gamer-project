@@ -1,0 +1,782 @@
+{
+    "ALAS_COMBAT_UI_PAUSE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE.png"
+        ],
+        "roi": [
+            1128,
+            10,
+            101,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1157,
+            34,
+            84,
+            27
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Ancient": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Ancient.png"
+        ],
+        "roi": [
+            1198,
+            6,
+            77,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1228,
+            36,
+            17,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_AzureCore": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_AzureCore.png"
+        ],
+        "roi": [
+            1190,
+            6,
+            77,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1220,
+            36,
+            17,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Bullet": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Bullet.png"
+        ],
+        "roi": [
+            1193,
+            4,
+            79,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1223,
+            34,
+            19,
+            20
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Christmas": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Christmas.png"
+        ],
+        "roi": [
+            1204,
+            5,
+            76,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1234,
+            35,
+            16,
+            21
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Cyber": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Cyber.png"
+        ],
+        "roi": [
+            1201,
+            2,
+            79,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1231,
+            32,
+            22,
+            27
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_DOUBLE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_DOUBLE_CHECK.png"
+        ],
+        "roi": [
+            1196,
+            5,
+            65,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1226,
+            35,
+            5,
+            25
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Devil": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Devil.png"
+        ],
+        "roi": [
+            1203,
+            5,
+            77,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1233,
+            35,
+            17,
+            22
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_ElvenVine": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_ElvenVine.png"
+        ],
+        "roi": [
+            1199,
+            2,
+            81,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1229,
+            32,
+            24,
+            23
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_GildedReverie": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_GildedReverie.png"
+        ],
+        "roi": [
+            1195,
+            4,
+            80,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1225,
+            34,
+            20,
+            16
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_HolyLight": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_HolyLight.png"
+        ],
+        "roi": [
+            1203,
+            5,
+            77,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1233,
+            35,
+            17,
+            22
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Iridescent_Fantasy": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Iridescent_Fantasy.png"
+        ],
+        "roi": [
+            1202,
+            3,
+            78,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1232,
+            33,
+            20,
+            24
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_MaidCafe": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_MaidCafe.png"
+        ],
+        "roi": [
+            1200,
+            5,
+            78,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1230,
+            35,
+            18,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Neon": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Neon.png"
+        ],
+        "roi": [
+            1198,
+            2,
+            82,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1228,
+            32,
+            22,
+            27
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_New": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_New.png"
+        ],
+        "roi": [
+            1201,
+            0,
+            79,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1231,
+            29,
+            22,
+            27
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Ninja": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Ninja.png"
+        ],
+        "roi": [
+            1200,
+            7,
+            76,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1230,
+            37,
+            16,
+            16
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Nurse": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Nurse.png"
+        ],
+        "roi": [
+            1206,
+            3,
+            74,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1236,
+            33,
+            15,
+            17
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_OldeRoyal": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_OldeRoyal.png"
+        ],
+        "roi": [
+            1193,
+            7,
+            78,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1223,
+            37,
+            18,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Pharaoh": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Pharaoh.png"
+        ],
+        "roi": [
+            1199,
+            25,
+            81,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1229,
+            55,
+            30,
+            7
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Ritual": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Ritual.png"
+        ],
+        "roi": [
+            1191,
+            2,
+            81,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1221,
+            32,
+            21,
+            22
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Seaside": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Seaside.png"
+        ],
+        "roi": [
+            1184,
+            1,
+            85,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1214,
+            31,
+            25,
+            28
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_ShadowPuppetry": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_ShadowPuppetry.png"
+        ],
+        "roi": [
+            1186,
+            7,
+            78,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1216,
+            37,
+            18,
+            18
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_SpringInn": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_SpringInn.png"
+        ],
+        "roi": [
+            1182,
+            7,
+            83,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1212,
+            37,
+            23,
+            24
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_Star": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_Star.png"
+        ],
+        "roi": [
+            1204,
+            6,
+            76,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1234,
+            36,
+            16,
+            21
+        ]
+    },
+    "ALAS_COMBAT_UI_PAUSE_YoRHa": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/PAUSE_YoRHa.png"
+        ],
+        "roi": [
+            1192,
+            4,
+            79,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1222,
+            34,
+            19,
+            20
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT.png"
+        ],
+        "roi": [
+            390,
+            460,
+            233,
+            118
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            420,
+            490,
+            173,
+            58
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Christmas": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Christmas.png"
+        ],
+        "roi": [
+            370,
+            476,
+            137,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            400,
+            506,
+            77,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Cyber": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Cyber.png"
+        ],
+        "roi": [
+            363,
+            476,
+            137,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            393,
+            506,
+            77,
+            18
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_GildedReverie": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_GildedReverie.png"
+        ],
+        "roi": [
+            392,
+            523,
+            138,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            422,
+            553,
+            78,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Iridescent_Fantasy": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Iridescent_Fantasy.png"
+        ],
+        "roi": [
+            361,
+            492,
+            133,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            391,
+            522,
+            73,
+            18
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_MaidCafe": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_MaidCafe.png"
+        ],
+        "roi": [
+            393,
+            519,
+            138,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            423,
+            549,
+            78,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_New": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_New.png"
+        ],
+        "roi": [
+            364,
+            476,
+            133,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            394,
+            506,
+            73,
+            18
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Ninja": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Ninja.png"
+        ],
+        "roi": [
+            368,
+            479,
+            139,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            398,
+            509,
+            79,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Nurse": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Nurse.png"
+        ],
+        "roi": [
+            370,
+            477,
+            137,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            400,
+            507,
+            77,
+            18
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Pharaoh": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Pharaoh.png"
+        ],
+        "roi": [
+            370,
+            477,
+            137,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            400,
+            507,
+            77,
+            18
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Ritual": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Ritual.png"
+        ],
+        "roi": [
+            380,
+            537,
+            143,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            410,
+            567,
+            83,
+            20
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_Seaside": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_Seaside.png"
+        ],
+        "roi": [
+            368,
+            479,
+            138,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            398,
+            509,
+            78,
+            19
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_SpringInn": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_SpringInn.png"
+        ],
+        "roi": [
+            366,
+            529,
+            142,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            396,
+            559,
+            82,
+            25
+        ]
+    },
+    "ALAS_COMBAT_UI_QUIT_YoRHa": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/combat_ui/QUIT_YoRHa.png"
+        ],
+        "roi": [
+            422,
+            526,
+            143,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            452,
+            556,
+            83,
+            20
+        ]
+    }
+}

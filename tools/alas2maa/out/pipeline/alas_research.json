@@ -1,0 +1,1206 @@
+{
+    "ALAS_RESEARCH_DETAIL_BLUEPRINT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_BLUEPRINT.png"
+        ],
+        "roi": [
+            300,
+            417,
+            230,
+            138
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            330,
+            447,
+            170,
+            78
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_COST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_COST.png"
+        ],
+        "roi": [
+            839,
+            366,
+            234,
+            138
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            869,
+            396,
+            174,
+            78
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_B": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_B.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_C": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_C.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_D": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_D.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_E": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_E.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_G": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_G.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_H_0": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_H_0.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_H_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_H_1.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_Q": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_Q.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_GENRE_T": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_GENRE_T.png"
+        ],
+        "roi": [
+            293,
+            80,
+            155,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            323,
+            110,
+            95,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_ITEMS_ODD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_ITEMS_ODD.png"
+        ],
+        "roi": [
+            378,
+            417,
+            74,
+            138
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            408,
+            447,
+            14,
+            78
+        ]
+    },
+    "ALAS_RESEARCH_DETAIL_NEXT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DETAIL_NEXT.png"
+        ],
+        "roi": [
+            1206,
+            317,
+            74,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1236,
+            347,
+            21,
+            27
+        ]
+    },
+    "ALAS_RESEARCH_DURATION_DETAIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/DURATION_DETAIL.png"
+        ],
+        "roi": [
+            758,
+            244,
+            185,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            788,
+            274,
+            125,
+            45
+        ]
+    },
+    "ALAS_RESEARCH_ENTRANCE_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/ENTRANCE_1.png"
+        ],
+        "roi": [
+            74,
+            156,
+            206,
+            163
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            104,
+            186,
+            146,
+            103
+        ]
+    },
+    "ALAS_RESEARCH_ENTRANCE_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/ENTRANCE_2.png"
+        ],
+        "roi": [
+            292,
+            129,
+            229,
+            177
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            322,
+            159,
+            169,
+            117
+        ]
+    },
+    "ALAS_RESEARCH_ENTRANCE_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/ENTRANCE_3.png"
+        ],
+        "roi": [
+            510,
+            105,
+            252,
+            190
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            540,
+            135,
+            192,
+            130
+        ]
+    },
+    "ALAS_RESEARCH_ENTRANCE_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/ENTRANCE_4.png"
+        ],
+        "roi": [
+            752,
+            129,
+            229,
+            176
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            782,
+            159,
+            169,
+            116
+        ]
+    },
+    "ALAS_RESEARCH_ENTRANCE_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/ENTRANCE_5.png"
+        ],
+        "roi": [
+            995,
+            156,
+            204,
+            161
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1025,
+            186,
+            144,
+            101
+        ]
+    },
+    "ALAS_RESEARCH_GET_ITEMS_RESEARCH_SAVE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/GET_ITEMS_RESEARCH_SAVE.png"
+        ],
+        "roi": [
+            327,
+            613,
+            200,
+            107
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            357,
+            643,
+            140,
+            58
+        ]
+    },
+    "ALAS_RESEARCH_ITEMS_3_SWIPE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/ITEMS_3_SWIPE.png"
+        ],
+        "roi": [
+            663,
+            189,
+            82,
+            344
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            693,
+            219,
+            22,
+            284
+        ]
+    },
+    "ALAS_RESEARCH_OCR_RESEARCH_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/OCR_RESEARCH_1.png"
+        ],
+        "roi": [
+            48,
+            247,
+            231,
+            113
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            78,
+            277,
+            171,
+            53
+        ]
+    },
+    "ALAS_RESEARCH_OCR_RESEARCH_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/OCR_RESEARCH_2.png"
+        ],
+        "roi": [
+            262,
+            233,
+            258,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            292,
+            263,
+            198,
+            62
+        ]
+    },
+    "ALAS_RESEARCH_OCR_RESEARCH_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/OCR_RESEARCH_3.png"
+        ],
+        "roi": [
+            475,
+            219,
+            285,
+            130
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            505,
+            249,
+            225,
+            70
+        ]
+    },
+    "ALAS_RESEARCH_OCR_RESEARCH_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/OCR_RESEARCH_4.png"
+        ],
+        "roi": [
+            722,
+            233,
+            258,
+            122
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            752,
+            263,
+            198,
+            62
+        ]
+    },
+    "ALAS_RESEARCH_OCR_RESEARCH_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/OCR_RESEARCH_5.png"
+        ],
+        "roi": [
+            968,
+            246,
+            231,
+            113
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            998,
+            276,
+            171,
+            53
+        ]
+    },
+    "ALAS_RESEARCH_QUEUE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/QUEUE_CHECK.png"
+        ],
+        "roi": [
+            88,
+            0,
+            169,
+            69
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            118,
+            16,
+            109,
+            23
+        ]
+    },
+    "ALAS_RESEARCH_QUEUE_CLAIM_REWARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/QUEUE_CLAIM_REWARD.png"
+        ],
+        "roi": [
+            1200,
+            245,
+            80,
+            205
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1230,
+            275,
+            42,
+            145
+        ]
+    },
+    "ALAS_RESEARCH_QUEUE_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/QUEUE_REMAIN.png"
+        ],
+        "roi": [
+            126,
+            575,
+            176,
+            92
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            156,
+            605,
+            116,
+            32
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_COST_CHECKER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_COST_CHECKER.png"
+        ],
+        "roi": [
+            779,
+            335,
+            223,
+            81
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            809,
+            365,
+            163,
+            21
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_DETAIL_QUIT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_DETAIL_QUIT.png"
+        ],
+        "roi": [
+            665,
+            626,
+            149,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            695,
+            656,
+            89,
+            51
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_FINISHED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_FINISHED.png"
+        ],
+        "roi": [
+            354,
+            517,
+            178,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            384,
+            547,
+            118,
+            38
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_GOTO_QUEUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_GOTO_QUEUE.png"
+        ],
+        "roi": [
+            0,
+            197,
+            81,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            4,
+            227,
+            47,
+            28
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_LAB": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_LAB.png"
+        ],
+        "roi": [
+            25,
+            488,
+            191,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            55,
+            518,
+            131,
+            41
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_LAB_DURATION_REMAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_LAB_DURATION_REMAIN.png"
+        ],
+        "roi": [
+            349,
+            553,
+            185,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            379,
+            583,
+            125,
+            31
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_PENDING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_PENDING.png"
+        ],
+        "roi": [
+            197,
+            559,
+            102,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            227,
+            589,
+            42,
+            18
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_QUEUE_ADD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_QUEUE_ADD.png"
+        ],
+        "roi": [
+            511,
+            540,
+            173,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            517,
+            560,
+            161,
+            43
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_RUNNING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_RUNNING.png"
+        ],
+        "roi": [
+            283,
+            526,
+            109,
+            123
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            313,
+            556,
+            49,
+            63
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_START": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_START.png"
+        ],
+        "roi": [
+            415,
+            539,
+            183,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            445,
+            569,
+            123,
+            28
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_STOP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_STOP.png"
+        ],
+        "roi": [
+            299,
+            531,
+            216,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            329,
+            561,
+            156,
+            41
+        ]
+    },
+    "ALAS_RESEARCH_RESEARCH_UNAVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESEARCH_UNAVAILABLE.png"
+        ],
+        "roi": [
+            479,
+            539,
+            119,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            509,
+            569,
+            59,
+            28
+        ]
+    },
+    "ALAS_RESEARCH_RESET_AVAILABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/RESET_AVAILABLE.png"
+        ],
+        "roi": [
+            1123,
+            632,
+            134,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1153,
+            662,
+            74,
+            17
+        ]
+    },
+    "ALAS_RESEARCH_SERIES_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/SERIES_1.png"
+        ],
+        "roi": [
+            56,
+            124,
+            87,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            86,
+            154,
+            27,
+            19
+        ]
+    },
+    "ALAS_RESEARCH_SERIES_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/SERIES_2.png"
+        ],
+        "roi": [
+            271,
+            92,
+            91,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            301,
+            122,
+            31,
+            22
+        ]
+    },
+    "ALAS_RESEARCH_SERIES_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/SERIES_3.png"
+        ],
+        "roi": [
+            486,
+            59,
+            95,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            516,
+            89,
+            35,
+            25
+        ]
+    },
+    "ALAS_RESEARCH_SERIES_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/SERIES_4.png"
+        ],
+        "roi": [
+            731,
+            92,
+            91,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            761,
+            122,
+            31,
+            22
+        ]
+    },
+    "ALAS_RESEARCH_SERIES_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/SERIES_5.png"
+        ],
+        "roi": [
+            976,
+            124,
+            87,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1006,
+            154,
+            27,
+            19
+        ]
+    },
+    "ALAS_RESEARCH_SERIES_DETAIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/SERIES_DETAIL.png"
+        ],
+        "roi": [
+            271,
+            72,
+            94,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            301,
+            102,
+            34,
+            25
+        ]
+    },
+    "ALAS_RESEARCH_STABLE_CHECKER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STABLE_CHECKER.png"
+        ],
+        "roi": [
+            746,
+            294,
+            529,
+            358
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            776,
+            324,
+            469,
+            298
+        ]
+    },
+    "ALAS_RESEARCH_STABLE_CHECKER_CENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STABLE_CHECKER_CENTER.png"
+        ],
+        "roi": [
+            476,
+            494,
+            324,
+            220
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            506,
+            524,
+            264,
+            160
+        ]
+    },
+    "ALAS_RESEARCH_STATUS_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STATUS_1.png"
+        ],
+        "roi": [
+            81,
+            511,
+            66,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            111,
+            541,
+            6,
+            6
+        ]
+    },
+    "ALAS_RESEARCH_STATUS_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STATUS_2.png"
+        ],
+        "roi": [
+            300,
+            540,
+            66,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            330,
+            570,
+            6,
+            6
+        ]
+    },
+    "ALAS_RESEARCH_STATUS_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STATUS_3.png"
+        ],
+        "roi": [
+            519,
+            568,
+            67,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            549,
+            598,
+            7,
+            7
+        ]
+    },
+    "ALAS_RESEARCH_STATUS_4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STATUS_4.png"
+        ],
+        "roi": [
+            760,
+            540,
+            66,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            790,
+            570,
+            6,
+            6
+        ]
+    },
+    "ALAS_RESEARCH_STATUS_5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/STATUS_5.png"
+        ],
+        "roi": [
+            1001,
+            511,
+            66,
+            66
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1031,
+            541,
+            6,
+            6
+        ]
+    },
+    "ALAS_RESEARCH_TEMPLATE_DETAIL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_DETAIL.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_RUNNING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_RUNNING.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S3.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S4.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S4_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S4_2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S5": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S5.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S6": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S6.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S7": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S7.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S8": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S8.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_S9": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_S9.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_RESEARCH_TEMPLATE_WAITING": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/research/TEMPLATE_WAITING.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    }
+}

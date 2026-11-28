@@ -1,0 +1,558 @@
+{
+    "ALAS_WAR_ARCHIVES_OCR_DATA_KEY_CAMPAIGN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/OCR_DATA_KEY_CAMPAIGN.png"
+        ],
+        "roi": [
+            1158,
+            77,
+            122,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1188,
+            107,
+            84,
+            24
+        ]
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_ABYSSAL_REFRAIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_ABYSSAL_REFRAIN.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_ANTHEM_OF_REMEMBRANCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_ANTHEM_OF_REMEMBRANCE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_AQUILIFERS_BALLADE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_AQUILIFERS_BALLADE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_ASHEN_SIMULACRUM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_ASHEN_SIMULACRUM.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_AURORA_NOCTIS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_AURORA_NOCTIS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_CONFLUENCE_OF_NOTHINGNESS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_CONFLUENCE_OF_NOTHINGNESS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_COUNTERATTACK_WITHIN_THE_FJORD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_COUNTERATTACK_WITHIN_THE_FJORD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_CRESCENDO_OF_POLARIS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_CRESCENDO_OF_POLARIS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_CRIMSON_ECHOES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_CRIMSON_ECHOES.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_DAEDALIAN_HYMN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_DAEDALIAN_HYMN.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_DIVERGENT_CHESSBOARD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_DIVERGENT_CHESSBOARD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_DREAMWAKERS_BUTTERFLY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_DREAMWAKERS_BUTTERFLY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_EMPYREAL_TRAGICOMEDY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_EMPYREAL_TRAGICOMEDY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_ENCIRCLING_GRAF_SPEE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_ENCIRCLING_GRAF_SPEE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_FALLEN_WINGS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_FALLEN_WINGS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_GLORIOUS_BATTLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_GLORIOUS_BATTLE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_INK_STAINED_STEEL_SAKURA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_INK_STAINED_STEEL_SAKURA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_INTERLUDE_OF_ILLUSIONS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_INTERLUDE_OF_ILLUSIONS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_INVERTED_ORTHANT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_INVERTED_ORTHANT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_IRIS_OF_LIGHT_AND_DARK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_IRIS_OF_LIGHT_AND_DARK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_KHOROVOD_OF_DAWNS_RIME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_KHOROVOD_OF_DAWNS_RIME.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_MICROLAYER_MEDLEY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_MICROLAYER_MEDLEY.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_MIRROR_INVOLUTION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_MIRROR_INVOLUTION.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_MOONLIT_OVERTURE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_MOONLIT_OVERTURE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_NORTHERN_OVERTURE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_NORTHERN_OVERTURE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_OPERATION_CONVERGENCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_OPERATION_CONVERGENCE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_PARALLEL_SUPERIMPOSITION": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_PARALLEL_SUPERIMPOSITION.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_PLEDGE_OF_THE_RADIANT_COURT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_PLEDGE_OF_THE_RADIANT_COURT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_PRELUDE_UNDER_THE_MOON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_PRELUDE_UNDER_THE_MOON.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_REVELATIONS_OF_DUST": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_REVELATIONS_OF_DUST.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_RONDO_AT_RAINBOWS_END": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_RONDO_AT_RAINBOWS_END.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_SCHERZO_OF_IRON_AND_BLOOD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_SCHERZO_OF_IRON_AND_BLOOD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_SKYBOUND_ORATORIO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_SKYBOUND_ORATORIO.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_STARS_OF_THE_SHIMMERING_FJORD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_STARS_OF_THE_SHIMMERING_FJORD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_STRIVE_WISH_AND_STRATEGIZE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_STRIVE_WISH_AND_STRATEGIZE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_SUNDERED_BLUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_SUNDERED_BLUE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_SWIRLING_CHERRY_BLOSSOMS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_SWIRLING_CHERRY_BLOSSOMS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_TEMPESTA_AND_ISLAS_DE_LIBERTAD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_TEMPESTA_AND_ISLAS_DE_LIBERTAD.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_TEMPESTA_AND_THE_FOUNTAIN_OF_YOUTH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_TEMPESTA_AND_THE_FOUNTAIN_OF_YOUTH.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_TEMPESTA_AND_THE_SLEEPING_SEA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_TEMPESTA_AND_THE_SLEEPING_SEA.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_THE_ENIGMA_AND_THE_SHARK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_THE_ENIGMA_AND_THE_SHARK.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_THE_FLAME_TOUCHED_DAGGER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_THE_FLAME_TOUCHED_DAGGER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_THE_FOOLS_SCALES": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_THE_FOOLS_SCALES.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_THE_SOLOMON_RANGER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_THE_SOLOMON_RANGER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_THE_WAY_HOME_IN_THE_NIGHT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_THE_WAY_HOME_IN_THE_NIGHT.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_TOWER_OF_TRANSCENDENCE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_TOWER_OF_TRANSCENDENCE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_UNIVERSE_IN_UNISON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_UNIVERSE_IN_UNISON.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_UPON_THE_SHIMMERING_BLUE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_UPON_THE_SHIMMERING_BLUE.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_VIOLET_TEMPEST_BLOOMING_LYCORIS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_VIOLET_TEMPEST_BLOOMING_LYCORIS.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_VIRTUAL_TOWER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_VIRTUAL_TOWER.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_VISITORS_DYED_IN_RED": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_VISITORS_DYED_IN_RED.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_TEMPLATE_WINTERS_CROWN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/TEMPLATE_WINTERS_CROWN.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/WAR_ARCHIVES_CAMPAIGN_CHECK.png"
+        ],
+        "roi": [
+            1120,
+            71,
+            76,
+            89
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1150,
+            101,
+            16,
+            29
+        ]
+    },
+    "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/WAR_ARCHIVES_EX_OFF.png"
+        ],
+        "roi": [
+            878,
+            12,
+            143,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            908,
+            42,
+            83,
+            30
+        ]
+    },
+    "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/WAR_ARCHIVES_EX_ON.png"
+        ],
+        "roi": [
+            873,
+            12,
+            151,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            903,
+            42,
+            91,
+            30
+        ]
+    },
+    "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SCROLL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/WAR_ARCHIVES_SCROLL.png"
+        ],
+        "roi": [
+            1223,
+            100,
+            57,
+            620
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1253,
+            130,
+            7,
+            565
+        ]
+    },
+    "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SP_OFF": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/WAR_ARCHIVES_SP_OFF.png"
+        ],
+        "roi": [
+            982,
+            13,
+            143,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1012,
+            43,
+            83,
+            28
+        ]
+    },
+    "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SP_ON": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/war_archives/WAR_ARCHIVES_SP_ON.png"
+        ],
+        "roi": [
+            980,
+            13,
+            145,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1010,
+            43,
+            85,
+            28
+        ]
+    }
+}

@@ -1,0 +1,632 @@
+{
+    "ALAS_SHIPYARD_MAIN_OCR_COIN": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/MAIN_OCR_COIN.png"
+        ],
+        "roi": [
+            686,
+            0,
+            124,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            716,
+            24,
+            64,
+            25
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_CONFIRM_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_CONFIRM_DEV.png"
+        ],
+        "roi": [
+            1044,
+            467,
+            138,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1074,
+            497,
+            78,
+            27
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_CONFIRM_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_CONFIRM_FATE.png"
+        ],
+        "roi": [
+            1115,
+            493,
+            136,
+            95
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1145,
+            523,
+            76,
+            35
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_GO_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_GO_FATE.png"
+        ],
+        "roi": [
+            913,
+            478,
+            148,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1080,
+            415,
+            67,
+            90
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_IN_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_IN_DEV.png"
+        ],
+        "roi": [
+            0,
+            88,
+            120,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            5,
+            118,
+            85,
+            33
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_IN_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_IN_FATE.png"
+        ],
+        "roi": [
+            894,
+            92,
+            161,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            924,
+            122,
+            101,
+            24
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_LEVEL_NOT_ENOUGH_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_LEVEL_NOT_ENOUGH_DEV.png"
+        ],
+        "roi": [
+            1200,
+            125,
+            80,
+            76
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1230,
+            155,
+            43,
+            16
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_LEVEL_NOT_ENOUGH_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_LEVEL_NOT_ENOUGH_FATE.png"
+        ],
+        "roi": [
+            1010,
+            130,
+            167,
+            74
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1040,
+            160,
+            107,
+            14
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_MINUS_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_MINUS_DEV.png"
+        ],
+        "roi": [
+            1019,
+            399,
+            95,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1049,
+            429,
+            35,
+            34
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_MINUS_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_MINUS_FATE.png"
+        ],
+        "roi": [
+            998,
+            423,
+            95,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1028,
+            453,
+            35,
+            34
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_PLUS_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_PLUS_DEV.png"
+        ],
+        "roi": [
+            1119,
+            399,
+            95,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1149,
+            429,
+            35,
+            33
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_PLUS_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_PLUS_FATE.png"
+        ],
+        "roi": [
+            1099,
+            423,
+            95,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1129,
+            453,
+            35,
+            34
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_PROGRESS_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_PROGRESS_DEV.png"
+        ],
+        "roi": [
+            1154,
+            115,
+            126,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1184,
+            145,
+            89,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_PROGRESS_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_PROGRESS_FATE.png"
+        ],
+        "roi": [
+            1111,
+            123,
+            169,
+            97
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1141,
+            153,
+            137,
+            37
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_RESEARCH_COMPLETE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_RESEARCH_COMPLETE.png"
+        ],
+        "roi": [
+            518,
+            468,
+            252,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            548,
+            498,
+            192,
+            33
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_RESEARCH_INCOMPLETE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_RESEARCH_INCOMPLETE.png"
+        ],
+        "roi": [
+            586,
+            460,
+            184,
+            101
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            616,
+            490,
+            124,
+            41
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_RESEARCH_IN_PROGRESS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_RESEARCH_IN_PROGRESS.png"
+        ],
+        "roi": [
+            435,
+            449,
+            77,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            465,
+            479,
+            17,
+            22
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_SELECT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_SERIES_SELECT_CHECK.png"
+        ],
+        "roi": [
+            2,
+            32,
+            81,
+            98
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            32,
+            62,
+            21,
+            38
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_SELECT_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_SERIES_SELECT_ENTER.png"
+        ],
+        "roi": [
+            3,
+            629,
+            188,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            33,
+            659,
+            128,
+            42
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_TOTAL_DEV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_TOTAL_DEV.png"
+        ],
+        "roi": [
+            1056,
+            399,
+            121,
+            94
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1086,
+            429,
+            61,
+            34
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_TOTAL_FATE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/shipyard/SHIPYARD_TOTAL_FATE.png"
+        ],
+        "roi": [
+            1037,
+            427,
+            119,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1067,
+            457,
+            59,
+            27
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_FACE_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            188,
+            607,
+            181,
+            80
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_FACE_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            369,
+            607,
+            181,
+            80
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_FACE_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            550,
+            607,
+            181,
+            80
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_FACE_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            731,
+            607,
+            181,
+            80
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_FACE_GRID_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            912,
+            607,
+            181,
+            80
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_FACE_GRID_5_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1093,
+            607,
+            181,
+            80
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_BP_COUNT_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            324,
+            688,
+            45,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_BP_COUNT_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            505,
+            688,
+            45,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_BP_COUNT_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            686,
+            688,
+            45,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_BP_COUNT_GRID_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            867,
+            688,
+            45,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_BP_COUNT_GRID_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1048,
+            688,
+            45,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_BP_COUNT_GRID_5_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1229,
+            688,
+            45,
+            30
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            75,
+            133,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            474,
+            133,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            873,
+            133,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            75,
+            224,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            474,
+            224,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            873,
+            224,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_0_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            75,
+            315,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_1_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            474,
+            315,
+            337,
+            60
+        ]
+    },
+    "ALAS_SHIPYARD_SHIPYARD_SERIES_GRID_2_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            873,
+            315,
+            337,
+            60
+        ]
+    }
+}

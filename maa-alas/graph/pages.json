@@ -1,0 +1,817 @@
+{
+    "schema": 1,
+    "server": "cn",
+    "pages": {
+        "page_academy": {
+            "check": [
+                "PAGE_page_academy"
+            ],
+            "check_element": "ALAS_UI_ACADEMY_CHECK",
+            "family": "academy",
+            "priority": 390,
+            "source": "page.py:290",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_archives": {
+            "check": [
+                "PAGE_page_archives"
+            ],
+            "check_element": "ALAS_UI_WAR_ARCHIVES_CHECK",
+            "family": "archives",
+            "priority": 278,
+            "source": "page.py:178",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_battle_pass": {
+            "check": [
+                "PAGE_page_battle_pass"
+            ],
+            "check_element": "ALAS_UI_BATTLE_PASS_CHECK",
+            "family": "battle",
+            "priority": 315,
+            "source": "page.py:215",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_build": {
+            "check": [
+                "PAGE_page_build"
+            ],
+            "check_element": "ALAS_UI_BUILD_CHECK",
+            "family": "build",
+            "priority": 464,
+            "source": "page.py:364",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_campaign": {
+            "check": [
+                "PAGE_page_campaign"
+            ],
+            "check_element": "ALAS_UI_CAMPAIGN_CHECK",
+            "family": "campaign",
+            "priority": 4,
+            "source": "page.py:88",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_campaign_menu": {
+            "check": [
+                "PAGE_page_campaign_menu"
+            ],
+            "check_element": "ALAS_UI_CAMPAIGN_MENU_CHECK",
+            "family": "campaign",
+            "priority": 3,
+            "source": "page.py:87",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_channel": {
+            "check": [
+                "PAGE_page_channel"
+            ],
+            "check_element": "ALAS_UI_CHANNEL_CHECK",
+            "family": "channel",
+            "priority": 479,
+            "source": "page.py:379",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_coalition": {
+            "check": [
+                "PAGE_page_coalition"
+            ],
+            "check_element": "ALAS_COALITION_HORROR_COALITION_CHECK",
+            "family": "coalition",
+            "priority": 266,
+            "source": "page.py:166",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_commission": {
+            "check": [
+                "PAGE_page_commission"
+            ],
+            "check_element": "ALAS_UI_COMMISSION_CHECK",
+            "family": "commission",
+            "priority": 302,
+            "source": "page.py:202",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_daily": {
+            "check": [
+                "PAGE_page_daily"
+            ],
+            "check_element": "ALAS_UI_DAILY_CHECK",
+            "family": "daily",
+            "priority": 217,
+            "source": "page.py:117",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_dock": {
+            "check": [
+                "PAGE_page_dock"
+            ],
+            "check_element": "ALAS_RETIRE_DOCK_CHECK",
+            "family": "dock",
+            "priority": 339,
+            "source": "page.py:239",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_dorm": {
+            "check": [
+                "PAGE_page_dorm"
+            ],
+            "check_element": "ALAS_UI_DORM_CHECK",
+            "family": "dorm",
+            "priority": 380,
+            "source": "page.py:280",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_dormmenu": {
+            "check": [
+                "PAGE_page_dormmenu"
+            ],
+            "check_element": "ALAS_UI_DORMMENU_CHECK",
+            "family": "dormmenu",
+            "priority": 373,
+            "source": "page.py:273",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_event": {
+            "check": [
+                "PAGE_page_event"
+            ],
+            "check_element": "ALAS_UI_EVENT_CHECK",
+            "family": "event",
+            "priority": 223,
+            "source": "page.py:123",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_event_list": {
+            "check": [
+                "PAGE_page_event_list"
+            ],
+            "check_element": "ALAS_UI_EVENT_LIST_CHECK",
+            "family": "event",
+            "priority": 320,
+            "source": "page.py:220",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_exercise": {
+            "check": [
+                "PAGE_page_exercise"
+            ],
+            "check_element": "ALAS_UI_EXERCISE_CHECK",
+            "family": "exercise",
+            "priority": 5,
+            "source": "page.py:110",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_fleet": {
+            "check": [
+                "PAGE_page_fleet"
+            ],
+            "check_element": "ALAS_UI_FLEET_CHECK",
+            "family": "fleet",
+            "priority": 2,
+            "source": "page.py:89",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_game_room": {
+            "check": [
+                "PAGE_page_game_room"
+            ],
+            "check_element": "ALAS_UI_GAME_ROOM_CHECK",
+            "family": "game",
+            "priority": 441,
+            "source": "page.py:341",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_guild": {
+            "check": [
+                "PAGE_page_guild"
+            ],
+            "check_element": "ALAS_UI_GUILD_CHECK",
+            "family": "guild",
+            "priority": 295,
+            "source": "page.py:195",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_hospital": {
+            "check": [
+                "PAGE_page_hospital"
+            ],
+            "check_element": "ALAS_EVENT_HOSPITAL_HOSIPITAL_CHECK",
+            "family": "hospital",
+            "priority": 504,
+            "source": "page.py:404",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island": {
+            "check": [
+                "PAGE_page_island"
+            ],
+            "check_element": "ALAS_UI_ISLAND_CHECK",
+            "family": "island",
+            "priority": 400,
+            "source": "page.py:300",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_manage": {
+            "check": [
+                "PAGE_page_island_manage"
+            ],
+            "check_element": "ALAS_UI_ISLAND_MANAGE_CHECK",
+            "family": "island",
+            "priority": 436,
+            "source": "page.py:336",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_map": {
+            "check": [
+                "PAGE_page_island_map"
+            ],
+            "check_element": "ALAS_UI_ISLAND_MAP_CHECK",
+            "family": "island",
+            "priority": 407,
+            "source": "page.py:307",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_order": {
+            "check": [
+                "PAGE_page_island_order"
+            ],
+            "check_element": "ALAS_UI_ISLAND_ORDER_CHECK",
+            "family": "island",
+            "priority": 424,
+            "source": "page.py:324",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_phone": {
+            "check": [
+                "PAGE_page_island_phone"
+            ],
+            "check_element": "ALAS_UI_ISLAND_PHONE_CHECK",
+            "family": "island",
+            "priority": 419,
+            "source": "page.py:319",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_season": {
+            "check": [
+                "PAGE_page_island_season"
+            ],
+            "check_element": "ALAS_UI_ISLAND_SEASON_CHECK",
+            "family": "island",
+            "priority": 411,
+            "source": "page.py:311",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_shop": {
+            "check": [
+                "PAGE_page_island_shop"
+            ],
+            "check_element": "ALAS_UI_ISLAND_SHOP_CHECK",
+            "family": "island",
+            "priority": 403,
+            "source": "page.py:303",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_storage": {
+            "check": [
+                "PAGE_page_island_storage"
+            ],
+            "check_element": "ALAS_UI_ISLAND_STORAGE_CHECK",
+            "family": "island",
+            "priority": 432,
+            "source": "page.py:332",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_technology": {
+            "check": [
+                "PAGE_page_island_technology"
+            ],
+            "check_element": "ALAS_UI_ISLAND_TECHNOLOGY_CHECK",
+            "family": "island",
+            "priority": 415,
+            "source": "page.py:315",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_island_transport": {
+            "check": [
+                "PAGE_page_island_transport"
+            ],
+            "check_element": "ALAS_UI_ISLAND_TRANSPORT_CHECK",
+            "family": "island",
+            "priority": 428,
+            "source": "page.py:328",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_mail": {
+            "check": [
+                "PAGE_page_mail"
+            ],
+            "check_element": "ALAS_UI_WHITE_MAIL_CHECK",
+            "family": "mail",
+            "priority": 470,
+            "source": "page.py:370",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_main": {
+            "check": [
+                "PAGE_page_main"
+            ],
+            "check_element": "ALAS_UI_MAIN_GOTO_FLEET",
+            "family": "main",
+            "priority": 1,
+            "source": "page.py:86",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            },
+            "alias_of": "page_main_white"
+        },
+        "page_main_white": {
+            "check": [
+                "PAGE_page_main_white"
+            ],
+            "check_element": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+            "family": "main",
+            "priority": 0,
+            "source": "page.py:100",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_meowfficer": {
+            "check": [
+                "PAGE_page_meowfficer"
+            ],
+            "check_element": "ALAS_UI_MEOWFFICER_CHECK",
+            "family": "meowfficer",
+            "priority": 385,
+            "source": "page.py:285",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_meta": {
+            "check": [
+                "PAGE_page_meta"
+            ],
+            "check_element": "ALAS_UI_META_CHECK",
+            "family": "meta",
+            "priority": 354,
+            "source": "page.py:254",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_mission": {
+            "check": [
+                "PAGE_page_mission"
+            ],
+            "check_element": "ALAS_UI_MISSION_CHECK",
+            "family": "mission",
+            "priority": 289,
+            "source": "page.py:189",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_munitions": {
+            "check": [
+                "PAGE_page_munitions"
+            ],
+            "check_element": "ALAS_UI_MUNITIONS_CHECK",
+            "family": "munitions",
+            "priority": 452,
+            "source": "page.py:352",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            },
+            "alias_of": "page_shop"
+        },
+        "page_os": {
+            "check": [
+                "PAGE_page_os"
+            ],
+            "check_element": "ALAS_UI_OS_CHECK",
+            "family": "os",
+            "priority": 272,
+            "source": "page.py:172",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_private_quarters": {
+            "check": [
+                "PAGE_page_private_quarters"
+            ],
+            "check_element": "ALAS_UI_PRIVATE_QUARTERS_CHECK",
+            "family": "private",
+            "priority": 395,
+            "source": "page.py:295",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_raid": {
+            "check": [
+                "PAGE_page_raid"
+            ],
+            "check_element": "ALAS_UI_RAID_CHECK_20260827",
+            "family": "raid",
+            "priority": 333,
+            "source": "page.py:233",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_research": {
+            "check": [
+                "PAGE_page_research"
+            ],
+            "check_element": "ALAS_UI_RESEARCH_CHECK",
+            "family": "research",
+            "priority": 346,
+            "source": "page.py:246",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_reshmenu": {
+            "check": [
+                "PAGE_page_reshmenu"
+            ],
+            "check_element": "ALAS_UI_RESHMENU_CHECK",
+            "family": "reshmenu",
+            "priority": 364,
+            "source": "page.py:264",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_reward": {
+            "check": [
+                "PAGE_page_reward"
+            ],
+            "check_element": "ALAS_UI_REWARD_CHECK",
+            "family": "reward",
+            "priority": 283,
+            "source": "page.py:183",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_rpg_city": {
+            "check": [
+                "PAGE_page_rpg_city"
+            ],
+            "check_element": "ALAS_RAID_RPG_LEAVE_CITY",
+            "family": "rpg",
+            "priority": 496,
+            "source": "page.py:396",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_rpg_stage": {
+            "check": [
+                "PAGE_page_rpg_stage"
+            ],
+            "check_element": "ALAS_RAID_RPG_GOTO_STORY",
+            "family": "rpg",
+            "priority": 483,
+            "source": "page.py:383",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_rpg_story": {
+            "check": [
+                "PAGE_page_rpg_story"
+            ],
+            "check_element": "ALAS_RAID_RPG_GOTO_STAGE",
+            "family": "rpg",
+            "priority": 484,
+            "source": "page.py:384",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_shipyard": {
+            "check": [
+                "PAGE_page_shipyard"
+            ],
+            "check_element": "ALAS_UI_SHIPYARD_CHECK",
+            "family": "shipyard",
+            "priority": 338,
+            "source": "page.py:250",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_shop": {
+            "check": [
+                "PAGE_page_shop"
+            ],
+            "check_element": "ALAS_UI_SHOP_CHECK",
+            "family": "shop",
+            "priority": 446,
+            "source": "page.py:346",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_sp": {
+            "check": [
+                "PAGE_page_sp"
+            ],
+            "check_element": "ALAS_UI_SP_CHECK",
+            "family": "sp",
+            "priority": 230,
+            "source": "page.py:130",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_storage": {
+            "check": [
+                "PAGE_page_storage"
+            ],
+            "check_element": "ALAS_UI_STORAGE_CHECK",
+            "family": "storage",
+            "priority": 358,
+            "source": "page.py:258",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_supply_pack": {
+            "check": [
+                "PAGE_page_supply_pack"
+            ],
+            "check_element": "ALAS_UI_SUPPLY_PACK_CHECK",
+            "family": "supply",
+            "priority": 459,
+            "source": "page.py:359",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            },
+            "alias_of": "page_shop"
+        },
+        "page_tactical": {
+            "check": [
+                "PAGE_page_tactical"
+            ],
+            "check_element": "ALAS_UI_TACTICAL_CHECK",
+            "family": "tactical",
+            "priority": 309,
+            "source": "page.py:209",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_unknown": {
+            "check": [],
+            "check_element": null,
+            "family": "unknown",
+            "priority": 9999,
+            "source": "page.py:105",
+            "evidence": {
+                "support": 0,
+                "contradict": 0,
+                "first_seen": null,
+                "last_ok": null
+            }
+        },
+        "page_exercise_prepare": {
+            "check": [
+                "PAGE_page_exercise_prepare"
+            ],
+            "check_element": "PAGE_page_exercise_prepare",
+            "family": "exercise",
+            "priority": 6,
+            "source": "trace",
+            "evidence": {
+                "support": 46,
+                "contradict": 0,
+                "first_seen": "2026-11-13T23:42:50.630",
+                "last_ok": "2026-11-12T20:30:48.665"
+            }
+        }
+    }
+}

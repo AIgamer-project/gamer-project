@@ -1,0 +1,352 @@
+{
+    "ALAS_STATISTICS_CAMPAIGN_BONUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/statistics/CAMPAIGN_BONUS.png"
+        ],
+        "roi": [
+            374,
+            119,
+            95,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            404,
+            149,
+            35,
+            17
+        ]
+    },
+    "ALAS_STATISTICS_ENEMY_NAME": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/statistics/ENEMY_NAME.png"
+        ],
+        "roi": [
+            751,
+            253,
+            244,
+            99
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            781,
+            283,
+            184,
+            39
+        ]
+    },
+    "ALAS_STATISTICS_GET_ITEMS_ODD": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/statistics/GET_ITEMS_ODD.png"
+        ],
+        "roi": [
+            598,
+            264,
+            85,
+            163
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            628,
+            294,
+            25,
+            103
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_ODD_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            336,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_ODD_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            464,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_ODD_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            592,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_ODD_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            720,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_ODD_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            848,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_EVEN_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            400,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_EVEN_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            528,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_EVEN_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            656,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_1_EVEN_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            784,
+            298,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            336,
+            227,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            464,
+            227,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            592,
+            227,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            720,
+            227,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            848,
+            227,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            336,
+            369,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            464,
+            369,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            592,
+            369,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            720,
+            369,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_2_4_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            848,
+            369,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            336,
+            223,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            464,
+            223,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            592,
+            223,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            720,
+            223,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            848,
+            223,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            336,
+            372,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            464,
+            372,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            592,
+            372,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            720,
+            372,
+            96,
+            96
+        ]
+    },
+    "ALAS_STATISTICS_ITEM_GRIDS_3_4_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            848,
+            372,
+            96,
+            96
+        ]
+    }
+}

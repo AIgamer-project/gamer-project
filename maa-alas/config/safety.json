@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "_README": "全局安全清单（M31）。这里是『哪些不能动』的唯一真相：plan 校验、lint、compile、usage 统计都读它。改之前先读每条的 why。",
+  "_semantics": "disabled=true 表示该项被禁用：不得出现在 plan 的 id/entry/ref 里、不得编译进 alas_nav_tasks.json、不得在速查表里给出可照抄的调用。disabled=false 表示允许（保留条目以便日后恢复）。",
+  "_how_to_change": "python maa-alas/safety.py list / disable --task X --why '...' / enable --task X",
+  "tokens": [
+    {
+      "value": "purchase",
+      "disabled": true,
+      "why": "购买会消耗玩家货币，不可逆",
+      "source": "user",
+      "since": "2026-11-13"
+    },
+    {
+      "value": "buy",
+      "disabled": true,
+      "why": "购买会消耗玩家货币，不可逆",
+      "source": "user",
+      "since": "2026-11-13"
+    },
+    {
+      "value": "mail",
+      "disabled": true,
+      "why": "邮件领取会批量删除/确认邮件（船坞 389/390），用户要求邮件不要碰",
+      "source": "user",
+      "since": "2026-11-13"
+    }
+  ],
+  "pages": [
+    {
+      "value": "page_mail",
+      "disabled": true,
+      "why": "邮件页是禁区的落点，显式再挡一次",
+      "source": "user",
+      "since": "2026-11-13"
+    }
+  ],
+  "tasks": [
+    {
+      "value": "TASK_MAIL_CLAIM_ALL",
+      "disabled": true,
+      "why": "邮件领取会批量删除/确认邮件（船坞 389/390），用户要求邮件不要碰",
+      "source": "user",
+      "since": "2026-11-13"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+    "id": "TASK_MAIL_CLAIM_ALL",
+    "entry": "page_mail",
+    "empty_check": [
+        "ALAS_FREEBIES_MAIL_WHITE_EMPTY"
+    ],
+    "empty_reason": "already empty",
+    "steps": [
+        {
+            "node": "ALAS_FREEBIES_MAIL_MANAGE",
+            "expect": null,
+            "expect_node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "intent": "打开邮件管理"
+        },
+        {
+            "mode": "key",
+            "keycode": 4,
+            "when_node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "intent": "关闭弹窗丢弃上次筛选（安卓返回=取消，重开恢复默认“所有邮件”）"
+        },
+        {
+            "node": "ALAS_FREEBIES_MAIL_MANAGE",
+            "expect": null,
+            "expect_node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "intent": "重新打开邮件管理（默认全选、无筛选）"
+        },
+        {
+            "node": "ALAS_FREEBIES_MAIL_SELECT_ALL",
+            "mode": "ensure_checked",
+            "expect": null,
+            "expect_node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "intent": "确认已勾选全部邮件（toggle，只在未选中时点）"
+        },
+        {
+            "node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "expect": null,
+            "expect_node": "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+            "intent": "一键领取"
+        },
+        {
+            "node": "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+            "expect": null,
+            "expect_any": [
+                "ALAS_COMBAT_GET_ITEMS_1",
+                "ALAS_COMBAT_GET_ITEMS_2",
+                "ALAS_COMBAT_GET_ITEMS_3"
+            ],
+            "timeout_ms": 12000,
+            "goal": true,
+            "reject_if_node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "intent": "确认领取"
+        },
+        {
+            "node": "ALAS_COMBAT_GET_ITEMS_1",
+            "mode": "click_if_present",
+            "optional": true,
+            "intent": "关闭获得道具（第一屏）"
+        },
+        {
+            "node": "ALAS_COMBAT_GET_ITEMS_2",
+            "mode": "click_if_present",
+            "optional": true,
+            "intent": "关闭获得道具（第二屏）"
+        },
+        {
+            "node": "ALAS_COMBAT_GET_ITEMS_3",
+            "mode": "click_if_present",
+            "optional": true,
+            "intent": "关闭获得道具（第三屏）"
+        }
+    ],
+    "exit": [
+        {
+            "mode": "key",
+            "keycode": 4,
+            "when_node": "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+            "intent": "关闭邮件管理弹窗（弹窗遮挡背景，点不到返回箭头）"
+        },
+        {
+            "node": "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+            "expect": "page_main_white",
+            "intent": "回主界面"
+        }
+    ],
+    "evidence": {
+        "support": 0,
+        "contradict": 0,
+        "support_total": 0,
+        "contradict_total": 0,
+        "no_timestamp": 0,
+        "outcomes": {
+            "claimed": 0,
+            "empty": 0,
+            "reached": 0,
+            "rejected": 29,
+            "failed": 0
+        },
+        "last_ok": null,
+        "last_claimed": null,
+        "episodes": []
+    },
+    "status": "observed"
+}

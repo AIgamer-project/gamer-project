@@ -1,0 +1,23 @@
+{
+  "framework_dir": "C:/path/to/MaaFramework/bin",
+  "resource": "C:/path/to/resource",
+  "controller": "adb",
+  "device": "",
+  "adb_path": "",
+  "image_dir": "C:/path/to/screenshots",
+  "asset_root": "C:/path/to/resource",
+  "auto_start": true,
+  "cache_ttl_ms": 600000,
+  "recovery": {
+    "dismiss_nodes": []
+  },
+  "guard": {
+    "verify_on_exit": true,
+    "restore_on_exit": true
+  },
+  "emulator": {
+    "mumu_manager": "C:/path/to/MuMuPlayer/nx_main/MuMuManager.exe",
+    "mumu_adb": "C:/path/to/MuMuPlayer/nx_main/adb.exe",
+    "default_index": 0
+  }
+}

@@ -1,0 +1,2964 @@
+{
+    "NAV_STEP_page_academy_to_page_game_room": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ACADEMY_GOTO_GAME_ROOM.png"
+        ],
+        "roi": [
+            1044,
+            310,
+            89,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            1074,
+            340,
+            29,
+            34
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_academy_to_page_munitions": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ACADEMY_GOTO_MUNITIONS.png"
+        ],
+        "roi": [
+            1016,
+            158,
+            151,
+            82
+        ],
+        "threshold": 0.85,
+        "target": [
+            1046,
+            188,
+            91,
+            22
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_academy_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_archives_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/WAR_ARCHIVES_GOTO_CAMPAIGN_MENU.png"
+        ],
+        "roi": [
+            65,
+            11,
+            79,
+            89
+        ],
+        "threshold": 0.85,
+        "target": [
+            14,
+            312,
+            55,
+            155
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_battle_pass_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_build_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_campaign_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "ROUTE_AFTER_ALAS_UI_CAMPAIGN_GOTO_EVENT": {
+        "recognition": "DirectHit",
+        "next": [
+            "PAGE_page_event",
+            "PAGE_page_sp",
+            "PAGE_UNKNOWN"
+        ]
+    },
+    "NAV_CLICK_ALAS_UI_CAMPAIGN_GOTO_EVENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_GOTO_EVENT.png"
+        ],
+        "roi": [
+            143,
+            48,
+            81,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            1178,
+            171,
+            52,
+            52
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "ROUTE_AFTER_ALAS_UI_CAMPAIGN_GOTO_EVENT"
+        ]
+    },
+    "NAV_STEP_page_campaign_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_campaign_menu_to_page_campaign": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_CAMPAIGN.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "target": [
+            197,
+            147,
+            305,
+            360
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_campaign_menu_to_page_daily": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_DAILY.png"
+        ],
+        "roi": [
+            656,
+            556,
+            162,
+            112
+        ],
+        "threshold": 0.85,
+        "target": [
+            686,
+            586,
+            102,
+            52
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "ROUTE_AFTER_ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT": {
+        "recognition": "DirectHit",
+        "next": [
+            "PAGE_page_coalition",
+            "PAGE_page_event",
+            "PAGE_page_hospital",
+            "PAGE_page_raid",
+            "PAGE_page_rpg_stage",
+            "PAGE_page_sp",
+            "PAGE_UNKNOWN"
+        ]
+    },
+    "NAV_CLICK_ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_EVENT.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "target": [
+            544,
+            120,
+            422,
+            205
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "ROUTE_AFTER_ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT"
+        ]
+    },
+    "NAV_STEP_page_campaign_menu_to_page_exercise": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_EXERCISE.png"
+        ],
+        "roi": [
+            981,
+            556,
+            155,
+            112
+        ],
+        "threshold": 0.85,
+        "target": [
+            1011,
+            586,
+            95,
+            52
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_campaign_menu_to_page_os": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_OS.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "target": [
+            543,
+            345,
+            424,
+            207
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_campaign_menu_to_page_archives": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_WAR_ARCHIVES.png"
+        ],
+        "roi": [
+            180,
+            556,
+            160,
+            112
+        ],
+        "threshold": 0.85,
+        "target": [
+            210,
+            586,
+            100,
+            52
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_campaign_menu_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_channel_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/CAMPAIGN_MENU_GOTO_CAMPAIGN.png"
+        ],
+        "roi": [
+            325,
+            409,
+            206,
+            127
+        ],
+        "threshold": 0.85,
+        "target": [
+            197,
+            147,
+            305,
+            360
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_coalition_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_coalition_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_commission_to_page_reward": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_commission_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_daily_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_daily_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dock_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dorm_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORM_GOTO_MAIN.png"
+        ],
+        "roi": [
+            10,
+            0,
+            82,
+            90
+        ],
+        "threshold": 0.85,
+        "target": [
+            40,
+            30,
+            22,
+            30
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dormmenu_to_page_academy": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_ACADEMY.png"
+        ],
+        "roi": [
+            231,
+            457,
+            133,
+            160
+        ],
+        "threshold": 0.85,
+        "target": [
+            261,
+            487,
+            73,
+            100
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dormmenu_to_page_dorm": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_DORM.png"
+        ],
+        "roi": [
+            378,
+            464,
+            193,
+            153
+        ],
+        "threshold": 0.85,
+        "target": [
+            408,
+            494,
+            133,
+            93
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dormmenu_to_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_ISLAND.png"
+        ],
+        "roi": [
+            741,
+            370,
+            239,
+            168
+        ],
+        "threshold": 0.85,
+        "target": [
+            771,
+            400,
+            179,
+            108
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dormmenu_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_MAIN.png"
+        ],
+        "roi": [
+            231,
+            457,
+            133,
+            160
+        ],
+        "threshold": 0.85,
+        "target": [
+            150,
+            153,
+            287,
+            126
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dormmenu_to_page_meowfficer": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_MEOWFFICER.png"
+        ],
+        "roi": [
+            604,
+            482,
+            175,
+            117
+        ],
+        "threshold": 0.85,
+        "target": [
+            634,
+            512,
+            115,
+            57
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_dormmenu_to_page_private_quarters": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/DORMMENU_GOTO_PRIVATE_QUARTERS.png"
+        ],
+        "roi": [
+            968,
+            551,
+            210,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            1010,
+            336,
+            130,
+            260
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_event_to_page_campaign": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_event_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_event_list_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_exercise_to_page_exercise": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/exercise/NEW_OPPONENT.png"
+        ],
+        "roi": [
+            1035,
+            310,
+            199,
+            102
+        ],
+        "threshold": 0.85,
+        "target": [
+            1065,
+            340,
+            139,
+            42
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_exercise_to_page_exercise_prepare": {
+        "recognition": "DirectHit",
+        "target": [
+            104,
+            77,
+            212,
+            304
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_exercise_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_exercise_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_fleet_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_game_room_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/GAME_ROOM_GOTO_MAIN.png"
+        ],
+        "roi": [
+            1180,
+            0,
+            97,
+            81
+        ],
+        "threshold": 0.85,
+        "target": [
+            1210,
+            16,
+            37,
+            35
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_guild_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_hospital_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_to_page_island_map": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_MAP.png"
+        ],
+        "roi": [
+            810,
+            0,
+            100,
+            93
+        ],
+        "threshold": 0.85,
+        "target": [
+            840,
+            23,
+            40,
+            40
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_to_page_island_phone": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_PHONE.png"
+        ],
+        "roi": [
+            1178,
+            0,
+            100,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            1208,
+            24,
+            40,
+            40
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_to_page_island_season": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_SEASON.png"
+        ],
+        "roi": [
+            901,
+            0,
+            100,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            931,
+            24,
+            40,
+            40
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_to_page_island_shop": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_SHOP.png"
+        ],
+        "roi": [
+            717,
+            0,
+            100,
+            95
+        ],
+        "threshold": 0.85,
+        "target": [
+            747,
+            25,
+            40,
+            40
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_to_page_island_technology": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_GOTO_ISLAND_TECHNOLOGY.png"
+        ],
+        "roi": [
+            995,
+            0,
+            103,
+            95
+        ],
+        "threshold": 0.85,
+        "target": [
+            1025,
+            26,
+            43,
+            39
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_manage_to_page_island_phone": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_map_to_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_order_to_page_island_phone": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_phone_to_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "target": [
+            0,
+            0,
+            829,
+            720
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_phone_to_page_island_manage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_MANAGE.png"
+        ],
+        "roi": [
+            1042,
+            455,
+            113,
+            113
+        ],
+        "threshold": 0.85,
+        "target": [
+            1072,
+            485,
+            53,
+            53
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_phone_to_page_island_order": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_ORDER.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "target": [
+            900,
+            200,
+            312,
+            100
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_phone_to_page_island_storage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_STORAGE.png"
+        ],
+        "roi": [
+            869,
+            454,
+            116,
+            115
+        ],
+        "threshold": 0.85,
+        "target": [
+            899,
+            484,
+            56,
+            55
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_phone_to_page_island_transport": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_ISLAND_TRANSPORT.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "target": [
+            897,
+            329,
+            135,
+            129
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_phone_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_PHONE_GOTO_MAIN.png"
+        ],
+        "roi": [
+            1003,
+            608,
+            107,
+            106
+        ],
+        "threshold": 0.85,
+        "target": [
+            1033,
+            638,
+            47,
+            46
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_season_to_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_shop_to_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_storage_to_page_island_phone": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/ISLAND_STORAGE_EXIT.png"
+        ],
+        "roi": [
+            1094,
+            56,
+            99,
+            97
+        ],
+        "threshold": 0.85,
+        "target": [
+            1124,
+            86,
+            39,
+            37
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_technology_to_page_island": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_island_transport_to_page_island_phone": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/BACK_ARROW_WHITE.png"
+        ],
+        "roi": [
+            24,
+            0,
+            75,
+            83
+        ],
+        "threshold": 0.85,
+        "target": [
+            54,
+            30,
+            15,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_mail_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_mail": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/freebies/MAIL_ENTER.png"
+        ],
+        "roi": [
+            1177,
+            363,
+            103,
+            96
+        ],
+        "threshold": 0.85,
+        "target": [
+            1207,
+            393,
+            46,
+            36
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_build": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_BUILD.png"
+        ],
+        "roi": [
+            928,
+            635,
+            215,
+            85
+        ],
+        "threshold": 0.85,
+        "target": [
+            958,
+            665,
+            155,
+            49
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_CAMPAIGN.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "target": [
+            1021,
+            292,
+            139,
+            140
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_dock": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_DOCK.png"
+        ],
+        "roi": [
+            142,
+            638,
+            214,
+            82
+        ],
+        "threshold": 0.85,
+        "target": [
+            172,
+            668,
+            154,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_dormmenu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_DORMMENU.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "target": [
+            488,
+            667,
+            150,
+            45
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_event_list": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_EVENT_LIST.png"
+        ],
+        "roi": [
+            577,
+            111,
+            110,
+            110
+        ],
+        "threshold": 0.85,
+        "target": [
+            607,
+            141,
+            50,
+            50
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_fleet": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_FLEET.png"
+        ],
+        "roi": [
+            829,
+            342,
+            137,
+            98
+        ],
+        "threshold": 0.85,
+        "target": [
+            749,
+            364,
+            243,
+            66
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_guild": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_GUILD.png"
+        ],
+        "roi": [
+            1086,
+            636,
+            185,
+            84
+        ],
+        "threshold": 0.85,
+        "target": [
+            1116,
+            666,
+            125,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_mission": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_MISSION.png"
+        ],
+        "roi": [
+            786,
+            636,
+            176,
+            84
+        ],
+        "threshold": 0.85,
+        "target": [
+            816,
+            666,
+            116,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_reshmenu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_RESHMENU.png"
+        ],
+        "roi": [
+            999,
+            274,
+            133,
+            98
+        ],
+        "threshold": 0.85,
+        "target": [
+            644,
+            666,
+            154,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_reward": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_REWARD.png"
+        ],
+        "roi": [
+            0,
+            109,
+            60,
+            110
+        ],
+        "threshold": 0.85,
+        "target": [
+            11,
+            139,
+            19,
+            50
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_shop": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_SHOP.png"
+        ],
+        "roi": [
+            0,
+            632,
+            195,
+            88
+        ],
+        "threshold": 0.85,
+        "target": [
+            11,
+            662,
+            154,
+            51
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_to_page_storage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MAIN_GOTO_STORAGE.png"
+        ],
+        "roi": [
+            310,
+            643,
+            193,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            340,
+            673,
+            133,
+            37
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_mail": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIL_ENTER_WHITE.png"
+        ],
+        "roi": [
+            988,
+            0,
+            129,
+            82
+        ],
+        "threshold": 0.85,
+        "target": [
+            1018,
+            22,
+            69,
+            30
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_build": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_BUILD_WHITE.png"
+        ],
+        "roi": [
+            929,
+            627,
+            204,
+            93
+        ],
+        "threshold": 0.85,
+        "target": [
+            959,
+            657,
+            144,
+            46
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_CAMPAIGN_WHITE.png"
+        ],
+        "roi": [
+            1102,
+            499,
+            115,
+            88
+        ],
+        "threshold": 0.85,
+        "target": [
+            1124,
+            437,
+            136,
+            142
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_dock": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_DOCK_WHITE.png"
+        ],
+        "roi": [
+            146,
+            626,
+            206,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            176,
+            656,
+            146,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_dormmenu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_DORMMENU_WHITE.png"
+        ],
+        "roi": [
+            460,
+            626,
+            204,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            490,
+            656,
+            144,
+            46
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_event_list": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_EVENT_LIST_WHITE.png"
+        ],
+        "roi": [
+            1151,
+            53,
+            129,
+            137
+        ],
+        "threshold": 0.85,
+        "target": [
+            1181,
+            83,
+            79,
+            77
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_fleet": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_FLEET_WHITE.png"
+        ],
+        "roi": [
+            995,
+            407,
+            132,
+            202
+        ],
+        "threshold": 0.85,
+        "target": [
+            1025,
+            437,
+            72,
+            142
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_guild": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_GUILD_WHITE.png"
+        ],
+        "roi": [
+            1086,
+            626,
+            194,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            1116,
+            656,
+            145,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_mission": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_MISSION_WHITE.png"
+        ],
+        "roi": [
+            772,
+            626,
+            207,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            802,
+            656,
+            147,
+            48
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_reshmenu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_RESHMENU_WHITE.png"
+        ],
+        "roi": [
+            616,
+            626,
+            207,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            646,
+            656,
+            147,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_reward": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_REWARD_WHITE.png"
+        ],
+        "roi": [
+            0,
+            179,
+            60,
+            110
+        ],
+        "threshold": 0.85,
+        "target": [
+            11,
+            209,
+            19,
+            50
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_shop": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_SHOP_WHITE.png"
+        ],
+        "roi": [
+            0,
+            626,
+            194,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            18,
+            656,
+            146,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_main_white_to_page_storage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/MAIN_GOTO_STORAGE_WHITE.png"
+        ],
+        "roi": [
+            301,
+            626,
+            207,
+            94
+        ],
+        "threshold": 0.85,
+        "target": [
+            331,
+            656,
+            147,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_meowfficer_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/MEOWFFICER_GOTO_DORMMENU.png"
+        ],
+        "roi": [
+            0,
+            0,
+            79,
+            75
+        ],
+        "threshold": 0.85,
+        "target": [
+            24,
+            7,
+            25,
+            38
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_meta_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_mission_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_munitions_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_os_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_private_quarters_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/PQ_GOTO_MAIN.png"
+        ],
+        "roi": [
+            1077,
+            0,
+            96,
+            81
+        ],
+        "threshold": 0.85,
+        "target": [
+            1107,
+            19,
+            36,
+            32
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_raid_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_raid_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_research_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reshmenu_to_page_meta": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_GOTO_META.png"
+        ],
+        "roi": [
+            1046,
+            224,
+            139,
+            140
+        ],
+        "threshold": 0.85,
+        "target": [
+            1076,
+            254,
+            79,
+            80
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reshmenu_to_page_research": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_GOTO_RESEARCH.png"
+        ],
+        "roi": [
+            278,
+            238,
+            218,
+            214
+        ],
+        "threshold": 0.85,
+        "target": [
+            308,
+            268,
+            158,
+            154
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reshmenu_to_page_shipyard": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/RESHMENU_GOTO_SHIPYARD.png"
+        ],
+        "roi": [
+            537,
+            245,
+            224,
+            182
+        ],
+        "threshold": 0.85,
+        "target": [
+            567,
+            275,
+            164,
+            122
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reshmenu_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reward_to_page_battle_pass": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_BATTLE_PASS.png"
+        ],
+        "roi": [
+            550,
+            87,
+            100,
+            98
+        ],
+        "threshold": 0.85,
+        "target": [
+            580,
+            117,
+            40,
+            38
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reward_to_page_commission": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_COMMISSION.png"
+        ],
+        "roi": [
+            402,
+            249,
+            128,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            432,
+            279,
+            68,
+            17
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reward_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_MAIN.png"
+        ],
+        "roi": [
+            189,
+            77,
+            108,
+            111
+        ],
+        "threshold": 0.85,
+        "target": [
+            787,
+            602,
+            80,
+            40
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_reward_to_page_tactical": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/REWARD_GOTO_TACTICAL.png"
+        ],
+        "roi": [
+            405,
+            390,
+            123,
+            88
+        ],
+        "threshold": 0.85,
+        "target": [
+            435,
+            420,
+            63,
+            28
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_city_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_HOME.png"
+        ],
+        "roi": [
+            1192,
+            0,
+            78,
+            81
+        ],
+        "threshold": 0.85,
+        "target": [
+            1222,
+            29,
+            18,
+            22
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_city_to_page_rpg_stage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_LEAVE_CITY.png"
+        ],
+        "roi": [
+            658,
+            612,
+            83,
+            82
+        ],
+        "threshold": 0.85,
+        "target": [
+            688,
+            642,
+            23,
+            22
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_stage_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_BACK.png"
+        ],
+        "roi": [
+            10,
+            0,
+            79,
+            87
+        ],
+        "threshold": 0.85,
+        "target": [
+            40,
+            30,
+            19,
+            27
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_stage_to_page_rpg_story": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_GOTO_STORY.png"
+        ],
+        "roi": [
+            29,
+            461,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "target": [
+            59,
+            491,
+            25,
+            25
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_stage_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_HOME.png"
+        ],
+        "roi": [
+            1192,
+            0,
+            78,
+            81
+        ],
+        "threshold": 0.85,
+        "target": [
+            1222,
+            29,
+            18,
+            22
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_story_to_page_campaign_menu": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_BACK.png"
+        ],
+        "roi": [
+            10,
+            0,
+            79,
+            87
+        ],
+        "threshold": 0.85,
+        "target": [
+            40,
+            30,
+            19,
+            27
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_story_to_page_rpg_stage": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_GOTO_STAGE.png"
+        ],
+        "roi": [
+            25,
+            465,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "target": [
+            55,
+            495,
+            25,
+            25
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_rpg_story_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/raid/RPG_HOME.png"
+        ],
+        "roi": [
+            1192,
+            0,
+            78,
+            81
+        ],
+        "threshold": 0.85,
+        "target": [
+            1222,
+            29,
+            18,
+            22
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_shipyard_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_shop_to_page_supply_pack": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/SHOP_GOTO_SUPPLY_PACK.png"
+        ],
+        "roi": [
+            1014,
+            291,
+            110,
+            105
+        ],
+        "threshold": 0.85,
+        "target": [
+            902,
+            105,
+            309,
+            385
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_shop_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_sp_to_page_campaign": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_sp_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_storage_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_supply_pack_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_tactical_to_page_reward": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui/BACK_ARROW.png"
+        ],
+        "roi": [
+            3,
+            14,
+            74,
+            80
+        ],
+        "threshold": 0.85,
+        "target": [
+            33,
+            31,
+            48,
+            47
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_tactical_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    },
+    "NAV_STEP_page_unknown_to_page_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/ui_white/GOTO_MAIN_WHITE.png"
+        ],
+        "roi": [
+            1181,
+            0,
+            88,
+            77
+        ],
+        "threshold": 0.85,
+        "target": [
+            1211,
+            24,
+            28,
+            23
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "PAGE_CLASSIFY"
+        ]
+    }
+}

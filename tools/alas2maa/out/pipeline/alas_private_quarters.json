@@ -1,0 +1,702 @@
+{
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_DAILY_COUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_DAILY_COUNT.png"
+        ],
+        "roi": [
+            77,
+            99,
+            107,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            107,
+            129,
+            47,
+            25
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_INTERACT.png"
+        ],
+        "roi": [
+            802,
+            416,
+            85,
+            85
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            832,
+            446,
+            275,
+            25
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_INTERACT_CHECK.png"
+        ],
+        "roi": [
+            1193,
+            623,
+            82,
+            82
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1223,
+            653,
+            22,
+            22
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_LOADING_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_LOADING_CHECK.png"
+        ],
+        "roi": [
+            552,
+            346,
+            180,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            582,
+            376,
+            120,
+            15
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LEFT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_PAGE_LEFT.png"
+        ],
+        "roi": [
+            0,
+            302,
+            69,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            27,
+            332,
+            12,
+            24
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_BEACH": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_PAGE_LOCALE_BEACH.png"
+        ],
+        "roi": [
+            0,
+            474,
+            129,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            24,
+            504,
+            75,
+            23
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_LOFT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_PAGE_LOCALE_LOFT.png"
+        ],
+        "roi": [
+            0,
+            472,
+            129,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            23,
+            502,
+            76,
+            26
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_VILLA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_PAGE_LOCALE_VILLA.png"
+        ],
+        "roi": [
+            0,
+            472,
+            129,
+            86
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            23,
+            502,
+            76,
+            26
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_RIGHT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_PAGE_RIGHT.png"
+        ],
+        "roi": [
+            1211,
+            302,
+            69,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1241,
+            332,
+            12,
+            24
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_BACK.png"
+        ],
+        "roi": [
+            0,
+            10,
+            73,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            16,
+            31,
+            123,
+            38
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_CHECK.png"
+        ],
+        "roi": [
+            1188,
+            621,
+            80,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1218,
+            651,
+            20,
+            15
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_SAFE_CLICK_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_SAFE_CLICK_AREA.png"
+        ],
+        "roi": [
+            920,
+            65,
+            360,
+            560
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            950,
+            95,
+            325,
+            500
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_TARGET_CHECK_1.png"
+        ],
+        "roi": [
+            691,
+            0,
+            120,
+            67
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            721,
+            17,
+            60,
+            20
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_TARGET_CHECK_2.png"
+        ],
+        "roi": [
+            637,
+            41,
+            110,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            667,
+            71,
+            50,
+            15
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_TARGET_CHECK_3.png"
+        ],
+        "roi": [
+            679,
+            155,
+            105,
+            75
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            709,
+            185,
+            45,
+            15
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CLICK_AREA": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_TARGET_CLICK_AREA.png"
+        ],
+        "roi": [
+            474,
+            236,
+            340,
+            419
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            504,
+            266,
+            280,
+            359
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_INTIMACY_MAX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_ROOM_TARGET_INTIMACY_MAX.png"
+        ],
+        "roi": [
+            1127,
+            10,
+            100,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1157,
+            40,
+            40,
+            20
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_AEGIR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_AEGIR.png"
+        ],
+        "roi": [
+            482,
+            496,
+            117,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            512,
+            526,
+            57,
+            42
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_ANCHORAGE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_ANCHORAGE.png"
+        ],
+        "roi": [
+            683,
+            216,
+            125,
+            125
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            713,
+            246,
+            65,
+            65
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_IMPLACABLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_IMPLACABLE.png"
+        ],
+        "roi": [
+            655,
+            382,
+            133,
+            119
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            685,
+            412,
+            73,
+            59
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_NAKHIMOV": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_NAKHIMOV.png"
+        ],
+        "roi": [
+            914,
+            356,
+            92,
+            105
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            944,
+            386,
+            32,
+            45
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_NEW_JERSEY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_NEW_JERSEY.png"
+        ],
+        "roi": [
+            943,
+            277,
+            110,
+            100
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            973,
+            307,
+            50,
+            40
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_NOSHIRO": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_NOSHIRO.png"
+        ],
+        "roi": [
+            935,
+            259,
+            122,
+            133
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            965,
+            289,
+            62,
+            73
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_SIRIUS.png"
+        ],
+        "roi": [
+            878,
+            381,
+            118,
+            127
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            908,
+            411,
+            58,
+            67
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_TAIHOU": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHIP_TAIHOU.png"
+        ],
+        "roi": [
+            784,
+            160,
+            102,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            814,
+            190,
+            42,
+            42
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_AMOUNT_MAX": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_AMOUNT_MAX.png"
+        ],
+        "roi": [
+            818,
+            474,
+            100,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            848,
+            504,
+            40,
+            20
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_BACK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_BACK.png"
+        ],
+        "roi": [
+            10,
+            5,
+            80,
+            80
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            35,
+            30,
+            60,
+            30
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_CHECK.png"
+        ],
+        "roi": [
+            94,
+            0,
+            154,
+            78
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            124,
+            18,
+            94,
+            30
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CONFIRM_AMOUNT": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_CONFIRM_AMOUNT.png"
+        ],
+        "roi": [
+            760,
+            544,
+            112,
+            87
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            651,
+            566,
+            330,
+            45
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_ENTER.png"
+        ],
+        "roi": [
+            998,
+            611,
+            110,
+            109
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1028,
+            641,
+            50,
+            50
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GEMS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_GEMS.png"
+        ],
+        "roi": [
+            1112,
+            0,
+            145,
+            79
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1142,
+            25,
+            85,
+            24
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GOLD_COINS": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_GOLD_COINS.png"
+        ],
+        "roi": [
+            933,
+            0,
+            152,
+            77
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            963,
+            25,
+            92,
+            22
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_CAKES_GET": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_WEEKLY_CAKES_GET.png"
+        ],
+        "roi": [
+            561,
+            309,
+            157,
+            141
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            591,
+            339,
+            97,
+            81
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_CHECK.png"
+        ],
+        "roi": [
+            938,
+            459,
+            120,
+            110
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            968,
+            489,
+            60,
+            50
+        ]
+    },
+    "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_GET": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/private_quarters/PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_GET.png"
+        ],
+        "roi": [
+            568,
+            305,
+            145,
+            145
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            598,
+            335,
+            85,
+            85
+        ]
+    }
+}

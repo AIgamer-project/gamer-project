@@ -1,0 +1,584 @@
+{
+    "ALAS_STORAGE_BOX_AMOUNT_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/BOX_AMOUNT_CONFIRM.png"
+        ],
+        "roi": [
+            774,
+            584,
+            131,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            804,
+            614,
+            71,
+            30
+        ]
+    },
+    "ALAS_STORAGE_BOX_AMOUNT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/BOX_AMOUNT_OCR.png"
+        ],
+        "roi": [
+            561,
+            268,
+            157,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            591,
+            298,
+            97,
+            28
+        ]
+    },
+    "ALAS_STORAGE_BOX_USE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/BOX_USE.png"
+        ],
+        "roi": [
+            720,
+            463,
+            129,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            750,
+            493,
+            69,
+            31
+        ]
+    },
+    "ALAS_STORAGE_DISASSEMBLE": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/DISASSEMBLE.png"
+        ],
+        "roi": [
+            327,
+            636,
+            159,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            348,
+            661,
+            118,
+            35
+        ]
+    },
+    "ALAS_STORAGE_DISASSEMBLE_CANCEL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/DISASSEMBLE_CANCEL.png"
+        ],
+        "roi": [
+            870,
+            629,
+            133,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            863,
+            649,
+            152,
+            51
+        ]
+    },
+    "ALAS_STORAGE_DISASSEMBLE_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/DISASSEMBLE_CONFIRM.png"
+        ],
+        "roi": [
+            1078,
+            627,
+            135,
+            93
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1067,
+            650,
+            158,
+            48
+        ]
+    },
+    "ALAS_STORAGE_DISASSEMBLE_COUNT_OCR": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/DISASSEMBLE_COUNT_OCR.png"
+        ],
+        "roi": [
+            582,
+            632,
+            135,
+            88
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            612,
+            662,
+            75,
+            33
+        ]
+    },
+    "ALAS_STORAGE_DISASSEMBLE_POPUP_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/DISASSEMBLE_POPUP_CONFIRM.png"
+        ],
+        "roi": [
+            716,
+            534,
+            129,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            707,
+            558,
+            147,
+            45
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_EMPTY": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/EQUIPMENT_EMPTY.png"
+        ],
+        "roi": [
+            1097,
+            323,
+            88,
+            102
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1127,
+            353,
+            28,
+            42
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/EQUIPMENT_ENTER.png"
+        ],
+        "roi": [
+            991,
+            637,
+            116,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            954,
+            656,
+            137,
+            42
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_FILTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/EQUIPMENT_FILTER.png"
+        ],
+        "roi": [
+            775,
+            0,
+            96,
+            68
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            794,
+            7,
+            89,
+            38
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/EQUIPMENT_FILTER_CONFIRM.png"
+        ],
+        "roi": [
+            733,
+            585,
+            134,
+            91
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            721,
+            605,
+            160,
+            52
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_FULL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/EQUIPMENT_FULL.png"
+        ],
+        "roi": [
+            423,
+            468,
+            134,
+            90
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            413,
+            487,
+            156,
+            51
+        ]
+    },
+    "ALAS_STORAGE_MATERIAL_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/MATERIAL_CHECK.png"
+        ],
+        "roi": [
+            228,
+            634,
+            107,
+            83
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            258,
+            664,
+            47,
+            23
+        ]
+    },
+    "ALAS_STORAGE_MATERIAL_ENTER": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/MATERIAL_ENTER.png"
+        ],
+        "roi": [
+            1150,
+            636,
+            117,
+            84
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1114,
+            656,
+            137,
+            42
+        ]
+    },
+    "ALAS_STORAGE_MATERIAL_STABLE_CHECK": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/MATERIAL_STABLE_CHECK.png"
+        ],
+        "roi": [
+            828,
+            392,
+            433,
+            269
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            858,
+            422,
+            373,
+            209
+        ]
+    },
+    "ALAS_STORAGE_METERIAL_SCROLL": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/METERIAL_SCROLL.png"
+        ],
+        "roi": [
+            1227,
+            64,
+            53,
+            551
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": [
+            1257,
+            94,
+            6,
+            491
+        ]
+    },
+    "ALAS_STORAGE_TEMPLATE_BOX_T1": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/TEMPLATE_BOX_T1.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_STORAGE_TEMPLATE_BOX_T2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/TEMPLATE_BOX_T2.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_STORAGE_TEMPLATE_BOX_T3": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/TEMPLATE_BOX_T3.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_STORAGE_TEMPLATE_BOX_T4": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alas/storage/TEMPLATE_BOX_T4.png"
+        ],
+        "threshold": 0.85,
+        "action": "DoNothing"
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_0_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            140,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_1_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            299,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_2_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            458,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_3_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            617,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_4_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            776,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_5_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            935,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_6_0": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1094,
+            88,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_0_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            140,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_1_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            299,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_2_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            458,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            617,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_4_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            776,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_5_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            935,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_6_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1094,
+            266,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_0_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            140,
+            444,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_1_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            299,
+            444,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_2_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            458,
+            444,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_3_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            617,
+            444,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_4_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            776,
+            444,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_5_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            935,
+            444,
+            124,
+            124
+        ]
+    },
+    "ALAS_STORAGE_EQUIPMENT_GRIDS_6_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1094,
+            444,
+            124,
+            124
+        ]
+    }
+}
