@@ -590,6 +590,63 @@ int main(int argc, char** argv)
         double total_ms = 0;
         bool all_ok = true;
         for (const mjson::Value& step_node : nodes->items()) {
+            // run_any：ALAS 式的"多弹层轮询" —— 每轮依次试几个节点，谁命中点谁；
+            // 连续 idle_rounds 轮都没命中即认为战斗结束。
+            if (const mjson::Value* any = step_node.find("run_any"); any && any->is_array()) {
+                int rounds = 120, iter_timeout = 2500, idle_limit = 3;
+                if (const mjson::Value* v = step_node.find("rounds"); v && v->is_number()) {
+                    rounds = static_cast<int>(v->as_double());
+                }
+                if (const mjson::Value* v = step_node.find("iter_timeout"); v && v->is_number()) {
+                    iter_timeout = static_cast<int>(v->as_double());
+                }
+                if (const mjson::Value* v = step_node.find("idle_rounds"); v && v->is_number()) {
+                    idle_limit = static_cast<int>(v->as_double());
+                }
+                const std::string stop_when = field(step_node, "stop_when");
+                int hits = 0, idle = 0;
+                bool stopped_on_marker = false;
+                for (int round = 0; round < rounds && idle < idle_limit; round++) {
+                    // 先看"已经回到目标页"的判据：命中就收工，避免在演习页空点
+                    if (!stop_when.empty()) {
+                        mjson::Value mark;
+                        std::string merr;
+                        if (gs.run_task(stop_when, std::string(), 1200, mark, merr)) {
+                            stopped_on_marker = true;
+                            std::fprintf(stderr, "[graph]   stop_when hit %s\n", stop_when.c_str());
+                            break;
+                        }
+                    }
+                    bool any_hit = false;
+                    for (const mjson::Value& candidate : any->items()) {
+                        if (!candidate.is_string()) {
+                            continue;
+                        }
+                        mjson::Value r;
+                        std::string e;
+                        if (gs.run_task(candidate.as_string(), std::string(), iter_timeout, r, e)) {
+                            hits += 1;
+                            any_hit = true;
+                            std::fprintf(stderr, "[graph]   poll#%d hit %s\n", round + 1,
+                                         candidate.as_string().c_str());
+                            break;
+                        }
+                    }
+                    idle = any_hit ? 0 : idle + 1;
+                }
+                mjson::Value row = mjson::Value::object();
+                row.set("run_any", "poll");
+                row.set("hits", hits);
+                row.set("stopped_on_marker", stopped_on_marker);
+                row.set("ok", hits > 0 || stopped_on_marker);
+                trail.push_back(std::move(row));
+                std::fprintf(stderr, "[graph] poll finished hits=%d\n", hits);
+                if (hits == 0 && !stopped_on_marker) {
+                    all_ok = false;
+                    break;
+                }
+                continue;
+            }
             const std::string name = field(step_node, "run");
             if (name.empty()) {
                 continue;

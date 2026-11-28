@@ -1,39 +1,47 @@
 {
   "EP2_PICK_0": {
-    "recognition": "TemplateMatch",
-    "template": [
-      "alas/exercise/OPPONENT_1.png"
-    ],
-    "threshold": 0.85,
+    "recognition": "DirectHit",
     "action": "Click",
-    "timeout": 8000
+    "target": [
+      190,
+      209,
+      40,
+      40
+    ],
+    "timeout": 5000
   },
   "EP2_PICK_1": {
-    "recognition": "TemplateMatch",
-    "template": [
-      "alas/exercise/OPPONENT_2.png"
-    ],
-    "threshold": 0.85,
+    "recognition": "DirectHit",
     "action": "Click",
-    "timeout": 8000
+    "target": [
+      434,
+      209,
+      40,
+      40
+    ],
+    "timeout": 5000
   },
   "EP2_PICK_2": {
-    "recognition": "TemplateMatch",
-    "template": [
-      "alas/exercise/OPPONENT_3.png"
-    ],
-    "threshold": 0.85,
+    "recognition": "DirectHit",
     "action": "Click",
-    "timeout": 8000
+    "target": [
+      678,
+      209,
+      40,
+      40
+    ],
+    "timeout": 5000
   },
   "EP2_PICK_3": {
-    "recognition": "TemplateMatch",
-    "template": [
-      "alas/exercise/OPPONENT_4.png"
-    ],
-    "threshold": 0.85,
+    "recognition": "DirectHit",
     "action": "Click",
-    "timeout": 8000
+    "target": [
+      922,
+      209,
+      40,
+      40
+    ],
+    "timeout": 5000
   },
   "EP2_START": {
     "recognition": "TemplateMatch",
@@ -93,7 +101,7 @@
     ],
     "threshold": 0.85,
     "action": "Click",
-    "timeout": 15000,
+    "timeout": 3000,
     "roi": [
       508,
       187,
@@ -114,7 +122,7 @@
     ],
     "threshold": 0.85,
     "action": "Click",
-    "timeout": 15000,
+    "timeout": 3000,
     "roi": [
       312,
       77,
@@ -135,6 +143,74 @@
     ],
     "threshold": 0.75,
     "action": "Click",
-    "timeout": 20000
+    "timeout": 3000
+  },
+  "EP2_STATUS_S": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/combat/BATTLE_STATUS_S.png"
+    ],
+    "roi": [
+      613,
+      267,
+      139,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      1000,
+      631,
+      55,
+      58
+    ],
+    "timeout": 3000
+  },
+  "EP2_STATUS_D": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/combat/BATTLE_STATUS_D.png"
+    ],
+    "roi": [
+      588,
+      161,
+      81,
+      186
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      1000,
+      631,
+      55,
+      58
+    ],
+    "timeout": 3000
+  },
+  "EP2_ADVANCE": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      600,
+      340,
+      80,
+      80
+    ],
+    "timeout": 1000
+  },
+  "EP2_ON_EXERCISE": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "alas/exercise/NEW_OPPONENT.png"
+    ],
+    "roi": [
+      1000,
+      300,
+      260,
+      120
+    ],
+    "threshold": 0.8,
+    "action": "DoNothing",
+    "timeout": 1500
   }
 }

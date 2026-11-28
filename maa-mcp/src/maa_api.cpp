@@ -1094,6 +1094,16 @@ bool Session::run_task(
     last_task_id_ = task_id;
 
     if (!wait_task(task_id, timeout_ms, err)) {
+        // 超时后必须把任务停掉：否则它会继续抢设备，下一次 run_task 与它冲突，
+        // 且 Session 析构时还在跑 -> access violation（真机复现过）。
+        g_api.fn_MaaTaskerPostStop(tasker_);
+        for (int i = 0; i < 60; i++) {
+            const MaaStatus st = g_api.fn_MaaTaskerStatus(tasker_, task_id);
+            if (st != MaaStatus_Pending && st != MaaStatus_Running) {
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
         return false;
     }
 
