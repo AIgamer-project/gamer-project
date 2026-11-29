@@ -1,16 +1,18 @@
 {
   "name": "alas",
-  "api": "sidecar-v1",
-  "exec": [
-    "python",
-    "sidecar.py"
-  ],
-  "cwd": ".",
+  "api": "sidecar-v2",
+  "runtime": {
+    "exec": [
+      "python",
+      "sidecar.py"
+    ],
+    "cwd": "."
+  },
   "capabilities": [
     "screenshot",
     "click",
     "swipe",
-    "app_lifecycle"
+    "app"
   ],
   "tasks": [
     "awaken",
@@ -62,9 +64,17 @@
     "tactical",
     "war_archives"
   ],
+  "device": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "package": "com.bilibili.azurlane"
+  },
   "limits": {
     "max_actions": 400,
-    "max_seconds": 900
+    "max_seconds": 900,
+    "max_key_events": 20
   },
-  "notes": "ALAS 本体当扩展：设备动作全部走宿主 RPC（docs/plugin-contract.md）"
+  "notes": "ALAS 本体以独立进程侧车运行；OCR 等内部依赖属于侧车自己的运行时（不外借宿主）"
 }

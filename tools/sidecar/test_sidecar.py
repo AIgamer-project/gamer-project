@@ -69,11 +69,13 @@ main()
 
 
 def setup(dirpath):
-    manifest = {"name": "fake", "api": "sidecar-v1", "exec": [sys.executable, "fake_sidecar.py"],
+    manifest = {"name": "fake", "api": "sidecar-v2",
+                "runtime": {"exec": [sys.executable, "fake_plugin.py"]},
+                "capabilities": ["screenshot", "click"],
                 "limits": {"max_actions": 4, "max_seconds": 30}}
     with open(os.path.join(dirpath, "manifest.json"), "w", encoding="utf-8") as fp:
         json.dump(manifest, fp)
-    with open(os.path.join(dirpath, "fake_sidecar.py"), "w", encoding="utf-8") as fp:
+    with open(os.path.join(dirpath, "fake_plugin.py"), "w", encoding="utf-8") as fp:
         fp.write(FAKE_PLUGIN)
     return os.path.join(dirpath, "manifest.json")
 
@@ -90,6 +92,7 @@ def run(manifest, mode, extra=()):
 
 FAILED = []
 COUNT = [0]
+DEMO_MANIFEST = os.path.join(HERE, "executors", "demo", "manifest.json")
 
 
 def check(name, cond, detail=""):
@@ -155,6 +158,51 @@ def main():
         check("多开实例互不串", bool(multi)
               and {r["instance"] for r in multi["results"]} == {"slot1", "slot2", "slot3"},
               str(multi)[:300])
+
+    # 通用性：非 ALAS 的最小侧车示例
+    proc = subprocess.run([sys.executable, HOST, "--manifest", DEMO_MANIFEST, "--task", "demo",
+                           "--fake-device", "--max-seconds", "20"],
+                          capture_output=True, text=True, encoding="utf-8", errors="replace",
+                          timeout=120)
+    line = next((l for l in proc.stdout.splitlines() if l.startswith("RESULT ")), "")
+    demo = json.loads(line[7:]) if line else None
+    check("示例侧车（非 ALAS）跑通", bool(demo) and demo["ok"] and demo["steps"] == 2, str(demo)[:260])
+
+    # 能力未声明 -> 宿主拒绝（fail-closed）
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp2:
+        m = json.load(open(DEMO_MANIFEST, encoding="utf-8"))
+        m["capabilities"] = ["screenshot", "click"]      # 去掉 key
+        m["runtime"]["exec"] = [sys.executable,
+                                os.path.join(HERE, "executors", "demo", "sidecar.py")]
+        bad = os.path.join(tmp2, "manifest.json")
+        with open(bad, "w", encoding="utf-8") as fp:
+            json.dump(m, fp)
+        proc = subprocess.run([sys.executable, HOST, "--manifest", bad, "--task", "demo",
+                               "--fake-device", "--max-seconds", "20"],
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=120)
+        line = next((l for l in proc.stdout.splitlines() if l.startswith("RESULT ")), "")
+        denied = json.loads(line[7:]) if line else None
+        check("未声明能力被宿主拒绝", bool(denied) and "未在清单 capabilities" in str(denied),
+              str(denied)[:260])
+
+    # 清单校验
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp3:
+        bad2 = os.path.join(tmp3, "manifest.json")
+        with open(bad2, "w", encoding="utf-8") as fp:
+            json.dump({"name": "broken", "api": "sidecar-v2"}, fp)
+        proc = subprocess.run([sys.executable, HOST, "--manifest", bad2, "--describe"],
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=60)
+        check("坏清单被校验拦下", proc.returncode == 2 and "runtime.exec" in proc.stdout,
+              proc.stdout[-200:])
+
+    proc = subprocess.run([sys.executable, HOST, "--manifest", DEMO_MANIFEST, "--describe"],
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", timeout=60)
+    desc = json.loads(proc.stdout[len("RESULT "):]) if proc.stdout.startswith("RESULT ") else None
+    check("--describe 报能力与任务", bool(desc) and desc["valid"]
+          and "device.key" in desc["allowed_ops"], str(desc)[:200])
 
     print("sidecar_test: %s  (%d checks)" % ("PASS" if not FAILED else "FAIL", COUNT[0]))
     return 0 if not FAILED else 1

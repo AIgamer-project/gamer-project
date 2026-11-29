@@ -11,18 +11,39 @@ ALAS 有 2000+ 文件、101 个 pinned 依赖、任务逻辑全在 python 里。
 
 这样 ALAS 升级只换侧车目录，我们的 Runtime 一行不改；侧车崩了只影响一个任务。
 
-## 清单（manifest.json）
+## 清单（manifest.json，v2）
 
 ```json
 {
-  "name": "alas",
-  "api": "sidecar-v1",
-  "exec": ["python", "sidecar.py"],
-  "capabilities": ["screenshot", "click", "swipe", "app_lifecycle"],
-  "tasks": ["freebies", "commission", "daily"],
-  "limits": {"max_actions": 400, "max_seconds": 900}
+  "name": "demo",
+  "api": "sidecar-v2",
+  "runtime": {"exec": ["python", "sidecar.py"], "cwd": "."},
+  "capabilities": ["screenshot", "click", "key"],
+  "tasks": ["demo"],
+  "device": {"resolution": [1280, 720], "package": "com.bilibili.azurlane"},
+  "limits": {"max_actions": 5, "max_seconds": 30, "max_key_events": 3}
 }
 ```
+
+- `runtime.exec` 就是侧车自己的解释器与依赖（**侧车自带环境**，宿主只提供设备）；
+- `capabilities` 决定宿主放行哪些 op，**没声明的一律拒绝**（fail-closed）；
+- v1 清单（`exec`/`app_lifecycle` 平铺）自动升到 v2，老侧车不用改；
+- `host.py --describe` 打印能力、任务表、校验结果。
+
+| 能力 | 放行的 op |
+|---|---|
+| screenshot | `device.screenshot` |
+| click | `device.click` |
+| swipe | `device.swipe` |
+| key | `device.key`（back/home/menu/enter/power，另有 `limits.max_key_events`） |
+| app | `device.app`（start/stop/running；`package` 必须在 `device.package` 白名单内） |
+| long_press | `device.long_press` |
+| text | `device.text`（默认不给，需要单独声明） |
+
+## 通用性：侧车不限 ALAS
+
+`executors/demo/` 是一个 40 行的最小侧车（取帧→点击→BACK→汇报），
+自测里用它证明宿主对任何执行者一视同仁（不特判 ALAS）。
 
 ## 协议（每行一个 JSON，host ↔ plugin 双向）
 
@@ -102,4 +123,20 @@ python host.py --manifest executors/alas/manifest.json --task freebies --instanc
 ## 已实现 / 待实现
 
 - 已实现：协议、宿主（设备代理 + 动作预算 + 超时 + 台账）、ALAS 适配器、fake 侧车自测。
-- 待实现：宿主的 C++ 版本（供 `maa_runner` 直接调用，免 Python 依赖）、侧车沙箱（限制文件系统写）。
+## OCR 为什么不该由宿主提供
+
+ALAS 的 OCR 是它黑盒内部的一环（`module/ocr/al_ocr.py` → cnocr 1.2.2 → mxnet）。
+把它做成宿主的 `device.ocr` 等于往黑盒里塞东西，破坏"侧车自带运行时"的自洽性。
+
+事实核查：`mxnet==1.9.1` **没有 Windows wheel**（只有 manylinux/macOS），
+所以"pip 装个 py3.8 环境就有 OCR"这条路在 Windows 上不成立——ALAS 发行版是自带 toolkit python 的。
+
+侧车自洽的两条路（都不经过宿主）：
+1. **复用 ALAS 分发包自带的 toolkit python**（它里面 mxnet 是预编译的）；
+2. **在侧车目录内提供 cnocr 兼容层**（例如 onnxruntime/rapidocr 实现 `CnOcr.ocr()` 的返回形状），
+   对 ALAS 来说仍然是"本地依赖"，宿主完全不知情。
+
+## 待实现
+
+- 宿主 C++ 版本（供 `maa_runner` 直接调用，免 Python 依赖）
+- 侧车沙箱加强（文件系统写限制、Job Object 资源配额）

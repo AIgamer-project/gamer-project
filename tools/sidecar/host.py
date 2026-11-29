@@ -23,8 +23,10 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import protocol as P  # noqa: E402
+import manifest_schema as schema  # noqa: E402
 
 SCREEN = (1280, 720)
+KEYCODES = {"back": 4, "home": 3, "menu": 82, "enter": 66, "power": 26}
 
 
 # ---------------------------------------------------------------- 设备后端
@@ -55,6 +57,15 @@ class FakeDevice(object):
     def app(self, action):
         self.actions.append(("app", action))
         return {"running": action != "stop"}
+
+    def key(self, code):
+        self.actions.append(("key", code))
+
+    def long_press(self, xy, ms):
+        self.actions.append(("long_press", list(xy), ms))
+
+    def text(self, s):
+        self.actions.append(("text", s))
 
 
 class AdbDevice(object):
@@ -101,6 +112,20 @@ class AdbDevice(object):
                   str(int(to[0])), str(int(to[1])), str(int(ms)))
         self.actions.append(("swipe", list(frm), list(to), ms))
 
+    def key(self, code):
+        self._run("shell", "input", "keyevent", str(int(code)))
+        self.actions.append(("key", int(code)))
+
+    def long_press(self, xy, ms):
+        self._run("shell", "input", "swipe", str(int(xy[0])), str(int(xy[1])),
+                  str(int(xy[0])), str(int(xy[1])), str(int(ms)))
+        self.actions.append(("long_press", list(xy), ms))
+
+    def text(self, s):
+        safe = str(s).replace(" ", "%s")
+        self._run("shell", "input", "text", safe)
+        self.actions.append(("text", str(s)))
+
     def app(self, action):
         raw = self._run("shell", "dumpsys", "window").stdout
         running = b"mCurrentFocus" in raw
@@ -126,10 +151,17 @@ class Host(object):
         self.actions = 0
         self.logs = []
         self.budget_hit = False
+        self.keys = 0
+        self.allowed_ops = schema.ops_for(manifest)
+        limits = manifest.get("limits") or {}
+        self.max_key_events = int(limits.get("max_key_events", 50))
 
     def _serve_device(self, msg, payload):
         op = msg.get("op", "")
         params = msg.get("params") or {}
+        if op not in self.allowed_ops:
+            return False, None, ("op %r 未在清单 capabilities 中声明（允许：%s）"
+                                 % (op, ", ".join(sorted(self.allowed_ops))))
         if op == "device.screenshot":
             png = self.device.screenshot()
             return True, {"png_b64": base64.b64encode(png).decode("ascii"),
@@ -158,13 +190,50 @@ class Host(object):
             return True, {"swiped": not self.dry}, None
         if op == "device.app":
             action = params.get("action", "running")
+            pkg = params.get("package")
+            allow = (self.manifest.get("device") or {}).get("package")
+            if pkg and allow and pkg != allow:
+                return False, None, "package %r 不在清单允许范围（%r）" % (pkg, allow)
             return True, self.device.app(action), None
+        if op == "device.key":
+            name = params.get("name")
+            code = params.get("code", KEYCODES.get((name or "").lower(), 0))
+            if not code:
+                return False, None, "未知按键 %r（可用：%s）" % (name, ", ".join(KEYCODES))
+            if self.keys >= self.max_key_events:
+                return False, None, "按键预算耗尽（%d）" % self.max_key_events
+            self.keys += 1
+            if not self.dry:
+                self.device.key(code)
+            return True, {"key": code, "sent": not self.dry}, None
+        if op == "device.long_press":
+            xy = params.get("xy") or [0, 0]
+            x, y = int(xy[0]), int(xy[1])
+            if not (0 <= x < SCREEN[0] and 0 <= y < SCREEN[1]):
+                return False, None, "long_press out of screen"
+            if self.actions >= self.max_actions:
+                self.budget_hit = True
+                return False, None, "action budget exhausted"
+            self.actions += 1
+            if not self.dry:
+                self.device.long_press((x, y), params.get("ms", 800))
+            return True, {"long_pressed": not self.dry}, None
+        if op == "device.text":
+            value = str(params.get("text", ""))[:120]
+            if self.actions >= self.max_actions:
+                self.budget_hit = True
+                return False, None, "action budget exhausted"
+            self.actions += 1
+            if not self.dry:
+                self.device.text(value)
+            return True, {"typed": not self.dry}, None
         return False, None, "unknown op %s" % op
 
     def run(self, task, args, max_seconds):
-        exe = [str(x) for x in self.manifest["exec"]]
+        runtime = self.manifest.get("runtime") or {}
+        exe = [str(x) for x in runtime.get("exec") or self.manifest.get("exec") or []]
         cwd = os.path.join(os.path.dirname(os.path.abspath(self.manifest["_path"])),
-                           self.manifest.get("cwd", "."))
+                           runtime.get("cwd") or self.manifest.get("cwd") or ".")
         env = dict(os.environ)
         env["SIDECAR_TASK"] = task
         env["INSTANCE_ID"] = self.instance
@@ -291,7 +360,8 @@ def main():
             pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
-    ap.add_argument("--task", required=True)
+    ap.add_argument("--task", default=None, help="要跑的任务；--describe 时可不填")
+    ap.add_argument("--describe", action="store_true", help="只打印清单能力与任务表，不跑")
     ap.add_argument("--max-actions", type=int, default=400)
     ap.add_argument("--max-seconds", type=int, default=900)
     ap.add_argument("--dry", action="store_true", help="只发动作不真点")
@@ -305,11 +375,18 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
 
-    with open(args.manifest, encoding="utf-8") as fp:
-        manifest = json.load(fp)
+    manifest = schema.load(args.manifest)
     manifest["_path"] = args.manifest
-    if manifest.get("api") not in ("sidecar-v1", "plugin-v1"):   # plugin-v1 保留兼容
-        print("RESULT " + json.dumps({"ok": False, "error": "manifest api != sidecar-v1"}))
+    ok, errors = schema.validate(manifest)
+    if args.describe:
+        info = schema.describe(manifest)
+        print("RESULT " + json.dumps(info, ensure_ascii=False))
+        return 0 if ok else 2
+    if not ok:
+        print("RESULT " + json.dumps({"ok": False, "errors": errors}, ensure_ascii=False))
+        return 2
+    if not args.task:
+        print("RESULT " + json.dumps({"ok": False, "error": "--task 必填（或用 --describe）"}))
         return 2
 
     # 实例清单：--instances 文件 > 单个 --serial
