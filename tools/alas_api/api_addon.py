@@ -18,6 +18,32 @@ os.chdir(ALAS_ROOT)
 
 PREFIX = "/api"
 ERR_LOG = r"D:\project\_xfer\api_errors.log"
+STATE_FILE = r"D:\project\_xfer\scheduler_state.json"
+
+
+def write_state(alive, action=""):
+    """把调度器状态写到进程外的文件：UI 与 API 即使是不同进程也能看到同一份真相。"""
+    import json as _json
+    import time as _time
+    try:
+        with open(STATE_FILE, "w", encoding="utf-8") as fp:
+            _json.dump({"alive": bool(alive), "action": action,
+                        "ts": _time.time(), "pid": os.getpid()}, fp)
+    except Exception:
+        pass
+
+
+def read_state_file(max_age=600):
+    import json as _json
+    import time as _time
+    try:
+        with open(STATE_FILE, encoding="utf-8") as fp:
+            st = _json.load(fp)
+        if _time.time() - float(st.get("ts") or 0) > max_age:
+            return None
+        return st
+    except Exception:
+        return None
 
 
 def _log_exc(where):
@@ -153,7 +179,8 @@ def install(api):
             err = None
         except Exception as exc:
             tasks, err = [], str(exc)
-        return JSONResponse({"config": config, "alive": alive, "tasks": tasks, "error": err})
+        return JSONResponse({"config": config, "alive": alive, "tasks": tasks,
+                             "error": err, "pid": os.getpid()})
 
     async def scheduler(request):
         config = request.path_params["config"]
@@ -168,13 +195,8 @@ def install(api):
         from starlette.concurrency import run_in_threadpool
         pm = ProcessManager.get_manager(config)
         try:
-            # ALAS 的界面本来就在工作线程里调这两个方法
-            if action == "start":
-                await run_in_threadpool(pm.start, None)
-            elif action == "stop":
-                await run_in_threadpool(pm.stop)
-            else:
-                return JSONResponse({"ok": False, "error": "action must be start|stop"}, status_code=400)
+            await run_in_threadpool(pm.start, None) if action == "start" else await run_in_threadpool(pm.stop)
+            write_state(action == "start", action)
         except Exception as exc:
             _log_exc("scheduler/%s" % action)
             return JSONResponse({"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}, status_code=500)

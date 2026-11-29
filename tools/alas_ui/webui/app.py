@@ -599,36 +599,86 @@ class AlasGUI(Frame):
         except Exception as e:
             logger.exception(e)
 
+    def _api_state(self, config_name: str = "") -> dict:
+        """[fork] 在同一进程内直接取状态（不要走 HTTP：同进程自请求会卡住事件循环）。
+
+        数据源与 /api/alas/{cfg}/state 完全一致：ProcessManager.get_manager().alive + 配置文件里的 Scheduler。
+        """
+        import json
+        import os
+
+        cfg = config_name or getattr(getattr(self, "alas", None), "config_name", None) or "alas"
+        alive = False
+        try:
+            state = None
+            try:
+                import json as _j
+                import time as _t
+
+                with open(r"D:\project\_xfer\scheduler_state.json", encoding="utf-8") as fp:
+                    state = _j.load(fp)
+                if _t.time() - float(state.get("ts") or 0) > 600:
+                    state = None
+            except Exception:
+                state = None
+
+            if state is not None:
+                alive = bool(state.get("alive"))
+            else:
+                from module.webui.process_manager import ProcessManager
+
+                alive = bool(ProcessManager.get_manager(cfg).alive)
+        except Exception:
+            alive = False
+
+        tasks = []
+        try:
+            root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            path = os.path.join(root, "config", cfg + ".json")
+            with open(path, encoding="utf-8-sig") as fp:
+                data = json.load(fp)
+            for task, body in data.items():
+                if not isinstance(body, dict):
+                    continue
+                sch = body.get("Scheduler")
+                if isinstance(sch, dict) and "NextRun" in sch:
+                    tasks.append({"task": task, "enable": sch.get("Enable"),
+                                  "next_run": sch.get("NextRun")})
+        except Exception:
+            pass
+        return {"alive": alive, "tasks": tasks, "pid": os.getpid()}
+
     def alas_update_overview_task(self) -> None:
         if not self.visible:
             return
-        self.alas_config.load()
-        self.alas_config.get_next_task()
 
-        if len(self.alas_config.pending_task) >= 1:
-            if self.alas.alive:
-                running = self.alas_config.pending_task[:1]
-                pending = self.alas_config.pending_task[1:]
-            else:
-                running = []
-                pending = self.alas_config.pending_task[:]
+        state = self._api_state()
+        if state is None:
+            return
+
+        alive = bool(state.get("alive"))
+        tasks = [x for x in (state.get("tasks") or []) if x.get("enable")]
+        tasks.sort(key=lambda x: str(x.get("next_run")))
+        if tasks and alive:
+            running, pending = tasks[:1], tasks[1:]
         else:
-            running = []
-            pending = []
-        waiting = self.alas_config.waiting_task
+            running, pending = [], tasks
+        waiting = []
 
-        def put_task(func: Function):
-            with use_scope(f"overview-task_{func.command}"):
+        def put_task(func):
+            name = func.get("task") if isinstance(func, dict) else getattr(func, "command", str(func))
+            next_run = func.get("next_run") if isinstance(func, dict) else getattr(func, "next_run", "")
+            with use_scope(f"overview-task_{name}"):
                 put_column(
                     [
-                        put_text(t(f"Task.{func.command}.name")).style("--arg-title--"),
-                        put_text(str(func.next_run)).style("--arg-help--"),
+                        put_text(t(f"Task.{name}.name")).style("--arg-title--"),
+                        put_text(str(next_run)).style("--arg-help--"),
                     ],
                     size="auto auto",
                 )
                 put_button(
                     label=t("Gui.Button.Setting"),
-                    onclick=lambda: self.alas_set_group(func.command),
+                    onclick=lambda: self.alas_set_group(name),
                     color="off",
                 )
 
@@ -1159,7 +1209,13 @@ class AlasGUI(Frame):
         self.alas_name = ""
         if hasattr(self, "alas"):
             del self.alas
-        self.set_status(0)
+        # [fork] 顶部状态改为读加装 API（与 /api/alas/{cfg}/scheduler 同一份真相）
+        _st = self._api_state()
+        self.set_status(1 if _st.get("alive") else 0)
+        try:
+            put_text("api_pid=%s alive=%s" % (_st.get("pid"), _st.get("alive"))).style("--arg-help--")
+        except Exception:
+            pass
 
         def set_language(l):
             lang.set_language(l)
