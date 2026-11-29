@@ -91,6 +91,11 @@ def tap(x, y):
     adb("shell", "input", "tap", str(int(x)), str(int(y)))
 
 
+def swipe(x1, y1, x2, y2, duration_ms=300):
+    adb("shell", "input", "swipe", str(int(x1)), str(int(y1)),
+        str(int(x2)), str(int(y2)), str(int(duration_ms)))
+
+
 class BridgeDevice(StubDevice):
     """截图阻塞等帧、点击上报动作的 StubDevice。"""
 
@@ -134,6 +139,9 @@ def main():
     ap.add_argument("--steps", type=int, default=8)
     ap.add_argument("--delay", type=float, default=1.2, help="点击后等 UI 动画的秒数")
     ap.add_argument("--dry", action="store_true", help="只决策不点击")
+    ap.add_argument("--until-done", action="store_true",
+                    help="一直跑到 ALAS 任务自己结束（而不是跑满 steps）")
+    ap.add_argument("--max-seconds", type=int, default=900, help="整体上限（秒）")
     args = ap.parse_args()
 
     if args.task not in TASKS:
@@ -162,17 +170,31 @@ def main():
 
     actions = []
     ok = True
-    for step in range(args.steps):
+    done = False
+    t0 = time.time()
+    limit = 400 if args.until_done else args.steps
+    for step in range(limit):
+        if args.until_done and not th.is_alive() and dev.action_q.empty():
+            done = True
+            break
+        if time.time() - t0 > args.max_seconds:
+            err.setdefault("error", "超过 --max-seconds，主动收工")
+            break
         try:
-            act = dev.action_q.get(timeout=60)
+            act = dev.action_q.get(timeout=90)
         except queue.Empty:
+            if args.until_done and not th.is_alive():
+                done = True
+                break
             ok = False
-            err.setdefault("error", "等动作超时（ALAS 卡住或任务已结束）")
+            err.setdefault("error", "等动作超时（ALAS 卡住）")
             break
         if act.get("type") == "error":
             ok = False
             break
         actions.append(act)
+        print("[bridge] %3d %-18s %s" % (step + 1, act.get("name") or act.get("type"),
+                                        act.get("xy")), file=sys.stderr)
 
         if act.get("type") == "click" and act.get("xy"):
             if args.dry:
@@ -181,11 +203,19 @@ def main():
                 tap(*act["xy"])
                 time.sleep(args.delay)
                 dev.frame_q.put(grab())
+        elif act.get("type") in ("drag", "swipe_vector") and not args.dry:
+            xy = act.get("xy") or [640, 400]
+            to = act.get("to") or [xy[0], xy[1] - 300]
+            swipe(xy[0], xy[1], to[0], to[1], 400)
+            time.sleep(args.delay)
+            dev.frame_q.put(grab())
+        elif not args.dry and act.get("type") != "click":
+            dev.frame_q.put(grab())
         # 其他动作（drag/swipe）暂时不执行，只记录
         if dev.stop_flag.is_set():
             break
 
-    out = {"task": args.task, "ok": ok, "steps": len(actions), "dry": args.dry,
+    out = {"task": args.task, "ok": ok, "done": done, "steps": len(actions), "dry": args.dry,
            "actions": actions, "error": err.get("error")}
     if err.get("trace"):
         out["trace"] = err["trace"]
