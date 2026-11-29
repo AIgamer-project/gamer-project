@@ -487,21 +487,9 @@ class AlasGUI(Frame):
         log = RichLog("log")
 
         with use_scope("logs"):
-            put_scope(
-                "log-bar",
-                [
-                    put_text(t("Gui.Overview.Log")).style(
-                        "font-size: 1.25rem; margin: auto .5rem auto;"
-                    ),
-                    put_scope(
-                        "log-bar-btns",
-                        [
-                            put_scope("log_scroll_btn"),
-                        ],
-                    ),
-                ],
-            )
-            put_scope("log", [put_html("")])
+            # [fork] 只保留标题 + 日志内容；原来的 log-bar / log-bar-btns / log_scroll_btn
+            #        会在静态渲染下留下空的灰色小块，全部去掉
+            put_text(t("Gui.Overview.Log")).style("font-size: 1.25rem; margin: .2rem .5rem .4rem;")
             put_scope("log_extra", [put_html("")])
 
         # [fork] 日志：用 ALAS 自己的 RichLog 导出 HTML，写进独立 scope（原生 log scope 会被面板线程清空）
@@ -532,25 +520,32 @@ class AlasGUI(Frame):
                 "".join(_lines[-60:]).replace("<", "&lt;") or "(暂无日志)"
             )
         with use_scope("log_extra", clear=True):
-            put_html(_html)
+            put_html('<div class="fork-log">%s</div>' % _html)
+
+        # [fork] 样式修正：① 隐藏空的 log scope（日志与队列之间的白边来源）
+        #              ② 去掉 rich <pre> 自带底色/内滚动条（右侧已有滚动轴，左侧那截白条就是它）
+        run_js(
+            "(function(){var st=document.getElementById('fork-log-style');"
+            "if(!st){st=document.createElement('style');st.id='fork-log-style';"
+            "document.head.appendChild(st);}"
+            "st.textContent='#pywebio-scope-log{display:none!important;}"
+            "#pywebio-scope-log_scroll_btn,#pywebio-scope-log-bar-btns{display:none!important;}"
+            "#pywebio-scope-log_extra{padding:0!important;margin:0!important;"
+            "background:transparent!important;overflow:visible!important;}"
+            ".fork-log{margin:0!important;padding:0!important;background:transparent!important;}"
+            ".fork-log pre{background:transparent!important;margin:0!important;padding:0!important;"
+            "overflow:visible!important;border:0!important;box-shadow:none!important;}';})();"
+        )
 
         log.console.width = log.get_width()
 
-        switch_log_scroll = BinarySwitchButton(
-            label_on=t("Gui.Button.ScrollON"),
-            label_off=t("Gui.Button.ScrollOFF"),
-            onclick_on=lambda: log.set_scroll(False),
-            onclick_off=lambda: log.set_scroll(True),
-            get_state=lambda: log.keep_bottom,
-            color_on="on",
-            color_off="off",
-            scope="log_scroll_btn",
-        )
+        # [fork] 移除了「自动滚动」开关：日志改为每 8 秒重载并始终显示末尾 200 行，
+        #        原开关的容器在静态渲染下会被挤成窄条，且已无实际作用。
+        _unused_log_scroll = None
 
         self.task_handler.add(switch_scheduler.g(), 1, True)
-        self.task_handler.add(switch_log_scroll.g(), 1, True)
         self.task_handler.add(self.alas_update_overview_task, 10, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
+        # [fork] 不再启动原生 log 泵（它写的是已被移除的 log scope；日志改由文件渲染）
 
     def _init_alas_config_watcher(self) -> None:
         def put_queue(path, value):
@@ -739,9 +734,31 @@ class AlasGUI(Frame):
             _pending, waiting = [], []
 
         alive = bool(self._api_state().get("alive"))
+
+        # [fork] 运行中任务名：取日志里最后一条 "Scheduler: Start task `X`"，而不是队列首位
+        _running_name = None
+        try:
+            import datetime as _dt2
+            import os as _os2
+            import re as _re
+
+            _lf = _os2.path.join(ALAS_ROOT, "log", "%s_alas.txt" % _dt2.date.today().isoformat())
+            with open(_lf, encoding="utf-8", errors="ignore") as _fp:
+                for _line in _fp.readlines()[-400:]:
+                    _m = _re.search(r"Scheduler: Start task `(\w+)`", _line)
+                    if _m:
+                        _running_name = _m.group(1)
+        except Exception:
+            _running_name = None
+
         if _pending:
             if alive:
-                running, pending = _pending[:1], _pending[1:]
+                _hit = [x for x in _pending if getattr(x, "command", None) == _running_name]
+                if _hit:
+                    running = _hit[:1]
+                    pending = [x for x in _pending if x is not _hit[0]]
+                else:
+                    running, pending = _pending[:1], _pending[1:]
             else:
                 running, pending = [], _pending
         else:
