@@ -502,23 +502,37 @@ class AlasGUI(Frame):
                 ],
             )
             put_scope("log", [put_html("")])
+            put_scope("log_extra", [put_html("")])
 
-        # [fork] 日志改为直接读当天日志文件（随 8s 自动重载刷新，不依赖子进程 stdout 队列）
+        # [fork] 日志：用 ALAS 自己的 RichLog 导出 HTML，写进独立 scope（原生 log scope 会被面板线程清空）
         try:
             import datetime as _dt
             import os as _os
-            from html import escape as _esc
 
             _logf = _os.path.join(ALAS_ROOT, "log", "%s_alas.txt" % _dt.date.today().isoformat())
             with open(_logf, encoding="utf-8", errors="ignore") as _fp:
-                _tail = "".join(_fp.readlines()[-80:])
+                _lines = _fp.readlines()[-200:]
         except Exception:
-            _tail = "(暂无日志)"
-        with use_scope("log", clear=True):
-            put_html(
-                '<pre style="height:55vh;overflow:auto;background:#0f1117;color:#c8f0d0;padding:8px;'
-                'border-radius:6px;font-size:12px;white-space:pre-wrap">%s</pre>' % _esc(_tail)
+            _lines = []
+
+        try:
+            log.console.clear()
+        except Exception:
+            pass
+        try:
+            for _ln in _lines:
+                log.console.print(_ln.rstrip("\n"))
+            _html = log.console.export_html(
+                theme=log.terminal_theme, clear=False, inline_styles=True
             )
+        except Exception:
+            _html = ""
+        if not _html:
+            _html = '<pre style="padding:8px;font-family:Consolas,monospace">%s</pre>' % (
+                "".join(_lines[-60:]).replace("<", "&lt;") or "(暂无日志)"
+            )
+        with use_scope("log_extra", clear=True):
+            put_html(_html)
 
         log.console.width = log.get_width()
 
