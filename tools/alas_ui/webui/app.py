@@ -13,6 +13,7 @@ from module.webui.fake_pil_module import import_fake_pil_module
 import_fake_pil_module()
 
 _LAST_ALIVE = {}  # [fork] 缓存最近一次读到的调度器状态（配置文件被写锁时可回退）
+ALAS_ROOT = r"D:\cangku\AlasApp_0.4.8_fullcn\AzurLaneAutoScript"  # 我们的 UI 独立成包后，不能再靠 __file__ 推根目录
 
 from pywebio import config as webconfig
 from pywebio.input import file_upload, input, input_group, select
@@ -469,12 +470,15 @@ class AlasGUI(Frame):
                 ],
             )
 
+        # [fork] 调度器按钮改为读 API 状态，点击直接调 API
+        _btn_state = self._api_state()
+        _btn_alive = bool(_btn_state.get("alive"))
         switch_scheduler = BinarySwitchButton(
             label_on=t("Gui.Button.Stop"),
             label_off=t("Gui.Button.Start"),
-            onclick_on=lambda: self.alas.stop(),
-            onclick_off=lambda: self.alas.start(None, updater.event),
-            get_state=lambda: self.alas.alive,
+            onclick_on=lambda: self._api_stop(),
+            onclick_off=lambda: self._api_start(),
+            get_state=lambda: _btn_alive,
             color_on="off",
             color_off="on",
             scope="scheduler_btn",
@@ -498,6 +502,23 @@ class AlasGUI(Frame):
                 ],
             )
             put_scope("log", [put_html("")])
+
+        # [fork] 日志改为直接读当天日志文件（随 8s 自动重载刷新，不依赖子进程 stdout 队列）
+        try:
+            import datetime as _dt
+            import os as _os
+            from html import escape as _esc
+
+            _logf = _os.path.join(ALAS_ROOT, "log", "%s_alas.txt" % _dt.date.today().isoformat())
+            with open(_logf, encoding="utf-8", errors="ignore") as _fp:
+                _tail = "".join(_fp.readlines()[-80:])
+        except Exception:
+            _tail = "(暂无日志)"
+        with use_scope("log", clear=True):
+            put_html(
+                '<pre style="height:55vh;overflow:auto;background:#0f1117;color:#c8f0d0;padding:8px;'
+                'border-radius:6px;font-size:12px;white-space:pre-wrap">%s</pre>' % _esc(_tail)
+            )
 
         log.console.width = log.get_width()
 
@@ -600,6 +621,38 @@ class AlasGUI(Frame):
                 config_updater.write_file(config_name, config)
         except Exception as e:
             logger.exception(e)
+
+    def _api_start(self) -> None:
+        """[fork] 通过 ProcessManager 启动调度器，并写状态文件（与 API 行为一致）。"""
+        try:
+            from module.webui.process_manager import ProcessManager
+
+            ProcessManager.get_manager("alas").start(None, updater.event)
+        except Exception:
+            pass
+        self._write_alive(True)
+        self._auto_reload(1)
+
+    def _api_stop(self) -> None:
+        try:
+            from module.webui.process_manager import ProcessManager
+
+            ProcessManager.get_manager("alas").stop()
+        except Exception:
+            pass
+        self._write_alive(False)
+        self._auto_reload(1)
+
+    @staticmethod
+    def _write_alive(alive: bool) -> None:
+        try:
+            import json as _j
+            import time as _t
+
+            with open(r"D:\project\_xfer\scheduler_state.json", "w", encoding="utf-8") as fp:
+                _j.dump({"alive": bool(alive), "action": "ui", "ts": _t.time()}, fp)
+        except Exception:
+            pass
 
     def _api_state(self, config_name: str = "") -> dict:
         """[fork] 在同一进程内直接取状态（不要走 HTTP：同进程自请求会卡住事件循环）。
