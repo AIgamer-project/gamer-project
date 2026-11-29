@@ -1,0 +1,122 @@
+{
+  "task": "TASK_HOSPITAL",
+  "summary": "自动领取医院活动的每日奖励，逐条完成线索调查与对应战斗，并领取调查奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入作战菜单，确认活动列表后进入医院活动页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "ALAS_UI_EVENT_LIST_CHECK": "确认活动列表页",
+        "PAGE_page_campaign_menu": "作战菜单页",
+        "PAGE_page_hospital": "医院活动页"
+      }
+    },
+    "B2": {
+      "zh": "检查每日奖励是否有红点，没有红点就跳过每日奖励环节。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_DAILY_RED_DOT": "每日奖励红点出现"
+      }
+    },
+    "B3": {
+      "zh": "从医院活动页点击进入每日奖励页，准备领取。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_HOSPITAL_GOTO_DAILY": "前往每日奖励页",
+        "PAGE_page_hospital": "医院活动页"
+      }
+    },
+    "B4": {
+      "zh": "循环点击领取每日奖励，处理获得的物品并确认弹窗，直到没有奖励可领。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_DAILY_REWARD_RECEIVE": "领取每日奖励",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "确认已回到医院活动页，退出每日奖励界面。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_HOSIPITAL_CLUE_CHECK": "确认线索页"
+      }
+    },
+    "B6": {
+      "zh": "从医院活动页进入线索页，获取线索并打开线索列表。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_HOSIPITAL_GOTO_CLUE": "前往线索页",
+        "ALAS_EVENT_HOSPITAL_GET_CLUE": "获取线索",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST": "线索列表"
+      }
+    },
+    "B7": {
+      "zh": "切到地点标签页，逐条搜索并处理地点类的调查委托。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_TAB_LOCATION": "切换到地点标签页",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST": "线索列表",
+        "ALAS_EVENT_HOSPITAL_INVEST_SEARCH": "搜索调查目标",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST": "匹配调查目标"
+      }
+    },
+    "B8": {
+      "zh": "切到角色标签页，逐条搜索并处理角色类的调查委托。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_TAB_CHARACTER": "切换到角色标签页",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST": "线索列表",
+        "ALAS_EVENT_HOSPITAL_INVEST_SEARCH": "搜索调查目标",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST": "匹配调查目标"
+      }
+    },
+    "B9": {
+      "zh": "继续在角色标签页翻到下一页，滚动列表并处理剩下的调查委托。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_TAB_CHARACTER": "切换到角色标签页",
+        "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE": "侧栏下一页",
+        "ALAS_EVENT_HOSPITAL_INVEST_SCROLL": "滚动调查列表",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST": "线索列表"
+      }
+    },
+    "B10": {
+      "zh": "查找可调查的目标，确认剩余次数后进入对应战斗并打完退出。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_INVEST_SEARCH": "搜索调查目标",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST": "匹配调查目标",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST2": "匹配调查目标（二）",
+        "ALAS_EVENT_HOSPITAL_INVEST_SCROLL": "滚动调查列表",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_REMAIN_TIMES": "识别剩余调查次数",
+        "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_PREPARE": "进入医院战斗准备",
+        "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_EXIT": "退出医院战斗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B11": {
+      "zh": "循环领取调查奖励，处理获得物品并确认弹窗，直到奖励消失。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_INVEST_REWARD_RECEIVE": "领取调查奖励",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B12": {
+      "zh": "战斗后回到医院活动页，刷新线索列表，准备处理下一条委托。",
+      "nodes": {
+        "PAGE_page_hospital": "医院活动页",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST": "线索列表"
+      }
+    },
+    "B13": {
+      "zh": "确认仍处于医院活动页，正常结束本轮调查。",
+      "nodes": {
+        "PAGE_page_hospital": "医院活动页"
+      }
+    },
+    "B14": {
+      "zh": "遇到石油耗尽、脚本结束或任务切换时，从线索页退出并结束任务。",
+      "nodes": {
+        "ALAS_EVENT_HOSPITAL_HOSIPITAL_GOTO_CLUE": "前往线索页",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B15": {
+      "zh": "医院活动每日奖励与线索调查全部处理完毕，任务结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "task": "TASK_EVENT",
+  "summary": "自动刷活动关卡并领取海上护航奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入活动列表，确认活动页与列表已识别。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_event_list": "从主界面进入活动列表",
+        "ALAS_UI_EVENT_CHECK": "确认已进入活动页",
+        "ALAS_UI_EVENT_LIST_CHECK": "确认已进入活动列表"
+      }
+    },
+    "B2": {
+      "zh": "检查是否有符合筛选条件的活动关卡，没有则停止任务。",
+      "nodes": {
+        "ALAS_UI_CAMPAIGN_MENU_NO_EVENT": "关卡菜单无活动"
+      }
+    },
+    "B3": {
+      "zh": "确认活动列表与关卡入口，确定本次要刷的关卡。",
+      "nodes": {
+        "ALAS_UI_EVENT_LIST_CHECK": "确认已进入活动列表",
+        "ALAS_CAMPAIGN_EVENT_20201126_ENTRANCE": "活动关卡入口"
+      }
+    },
+    "B4": {
+      "zh": "判断本次活动是否包含 SP 关卡。",
+      "nodes": {
+        "ALAS_CAMPAIGN_CHAPTER_20241219_SP": "SP 关卡章节"
+      }
+    },
+    "B5": {
+      "zh": "进入活动关卡页，切换到对应的 SP 或 EX 关卡。",
+      "nodes": {
+        "NAV_STEP_page_event_to_page_campaign": "从活动页进入关卡页",
+        "ALAS_UI_CAMPAIGN_CHECK": "确认已进入关卡页",
+        "ALAS_CAMPAIGN_SWITCH_2_EX": "切换到 EX 关卡"
+      }
+    },
+    "B6": {
+      "zh": "循环自动打当前活动关卡，处理战斗、掉落、经验和弹窗，直到回到活动页。",
+      "nodes": {
+        "ALAS_COMBAT_BATTLE_PREPARATION": "战斗准备",
+        "ALAS_COMBAT_COMBAT_AUTO": "自动战斗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_EXP_INFO_S": "处理经验信息弹窗",
+        "ALAS_COMBAT_GET_SHIP": "处理获得舰船弹窗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "PAGE_page_event": "活动页面"
+      }
+    },
+    "B7": {
+      "zh": "记录本次通关的关卡，取消弹窗并返回。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B8": {
+      "zh": "确认活动页状态，任务被切换则停止。",
+      "nodes": {
+        "ALAS_UI_EVENT_CHECK": "确认已进入活动页",
+        "PAGE_page_event": "活动页面"
+      }
+    },
+    "B9": {
+      "zh": "从主界面进入海上护航页面。",
+      "nodes": {
+        "ALAS_UI_MAIN_GOTO_EVENT_LIST": "从主界面进入活动列表",
+        "ALAS_EVENT_MAIN_GOTO_ESCORT": "从主界面进入海上护航",
+        "ALAS_EVENT_ESCORT_CHECK": "确认已进入海上护航页"
+      }
+    },
+    "B10": {
+      "zh": "检查海上护航剩余次数，决定是否执行护航。",
+      "nodes": {
+        "ALAS_EVENT_ESCORT_REMAIN": "识别海上护航剩余次数"
+      }
+    },
+    "B11": {
+      "zh": "进入困难护航关卡后立即撤退，领取大部分奖励。",
+      "nodes": {
+        "ALAS_EVENT_ESCORT_HARD_ENTRANCE": "进入困难护航关卡",
+        "ALAS_MAP_WITHDRAW": "从地图撤退"
+      }
+    },
+    "B12": {
+      "zh": "让游戏回到待机状态，完成任务收尾。",
+      "nodes": {
+        "ALAS_UI_IDLE": "回到待机页面"
+      }
+    },
+    "B13": {
+      "zh": "关卡异常结束时清理弹窗后结束。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口"
+      }
+    },
+    "B14": {
+      "zh": "活动任务正常收尾并结束。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "无关卡满足条件、SP 不存在或任务被切换，提前停止。",
+      "nodes": {}
+    }
+  }
+}

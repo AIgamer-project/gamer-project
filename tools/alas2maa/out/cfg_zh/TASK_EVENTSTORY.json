@@ -1,0 +1,105 @@
+{
+  "task": "TASK_EVENTSTORY",
+  "summary": "自动推进活动剧情，跳过对话、打剧情战并领取通关奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入活动列表，再进入活动剧情页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_event_list": "从主界面进入活动列表",
+        "ALAS_UI_EVENT_LIST_CHECK": "确认已进入活动列表",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT": "从关卡菜单进入活动页",
+        "PAGE_page_event": "活动页面"
+      }
+    },
+    "B2": {
+      "zh": "把活动页切换到剧情模式。",
+      "nodes": {
+        "ALAS_CAMPAIGN_SWITCH_20241219_STORY": "切换到剧情模式"
+      }
+    },
+    "B3": {
+      "zh": "等待并识别剧情入口、炼金术士入口或已通关状态。",
+      "nodes": {
+        "ALAS_EVENTSTORY_STORY_FIRST": "第一个剧情入口",
+        "ALAS_EVENTSTORY_STORY_LAST": "最后一个剧情入口",
+        "ALAS_EVENTSTORY_STORY_MIDDLE": "中间的剧情入口",
+        "ALAS_EVENTSTORY_BATTLE_MIDDLE": "中间的剧情战斗入口",
+        "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_STORY": "炼金术士剧情入口",
+        "ALAS_EVENTSTORY_POPUP_RPG_STATUS": "角色状态弹窗",
+        "ALAS_EVENTSTORY_STORY_FINISHED": "剧情已全部通关",
+        "ALAS_EVENTSTORY_REWARD_GOT": "已领取通关奖励"
+      }
+    },
+    "B4": {
+      "zh": "判断剧情是否已通关或奖励是否已领取。",
+      "nodes": {
+        "ALAS_EVENTSTORY_STORY_FINISHED": "剧情已全部通关",
+        "ALAS_EVENTSTORY_REWARD_GOT": "已领取通关奖励"
+      }
+    },
+    "B5": {
+      "zh": "循环点击剧情入口、跳过对话、拾取物品并打剧情战，直到通关或领奖。",
+      "nodes": {
+        "ALAS_HANDLER_STORY_SKIP": "跳过剧情对话",
+        "ALAS_HANDLER_STORY_SKIP_2": "跳过剧情对话（二）",
+        "ALAS_HANDLER_STORY_SKIP_3": "跳过剧情对话（三）",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_GET_ITEMS_3": "处理获得物品弹窗（三）",
+        "ALAS_EVENTSTORY_STORY_FIRST": "第一个剧情入口",
+        "ALAS_EVENTSTORY_STORY_LAST": "最后一个剧情入口",
+        "ALAS_EVENTSTORY_STORY_MIDDLE": "中间的剧情入口",
+        "ALAS_EVENTSTORY_BATTLE_MIDDLE": "中间的剧情战斗入口",
+        "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_STORY": "炼金术士剧情入口",
+        "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_BATTLE": "炼金术士战斗入口",
+        "ALAS_EVENTSTORY_POPUP_RPG_STATUS": "角色状态弹窗",
+        "ALAS_COMBAT_LOADING_BAR": "战斗加载条"
+      }
+    },
+    "B6": {
+      "zh": "检测战斗加载条，判断是否进入了剧情战斗。",
+      "nodes": {
+        "ALAS_COMBAT_LOADING_BAR": "战斗加载条"
+      }
+    },
+    "B7": {
+      "zh": "若允许，通过重开游戏跳过本次剧情战斗。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B8": {
+      "zh": "正常打完剧情战，拾取舰船并处理弹窗。",
+      "nodes": {
+        "ALAS_COMBAT_LOADING_BAR": "战斗加载条",
+        "ALAS_COMBAT_GET_SHIP": "处理获得舰船弹窗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B9": {
+      "zh": "回到主界面再重新进入活动页，继续下一轮剧情。",
+      "nodes": {
+        "NAV_STEP_page_event_to_page_main": "从活动页返回主界面",
+        "NAV_STEP_page_sp_to_page_main": "从 SP 活动页返回主界面"
+      }
+    },
+    "B10": {
+      "zh": "剧情入口被划走时，来回切换战斗与剧情模式以重置页面。",
+      "nodes": {
+        "ALAS_CAMPAIGN_SWITCH_20241219_COMBAT": "切换到战斗模式",
+        "ALAS_CAMPAIGN_SWITCH_20241219_STORY": "切换到剧情模式"
+      }
+    },
+    "B11": {
+      "zh": "剧情已全部完成，结束任务。",
+      "nodes": {}
+    },
+    "B12": {
+      "zh": "判断是否通关：通关则回主界面重进，否则继续推进剧情。",
+      "nodes": {
+        "ALAS_EVENTSTORY_STORY_FINISHED": "剧情已全部通关",
+        "ALAS_EVENTSTORY_REWARD_GOT": "已领取通关奖励"
+      }
+    }
+  }
+}

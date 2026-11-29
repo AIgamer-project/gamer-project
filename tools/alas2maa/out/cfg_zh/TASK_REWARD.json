@@ -1,0 +1,109 @@
+{
+  "task": "TASK_REWARD",
+  "summary": "自动领取石油、金币、经验等挂机奖励，以及日常和周常任务奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入奖励页，准备领取挂机奖励。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reward": "从主界面进入奖励页"
+      }
+    },
+    "B2": {
+      "zh": "循环领取石油、金币和经验奖励，直到没有可领的。",
+      "nodes": {
+        "ALAS_REWARD_OIL": "领取石油奖励",
+        "ALAS_REWARD_COIN": "领取金币奖励",
+        "ALAS_REWARD_EXP": "领取经验奖励",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示"
+      }
+    },
+    "B3": {
+      "zh": "从奖励页返回主界面，准备检查任务通知。",
+      "nodes": {
+        "NAV_STEP_page_reward_to_page_main": "从奖励页返回主界面"
+      }
+    },
+    "B4": {
+      "zh": "检查主界面是否出现任务通知，有通知才继续领任务奖励。",
+      "nodes": {
+        "ALAS_REWARD_MISSION_NOTICE": "任务通知提示",
+        "ALAS_UI_WHITE_MISSION_NOTICE_WHITE": "任务通知提示（白条）"
+      }
+    },
+    "B5": {
+      "zh": "从主界面进入任务页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_mission": "从主界面进入任务页"
+      }
+    },
+    "B6": {
+      "zh": "在日常任务列表里循环领取奖励，直到列表清空。",
+      "nodes": {
+        "ALAS_REWARD_MISSION_MULTI": "一键领取多个任务",
+        "ALAS_REWARD_MISSION_SINGLE": "领取单个任务",
+        "ALAS_REWARD_MISSION_EMPTY": "任务列表已空",
+        "ALAS_REWARD_MISSION_UNFINISH": "任务未完成"
+      }
+    },
+    "B7": {
+      "zh": "逐个点击可领取的任务，领取日常任务奖励。",
+      "nodes": {
+        "ALAS_REWARD_MISSION_MULTI": "一键领取多个任务",
+        "ALAS_REWARD_MISSION_SINGLE": "领取单个任务"
+      }
+    },
+    "B8": {
+      "zh": "处理领取后弹出的获得物品、舰船、投票和剧情等窗口。",
+      "nodes": {
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_HANDLER_MISSION_POPUP_ACK": "确认任务弹窗",
+        "ALAS_HANDLER_VOTE_CANCEL": "取消投票弹窗",
+        "ALAS_HANDLER_STORY_SKIP": "跳过剧情",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B9": {
+      "zh": "检查周常任务是否有红点，没有就跳过周常领取。",
+      "nodes": {
+        "ALAS_REWARD_MISSION_WEEKLY_RED_DOT": "周常任务红点"
+      }
+    },
+    "B10": {
+      "zh": "切换到周常任务页签。",
+      "nodes": {
+        "ALAS_UI_MISSION_CHECK": "确认已切换到周常任务页"
+      }
+    },
+    "B11": {
+      "zh": "在周常任务列表里循环领取奖励，直到列表清空。",
+      "nodes": {
+        "ALAS_REWARD_MISSION_MULTI": "一键领取多个任务",
+        "ALAS_REWARD_MISSION_SINGLE": "领取单个任务",
+        "ALAS_REWARD_MISSION_EMPTY": "任务列表已空",
+        "ALAS_REWARD_MISSION_UNFINISH": "任务未完成"
+      }
+    },
+    "B12": {
+      "zh": "领取周常任务奖励并处理获得物品弹窗。",
+      "nodes": {
+        "ALAS_REWARD_MISSION_MULTI": "一键领取多个任务",
+        "ALAS_REWARD_MISSION_SINGLE": "领取单个任务",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B13": {
+      "zh": "从任务页返回主界面，任务收尾。",
+      "nodes": {
+        "NAV_STEP_page_mission_to_page_main": "从任务页返回主界面"
+      }
+    },
+    "B14": {
+      "zh": "没有任务通知或奖励已全部领取，正常结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task": "TASK_OPSI_SHOP",
+  "summary": "自动前往大世界最近的港口补给商店，用紫币黄币买空商品后退出并设置下次购买时间。",
+  "blocks": {
+    "B1": {
+      "zh": "进入大世界页面，作为大世界商店任务的入口。",
+      "nodes": {
+        "TASK_OS_OPEN": "打开大世界页面"
+      }
+    },
+    "B2": {
+      "zh": "从当前海域通过全球地图前往最近的碧蓝港口。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MAP_WORLD": "处理大世界地图界面",
+        "ALAS_OS_ZONE_SAFE": "确认处于安全海域",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从全球地图前往海域",
+        "ALAS_OS_HANDLER_IN_MAP": "处理海域地图界面"
+      }
+    },
+    "B3": {
+      "zh": "进入港口，找到补给商店的入口。",
+      "nodes": {
+        "ALAS_OS_HANDLER_PORT_ENTER": "进入港口",
+        "ALAS_OS_HANDLER_PORT_DOCK_CHECK": "确认港口船坞界面",
+        "ALAS_OS_HANDLER_MAP_WORLD": "处理大世界地图界面"
+      }
+    },
+    "B4": {
+      "zh": "从港口进入补给商店，等待画面稳定。",
+      "nodes": {
+        "ALAS_OS_HANDLER_PORT_GOTO_SUPPLY": "前往港口补给商店",
+        "ALAS_OS_SHOP_PORT_SUPPLY_CHECK": "确认已进入补给商店"
+      }
+    },
+    "B5": {
+      "zh": "检查港口是否有补给商店，没有就跳到下次重置。",
+      "nodes": {
+        "ALAS_OS_SHOP_OS_SHOP_CHECK": "确认港口有补给商店"
+      }
+    },
+    "B6": {
+      "zh": "循环扫描商店货架并逐个购买商品，直到买空或金币不足。",
+      "nodes": {
+        "ALAS_OS_SHOP_OS_SHOP_SCROLL_AREA": "补给商店滚动区域",
+        "ALAS_OS_SHOP_OS_SHOP_PURPLE_COINS": "识别紫币数量",
+        "ALAS_OS_SHOP_SHOP_YELLOW_COINS": "识别黄币数量",
+        "ALAS_OS_SHOP_SHOP_BUY_CONFIRM": "确认购买",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）"
+      }
+    },
+    "B7": {
+      "zh": "检查紫币商品是否买空，决定购买策略。",
+      "nodes": {
+        "ALAS_OS_SHOP_SHOP_PURPLE_COINS": "识别紫币数量"
+      }
+    },
+    "B8": {
+      "zh": "确认购买商品并处理获得物品弹窗。",
+      "nodes": {
+        "ALAS_OS_SHOP_SHOP_BUY_CONFIRM": "确认购买",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）"
+      }
+    },
+    "B9": {
+      "zh": "退出补给商店回到港口。",
+      "nodes": {
+        "ALAS_OS_SHOP_OS_SHOP_SAFE_AREA": "补给商店空白处",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_OS_HANDLER_PORT_GOTO_SUPPLY": "前往港口补给商店"
+      }
+    },
+    "B10": {
+      "zh": "港口没有商店时直接跳过本月购买。",
+      "nodes": {
+        "ALAS_OS_HANDLER_PORT_GOTO_SUPPLY": "前往港口补给商店"
+      }
+    },
+    "B11": {
+      "zh": "退出港口回到大世界海域地图。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_OS_HANDLER_IN_MAP": "处理海域地图界面"
+      }
+    },
+    "B12": {
+      "zh": "根据是否买空黄币商品计算下次购买时间。",
+      "nodes": {
+        "ALAS_OS_SHOP_SHOP_YELLOW_COINS": "识别黄币数量"
+      }
+    },
+    "B13": {
+      "zh": "买空黄币商品或商店存在，按服务器更新时间结束后重试。",
+      "nodes": {}
+    },
+    "B14": {
+      "zh": "没有商品可买，按剩余天数计算时间后结束。",
+      "nodes": {}
+    }
+  }
+}

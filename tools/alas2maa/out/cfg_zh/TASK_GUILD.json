@@ -1,0 +1,143 @@
+{
+  "task": "TASK_GUILD",
+  "summary": "自动处理公会事务：领取公会报告与补给、兑换物品、派遣舰队执行行动，并攻打公会 Boss。",
+  "blocks": {
+    "B1": {
+      "zh": "检查公会功能开关，若物流和行动都未启用就直接结束，否则继续。",
+      "nodes": {}
+    },
+    "B2": {
+      "zh": "从主界面进入公会页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_guild": "从主界面进入公会页"
+      }
+    },
+    "B3": {
+      "zh": "确认已停留在公会页，作为后续操作的落点判据。",
+      "nodes": {
+        "PAGE_page_guild": "确认处于公会页",
+        "ALAS_UI_GUILD_CHECK": "确认公会大厅画面"
+      }
+    },
+    "B4": {
+      "zh": "在公会大厅循环领取公会报告奖励，处理获得物品弹窗后关闭报告。",
+      "nodes": {
+        "ALAS_GUILD_GUILD_RED_DOT": "公会红点出现",
+        "ALAS_GUILD_GUILD_REPORT_AVAILABLE": "公会报告可领取",
+        "ALAS_GUILD_GUILD_REPORT_CLAIM": "领取公会报告",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_GET_ITEMS_3": "处理获得物品弹窗（三）",
+        "ALAS_GUILD_GUILD_REPORT_CLAIMED": "公会报告已领取",
+        "ALAS_GUILD_GUILD_REPORT_CLOSE": "关闭公会报告",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "检查是否启用了公会物流，未启用就跳过物流分支。",
+      "nodes": {}
+    },
+    "B6": {
+      "zh": "切换到公会物流页并等待页面加载完成。",
+      "nodes": {
+        "ALAS_GUILD_GUILD_LOGISTICS_ENSURE_CHECK": "确认公会物流页已加载"
+      }
+    },
+    "B7": {
+      "zh": "在公会物流页循环处理弹窗、领取补给、完成任务，并按兑换次数扫描可兑换物品。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_GUILD_GUILD_MISSION_NEW": "发现新的公会任务",
+        "ALAS_GUILD_GUILD_MISSION_SELECT": "选择公会任务",
+        "ALAS_GUILD_GUILD_SUPPLY": "领取公会补给",
+        "ALAS_GUILD_GUILD_MISSION": "完成公会任务",
+        "ALAS_GUILD_OCR_GUILD_EXCHANGE_LIMIT": "识别公会兑换剩余次数",
+        "ALAS_GUILD_EXCHANGE_GRIDS_0_0": "公会兑换物品格子（0,0）",
+        "ALAS_GUILD_EXCHANGE_BUTTONS_0_0": "公会兑换按钮（0,0）",
+        "ALAS_GUILD_EXCHANGE_GRIDS_1_0": "公会兑换物品格子（1,0）",
+        "ALAS_GUILD_EXCHANGE_BUTTONS_1_0": "公会兑换按钮（1,0）"
+      }
+    },
+    "B8": {
+      "zh": "识别公会兑换剩余次数，有次数就继续兑换。",
+      "nodes": {
+        "ALAS_GUILD_OCR_GUILD_EXCHANGE_LIMIT": "识别公会兑换剩余次数"
+      }
+    },
+    "B9": {
+      "zh": "检查是否启用了公会行动，未启用就直接返回主界面。",
+      "nodes": {}
+    },
+    "B10": {
+      "zh": "检查公会行动资金并进入行动，根据本月次数和进度决定是否加入。",
+      "nodes": {
+        "ALAS_GUILD_GUILD_OPERATION_FUND_CHECK": "检查公会行动资金",
+        "ALAS_GUILD_GUILD_OPERATIONS_SOLOMON": "进入所罗门行动",
+        "ALAS_GUILD_GUILD_OPERATIONS_NEW": "发现新的公会行动",
+        "ALAS_GUILD_GUILD_OPERATIONS_JOIN": "加入公会行动",
+        "ALAS_GUILD_GUILD_OPERATIONS_MONTHLY_COUNT": "识别本月公会行动次数",
+        "ALAS_GUILD_OCR_GUILD_OPERATIONS_PROGRESS": "识别公会行动进度",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_UI_WHITE_POPUP_SINGLE_WHITE": "确认单个白条弹窗",
+        "ALAS_GUILD_GUILD_OPERATIONS_CLICK_SAFE_AREA": "点击安全区域跳过提示"
+      }
+    },
+    "B11": {
+      "zh": "判断公会行动当前模式：进行中则派遣舰队，Boss 开启则攻打 Boss。",
+      "nodes": {
+        "ALAS_GUILD_GUILD_OPERATIONS_INACTIVE_CHECK": "公会行动未开始",
+        "ALAS_GUILD_GUILD_OPERATIONS_ACTIVE_CHECK": "公会行动进行中",
+        "ALAS_GUILD_GUILD_BOSS_ENTER": "进入公会 Boss 战",
+        "ALAS_GUILD_GUILD_OPERATIONS_NEW": "发现新的公会行动"
+      }
+    },
+    "B12": {
+      "zh": "循环派遣舰队执行公会行动，确认派遣后关闭界面。",
+      "nodes": {
+        "ALAS_GUILD_GUILD_RED_DOT": "公会红点出现",
+        "ALAS_GUILD_GUILD_DISPATCH_QUICK": "快速派遣",
+        "ALAS_GUILD_GUILD_DISPATCH_RECOMMEND": "推荐派遣",
+        "ALAS_GUILD_GUILD_DISPATCH_FLEET_UNFILLED": "派遣舰队未满",
+        "ALAS_GUILD_GUILD_DISPATCH_FLEET": "派遣舰队",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_GUILD_GUILD_DISPATCH_IN_PROGRESS": "派遣进行中",
+        "ALAS_GUILD_GUILD_DISPATCH_CLOSE": "关闭派遣界面"
+      }
+    },
+    "B13": {
+      "zh": "进入公会 Boss 战，配置舰队后自动战斗并等待战斗结束。",
+      "nodes": {
+        "ALAS_GUILD_GUILD_BOSS_AVAILABLE": "公会 Boss 可挑战",
+        "ALAS_GUILD_GUILD_BOSS_ENTER": "进入公会 Boss 战",
+        "ALAS_GUILD_GUILD_DISPATCH_FLEET": "派遣舰队",
+        "ALAS_GUILD_GUILD_DISPATCH_RECOMMEND_2": "推荐舰队（Boss 战）",
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备界面",
+        "ALAS_GUILD_BATTLE_STATUS_CF": "等待公会战斗结束",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM": "确认自动战斗"
+      }
+    },
+    "B14": {
+      "zh": "从公会页返回主界面。",
+      "nodes": {
+        "NAV_STEP_page_guild_to_page_main": "从公会页返回主界面"
+      }
+    },
+    "B15": {
+      "zh": "根据物流与行动是否都成功，决定下一次调度的延迟。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "物流与行动均成功，延迟到下次服务器更新后正常结束。",
+      "nodes": {}
+    },
+    "B17": {
+      "zh": "物流或行动返回失败，以失败状态结束本次任务。",
+      "nodes": {}
+    },
+    "B18": {
+      "zh": "公会物流和行动开关都关闭，提前结束本次任务。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "task": "TASK_RAID",
+  "summary": "自动反复攻略突袭（Raid）关卡并领取奖励，直到门票、石油、PT 或时间达到停止条件。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入作战菜单，检查石油与硬币后前往突袭作战页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "ALAS_UI_MAIN_GOTO_RAID": "从主界面前往突袭作战",
+        "ALAS_UI_RAID_CHECK": "确认已到突袭作战页"
+      }
+    },
+    "B2": {
+      "zh": "确认仍在突袭作战页，检查本次任务的运行次数与活动时限。",
+      "nodes": {
+        "PAGE_page_raid": "突袭作战页",
+        "ALAS_UI_RAID_CHECK": "确认已到突袭作战页"
+      }
+    },
+    "B3": {
+      "zh": "判断当前是否为 RPG 形式的突袭活动，是则走 RPG 关卡分支。",
+      "nodes": {
+        "ALAS_RAID_RPG_HOME": "突袭 RPG 主页",
+        "ALAS_RAID_RPG_GOTO_STAGE": "前往突袭 RPG 关卡"
+      }
+    },
+    "B4": {
+      "zh": "在 RPG 关卡页离开城市、跳过剧情，滑动到出现简单难度入口。",
+      "nodes": {
+        "ALAS_RAID_RPG_LEAVE_CITY": "离开突袭 RPG 城市",
+        "ALAS_RAID_RPG_STATUS_POPUP": "处理突袭 RPG 状态弹窗",
+        "ALAS_HANDLER_STORY_SKIP": "跳过剧情",
+        "ALAS_RAID_RPG_GOTO_STORY": "前往突袭 RPG 剧情"
+      }
+    },
+    "B5": {
+      "zh": "识别 EX 难度的剩余门票，票数为零就停止本轮突袭。",
+      "nodes": {
+        "ALAS_RAID_BIGSHOT_OCR_REMAIN_EX": "识别 EX 难度剩余票数"
+      }
+    },
+    "B6": {
+      "zh": "选择普通或困难难度的突袭入口，并识别困难难度的剩余票数。",
+      "nodes": {
+        "ALAS_RAID_BIGSHOT_RAID_NORMAL": "选择普通难度突袭",
+        "ALAS_RAID_BIGSHOT_RAID_HARD": "选择困难难度突袭",
+        "ALAS_RAID_BIGSHOT_OCR_REMAIN_HARD": "识别困难难度剩余票数"
+      }
+    },
+    "B7": {
+      "zh": "打开突袭入口并完成舰队准备，直到进入战斗界面。",
+      "nodes": {
+        "ALAS_RAID_RAID_FLEET_PREPARATION": "突袭舰队准备",
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备"
+      }
+    },
+    "B8": {
+      "zh": "开启自动战斗，处理门票使用、退役和剧情跳过等弹窗，直到战斗开始加载。",
+      "nodes": {
+        "ALAS_COMBAT_AUTOMATION_CONFIRM": "确认开启自动战斗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_RAID_TICKET_USE_CONFIRM": "确认使用门票",
+        "ALAS_RAID_TICKET_USE_CANCEL": "取消使用门票",
+        "ALAS_HANDLER_STORY_SKIP": "跳过剧情",
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备"
+      }
+    },
+    "B9": {
+      "zh": "自动打完这场突袭，领取奖励并处理获得物品和舰船，直到回到突袭作战页。",
+      "nodes": {
+        "ALAS_COMBAT_COMBAT_AUTO": "自动战斗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_EXP_INFO_S": "识别战斗经验信息（S）",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_RAID_RAID_REWARDS": "领取突袭奖励"
+      }
+    },
+    "B10": {
+      "zh": "收起门票使用提示并取消弹窗，为下一次突袭做准备。",
+      "nodes": {
+        "ALAS_RAID_TICKET_USE_CANCEL": "取消使用门票",
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口"
+      }
+    },
+    "B11": {
+      "zh": "检查石油和 PT 点数，任一达到上限就停止本轮突袭。",
+      "nodes": {
+        "ALAS_CAMPAIGN_OCR_OIL": "识别出击所需石油",
+        "ALAS_RAID_BIGSHOT_OCR_PT": "识别 PT 点数"
+      }
+    },
+    "B12": {
+      "zh": "确认界面空闲且仍在突袭作战页，检查任务是否被切换。",
+      "nodes": {
+        "ALAS_UI_IDLE": "界面空闲",
+        "PAGE_page_raid": "突袭作战页"
+      }
+    },
+    "B13": {
+      "zh": "未触发任何停止条件，回到循环开头准备打下一场突袭。",
+      "nodes": {
+        "ALAS_UI_RAID_CHECK": "确认已到突袭作战页"
+      }
+    },
+    "B14": {
+      "zh": "脚本收到结束信号，正常退出循环，任务结束。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "战斗结束后未能按时回到突袭作战页，异常结束。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "因时间限制、门票为零、资源达上限或任务切换而停止，任务结束。",
+      "nodes": {}
+    }
+  }
+}

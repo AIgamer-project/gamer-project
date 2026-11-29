@@ -1,0 +1,135 @@
+{
+  "task": "TASK_OPSI_EXPLORE",
+  "summary": "在大世界里自动探索各区域，使用调谐样本、侦察扫描与自动战斗清图。",
+  "blocks": {
+    "B1": {
+      "zh": "从任意页面进入大世界页面。",
+      "nodes": {
+        "TASK_OS_OPEN": "打开大世界页面"
+      }
+    },
+    "B2": {
+      "zh": "在大世界选择危险区域并进入对应地图，寻找区域入口。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MAP_WORLD": "处理大世界地图页面",
+        "ALAS_OS_ZONE_DANGEROUS": "选择危险区域",
+        "ALAS_OS_SELECT_DANGEROUS": "筛选危险区域类型",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从地球仪进入区域地图",
+        "ALAS_OS_HANDLER_IN_MAP": "处理地图内页面",
+        "ALAS_OS_ZONE_ENTRANCE": "区域入口"
+      }
+    },
+    "B3": {
+      "zh": "进入仓库，逐个使用攻击等调谐样本直到用尽。",
+      "nodes": {
+        "ALAS_OS_HANDLER_STORAGE_ENTER": "进入仓库",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OFFENSE": "识别攻击类调谐样本",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_OFFENSE": "识别高品质攻击类调谐样本",
+        "ALAS_OS_HANDLER_STORAGE_USE": "使用调谐样本",
+        "ALAS_OS_HANDLER_STORATE_SCROLL": "仓库列表滚动",
+        "ALAS_OS_HANDLER_STORAGE_CHECK": "确认仓库页面"
+      }
+    },
+    "B4": {
+      "zh": "退出仓库，回到大世界地图。",
+      "nodes": {
+        "ALAS_OS_HANDLER_STORAGE_COORDINATE_CHECKOUT": "退出仓库并确认坐标",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B5": {
+      "zh": "切换到配置中指定的舰队。",
+      "nodes": {
+        "ALAS_OS_FLEET_BAR": "舰队栏",
+        "ALAS_OS_FLEET_CHOOSE": "选择舰队",
+        "ALAS_OS_FLEET_1": "切换到第 1 舰队"
+      }
+    },
+    "B6": {
+      "zh": "进入航海指令页，执行侦察扫描并确认弹窗。",
+      "nodes": {
+        "ALAS_OS_HANDLER_ORDER_ENTER": "进入航海指令页",
+        "ALAS_OS_HANDLER_ORDER_SCAN": "执行侦察扫描",
+        "ALAS_OS_HANDLER_ORDER_CHECK": "确认指令页面",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "进入航海指令页呼叫潜艇支援。",
+      "nodes": {
+        "ALAS_OS_HANDLER_ORDER_ENTER": "进入航海指令页",
+        "ALAS_OS_HANDLER_ORDER_SUBMARINE": "呼叫潜艇"
+      }
+    },
+    "B8": {
+      "zh": "检查当前行动力，并推迟其它大世界任务的运行时间。",
+      "nodes": {
+        "ALAS_OS_HANDLER_CURRENT_AP_CHECK": "检查当前行动力"
+      }
+    },
+    "B9": {
+      "zh": "反复自动战斗清图，处理战斗准备、结算、掉落与自动搜索奖励。",
+      "nodes": {
+        "ALAS_OS_COMBAT_BATTLE_PREPARATION": "战斗准备",
+        "ALAS_COMBAT_BATTLE_STATUS_A": "确认战斗状态",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_EXP_INFO_S": "处理经验信息弹窗",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK": "检查自动搜索状态",
+        "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD": "领取自动搜索奖励"
+      }
+    },
+    "B10": {
+      "zh": "判断地图上是否出现探索容器，以确认清图是否完成。",
+      "nodes": {
+        "ALAS_OS_TEMPLATE_ExplorationContainer": "匹配探索容器"
+      }
+    },
+    "B11": {
+      "zh": "自动搜索结束后处理舰队 EMP 减益并修复，回到地图。",
+      "nodes": {
+        "ALAS_OS_FLEET_EMP_DEBUFF": "舰队 EMP 减益",
+        "ALAS_OS_HANDLER_OS_ADAPTABILITY_RECOVER": "恢复舰队适应性",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B12": {
+      "zh": "处理问号、记录塔、扫描装置和双舰队机关后离开地图。",
+      "nodes": {
+        "ALAS_OS_TEMPLATE_LoggingTower": "匹配记录塔",
+        "ALAS_OS_TEMPLATE_ScanningDevice": "匹配扫描装置",
+        "ALAS_OS_TEMPLATE_FleetMechanism": "匹配舰队机关",
+        "ALAS_OS_MAP_EXIT": "退出地图"
+      }
+    },
+    "B13": {
+      "zh": "该区域已安全，记录后返回大世界重新选择下一个区域。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MAP_WORLD": "处理大世界地图页面",
+        "ALAS_OS_ZONE_SAFE": "选择安全区域",
+        "ALAS_OS_HANDLER_CURRENT_AP_CHECK": "检查当前行动力"
+      }
+    },
+    "B14": {
+      "zh": "探索出错时回到主界面，重置区域后重跑探索流程。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MAP_WORLD": "处理大世界地图页面",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从地球仪进入区域地图",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B15": {
+      "zh": "检查区域入口，判断是否已到最后一个区域。",
+      "nodes": {
+        "ALAS_OS_ZONE_ENTRANCE": "区域入口"
+      }
+    },
+    "B16": {
+      "zh": "全部区域探索完毕，收尾并结束任务。",
+      "nodes": {}
+    },
+    "B17": {
+      "zh": "重跑两次仍未能解开锁定区域，任务异常终止。",
+      "nodes": {}
+    }
+  }
+}

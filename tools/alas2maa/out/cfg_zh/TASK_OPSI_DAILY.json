@@ -1,0 +1,141 @@
+{
+  "task": "TASK_OPSI_DAILY",
+  "summary": "自动完成大型作战（大世界）的每日事务：用掉仓库里的调谐样本、接取并完成日常任务，最后处理港口任务。",
+  "blocks": {
+    "B1": {
+      "zh": "进入大型作战（大世界）页面，准备处理今天的每日事务。",
+      "nodes": {
+        "TASK_OS_OPEN": "打开大型作战（大世界）"
+      }
+    },
+    "B2": {
+      "zh": "打开仓库，使用调谐样本并滚动浏览库存，直到没有可用样本为止。",
+      "nodes": {
+        "ALAS_OS_HANDLER_STORAGE_ENTER": "进入仓库",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OFFENSE": "识别进攻型库存模板",
+        "ALAS_OS_HANDLER_STORAGE_USE": "使用库存物品",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_SURVIVAL": "识别生存类品质库存模板",
+        "ALAS_OS_HANDLER_STORATE_SCROLL": "滚动仓库列表"
+      }
+    },
+    "B3": {
+      "zh": "从地图切到地球视图，进入任务总览页查看可接任务。",
+      "nodes": {
+        "ALAS_OS_MAP_GOTO_GLOBE": "从地图切到地球视图",
+        "ALAS_OS_HANDLER_MAP_WORLD": "确认大世界地图",
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_ENTER": "进入任务总览",
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_CHECK": "确认任务总览页"
+      }
+    },
+    "B4": {
+      "zh": "在任务总览里循环接取任务并确认弹窗，直到没有可接任务或达到上限。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_ACCEPT": "接受任务",
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_ACCEPT_SINGLE": "接受单个任务",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "接完任务后返回地球视图，再回到地图继续后续操作。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从地球视图进入地图",
+        "ALAS_OS_HANDLER_MAP_WORLD": "确认大世界地图"
+      }
+    },
+    "B6": {
+      "zh": "检测到任务数量已达上限的提示，退出任务总览回到地图。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从地球视图进入地图"
+      }
+    },
+    "B7": {
+      "zh": "打开任务列表，准备查找下一个可以完成的日常任务。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_ENTER": "进入任务列表",
+        "ALAS_OS_HANDLER_MISSION_MAP_CHECK": "确认任务地图"
+      }
+    },
+    "B8": {
+      "zh": "检查是否出现月度 BOSS，以便调整扫描范围、找到它下方的日常任务。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_MONTHLY_BOSS": "识别月度 BOSS"
+      }
+    },
+    "B9": {
+      "zh": "检查任务列表中是否还有可领取奖励的任务，没有就结束。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_CHECKOUT": "领取任务奖励"
+      }
+    },
+    "B10": {
+      "zh": "检查当前任务状态，确认是否要继续接取该任务。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_CHECK": "确认任务状态"
+      }
+    },
+    "B11": {
+      "zh": "循环领取任务奖励并确认弹窗，直到区域锁定到任务所在位置。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_CHECKOUT": "领取任务奖励",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_OS_ZONE_PINNED": "确认区域已锁定"
+      }
+    },
+    "B12": {
+      "zh": "根据领取结果决定是初始化当前区域，还是直接前往任务区域。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_CHECKOUT": "领取任务奖励"
+      }
+    },
+    "B13": {
+      "zh": "设好舰队，并下达侦查扫描与潜艇支援指令。",
+      "nodes": {
+        "ALAS_OS_FLEET_BAR": "打开舰队栏",
+        "ALAS_OS_FLEET_1": "选择第一舰队",
+        "ALAS_OS_HANDLER_ORDER_SCAN": "执行侦查扫描指令",
+        "ALAS_OS_HANDLER_ORDER_SUBMARINE": "呼叫潜艇支援"
+      }
+    },
+    "B14": {
+      "zh": "进入战斗并自动搜寻，领取奖励、处理获得物品和舰队减益，直到没有任务可做。",
+      "nodes": {
+        "ALAS_OS_COMBAT_BATTLE_PREPARATION": "进入大世界战斗准备",
+        "ALAS_COMBAT_BATTLE_STATUS_A": "确认战斗状态（A）",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK": "确认自动搜寻已开启",
+        "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD": "领取自动搜寻奖励",
+        "ALAS_OS_FLEET_EMP_DEBUFF": "处理舰队 EMP 减益"
+      }
+    },
+    "B15": {
+      "zh": "退出任务列表并返回大世界地图，结束本轮任务处理。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MISSION_QUIT": "退出任务列表",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_OS_HANDLER_MAP_WORLD": "确认大世界地图"
+      }
+    },
+    "B16": {
+      "zh": "检查港口任务是否有红点提示，有则去处理港口任务。",
+      "nodes": {
+        "ALAS_OS_HANDLER_PORT_MISSION_RED_DOT": "检查港口任务红点"
+      }
+    },
+    "B17": {
+      "zh": "循环前往各个港口，自动搜寻并处理战斗结束后的事项。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MAP_WORLD": "确认大世界地图",
+        "ALAS_OS_ZONE_SAFE": "确认区域安全",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从地球视图进入地图",
+        "ALAS_COMBAT_BATTLE_STATUS_A": "确认战斗状态（A）"
+      }
+    },
+    "B18": {
+      "zh": "所有每日事务处理完毕，任务结束。",
+      "nodes": {}
+    }
+  }
+}

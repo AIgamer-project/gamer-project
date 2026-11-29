@@ -1,0 +1,112 @@
+{
+  "task": "TASK_MINIGAME",
+  "summary": "在游戏室自动领取游戏币并玩新年挑战小游戏，按颜色点按钮刷分，最多玩十局。",
+  "blocks": {
+    "B1": {
+      "zh": "确保已进入学院页，准备进入游戏室。",
+      "nodes": {
+        "PAGE_page_academy": "确认已进入学院页"
+      }
+    },
+    "B2": {
+      "zh": "从学院进入游戏室，并处理进入时的确认弹窗。",
+      "nodes": {
+        "ALAS_UI_ACADEMY_GOTO_GAME_ROOM": "从学院前往游戏室",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B3": {
+      "zh": "回到小游戏主页面，处理游戏币弹窗和返回提示。",
+      "nodes": {
+        "ALAS_MINIGAME_COIN_POPUP": "游戏币弹窗",
+        "ALAS_MINIGAME_BACK": "点击返回",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B4": {
+      "zh": "识别当前游戏币数量，为零就结束任务。",
+      "nodes": {
+        "ALAS_MINIGAME_COIN_HOLDER": "游戏币数量显示"
+      }
+    },
+    "B5": {
+      "zh": "检查游戏币是否偏低且尚未领取，满足条件就去领取。",
+      "nodes": {
+        "ALAS_MINIGAME_COIN": "领取游戏币",
+        "ALAS_MINIGAME_COIN_POPUP": "游戏币弹窗",
+        "ALAS_MINIGAME_BACK": "点击返回"
+      }
+    },
+    "B6": {
+      "zh": "循环点击领取游戏币，处理弹窗后回到选游戏页面。",
+      "nodes": {
+        "ALAS_MINIGAME_COIN": "领取游戏币",
+        "ALAS_MINIGAME_COIN_POPUP": "游戏币弹窗",
+        "ALAS_MINIGAME_BACK": "点击返回",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "进入小游戏列表，确认滚动区域出现并处理弹窗。",
+      "nodes": {
+        "ALAS_MINIGAME_GOTO_CHOOSE_GAME": "前往选择游戏",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE": "确认白条弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B8": {
+      "zh": "向下翻找并进入新年挑战小游戏。",
+      "nodes": {
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_FIRST_TIME": "新年挑战首次进入提示",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_SAFE_AREA": "新年挑战空白处",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ENTRANCE": "新年挑战入口",
+        "ALAS_MINIGAME_GOTO_CHOOSE_GAME": "前往选择游戏",
+        "ALAS_MINIGAME_MINIGAME_SCROLL_AREA": "小游戏列表滚动区域"
+      }
+    },
+    "B9": {
+      "zh": "增加挑战币投入并识别消耗数量，不足则直接退出。",
+      "nodes": {
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ADD_COIN": "增加挑战币",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_COIN_COST_HOLDER": "挑战币消耗数量显示",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_DEC_COIN": "减少挑战币",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B10": {
+      "zh": "开始挑战，按颜色提示点红黄蓝按钮刷分，分数够了就停止。",
+      "nodes": {
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_START": "开始新年挑战",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_CHOOSING": "选择挑战中",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_1": "挑战颜色提示 1",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_2": "挑战颜色提示 2",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_3": "挑战颜色提示 3",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_RED_BUTTON": "点击红色按钮",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_YELLOW_BUTTON": "点击黄色按钮",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_BLUE_BUTTON": "点击蓝色按钮",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_SCORE_HOLDER": "挑战分数显示",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_STOP_PLAY": "停止挑战"
+      }
+    },
+    "B11": {
+      "zh": "挑战结束后退出小游戏，返回选游戏页面。",
+      "nodes": {
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_END": "新年挑战结束",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_EXIT": "退出新年挑战",
+        "ALAS_MINIGAME_BACK": "点击返回",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B12": {
+      "zh": "回到游戏室，判断是否继续下一局。",
+      "nodes": {
+        "PAGE_page_game_room": "确认已进入游戏室"
+      }
+    },
+    "B13": {
+      "zh": "游戏币用尽、玩够十局或没有小游戏实例，任务结束。",
+      "nodes": {}
+    }
+  }
+}

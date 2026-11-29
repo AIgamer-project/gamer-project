@@ -1,0 +1,95 @@
+{
+  "task": "TASK_SHOP_FREQUENT",
+  "summary": "在常驻商店用金币购买设定好的商品，必要时刷新商店，最多购买两轮后返回主界面。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入商店，再进入军需品商店。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_shop": "从主界面进入商店",
+        "ALAS_UI_ACADEMY_GOTO_MUNITIONS": "从学院前往军需品商店"
+      }
+    },
+    "B2": {
+      "zh": "切换到常规商品页，准备按筛选条件购买。",
+      "nodes": {
+        "ALAS_SHOP_NAV_GENERAL": "商店常规商品导航",
+        "ALAS_SHOP_TAB_GENERAL": "常规商品标签页"
+      }
+    },
+    "B3": {
+      "zh": "读取商店金币余额，余额不足就结束购买。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_GOLD_COINS": "商店金币",
+        "ALAS_SHOP_SHOP_OCR_BALANCE": "识别商店余额"
+      }
+    },
+    "B4": {
+      "zh": "循环关闭获得物品和舰船弹窗，点击安全区清遮挡，等商品列表加载稳定。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "商店点击安全区",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "识别当前高亮的商品位，选出下一个要购买的商品。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_SELECT_PR1": "商店选中第 1 个商品",
+        "ALAS_SHOP_SHOP_SELECT_PR2": "商店选中第 2 个商品",
+        "ALAS_SHOP_SHOP_SELECT_PR3": "商店选中第 3 个商品"
+      }
+    },
+    "B6": {
+      "zh": "循环购买选中的商品并确认弹窗，处理遮挡和信息条，直到没有商品可买。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_BUY_CONFIRM": "确认购买商品",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "商店点击安全区",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示"
+      }
+    },
+    "B7": {
+      "zh": "检查商店是否还有刷新按钮、以及是否开启了刷新。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_REFRESH_CHECK": "商店刷新按钮检查"
+      }
+    },
+    "B8": {
+      "zh": "刷新商店并确认弹窗，误触购买确认时点安全区取消。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_REFRESH": "刷新商店",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_MISTAKE": "误触购买确认",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "商店点击安全区"
+      }
+    },
+    "B9": {
+      "zh": "刷新后再买一轮，最多两轮，然后结束购买。",
+      "nodes": {
+        "ALAS_SHOP_NAV_GENERAL": "商店常规商品导航",
+        "ALAS_SHOP_TAB_GENERAL": "常规商品标签页",
+        "ALAS_SHOP_SHOP_GOLD_COINS": "商店金币",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM": "确认购买商品"
+      }
+    },
+    "B10": {
+      "zh": "清理反复弹出的信息条和残留确认弹窗。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B11": {
+      "zh": "退出商店返回主界面。",
+      "nodes": {
+        "ALAS_UI_SHOP_BACK_ARROW": "商店返回箭头",
+        "NAV_STEP_page_shop_to_page_main": "从商店返回主界面"
+      }
+    },
+    "B12": {
+      "zh": "没有可购买的商品或金币不足，本次逛商店结束。",
+      "nodes": {}
+    }
+  }
+}

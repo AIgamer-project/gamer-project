@@ -1,0 +1,116 @@
+{
+  "task": "TASK_EQUIPMENT",
+  "summary": "按装备码批量给舰队各舰船应用或清空装备，装备栏满时自动拆解装备腾出空间。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入舰队页，展开舰队详情并选中旗舰。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_fleet": "从主界面进入舰队页",
+        "ALAS_EQUIPMENT_FLEET_ENTER": "进入舰队",
+        "ALAS_EQUIPMENT_FLEET_ENTER_FLAGSHIP": "进入旗舰详情"
+      }
+    },
+    "B2": {
+      "zh": "长按舰船打开装备信息，直到装备面板出现。",
+      "nodes": {
+        "ALAS_EQUIPMENT_FLEET_DETAIL_ENTER": "进入舰队详情",
+        "ALAS_EQUIPMENT_SHIP_INFO_EQUIPMENT_CHECK": "确认已进入舰船装备信息",
+        "ALAS_EQUIPMENT_EQUIPMENT_OPEN": "打开装备面板"
+      }
+    },
+    "B3": {
+      "zh": "在舰船列表滑动切换目标舰船，确认已换到不同的船。",
+      "nodes": {
+        "ALAS_EQUIPMENT_SWIPE_AREA": "舰船列表滑动区域",
+        "ALAS_EQUIPMENT_SWIPE_CHECK": "确认已滑到另一艘舰船",
+        "ALAS_EQUIPMENT_EQUIPMENT_OPEN": "打开装备面板"
+      }
+    },
+    "B4": {
+      "zh": "点开装备码入口，等待装备码页面出现。",
+      "nodes": {
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE": "装备码入口",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_PAGE_CHECK": "确认已进入装备码页面"
+      }
+    },
+    "B5": {
+      "zh": "确认舰位不为空，检查第六个装备格是否锁定，决定预览检查范围。",
+      "nodes": {
+        "ALAS_EQUIPMENT_EMPTY_SHIP_R": "右侧舰位为空",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5": "装备码第 6 个装备格",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5_LOCKED": "装备码第 6 个装备格已锁定"
+      }
+    },
+    "B6": {
+      "zh": "需要清空装备时，先导出保存当前装备码，再清空并回到装备码入口。",
+      "nodes": {
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EXPORT": "导出当前装备码",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_CLEAR": "清空装备码",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE": "装备码入口"
+      }
+    },
+    "B7": {
+      "zh": "把装备码输入文本框并确认，逐个检查六个装备格的预览结果。",
+      "nodes": {
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_TEXTBOX": "装备码输入框",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTER": "确认输入装备码",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_0": "装备码第 1 个装备格",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_1": "装备码第 2 个装备格",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_2": "装备码第 3 个装备格",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_3": "装备码第 4 个装备格",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_4": "装备码第 5 个装备格",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5": "装备码第 6 个装备格"
+      }
+    },
+    "B8": {
+      "zh": "循环确认应用装备码并处理弹窗，装备满时转去拆解，直到回到装备码入口。",
+      "nodes": {
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_CONFIRM": "确认应用装备码",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_STORAGE_EQUIPMENT_FULL": "装备已满"
+      }
+    },
+    "B9": {
+      "zh": "装备已满时进入拆卸页，设置筛选条件后拆解装备腾出空间。",
+      "nodes": {
+        "ALAS_STORAGE_EQUIPMENT_FULL": "装备已满",
+        "ALAS_STORAGE_EQUIPMENT_FILTER": "设置装备筛选",
+        "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM": "确认装备筛选",
+        "ALAS_STORAGE_DISASSEMBLE": "进入拆卸页",
+        "ALAS_STORAGE_DISASSEMBLE_CANCEL": "拆卸页取消按钮",
+        "ALAS_STORAGE_DISASSEMBLE_CONFIRM": "确认拆卸装备"
+      }
+    },
+    "B10": {
+      "zh": "关闭装备面板回到舰船详情，顺手清理信息条和游戏提示。",
+      "nodes": {
+        "ALAS_EQUIPMENT_EQUIPMENT_CLOSE": "关闭装备面板",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE": "装备码入口",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_HANDLER_GAME_TIPS": "处理游戏提示"
+      }
+    },
+    "B11": {
+      "zh": "切换到下一艘（或上一艘）舰船继续处理，没有下一艘就准备退出。",
+      "nodes": {
+        "ALAS_EQUIPMENT_FLEET_NEXT": "下一艘舰船",
+        "ALAS_EQUIPMENT_FLEET_PREV": "上一艘舰船"
+      }
+    },
+    "B12": {
+      "zh": "舰船处理完毕，点击返回箭头从舰队页回到主界面。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "NAV_STEP_page_fleet_to_page_main": "从舰队页返回主界面"
+      }
+    },
+    "B13": {
+      "zh": "所有目标舰船的装备已应用或清空，任务正常结束。",
+      "nodes": {}
+    },
+    "B14": {
+      "zh": "同一艘船连续滑动没变化或弹出拆解确认，提前结束装备任务。",
+      "nodes": {}
+    }
+  }
+}

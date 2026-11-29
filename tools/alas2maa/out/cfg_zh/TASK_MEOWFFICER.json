@@ -1,0 +1,135 @@
+{
+  "task": "TASK_MEOWFFICER",
+  "summary": "自动购买、训练和强化猫猫，顺手完成猫窝委托并领取奖励，让猫猫持续成长。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经宿舍菜单进入猫猫页，准备处理猫猫的日常事务。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_dormmenu": "从主界面进入宿舍菜单",
+        "NAV_STEP_page_dormmenu_to_page_meowfficer": "从宿舍菜单进入猫猫页",
+        "ALAS_UI_MEOWFFICER_CHECK": "确认已进入猫猫页",
+        "PAGE_page_meowfficer": "当前在猫猫页"
+      }
+    },
+    "B2": {
+      "zh": "等待猫猫界面加载完成，期间处理信息条提示，直到购买按钮出现。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_MEOWFFICER_MEOWFFICER_GET_CHECK": "检查猫猫获取状态"
+      }
+    },
+    "B3": {
+      "zh": "检查是否允许购买猫猫：有购买额度或金币溢出时进入购买流程。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER": "进入猫猫购买界面"
+      }
+    },
+    "B4": {
+      "zh": "循环识别猫猫币和待购猫猫，用上一个/下一个切换，选中要买的猫猫。",
+      "nodes": {
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_COINS": "识别猫猫币数量",
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_CHOOSE": "识别要购买的猫猫",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER": "进入猫猫购买界面",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_PREV": "购买页上一个",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_NEXT": "购买页下一个"
+      }
+    },
+    "B5": {
+      "zh": "循环购买并确认猫猫，跳过结算画面，处理获得物品弹窗，直到购买按钮消失。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY": "购买猫猫",
+        "ALAS_MEOWFFICER_MEOWFFICER_CONFIRM": "确认购买猫猫",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_SKIP": "跳过购买结果",
+        "ALAS_UI_MEOWFFICER_GOTO_DORMMENU": "从猫猫页前往宿舍菜单",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B6": {
+      "zh": "检查猫窝是否有红点提示，有红点才去做猫窝委托。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_RED_DOT": "猫窝红点出现"
+      }
+    },
+    "B7": {
+      "zh": "点击入口进入猫窝窗口，并确认已进入猫窝页。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_ENTER": "进入猫窝",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK": "确认在猫窝页"
+      }
+    },
+    "B8": {
+      "zh": "在猫窝里领取经验、处理委托和物品弹窗，误退出就重新进入，直到没有可做事项。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_ENTER": "进入猫窝",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_1": "猫窝领取经验（一）",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_2": "猫窝领取经验（二）",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHORE": "猫窝委托",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK": "确认在猫窝页"
+      }
+    },
+    "B9": {
+      "zh": "关闭猫窝窗口，回到猫猫页。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_CANCEL": "取消并关闭猫猫窗口"
+      }
+    },
+    "B10": {
+      "zh": "检查是否开启训练，开启了才进入训练流程。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_ENTER": "进入猫猫训练界面"
+      }
+    },
+    "B11": {
+      "zh": "进入训练界面，读取训练容量和猫箱数量，准备安排训练。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_ENTER": "进入猫猫训练界面",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_START": "开始猫猫训练",
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_CAPACITY": "识别猫猫训练容量",
+        "ALAS_MEOWFFICER_MEOWFFICER_BOX_COUNT_GRID_0_0": "猫箱数量第 1 行第 1 格"
+      }
+    },
+    "B12": {
+      "zh": "循环领回已训练完成的猫猫，处理完成提示和物品弹窗。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_COMPLETE": "猫猫训练完成",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FINISH_ALL": "一键完成全部训练",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B13": {
+      "zh": "循环用猫箱里的猫猫填充训练队列，按需锁定或解锁，直到队列排满。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FILL_QUEUE": "填充训练队列",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_EVALUATE": "评估猫猫训练适配",
+        "ALAS_MEOWFFICER_MEOWFFICER_BOX_GRID_0_0": "猫箱第 1 行第 1 格",
+        "ALAS_MEOWFFICER_MEOWFFICER_APPLY_LOCK": "应用锁定",
+        "ALAS_MEOWFFICER_MEOWFFICER_APPLY_UNLOCK": "应用解锁",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_CLICK_SAFE_AREA": "训练页点击安全区"
+      }
+    },
+    "B14": {
+      "zh": "检查是否要做强化（无缝模式或周日），是就进入强化流程。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_ENTER": "进入猫猫强化界面"
+      }
+    },
+    "B15": {
+      "zh": "在强化界面循环喂食猫猫并确认强化，完成后退出。",
+      "nodes": {
+        "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_ENTER": "进入猫猫强化界面",
+        "ALAS_MEOWFFICER_MEOWFFICER_FEED_ENTER": "进入喂食界面",
+        "ALAS_MEOWFFICER_MEOWFFICER_FEED_CONFIRM": "确认喂食",
+        "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_CONFIRM": "确认强化",
+        "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_0_0": "喂食栏第 1 行第 1 格",
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_FEED": "识别喂食材料"
+      }
+    },
+    "B16": {
+      "zh": "本轮猫猫事务处理完毕，等待下次服务器更新后再继续。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "task": "TASK_SHOP_ONCE",
+  "summary": "自动逛一遍商店，在功勋、公会、核心和勋章商店购买商品并刷新。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经学院进入军需商店，并清除点击记录。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_shop": "从主界面进入商店",
+        "ALAS_UI_ACADEMY_GOTO_MUNITIONS": "从学院进入军需商店"
+      }
+    },
+    "B2": {
+      "zh": "切到综合页的功勋商店页签。",
+      "nodes": {
+        "ALAS_SHOP_NAV_GENERAL": "切到综合商店",
+        "ALAS_SHOP_TAB_MERIT": "切到功勋商店页签"
+      }
+    },
+    "B3": {
+      "zh": "识别余额并循环购买功勋商品，处理确认和遮挡，直到回到返回箭头。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_OCR_BALANCE": "识别商店余额",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM": "确认购买商品",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "点击安全区域",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_UI_SHOP_BACK_ARROW": "商店返回箭头"
+      }
+    },
+    "B4": {
+      "zh": "检查并刷新功勋商店，准备下一轮购买。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_REFRESH_CHECK": "检查商店刷新按钮",
+        "ALAS_SHOP_SHOP_REFRESH": "刷新商店",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "切到综合页的公会商店页签，准备选择数量的购买界面。",
+      "nodes": {
+        "ALAS_SHOP_NAV_GENERAL": "切到综合商店",
+        "ALAS_SHOP_TAB_GUILD": "切到公会商店页签",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT": "选择购买数量确认",
+        "ALAS_SHOP_SELECT_PLUS": "增加选择数量",
+        "ALAS_SHOP_SELECT_MINUS": "减少选择数量"
+      }
+    },
+    "B6": {
+      "zh": "循环调整数量并购买公会商品，识别余额直到回到返回箭头。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT": "选择购买数量确认",
+        "ALAS_SHOP_SELECT_PLUS": "增加选择数量",
+        "ALAS_SHOP_SELECT_MINUS": "减少选择数量",
+        "ALAS_SHOP_SHOP_OCR_BALANCE": "识别商店余额"
+      }
+    },
+    "B7": {
+      "zh": "切到月度页的核心商店页签，准备调整购买数量的界面。",
+      "nodes": {
+        "ALAS_SHOP_NAV_MONTHLY": "切到月度商店",
+        "ALAS_SHOP_TAB_CORE_MONTHLY": "切到核心月度商店页签",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT": "确认购买数量",
+        "ALAS_SHOP_AMOUNT_MAX": "数量设为最大",
+        "ALAS_SHOP_AMOUNT_PLUS": "增加数量",
+        "ALAS_SHOP_AMOUNT_MINUS": "减少数量"
+      }
+    },
+    "B8": {
+      "zh": "循环设置数量并购买核心商店商品，直到确认购买。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT": "确认购买数量",
+        "ALAS_SHOP_AMOUNT_MAX": "数量设为最大",
+        "ALAS_SHOP_AMOUNT_PLUS": "增加数量",
+        "ALAS_SHOP_AMOUNT_MINUS": "减少数量"
+      }
+    },
+    "B9": {
+      "zh": "切到月度页的勋章商店页签，并滚动到列表顶部。",
+      "nodes": {
+        "ALAS_SHOP_NAV_MONTHLY": "切到月度商店",
+        "ALAS_SHOP_TAB_MEDAL": "切到勋章商店页签",
+        "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814": "勋章商店列表滚动区域"
+      }
+    },
+    "B10": {
+      "zh": "检查商品库存，若已有售罄商品则提前结束购买。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_SELECT_STOCK": "检查商品库存",
+        "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814": "勋章商店列表滚动区域"
+      }
+    },
+    "B11": {
+      "zh": "循环购买勋章商店商品，处理两种确认界面和弹窗。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_BUY_CONFIRM": "确认购买商品",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT": "确认购买数量",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT": "选择购买数量确认",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "点击安全区域",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B12": {
+      "zh": "滚动勋章商店列表到下一页，重新识别商品继续购买。",
+      "nodes": {
+        "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814": "勋章商店列表滚动区域",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "点击安全区域"
+      }
+    },
+    "B13": {
+      "zh": "检查并刷新商店，完成收尾。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_REFRESH_CHECK": "检查商店刷新按钮",
+        "ALAS_SHOP_SHOP_REFRESH": "刷新商店",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B14": {
+      "zh": "退出商店，回到主界面。",
+      "nodes": {
+        "ALAS_UI_SHOP_BACK_ARROW": "商店返回箭头",
+        "NAV_STEP_page_shop_to_page_main": "从商店返回主界面"
+      }
+    },
+    "B15": {
+      "zh": "售罄商品提前出现或四个商店全部买完，正常结束。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "余额不足或购买循环未能回到返回箭头，提前结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "task": "TASK_TACTICAL",
+  "summary": "在战术学院自动为舰船安排学员、选择技能和教材上课，并领取课程完成奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入奖励页，准备处理战术学院。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reward": "从主界面进入奖励页"
+      }
+    },
+    "B2": {
+      "zh": "循环领取战术学院的课程奖励，处理学员、快速训练、弹窗和页面跳转，直到回到奖励页。",
+      "nodes": {
+        "ALAS_TACTICAL_ADD_NEW_STUDENT": "添加新学员",
+        "ALAS_TACTICAL_RAPID_TRAINING": "快速训练",
+        "ALAS_UI_TACTICAL_CHECK": "确认在战术学院页",
+        "ALAS_UI_TACTICAL_CHECK_2": "确认战术学院页（备用识别）",
+        "ALAS_TACTICAL_REWARD_2": "领取战术学院奖励",
+        "ALAS_UI_WHITE_REWARD_2_WHITE": "领取战术学院奖励（白条）",
+        "ALAS_UI_REWARD_GOTO_TACTICAL": "从奖励页前往战术学院",
+        "ALAS_UI_WHITE_REWARD_GOTO_TACTICAL_WHITE": "从奖励页前往战术学院（白条）",
+        "ALAS_UI_MAIN_GOTO_REWARD": "从主界面前往奖励页",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_HANDLER_MISSION_POPUP_GO": "任务弹窗点击前往",
+        "ALAS_HANDLER_MISSION_POPUP_ACK": "任务弹窗点击确认",
+        "ALAS_UI_REWARD_CHECK": "确认在奖励页"
+      }
+    },
+    "B3": {
+      "zh": "如果弹出船坞页，准备为学员挑选合适的舰船。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_CHECK": "确认在船坞页"
+      }
+    },
+    "B4": {
+      "zh": "在船坞挑选符合等级要求的舰船；船坞为空则放弃并返回。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_EMPTY": "船坞已空",
+        "ALAS_RETIRE_SHIP_CONFIRM": "确认选择舰船",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B5": {
+      "zh": "出现技能确认界面时，准备给学员挑选技能。",
+      "nodes": {
+        "ALAS_TACTICAL_SKILL_CONFIRM": "确认技能选择"
+      }
+    },
+    "B6": {
+      "zh": "选择未满级的技能并确认。",
+      "nodes": {
+        "ALAS_TACTICAL_SKILL_GRIDS_0_0": "技能栏第 1 行第 1 格",
+        "ALAS_TACTICAL_SKILL_GRIDS_0_1": "技能栏第 1 行第 2 格",
+        "ALAS_TACTICAL_SKILL_GRIDS_0_2": "技能栏第 1 行第 3 格",
+        "ALAS_TACTICAL_SKILL_CONFIRM": "确认技能选择"
+      }
+    },
+    "B7": {
+      "zh": "出现开始上课界面时，准备挑选教材。",
+      "nodes": {
+        "ALAS_TACTICAL_TACTICAL_CLASS_START": "开始上课"
+      }
+    },
+    "B8": {
+      "zh": "循环挑选教材并识别技能经验，有教材就开始上课，没有就取消。",
+      "nodes": {
+        "ALAS_TACTICAL_BOOKS_GRID_0_0": "教材栏第 1 行第 1 格",
+        "ALAS_TACTICAL_BOOKS_GRID_0_1": "教材栏第 1 行第 2 格",
+        "ALAS_TACTICAL_BOOKS_GRID_1_0": "教材栏第 2 行第 1 格",
+        "ALAS_TACTICAL_BOOKS_GRID_1_1": "教材栏第 2 行第 2 格",
+        "ALAS_TACTICAL_OCR_SKILL_EXP": "识别技能经验教材",
+        "ALAS_TACTICAL_TACTICAL_CLASS_START": "开始上课",
+        "ALAS_TACTICAL_TACTICAL_CLASS_CANCEL": "取消上课"
+      }
+    },
+    "B9": {
+      "zh": "检查是否弹出教材不足提示。",
+      "nodes": {
+        "ALAS_TACTICAL_BOOK_EMPTY_POPUP": "教材不足弹窗"
+      }
+    },
+    "B10": {
+      "zh": "教材不足时返回，把任务延到明天。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B11": {
+      "zh": "检查是否误入了 META 技能页。",
+      "nodes": {
+        "ALAS_TACTICAL_TACTICAL_META": "误入 META 技能页"
+      }
+    },
+    "B12": {
+      "zh": "误入 META 技能页时返回，换下一艘船。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B13": {
+      "zh": "还在战术学院页就读取课程完成时间并返回。",
+      "nodes": {
+        "ALAS_UI_TACTICAL_CHECK_2": "确认战术学院页（备用识别）",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B14": {
+      "zh": "根据课程完成情况设置下次运行时间。",
+      "nodes": {
+        "ALAS_UI_REWARD_CHECK": "确认在奖励页"
+      }
+    },
+    "B15": {
+      "zh": "有课程正在进行，按完成时间延后任务并结束。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "没有正在进行的战术学院任务，本次运行结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "task": "TASK_DORM",
+  "summary": "自动给后宅的舰船喂食、一键收取后宅产出、按预算购买家具，并按驻守舰船数安排下次运行时间。",
+  "blocks": {
+    "B1": {
+      "zh": "检查后宅开关：喂食、收取、买家具三个全关就直接结束任务。",
+      "nodes": {
+        "ALAS_UI_DORMMENU_CHECK": "确认在后宅菜单页"
+      }
+    },
+    "B2": {
+      "zh": "从主界面进入后宅菜单，处理信息栏提示后进入后宅内部。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_dormmenu": "从主界面进入后宅菜单",
+        "NAV_STEP_page_dormmenu_to_page_dorm": "从后宅菜单进入后宅",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息栏提示"
+      }
+    },
+    "B3": {
+      "zh": "循环关掉可能弹出的管理或家具商店界面，直到进入喂食界面。",
+      "nodes": {
+        "ALAS_UI_DORM_CHECK": "确认在后宅页",
+        "ALAS_DORM_DORM_FEED_ENTER": "进入后宅喂食界面",
+        "ALAS_DORM_DORM_MANAGE": "进入后宅管理",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_QUIT": "退出家具商店",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST": "家具商店第一个商品",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST_SELECTED": "家具商店第一个商品已选中",
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口",
+        "ALAS_DORM_DORM_FEED_CHECK": "确认在喂食界面"
+      }
+    },
+    "B4": {
+      "zh": "识别当前食物和填充量，按筛选条件选食物并喂食，直到喂满或喂不动。",
+      "nodes": {
+        "ALAS_DORM_OCR_DORM_FILL": "识别后宅食物填充量",
+        "ALAS_DORM_DORM_FEED_CHECK": "确认在喂食界面",
+        "ALAS_DORM_FOOD_PLUS": "增加食物",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "喂食完成后退出喂食界面，回到后宅主页。",
+      "nodes": {
+        "ALAS_DORM_DORM_FEED_CHECK": "确认在喂食界面",
+        "ALAS_DORM_DORM_FEED_ENTER": "进入后宅喂食界面",
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口",
+        "ALAS_UI_DORM_CHECK": "确认在后宅页"
+      }
+    },
+    "B6": {
+      "zh": "一键收取后宅产出，直到信息栏没有新提示。",
+      "nodes": {
+        "ALAS_DORM_DORM_QUICK_COLLECT": "后宅一键收取",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息栏提示",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "检查是否开启了自动购买家具。",
+      "nodes": {
+        "ALAS_DORM_DORM_FURNITURE_SHOP_ENTER": "进入家具商店"
+      }
+    },
+    "B8": {
+      "zh": "进入家具商店设置预算、买下全部可选家具并确认，直到倒计时刷新。",
+      "nodes": {
+        "ALAS_DORM_DORM_FURNITURE_BUY_SET": "设置家具购买预算",
+        "ALAS_DORM_DORM_FURNITURE_BUY_ALL": "购买全部可选家具",
+        "ALAS_DORM_DORM_FURNITURE_BUY_CONFIRM": "确认购买家具",
+        "ALAS_DORM_DORM_FURNITURE_CONFIRM": "确认家具操作",
+        "ALAS_DORM_DORM_FURNITURE_COUNTDOWN": "识别家具购买倒计时"
+      }
+    },
+    "B9": {
+      "zh": "退出家具商店回到后宅主页，准备统计驻守舰船。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_UI_DORM_CHECK": "确认在后宅页"
+      }
+    },
+    "B10": {
+      "zh": "处理弹窗并识别后宅当前的舰船位数量。",
+      "nodes": {
+        "ALAS_DORM_DORM_FURNITURE_CONFIRM": "确认家具操作",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_DORM_OCR_DORM_SLOT": "识别后宅舰船位数量"
+      }
+    },
+    "B11": {
+      "zh": "按识别到的舰船数计算下次运行间隔。",
+      "nodes": {
+        "ALAS_DORM_OCR_DORM_SLOT": "识别后宅舰船位数量"
+      }
+    },
+    "B12": {
+      "zh": "按算出的时间间隔安排下次运行，后宅任务结束。",
+      "nodes": {}
+    },
+    "B13": {
+      "zh": "三个开关全关，任务停止并结束。",
+      "nodes": {}
+    },
+    "B14": {
+      "zh": "读取舰船数超时，按默认间隔结束本次任务。",
+      "nodes": {}
+    }
+  }
+}

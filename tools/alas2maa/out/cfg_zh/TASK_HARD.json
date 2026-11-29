@@ -1,0 +1,86 @@
+{
+  "task": "TASK_HARD",
+  "summary": "自动反复刷困难模式战役关卡，直到用尽当天的剩余次数。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入作战菜单并打开战役页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN": "从作战菜单前往战役",
+        "ALAS_UI_CAMPAIGN_CHECK": "确认处于战役页"
+      }
+    },
+    "B2": {
+      "zh": "翻到目标章节并切换到困难模式的关卡准备界面。",
+      "nodes": {
+        "ALAS_CAMPAIGN_CHAPTER_NEXT": "切换到下一章节",
+        "ALAS_CAMPAIGN_CHAPTER_PREV": "切换到上一章节",
+        "ALAS_CAMPAIGN_SWITCH_1_HARD": "切换到困难模式",
+        "ALAS_MAP_MAP_PREPARATION_HARD": "确认困难模式地图准备画面"
+      }
+    },
+    "B3": {
+      "zh": "配置困难图的固定舰队，并进入装备界面。",
+      "nodes": {
+        "ALAS_MAP_FLEET_PREPARATION": "进入舰队准备界面",
+        "ALAS_MAP_FLEET_1_IN_USE": "第 1 舰队已就绪",
+        "ALAS_MAP_FLEET_2_IN_USE": "第 2 舰队已就绪",
+        "ALAS_HARD_EQUIP_ENTER_1": "进入困难图装备界面"
+      }
+    },
+    "B4": {
+      "zh": "识别困难模式今日剩余的挑战次数。",
+      "nodes": {
+        "ALAS_HARD_OCR_HARD_REMAIN": "识别困难模式剩余次数"
+      }
+    },
+    "B5": {
+      "zh": "确认仍处于困难模式的战役页，准备开始循环挑战。",
+      "nodes": {
+        "PAGE_page_campaign": "确认处于战役页",
+        "ALAS_CAMPAIGN_SWITCH_1_HARD": "切换到困难模式"
+      }
+    },
+    "B6": {
+      "zh": "循环挑战关卡，开启自动战斗并处理战斗结算弹窗。",
+      "nodes": {
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备界面",
+        "ALAS_COMBAT_COMBAT_AUTO": "开启自动战斗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_EXP_INFO_S": "查看 S 胜评价经验信息",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "清理战斗结束弹窗，并取消战斗界面的暂停状态。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口",
+        "ALAS_COMBAT_UI_PAUSE": "战斗界面暂停状态"
+      }
+    },
+    "B8": {
+      "zh": "退出自动搜索菜单。",
+      "nodes": {
+        "ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT": "退出自动搜索菜单"
+      }
+    },
+    "B9": {
+      "zh": "确认界面空闲，准备调度领取奖励任务。",
+      "nodes": {
+        "ALAS_UI_IDLE": "界面处于空闲状态",
+        "PAGE_page_campaign": "确认处于战役页"
+      }
+    },
+    "B10": {
+      "zh": "战斗中断或结束时执行撤退，然后收尾。",
+      "nodes": {
+        "ALAS_MAP_WITHDRAW": "撤退"
+      }
+    },
+    "B11": {
+      "zh": "剩余次数已用完，延迟到服务器更新并调用奖励任务后结束。",
+      "nodes": {}
+    }
+  }
+}

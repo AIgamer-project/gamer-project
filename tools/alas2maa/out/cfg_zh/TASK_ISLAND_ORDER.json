@@ -1,0 +1,128 @@
+{
+  "task": "TASK_ISLAND_ORDER",
+  "summary": "自动识别并领取小屋的紧急、普通和季节订单，满足不了需求的订单则拒绝或记下冷却时间等待下次。",
+  "blocks": {
+    "B1": {
+      "zh": "从小屋手机界面切换到订单页，准备处理订单。",
+      "nodes": {
+        "NAV_STEP_page_island_phone_to_page_island_order": "从小屋手机界面进入订单页"
+      }
+    },
+    "B2": {
+      "zh": "扫描订单页上的所有订单，识别普通、紧急、季节订单并剔除处于冷却中的订单。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": "订单页背景（回到订单列表）",
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT": "接受普通订单",
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT": "接受紧急订单",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP": "订单冷却加速"
+      }
+    },
+    "B3": {
+      "zh": "依次点开紧急订单查看需求，处理弹出的提示条和确认窗口。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT": "接受紧急订单",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK": "查看订单需求",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B4": {
+      "zh": "点击紧急订单提交，可升级时升级，点安全区避开干扰，再确认订单回到列表。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_LEVEL_UP": "订单升级",
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击安全区域",
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT": "接受紧急订单",
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": "订单页背景（回到订单列表）"
+      }
+    },
+    "B5": {
+      "zh": "检查普通订单需求是否满足，满足就提交，不满足则拒绝并记录冷却时间。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT": "接受普通订单",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK": "查看订单需求",
+        "ALAS_ISLAND_ISLAND_ORDER_REJECT": "拒绝订单",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP": "订单冷却加速",
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": "订单页背景（回到订单列表）"
+      }
+    },
+    "B6": {
+      "zh": "检查季节订单需求，满足则提交并升级，不满足就跳过，回到订单列表。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT": "接受普通订单",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK": "查看订单需求",
+        "ALAS_ISLAND_ISLAND_ORDER_LEVEL_UP": "订单升级",
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": "订单页背景（回到订单列表）"
+      }
+    },
+    "B7": {
+      "zh": "确认仍在订单页；有订单提交成功就回去重新扫描，否则进入收尾。",
+      "nodes": {
+        "PAGE_page_island_order": "确认已进入订单页"
+      }
+    },
+    "B8": {
+      "zh": "检查订单页状态，没有季节订单时更新卡住记录，必要时重新规划小屋生产。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": "订单页背景（回到订单列表）"
+      }
+    },
+    "B9": {
+      "zh": "逐个检查冷却中的普通订单，识别剩余时间，时间为零就点进去查看需求。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP": "订单冷却加速",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME": "识别订单冷却剩余时间",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK": "查看订单需求"
+      }
+    },
+    "B10": {
+      "zh": "根据记下的订单剩余时间决定下次运行时间，没有待等订单就按默认时间结束。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME": "识别订单冷却剩余时间"
+      }
+    },
+    "B11": {
+      "zh": "有需要等待的订单，按最早的可提交时间设定下次运行后结束。",
+      "nodes": {}
+    },
+    "B12": {
+      "zh": "没有要等待的订单，按默认更新时间正常结束。",
+      "nodes": {}
+    },
+    "B13": {
+      "zh": "没有识别到任何可提交的订单，跳过订单处理直接进入收尾。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND": "订单页背景（回到订单列表）"
+      }
+    },
+    "B14": {
+      "zh": "紧急订单需求不满足，读取剩余冷却时间记入等待列表，继续处理普通订单。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME": "识别订单冷却剩余时间"
+      }
+    },
+    "B15": {
+      "zh": "订单提交超时，可能出了异常，本轮任务结束。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "普通订单需求不满足，循环拒绝订单并记录冷却时间，再继续季节订单。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_REJECT": "拒绝订单",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME": "识别订单冷却剩余时间"
+      }
+    },
+    "B17": {
+      "zh": "季节订单需求不满足，点击安全区并更新卡住记录，然后回到收尾。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击安全区域"
+      }
+    },
+    "B18": {
+      "zh": "订单冷却时间识别失败，点进订单页重新读取需求页上的剩余时间。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK": "查看订单需求",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME": "识别订单冷却剩余时间"
+      }
+    }
+  }
+}

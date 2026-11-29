@@ -1,0 +1,93 @@
+{
+  "task": "TASK_ISLAND_COLLECT",
+  "summary": "自动在岛屿管理页安排空闲角色进行资源采集；若采集处于冷却或无法安排则跳过，稍后再试。",
+  "blocks": {
+    "B1": {
+      "zh": "从岛屿手机页进入岛屿管理页，准备开始采集。",
+      "nodes": {
+        "NAV_STEP_page_island_phone_to_page_island_manage": "从岛屿手机页进入岛屿管理页"
+      }
+    },
+    "B2": {
+      "zh": "循环寻找并点击采集入口，直到出现采集选择界面。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER": "进入采集选择界面"
+      }
+    },
+    "B3": {
+      "zh": "检查信息条提示和采集按钮状态，补选未选的采集地点并确认选择。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE": "采集开始按钮（不可用状态）",
+        "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_1": "选择采集地点一",
+        "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_2": "选择采集地点二",
+        "ALAS_ISLAND_ISLAND_COLLECT_SELECT_CONFIRM": "确认采集选择"
+      }
+    },
+    "B4": {
+      "zh": "确认采集可用后继续执行，否则取消选择返回。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE": "采集开始按钮（不可用状态）"
+      }
+    },
+    "B5": {
+      "zh": "循环点击各个工作位格子，直到打开宿舍选人页。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_0_0": "点击工作位格子（0,0）",
+        "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_1_0": "点击工作位格子（1,0）",
+        "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_2_0": "点击工作位格子（2,0）",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK": "确认已进入宿舍选人页"
+      }
+    },
+    "B6": {
+      "zh": "在宿舍列表里挑出符合条件的角色，按序排列并确认选择。",
+      "nodes": {
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CARD_GRIDS_0_0": "选择宿舍角色卡（0,0）",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_SORT_DESC": "按降序排列宿舍角色",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHARACTER_CONFIRM": "确认选择宿舍角色"
+      }
+    },
+    "B7": {
+      "zh": "确认选人结果：找不到合适角色就退出宿舍，找到则带回采集界面。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE": "采集开始按钮（不可用状态）"
+      }
+    },
+    "B8": {
+      "zh": "检查开始采集按钮，确认采集已经成功启动。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_COLLECT_START": "点击开始采集"
+      }
+    },
+    "B9": {
+      "zh": "循环处理弹窗并再次确认采集入口，直到采集正式开始。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_ISLAND_ISLAND_COLLECT_START": "点击开始采集",
+        "ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER": "进入采集选择界面"
+      }
+    },
+    "B10": {
+      "zh": "采集不可用时点击取消，退出选择界面回到岛屿管理页。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_COLLECT_SELECT_CANCEL": "取消采集选择"
+      }
+    },
+    "B11": {
+      "zh": "采集可能还在冷却中，本次跳过，等待服务器更新后再试。",
+      "nodes": {}
+    },
+    "B12": {
+      "zh": "没能安排好角色或点击工作位超时，采集失败，稍后重试。",
+      "nodes": {}
+    },
+    "B13": {
+      "zh": "未能确认开始采集，本次失败，稍后重试。",
+      "nodes": {}
+    },
+    "B14": {
+      "zh": "采集已成功安排，确认所有空位状态后结束任务。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "task": "TASK_COMMISSION",
+  "summary": "自动领取已完成的委托奖励，并挑选每日和紧急委托开始新任务，同时安排下次运行时间。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入奖励页，作为委托任务的入口。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reward": "从主界面进入奖励页"
+      }
+    },
+    "B2": {
+      "zh": "循环点击各种奖励提示领取已完成委托的物品和舰船，石油满时转去补食物。",
+      "nodes": {
+        "ALAS_COMMISSION_EXP_INFO_S_REWARD": "经验情报 S 奖励",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_GET_ITEMS_3": "处理获得物品弹窗（三）",
+        "ALAS_COMMISSION_REWARD_1": "委托奖励（一）",
+        "ALAS_UI_WHITE_REWARD_1_WHITE": "白条奖励（一）",
+        "ALAS_UI_REWARD_GOTO_COMMISSION": "从奖励页前往委托页",
+        "ALAS_UI_WHITE_REWARD_GOTO_COMMISSION_WHITE": "从白条奖励页前往委托页",
+        "ALAS_UI_MAIN_GOTO_REWARD": "从主界面前往奖励页",
+        "ALAS_COMMISSION_OIL_MAXED": "石油已满",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B3": {
+      "zh": "清理反复弹出的信息条和确认弹窗，避免遮挡委托页。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B4": {
+      "zh": "先切到紧急委托列表强制刷新，再切回每日委托列表。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_URGENT": "紧急委托",
+        "ALAS_COMMISSION_COMMISSION_DAILY": "每日委托"
+      }
+    },
+    "B5": {
+      "zh": "在每日委托列表里逐页滑动扫描，找出可开始的委托。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA": "委托列表滚动区域"
+      }
+    },
+    "B6": {
+      "zh": "再扫描紧急委托列表，必要时把夜间委托折算后再重新扫描。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_URGENT": "紧急委托",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA": "委托列表滚动区域"
+      }
+    },
+    "B7": {
+      "zh": "筛选出符合过滤条件且运行数量未满的待开始委托。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_HAS_PENDING": "有可开始的委托"
+      }
+    },
+    "B8": {
+      "zh": "逐个开始每日委托，处理推荐舰队、确认弹窗和船坞检查，选错就返回重试。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_DAILY": "每日委托",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA": "委托列表滚动区域",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_COMMISSION_COMMISSION_START": "开始委托",
+        "ALAS_COMMISSION_COMMISSION_ADVICE": "委托建议（推荐舰队）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_RETIRE_DOCK_CHECK": "确认已进入船坞"
+      }
+    },
+    "B9": {
+      "zh": "石油满导致领奖失败时，去宿舍买食物消耗石油，再回奖励页重试领奖。",
+      "nodes": {
+        "ALAS_DORM_DORM_BUY_FOOD_ENTER": "进入宿舍购买食物",
+        "ALAS_DORM_DORM_BUY_FOOD_CONFIRM": "确认购买食物",
+        "ALAS_UI_DORM_GOTO_MAIN": "从宿舍返回主界面",
+        "NAV_STEP_page_main_to_page_reward": "从主界面进入奖励页"
+      }
+    },
+    "B10": {
+      "zh": "逐个开始紧急委托，处理推荐舰队和确认弹窗，选错就返回重试。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_URGENT": "紧急委托",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA": "委托列表滚动区域",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_COMMISSION_COMMISSION_START": "开始委托",
+        "ALAS_COMMISSION_COMMISSION_ADVICE": "委托建议（推荐舰队）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B11": {
+      "zh": "选错委托或没找到目标时，重置委托模式并滑回列表顶部重新查找。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_URGENT": "紧急委托",
+        "ALAS_COMMISSION_COMMISSION_DAILY": "每日委托",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA": "委托列表滚动区域"
+      }
+    },
+    "B12": {
+      "zh": "确认在委托页，按已开始委托的完成时间设定下次运行时间。",
+      "nodes": {
+        "PAGE_page_commission": "确认已进入委托页"
+      }
+    },
+    "B13": {
+      "zh": "检查待开始委托数量，判断是否需要为刷钻石任务让路。",
+      "nodes": {
+        "ALAS_COMMISSION_COMMISSION_HAS_PENDING": "有可开始的委托"
+      }
+    },
+    "B14": {
+      "zh": "有足够待办委托时，延迟刷钻石任务到委托完成时间后，任务结束。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "没有委托运行或不需要延迟刷钻石，委托任务正常结束。",
+      "nodes": {}
+    }
+  }
+}

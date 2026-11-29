@@ -1,0 +1,135 @@
+{
+  "task": "TASK_EVENT_SHOP",
+  "summary": "自动扫描活动商店货架并购买商品，按点数、石油和活动截止时间合理花费。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入商店页，作为活动商店任务的入口。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_shop": "从主界面进入商店"
+      }
+    },
+    "B2": {
+      "zh": "从商店前往军需品页，等待页面加载出来。",
+      "nodes": {
+        "ALAS_UI_SHOP_GOTO_MUNITIONS": "从商店前往军需品页"
+      }
+    },
+    "B3": {
+      "zh": "检查通用商店和活动商店标签，判断当前是否有活动商店可以进入。",
+      "nodes": {
+        "ALAS_SHOP_NAV_GENERAL": "通用商店导航标签",
+        "ALAS_SHOP_EVENT_NO_NAV_EVENT_CHECK": "活动商店标签未出现"
+      }
+    },
+    "B4": {
+      "zh": "从通用商店切换到活动商店标签。",
+      "nodes": {
+        "ALAS_SHOP_NAV_EVENT": "切换到活动商店标签"
+      }
+    },
+    "B5": {
+      "zh": "逐个选择活动商店的标签页，准备处理每一个商店。",
+      "nodes": {
+        "NAV_PICK_0_MAIN": "选择活动商店标签（第 1 个）"
+      }
+    },
+    "B6": {
+      "zh": "识别商店余额，确认活动商店货架已经加载完成。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_OCR_BALANCE": "识别商店余额（点数）"
+      }
+    },
+    "B7": {
+      "zh": "循环扫描活动商店货架，识别商品和价格并滚动到下一页，直到扫完。",
+      "nodes": {
+        "ALAS_SHOP_EVENT_TEMPLATE_COST_PRICE_BACKGROUND": "匹配商品价格背景",
+        "ALAS_SHOP_SELECT_GRID_5X1_0_0": "选择商品格（第 1 行第 1 格）",
+        "ALAS_SHOP_EVENT_EVENT_SHOP_SCROLL_AREA": "活动商店滚动区域",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示"
+      }
+    },
+    "B8": {
+      "zh": "检查当前商店是否扫描到商品，没有商品就结束当前商店。",
+      "nodes": {}
+    },
+    "B9": {
+      "zh": "读取活动截止时间和点数余额，判断购买策略和剩余点数。",
+      "nodes": {
+        "ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE": "活动商店截止时间",
+        "ALAS_SHOP_EVENT_SHOP_EVENT_20240521": "活动商店 20240521 版本",
+        "ALAS_SHOP_SHOP_OCR_BALANCE": "识别商店余额（点数）",
+        "ALAS_SHOP_EVENT_SHOP_OCR_BALANCE_SECOND": "识别商店余额（备用位置）"
+      }
+    },
+    "B10": {
+      "zh": "按价格购买舰船等与活动点数挂钩的商品，点数不足时保留点数。",
+      "nodes": {
+        "ALAS_SHOP_SELECT_GRID_5X1_1_0": "选择商品格（第 2 行第 1 格）",
+        "ALAS_SHOP_SHOP_OCR_OIL": "识别商店石油数量",
+        "ALAS_SHOP_SHOP_OCR_OIL_CHECK": "检查石油数量是否足够",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B11": {
+      "zh": "检查活动是否接近结束，决定要不要提前购买未获得的商品。",
+      "nodes": {
+        "ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE": "活动商店截止时间"
+      }
+    },
+    "B12": {
+      "zh": "活动临近结束时，逐个购买之前没拿到的商品。",
+      "nodes": {
+        "ALAS_SHOP_SELECT_GRID_5X1_2_0": "选择商品格（第 3 行第 1 格）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B13": {
+      "zh": "按自定义或预设过滤规则筛选商品，过滤后为空就结束。",
+      "nodes": {
+        "ALAS_SHOP_SELECT_GRID_5X1_3_0": "选择商品格（第 4 行第 1 格）"
+      }
+    },
+    "B14": {
+      "zh": "循环购买筛选后的商品，调整数量并确认购买，处理获得的舰船、物品和各种弹窗。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_OCR_OIL": "识别商店石油数量",
+        "ALAS_SHOP_SHOP_OCR_BALANCE": "识别商店余额（点数）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_SHOP_AMOUNT_MAX": "数量设为最大",
+        "ALAS_SHOP_AMOUNT_MINUS": "减少数量",
+        "ALAS_SHOP_AMOUNT_PLUS": "增加数量",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT": "确认购买数量",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM": "确认购买",
+        "ALAS_SHOP_EVENT_SHOP_EVENT_BUY_CONFIRM": "确认活动商店购买",
+        "ALAS_UI_WHITE_BACK_ARROW_WHITE": "点击白条返回箭头",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA": "点击空白处关闭弹窗",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_MEOWFFICER_MEOWFFICER_GET_CHECK": "确认获得猫步",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_3": "处理获得物品弹窗（三）"
+      }
+    },
+    "B15": {
+      "zh": "处理完一个商店后切换到下一个活动商店标签。",
+      "nodes": {
+        "NAV_PICK_0_MAIN": "选择活动商店标签（第 1 个）"
+      }
+    },
+    "B16": {
+      "zh": "遇到商品识别错误时，在通用商店和活动商店之间来回切换重试。",
+      "nodes": {
+        "ALAS_SHOP_NAV_GENERAL": "通用商店导航标签",
+        "ALAS_SHOP_NAV_EVENT": "切换到活动商店标签"
+      }
+    },
+    "B17": {
+      "zh": "所有商品都处理完成，正常结束。",
+      "nodes": {}
+    },
+    "B18": {
+      "zh": "当前没有活动商店，提前结束。",
+      "nodes": {}
+    }
+  }
+}

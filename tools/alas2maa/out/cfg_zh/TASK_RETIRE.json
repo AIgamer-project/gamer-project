@@ -1,0 +1,129 @@
+{
+  "task": "TASK_RETIRE",
+  "summary": "在船坞自动筛选并退役多余的舰船，回收资源，必要时把船用作强化材料。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入船坞，准备识别退役入口。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_dock": "从主界面进入船坞",
+        "ALAS_UI_MAIN_GOTO_DOCK": "从主界面前往船坞"
+      }
+    },
+    "B2": {
+      "zh": "检查船坞是否出现退役入口，没有就说明本次无需退役。",
+      "nodes": {
+        "ALAS_RETIRE_RETIRE_APPEAR_1": "退役入口出现（一）",
+        "ALAS_RETIRE_RETIRE_APPEAR_2": "退役入口出现（二）",
+        "ALAS_RETIRE_RETIRE_APPEAR_3": "退役入口出现（三）",
+        "ALAS_RETIRE_DOCK_CHECK": "确认在船坞页"
+      }
+    },
+    "B3": {
+      "zh": "判断首船是否为 NPC，关闭普通舰船筛选并设为降序，准备批量退役。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_FIRST_NPC": "船坞首船是否为 NPC",
+        "ALAS_RETIRE_COMMON_SHIP_FILTER_DISABLE": "关闭普通舰船筛选",
+        "ALAS_RETIRE_SORT_DESC": "设置降序排序"
+      }
+    },
+    "B4": {
+      "zh": "循环点击一键退役，出现信息条提示就说明没有可退役的船。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_RETIRE_ONE_CLICK_RETIREMENT": "一键退役"
+      }
+    },
+    "B5": {
+      "zh": "进入退役设置把筛选条件重置为全选，再返回重新尝试退役。",
+      "nodes": {
+        "ALAS_RETIRE_RETIRE_SETTING_ENTER": "进入退役设置",
+        "ALAS_RETIRE_RETIRE_SETTING_5_ALL": "退役设置筛选 5 全选",
+        "ALAS_RETIRE_RETIRE_SETTING_QUIT": "退出退役设置"
+      }
+    },
+    "B6": {
+      "zh": "循环处理各级舰船与装备的确认弹窗，领取退役返还物品，直到回到退役界面。",
+      "nodes": {
+        "ALAS_RETIRE_SR_SSR_CONFIRM": "确认 SR/SSR 舰船",
+        "ALAS_RETIRE_SHIP_CONFIRM_2": "确认退役舰船（二）",
+        "ALAS_RETIRE_SHIP_CONFIRM": "确认退役舰船",
+        "ALAS_RETIRE_EQUIP_CONFIRM": "确认装备",
+        "ALAS_RETIRE_EQUIP_CONFIRM_2": "再次确认装备",
+        "ALAS_RETIRE_GET_ITEMS_1_RETIREMENT_SAVE": "处理退役获得的物品（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "判断该船是否标记退役金币及滚动条位置，决定是否跳过保留低星航母。",
+      "nodes": {
+        "ALAS_RETIRE_RETIRE_COIN": "退役金币标记",
+        "ALAS_RETIRE_DOCK_SCROLL": "船坞滚动条"
+      }
+    },
+    "B8": {
+      "zh": "用博格、赫尔墨斯、兰利、突击者模板找低星航母，滚动船坞并取消其选中。",
+      "nodes": {
+        "ALAS_RETIRE_TEMPLATE_BOGUE": "匹配博格模板",
+        "ALAS_RETIRE_TEMPLATE_HERMES": "匹配赫尔墨斯模板",
+        "ALAS_RETIRE_TEMPLATE_LANGLEY": "匹配兰利模板",
+        "ALAS_RETIRE_TEMPLATE_RANGER": "匹配突击者模板",
+        "ALAS_RETIRE_DOCK_SCROLL": "船坞滚动条",
+        "ALAS_RETIRE_DOCK_SELECTED": "船坞已选中"
+      }
+    },
+    "B9": {
+      "zh": "把船坞筛选设为普通航母且未满级，按等级排序，船坞空了就提前结束。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_FILTER": "船坞筛选",
+        "ALAS_RETIRE_DOCK_FILTER_CONFIRM": "确认船坞筛选",
+        "ALAS_RETIRE_DOCK_EMPTY": "船坞已空",
+        "ALAS_RETIRE_DOCK_CHECK": "确认在船坞页"
+      }
+    },
+    "B10": {
+      "zh": "滚动船坞从下往上找普通航母，并排除出击中、委托中、活动舰队和舰队 1 的船。",
+      "nodes": {
+        "ALAS_RETIRE_TEMPLATE_IN_BATTLE": "匹配出击中标记",
+        "ALAS_RETIRE_TEMPLATE_IN_COMMISSION": "匹配委托中标记",
+        "ALAS_RETIRE_TEMPLATE_IN_EVENT_FLEET": "匹配活动舰队标记",
+        "ALAS_RETIRE_TEMPLATE_FLEET_1": "匹配舰队 1 标记",
+        "ALAS_RETIRE_DOCK_SCROLL": "船坞滚动条"
+      }
+    },
+    "B11": {
+      "zh": "恢复默认筛选与排序，按配置重新开启普通舰船筛选。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_FILTER_CONFIRM": "确认船坞筛选",
+        "ALAS_RETIRE_SORT_ASC": "设置升序排序",
+        "ALAS_RETIRE_COMMON_SHIP_FILTER_ENABLE": "开启普通舰船筛选",
+        "ALAS_RETIRE_IN_RETIREMENT_CHECK": "确认在退役界面"
+      }
+    },
+    "B12": {
+      "zh": "退出退役弹窗，从船坞返回主界面。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "NAV_STEP_page_dock_to_page_main": "从船坞返回主界面"
+      }
+    },
+    "B13": {
+      "zh": "退役流程正常结束，船坞已满的标记已记录。",
+      "nodes": {}
+    },
+    "B14": {
+      "zh": "若配置为强化模式，则把多余舰船用作强化材料，填满强化位。",
+      "nodes": {
+        "ALAS_RETIRE_RETIRE_APPEAR_3": "退役入口出现（三）",
+        "ALAS_RETIRE_ENHANCE_RECOMMEND": "强化推荐",
+        "ALAS_RETIRE_EMPTY_ENHANCE_SLOT_PLUS": "空强化位加号",
+        "ALAS_RETIRE_ENHANCE_CONFIRM": "确认强化",
+        "ALAS_RETIRE_ENHANCE_FILLED": "强化已填满",
+        "ALAS_RETIRE_ENHANCE_RELOAD": "强化页重新加载"
+      }
+    },
+    "B15": {
+      "zh": "没有检测到退役入口，本次没有需要处理的退役，结束。",
+      "nodes": {}
+    }
+  }
+}

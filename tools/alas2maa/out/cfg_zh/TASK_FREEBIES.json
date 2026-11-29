@@ -1,0 +1,195 @@
+{
+  "task": "TASK_FREEBIES",
+  "summary": "自动领取战令、数据钥匙、各类邮件和每周免费补给包等免费奖励，并清理无用邮件。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入奖励页，准备处理战令等免费奖励。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reward": "从主界面进入奖励页"
+      }
+    },
+    "B2": {
+      "zh": "检查战令是否出现红点提示，有红点才继续领取。",
+      "nodes": {
+        "ALAS_FREEBIES_BATTLE_PASS_RED_DOT": "战令红点出现"
+      }
+    },
+    "B3": {
+      "zh": "从奖励页点击入口进入战令页面。",
+      "nodes": {
+        "ALAS_UI_REWARD_GOTO_BATTLE_PASS": "从奖励页前往战令",
+        "NAV_STEP_page_reward_to_page_battle_pass": "从奖励页进入战令页"
+      }
+    },
+    "B4": {
+      "zh": "循环领取战令各级奖励，遇到获得物品、舰船或皮肤的弹窗就确认关闭。",
+      "nodes": {
+        "ALAS_FREEBIES_REWARD_RECEIVE": "领取战令奖励",
+        "ALAS_FREEBIES_REWARD_RECEIVE_SP": "领取战令特殊奖励",
+        "ALAS_FREEBIES_REWARD_RECEIVE_WHITE": "领取战令普通奖励（白条）",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE_BATTLEPASS": "确认战令白条弹窗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_HANDLER_GET_ITEMS_SHIP_1": "处理获得舰船或物品弹窗",
+        "ALAS_HANDLER_GET_SKIN": "处理获得皮肤弹窗",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船"
+      }
+    },
+    "B5": {
+      "zh": "从战令页依次退回奖励页、主界面和作战菜单，再进入档案页领取数据钥匙。",
+      "nodes": {
+        "NAV_STEP_page_battle_pass_to_page_reward": "从战令页退回奖励页",
+        "NAV_STEP_page_reward_to_page_main": "从奖励页返回主界面",
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "NAV_STEP_page_campaign_menu_to_page_archives": "从作战菜单进入档案页"
+      }
+    },
+    "B6": {
+      "zh": "检查数据钥匙是否已领取、或剩余数量为零，是就跳过领取。",
+      "nodes": {
+        "ALAS_FREEBIES_DATA_KEY_COLLECTED": "数据钥匙已领取",
+        "ALAS_FREEBIES_OCR_DATA_KEY": "识别数据钥匙剩余数量"
+      }
+    },
+    "B7": {
+      "zh": "循环领取数据钥匙奖励，处理物品弹窗，误退作战菜单时重新进入战争档案。",
+      "nodes": {
+        "ALAS_FREEBIES_DATA_KEY_COLLECT": "领取数据钥匙奖励",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES": "从作战菜单前往战争档案"
+      }
+    },
+    "B8": {
+      "zh": "从档案页返回作战菜单和主界面，然后进入邮件页。",
+      "nodes": {
+        "NAV_STEP_page_archives_to_page_campaign_menu": "从档案页返回作战菜单",
+        "NAV_STEP_page_campaign_menu_to_page_main_white": "从作战菜单返回主界面（白条）",
+        "NAV_STEP_page_main_white_to_page_mail": "从主界面进入邮件页",
+        "ALAS_FREEBIES_MAIL_ENTER": "进入邮件页"
+      }
+    },
+    "B9": {
+      "zh": "循环进入邮件并一键领取奖励，处理获得的物品，直到没有可领邮件。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_MANAGE": "进入邮件管理",
+        "ALAS_FREEBIES_MAIL_ENTER": "进入邮件页",
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM": "一键领取邮件奖励",
+        "ALAS_FREEBIES_MAIL_WHITE_EMPTY": "邮件为空或白条提示",
+        "ALAS_UI_WHITE_GOTO_MAIN_WHITE": "从白条页返回主界面",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）"
+      }
+    },
+    "B10": {
+      "zh": "筛选出功勋相关邮件，准备领取。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_SELECT_MERIT": "筛选功勋邮件"
+      }
+    },
+    "B11": {
+      "zh": "循环领取功勋邮件奖励，并确认领取弹窗。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM": "一键领取邮件奖励",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE": "确认白条弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）"
+      }
+    },
+    "B12": {
+      "zh": "筛选出金币和石油相关邮件，准备领取维护补偿。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_SELECT_COINS": "筛选金币邮件",
+        "ALAS_FREEBIES_MAIL_SELECT_OIL": "筛选石油邮件"
+      }
+    },
+    "B13": {
+      "zh": "再筛选钻石邮件，循环领取金币、石油和钻石类奖励。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_SELECT_GEMS": "筛选钻石邮件",
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM": "一键领取邮件奖励",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE": "确认白条弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）"
+      }
+    },
+    "B14": {
+      "zh": "筛选出魔方相关邮件，准备领取电子券奖励。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_SELECT_CUBE": "筛选魔方邮件"
+      }
+    },
+    "B15": {
+      "zh": "循环领取电子券相关邮件奖励并确认弹窗。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM": "一键领取邮件奖励",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE": "确认白条弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）"
+      }
+    },
+    "B16": {
+      "zh": "筛选全部邮件，准备批量删除。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_SELECT_ALL": "筛选全部邮件"
+      }
+    },
+    "B17": {
+      "zh": "循环批量删除邮件并确认删除弹窗。",
+      "nodes": {
+        "ALAS_FREEBIES_MAIL_BATCH_DELETE": "一键删除邮件",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE": "确认白条弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）"
+      }
+    },
+    "B18": {
+      "zh": "退出邮件页返回主界面，处理退出过程中的弹窗和提示。",
+      "nodes": {
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE": "确认白条弹窗",
+        "ALAS_FREEBIES_MAIL_MANAGE": "进入邮件管理",
+        "ALAS_UI_WHITE_GOTO_MAIN_WHITE": "从白条页返回主界面",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）"
+      }
+    },
+    "B19": {
+      "zh": "从主界面进入商店，再打开补给包页面。",
+      "nodes": {
+        "NAV_STEP_page_main_white_to_page_shop": "从主界面进入商店",
+        "NAV_STEP_page_shop_to_page_supply_pack": "从商店进入补给包页"
+      }
+    },
+    "B20": {
+      "zh": "在补给包页左滑查找免费补给包。",
+      "nodes": {
+        "ALAS_UI_SUPPLY_PACK_CHECK": "确认已进入补给包页",
+        "ALAS_FREEBIES_FREE_SUPPLY_PACK": "免费补给包"
+      }
+    },
+    "B21": {
+      "zh": "检查石油是否低于两万一千且到了领取日，满足条件才领取免费补给包。",
+      "nodes": {
+        "ALAS_SHOP_SHOP_OCR_OIL": "识别商店石油数量",
+        "ALAS_SHOP_SHOP_OCR_OIL_CHECK": "检查石油数量是否满足领取条件",
+        "ALAS_FREEBIES_FREE_SUPPLY_PACK": "免费补给包"
+      }
+    },
+    "B22": {
+      "zh": "循环点击并购买免费补给包，处理购买确认和奖励弹窗。",
+      "nodes": {
+        "ALAS_FREEBIES_FREE_SUPPLY_PACK": "免费补给包",
+        "ALAS_FREEBIES_BUY_CONFIRM": "确认购买",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）"
+      }
+    },
+    "B23": {
+      "zh": "从补给包页返回主界面，任务收尾。",
+      "nodes": {
+        "NAV_STEP_page_supply_pack_to_page_main": "从补给包页返回主界面"
+      }
+    },
+    "B24": {
+      "zh": "战令、数据钥匙、邮件和补给包四个子任务都已完成，正常结束。",
+      "nodes": {}
+    }
+  }
+}

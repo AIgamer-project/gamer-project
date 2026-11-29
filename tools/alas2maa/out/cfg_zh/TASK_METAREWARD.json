@@ -1,0 +1,98 @@
+{
+  "task": "TASK_METAREWARD",
+  "summary": "自动领取 META 信标的数据同步奖励和 META 奖励，或领取档案页的 META 奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "按奖励类别分流：信标奖励走 META 页，档案奖励走档案页。",
+      "nodes": {
+        "PAGE_page_meta": "确认已进入 META 页"
+      }
+    },
+    "B2": {
+      "zh": "从主界面经科研菜单进入 META 页，作为信标奖励的入口。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reshmenu": "从主界面进入科研菜单",
+        "NAV_STEP_page_reshmenu_to_page_meta": "从科研菜单进入 META 页",
+        "PAGE_page_meta": "确认已进入 META 页"
+      }
+    },
+    "B3": {
+      "zh": "等待并点击数据同步入口或同步按钮，直到出现奖励入口或红点提示。",
+      "nodes": {
+        "ALAS_META_REWARD_SYNC_ENTER": "数据同步入口",
+        "ALAS_META_REWARD_SYNC_ENTER2": "数据同步入口（二）",
+        "ALAS_META_REWARD_SYNC_TAP": "数据同步点击按钮",
+        "ALAS_META_REWARD_SYNC_REWARD_NOTICE": "数据同步奖励红点",
+        "ALAS_META_REWARD_META_REWARD_NOTICE": "META 奖励红点"
+      }
+    },
+    "B4": {
+      "zh": "检查数据同步奖励红点或同步按钮，有就领取，没有就跳过。",
+      "nodes": {
+        "ALAS_META_REWARD_SYNC_REWARD_NOTICE": "数据同步奖励红点",
+        "ALAS_META_REWARD_SYNC_TAP": "数据同步点击按钮"
+      }
+    },
+    "B5": {
+      "zh": "循环点击数据同步入口领取奖励，处理确认弹窗和获得的物品与舰船。",
+      "nodes": {
+        "ALAS_META_REWARD_SYNC_ENTER": "数据同步入口",
+        "ALAS_META_REWARD_SYNC_REWARD_NOTICE": "数据同步奖励红点",
+        "ALAS_META_REWARD_SYNC_TAP": "数据同步点击按钮",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船"
+      }
+    },
+    "B6": {
+      "zh": "检查 META 奖励红点，有就领取，没有就跳过。",
+      "nodes": {
+        "ALAS_META_REWARD_META_REWARD_NOTICE": "META 奖励红点"
+      }
+    },
+    "B7": {
+      "zh": "循环点击领取 META 奖励，处理确认弹窗和获得的物品与舰船，直到领取按钮变灰。",
+      "nodes": {
+        "ALAS_META_REWARD_REWARD_ENTER": "奖励入口",
+        "ALAS_META_REWARD_REWARD_RECEIVE": "领取奖励",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船"
+      }
+    },
+    "B8": {
+      "zh": "从灰烬 META 主界面进入档案页，准备领取档案里的 META 奖励。",
+      "nodes": {
+        "ALAS_OS_ASH_META_MAIN_DOSSIER_ENTRANCE": "灰烬 META 主界面档案入口",
+        "ALAS_OS_ASH_DOSSIER_LIST": "档案列表"
+      }
+    },
+    "B9": {
+      "zh": "检查档案奖励领取按钮是否出现红点，有才进入领取。",
+      "nodes": {
+        "ALAS_META_REWARD_DOSSIER_REWARD_RECEIVE": "档案奖励领取"
+      }
+    },
+    "B10": {
+      "zh": "在档案列表里循环点击奖励入口，直到奖励检查画面出现。",
+      "nodes": {
+        "ALAS_OS_ASH_DOSSIER_LIST": "档案列表",
+        "ALAS_META_REWARD_DOSSIER_REWARD_ENTER": "档案奖励入口"
+      }
+    },
+    "B11": {
+      "zh": "循环领取档案奖励，处理确认弹窗和获得的物品与舰船，直到领取按钮消失。",
+      "nodes": {
+        "ALAS_META_REWARD_DOSSIER_REWARD_RECEIVE": "档案奖励领取",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船"
+      }
+    },
+    "B12": {
+      "zh": "信标奖励和档案奖励两个分支都已处理完，任务正常结束。",
+      "nodes": {}
+    }
+  }
+}

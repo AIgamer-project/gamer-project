@@ -1,0 +1,108 @@
+{
+  "task": "TASK_AWAKEN",
+  "summary": "自动筛选船坞中可觉醒的舰船，并逐艘完成觉醒。",
+  "blocks": {
+    "B1": {
+      "zh": "进入船坞并设置筛选，只显示可觉醒的舰船。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_dock": "从主界面进入船坞",
+        "PAGE_page_dock": "确认处于船坞页",
+        "ALAS_RETIRE_DOCK_FILTER": "设置船坞筛选",
+        "ALAS_RETIRE_DOCK_FILTER_CONFIRM": "确认船坞筛选"
+      }
+    },
+    "B2": {
+      "zh": "检查船坞是否已空，空了就结束本次觉醒。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_EMPTY": "船坞已空"
+      }
+    },
+    "B3": {
+      "zh": "滚动船坞列表并进入第一艘可觉醒舰船的详情。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_FIRST_NPC": "选中船坞第一艘舰船",
+        "ALAS_RETIRE_DOCK_SCROLL": "滚动船坞列表",
+        "ALAS_RETIRE_DOCK_CHECK": "确认船坞列表画面"
+      }
+    },
+    "B4": {
+      "zh": "确认已进入舰船的觉醒页。",
+      "nodes": {
+        "ALAS_AWAKEN_SHIP_LEVEL_CHECK": "确认已进入觉醒页"
+      }
+    },
+    "B5": {
+      "zh": "识别当前舰船等级，等待等级信息显示稳定。",
+      "nodes": {
+        "ALAS_AWAKEN_OCR_SHIP_LEVEL": "识别舰船等级",
+        "ALAS_AWAKEN_SHIP_LEVEL_CHECK": "确认已进入觉醒页"
+      }
+    },
+    "B6": {
+      "zh": "检查舰船是否达到等级上限或没有经验可觉醒，是就换下一艘。",
+      "nodes": {
+        "ALAS_AWAKEN_LEVEL_UP": "舰船等级可提升"
+      }
+    },
+    "B7": {
+      "zh": "点击觉醒按钮，直到出现觉醒确认弹窗。",
+      "nodes": {
+        "ALAS_AWAKEN_AWAKENING": "点击觉醒按钮"
+      }
+    },
+    "B8": {
+      "zh": "读取觉醒所需的金币、核心和数组材料。",
+      "nodes": {
+        "ALAS_AWAKEN_COST_COIN": "读取觉醒所需金币",
+        "ALAS_AWAKEN_COST_CHIP": "读取觉醒所需核心",
+        "ALAS_AWAKEN_COST_ARRAY": "读取觉醒所需数组"
+      }
+    },
+    "B9": {
+      "zh": "材料不足等情况下关闭弹窗，回到觉醒页。",
+      "nodes": {
+        "ALAS_AWAKEN_AWAKEN_CANCEL": "取消觉醒",
+        "ALAS_AWAKEN_AWAKEN_FINISH": "觉醒完成",
+        "ALAS_AWAKEN_SHIP_LEVEL_CHECK": "确认已进入觉醒页"
+      }
+    },
+    "B10": {
+      "zh": "确认觉醒并等待觉醒过程结束。",
+      "nodes": {
+        "ALAS_AWAKEN_AWAKEN_CONFIRM": "确认觉醒",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_AWAKEN_AWAKEN_FINISH": "觉醒完成"
+      }
+    },
+    "B11": {
+      "zh": "本次觉醒成功，继续处理同一艘舰船的下一次觉醒。",
+      "nodes": {
+        "ALAS_AWAKEN_AWAKEN_FINISH": "觉醒完成"
+      }
+    },
+    "B12": {
+      "zh": "退出觉醒页，返回船坞。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_AWAKEN_AWAKEN_CANCEL": "取消觉醒",
+        "ALAS_AWAKEN_AWAKEN_FINISH": "觉醒完成"
+      }
+    },
+    "B13": {
+      "zh": "确认已回到船坞，换下一艘舰船继续。",
+      "nodes": {
+        "ALAS_RETIRE_DOCK_CHECK": "确认船坞列表画面"
+      }
+    },
+    "B14": {
+      "zh": "确认停留在船坞页，决定是否按 125 级上限再运行一轮。",
+      "nodes": {
+        "PAGE_page_dock": "确认处于船坞页"
+      }
+    },
+    "B15": {
+      "zh": "复位船坞筛选后延迟到服务器更新，任务正常结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "task": "TASK_ISLAND_PRODUCTION",
+  "summary": "在方舟（岛屿）自动领取生产奖励、把多余的鱼兑换成肉、给空生产位派遣角色并开始生产，再按完工时间调度下次运行。",
+  "blocks": {
+    "B1": {
+      "zh": "从岛屿手机界面进入岛屿管理页并点击安全区，确保停留在生产页。",
+      "nodes": {
+        "NAV_STEP_page_island_phone_to_page_island_manage": "从岛屿手机界面进入岛屿管理页",
+        "PAGE_page_island_manage": "确认在岛屿管理页",
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击岛屿安全区域"
+      }
+    },
+    "B2": {
+      "zh": "循环点击安全区并确认弹窗，直到识别出生产页。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击岛屿安全区域",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_FIELD": "识别岛屿生产页"
+      }
+    },
+    "B3": {
+      "zh": "逐格领取已完成的生产奖励，点角色窗重新派遣空槽并处理弹窗，直到没有可领的奖励。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE": "领取生产奖励",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER": "选择生产角色",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RERUN": "重新派遣（重跑）",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY": "识别空生产位",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B4": {
+      "zh": "检查是否读到了生产计划（每日缓冲物品），读不到就要求人工接管。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING": "识别到生产正在进行（生产页）"
+      }
+    },
+    "B5": {
+      "zh": "判断渔业生产位是否有空位或已领过渔业奖励，决定要不要把多余的鱼换成肉。",
+      "nodes": {
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_FISHERY": "识别渔业生产位",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY": "识别空生产位"
+      }
+    },
+    "B6": {
+      "zh": "进入岛屿商店把多余的鱼按配方换成肉，再回到岛屿生产页。",
+      "nodes": {
+        "NAV_STEP_page_island_shop_to_page_island": "从岛屿商店返回岛屿",
+        "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_SELECT_ALL": "兑换时选择全部",
+        "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_CONFIRM": "确认兑换",
+        "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_CLEAR": "清空兑换选择",
+        "ALAS_ISLAND_HANDLER_EXCHANGE_FISH_GRID_0_0": "兑换界面鱼类格第 1 行第 1 格",
+        "PAGE_page_island": "确认在岛屿页"
+      }
+    },
+    "B7": {
+      "zh": "给空的生产位逐个派遣角色，直到各生产位都在运行。",
+      "nodes": {
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY": "识别空生产位",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER": "选择生产角色",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK": "确认在岛屿船坞",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING": "识别到生产正在进行（生产页）",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_CAFE": "识别咖啡厅生产位"
+      }
+    },
+    "B8": {
+      "zh": "在生产位上选角色，打开岛屿船坞并按等级降序挑人。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER": "选择生产角色",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK": "确认在岛屿船坞",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CARD_GRIDS_0_0": "船坞角色卡第 1 行第 1 格",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_SORT_DESC": "船坞按等级降序排列"
+      }
+    },
+    "B9": {
+      "zh": "在配方界面选好数量和制作时间，让这个生产位开始生产。",
+      "nodes": {
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_AMOUNT_PLUS": "增加配方数量",
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_AMOUNT_MAX": "配方数量设为最大",
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_TIME": "设置配方制作时间",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING": "识别到生产正在进行（生产页）"
+      }
+    },
+    "B10": {
+      "zh": "确认生产已开始，准备写入完工时间并决定下次运行时间。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING": "识别到生产正在进行（生产页）"
+      }
+    },
+    "B11": {
+      "zh": "有完工时间，按最早完工时间设置下次运行后结束。",
+      "nodes": {}
+    },
+    "B12": {
+      "zh": "没有完工时间，设为 30 分钟后重试并结束。",
+      "nodes": {}
+    },
+    "B13": {
+      "zh": "领取阶段超时或没领到奖励，继续后面的配方检查与派工。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE": "领取生产奖励"
+      }
+    },
+    "B14": {
+      "zh": "配置里没有每日缓冲物品（生产计划），需要人工接管后任务结束。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "换肉失败，从岛屿商店退回生产页继续派工。",
+      "nodes": {
+        "NAV_STEP_page_island_shop_to_page_island": "从岛屿商店返回岛屿"
+      }
+    },
+    "B16": {
+      "zh": "派遣被重启打断，清空缓存后重新派当前页的生产位。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击岛屿安全区域"
+      }
+    },
+    "B17": {
+      "zh": "这个生产位没选到可用角色，放弃并去派下一个空位。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击岛屿安全区域"
+      }
+    },
+    "B18": {
+      "zh": "这个生产位没成功开工，关闭角色窗回到生产页。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA": "点击岛屿安全区域"
+      }
+    },
+    "B19": {
+      "zh": "确认所选角色并进入配方菜单，准备选配方和数量。",
+      "nodes": {
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHARACTER_CONFIRM": "确认船坞中选择的角色",
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_CHECK": "确认在配方界面"
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "task": "TASK_OPSI_OBSCURE",
+  "summary": "在大世界自动消耗行动力，从仓库取出隐秘区坐标并前往清图。",
+  "blocks": {
+    "B1": {
+      "zh": "进入大世界页面。",
+      "nodes": {
+        "TASK_OS_OPEN": "进入大世界页"
+      }
+    },
+    "B2": {
+      "zh": "检查当前行动力是否足够，不足就提前结束。",
+      "nodes": {
+        "ALAS_OS_HANDLER_CURRENT_AP_CHECK": "检查当前行动力"
+      }
+    },
+    "B3": {
+      "zh": "打开仓库，滚动查找并使用信标类道具。",
+      "nodes": {
+        "ALAS_OS_HANDLER_STORAGE_ENTER": "进入仓库",
+        "ALAS_OS_HANDLER_STORATE_SCROLL": "滚动仓库列表",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_LOGGER": "识别仓库中的信标道具",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_LOGGER_UNLOCK": "识别解锁的信标道具",
+        "ALAS_OS_HANDLER_STORAGE_USE": "使用仓库道具"
+      }
+    },
+    "B4": {
+      "zh": "在仓库中找到隐秘区坐标并签出确认。",
+      "nodes": {
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OBSCURE": "识别仓库中的隐秘区坐标",
+        "ALAS_OS_HANDLER_STORAGE_COORDINATE_CHECKOUT": "签出仓库坐标",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B5": {
+      "zh": "切换到隐秘区区域并进入对应的地图。",
+      "nodes": {
+        "ALAS_OS_ZONE_OBSCURE": "选择隐秘区区域",
+        "ALAS_OS_SELECT_OBSCURE": "选择隐秘区",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从大地图进入区域地图",
+        "ALAS_OS_HANDLER_IN_MAP": "确认已进入地图"
+      }
+    },
+    "B6": {
+      "zh": "配置大世界舰队并下达扫描、潜艇召唤等指令。",
+      "nodes": {
+        "ALAS_OS_FLEET_BAR": "识别舰队栏",
+        "ALAS_OS_FLEET_1": "选择第 1 舰队",
+        "ALAS_OS_HANDLER_ORDER_ENTER": "打开指令菜单",
+        "ALAS_OS_HANDLER_ORDER_SCAN": "下达扫描指令",
+        "ALAS_OS_HANDLER_ORDER_SUBMARINE": "下达潜艇召唤指令"
+      }
+    },
+    "B7": {
+      "zh": "循环自动搜索清图，处理战斗准备和获得物品弹窗。",
+      "nodes": {
+        "ALAS_OS_COMBAT_BATTLE_PREPARATION": "进入大世界战斗准备",
+        "ALAS_OS_COMBAT_SIREN_PREPARATION": "进入塞壬战斗准备",
+        "ALAS_COMBAT_BATTLE_STATUS_A": "等待战斗结束",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK": "检查自动搜索状态"
+      }
+    },
+    "B8": {
+      "zh": "清图后处理 EMP 和舰队修复，退出隐秘区地图。",
+      "nodes": {
+        "ALAS_OS_MAP_EXIT": "退出地图",
+        "ALAS_OS_FLEET_EMP_DEBUFF": "识别舰队 EMP 负面状态",
+        "ALAS_OS_HANDLER_OS_ADAPTABILITY_RECOVER": "恢复舰队适应力"
+      }
+    },
+    "B9": {
+      "zh": "确认弹窗并判断是否继续强制运行。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B10": {
+      "zh": "返回大地图，重新选择隐秘区继续下一轮清图。",
+      "nodes": {
+        "ALAS_OS_HANDLER_MAP_WORLD": "返回大世界地图",
+        "ALAS_OS_ZONE_OBSCURE": "选择隐秘区区域",
+        "ALAS_OS_GLOBE_GOTO_MAP": "从大地图进入区域地图"
+      }
+    },
+    "B11": {
+      "zh": "仓库里没有隐秘区坐标，退出仓库返回大地图。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_OS_HANDLER_MAP_WORLD": "返回大世界地图"
+      }
+    },
+    "B12": {
+      "zh": "检查行动力，决定延迟到服务器更新还是临近重置后再延后。",
+      "nodes": {
+        "ALAS_OS_HANDLER_CURRENT_AP_CHECK": "检查当前行动力"
+      }
+    },
+    "B13": {
+      "zh": "没有坐标且大世界未临近重置，延迟到下次服务器更新后结束。",
+      "nodes": {}
+    },
+    "B14": {
+      "zh": "临近大世界重置，延迟 150 分钟后结束任务。",
+      "nodes": {}
+    }
+  }
+}

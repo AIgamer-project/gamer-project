@@ -1,0 +1,114 @@
+{
+  "task": "TASK_MAIN",
+  "summary": "在主线关卡反复出征、自动战斗并领取奖励，直到达到次数或触发停止条件。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经作战菜单进入作战页，准备选择要刷的关卡。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN": "从作战菜单前往作战页",
+        "ALAS_UI_CAMPAIGN_CHECK": "确认在作战页"
+      }
+    },
+    "B2": {
+      "zh": "确认在作战页并读取活动点数，判断是否已达到结束条件。",
+      "nodes": {
+        "PAGE_page_campaign": "当前在作战页",
+        "ALAS_CAMPAIGN_OCR_EVENT_PT": "识别活动 PT 点数"
+      }
+    },
+    "B3": {
+      "zh": "如果已经在地图里，先撤退回到作战页。",
+      "nodes": {
+        "ALAS_MAP_WITHDRAW": "地图撤退"
+      }
+    },
+    "B4": {
+      "zh": "确认作战页，必要时用返回箭头取消地图准备，回到关卡选择。",
+      "nodes": {
+        "ALAS_UI_CAMPAIGN_CHECK": "确认在作战页",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_MAP_MAP_PREPARATION_CANCEL": "地图准备页取消"
+      }
+    },
+    "B5": {
+      "zh": "切换到目标章节和普通模式，发现委托通知就转去处理委托。",
+      "nodes": {
+        "ALAS_CAMPAIGN_CHAPTER_NEXT": "切换到下一章节",
+        "ALAS_CAMPAIGN_CHAPTER_PREV": "切换到上一章节",
+        "ALAS_CAMPAIGN_SWITCH_1_NORMAL": "切换到普通模式",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_CAMPAIGN_COMMISSION_NOTICE_AT_CAMPAIGN": "作战页委托通知"
+      }
+    },
+    "B6": {
+      "zh": "识别困难模式剩余次数，次数为零就结束本轮任务。",
+      "nodes": {
+        "ALAS_HARD_OCR_HARD_REMAIN": "识别困难模式剩余次数"
+      }
+    },
+    "B7": {
+      "zh": "检查石油和活动点数是否触发停止条件，触发就结束。",
+      "nodes": {
+        "ALAS_CAMPAIGN_OCR_OIL": "识别石油数量",
+        "ALAS_CAMPAIGN_OCR_EVENT_PT": "识别活动 PT 点数"
+      }
+    },
+    "B8": {
+      "zh": "进入关卡前检查舰队编成，确认使用的舰队。",
+      "nodes": {
+        "ALAS_MAP_FLEET_PREPARATION": "舰队准备",
+        "ALAS_MAP_FLEET_1_IN_USE": "舰队 1 使用中",
+        "ALAS_MAP_FLEET_2_IN_USE": "舰队 2 使用中",
+        "ALAS_MAP_FLEET_PREPARATION_CHECK": "确认舰队准备完成"
+      }
+    },
+    "B9": {
+      "zh": "循环进行战斗：进入战斗准备、开启自动战斗，战后领取物品、查看评价并处理新船弹窗。",
+      "nodes": {
+        "ALAS_COMBAT_BATTLE_PREPARATION": "战斗准备",
+        "ALAS_COMBAT_COMBAT_AUTO": "开启自动战斗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_EXP_INFO_S": "经验信息 S 评价",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B10": {
+      "zh": "一场战斗结束后累加次数，读取金币数量并处理残留弹窗。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口",
+        "ALAS_CAMPAIGN_OCR_COIN": "识别金币数量"
+      }
+    },
+    "B11": {
+      "zh": "战后检查是否触发单次关卡限制或获得新船，必要时撤退。",
+      "nodes": {
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_MAP_WITHDRAW": "地图撤退"
+      }
+    },
+    "B12": {
+      "zh": "确认已回到作战页且界面空闲，任务是否被其它任务接管。",
+      "nodes": {
+        "PAGE_page_campaign": "当前在作战页",
+        "ALAS_UI_IDLE": "界面空闲"
+      }
+    },
+    "B13": {
+      "zh": "关闭自动搜索菜单。",
+      "nodes": {
+        "ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT": "退出自动搜索菜单"
+      }
+    },
+    "B14": {
+      "zh": "达到了设定的出征次数，主线刷图任务正常结束。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "触发时间限制、剩余次数为零、停止条件或委托通知，提前结束任务。",
+      "nodes": {}
+    }
+  }
+}

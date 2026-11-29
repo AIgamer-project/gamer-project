@@ -1,0 +1,136 @@
+{
+  "task": "TASK_OPSI_ASH_BEACON",
+  "summary": "在大型作战的灰烬信标活动里自动发起信标挑战、请求支援、攻略 META 并领取奖励。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入奖励页，作为灰烬信标活动的入口。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reward": "从主界面进入奖励页"
+      }
+    },
+    "B2": {
+      "zh": "从奖励页进入灰烬 META 活动，处理弹窗，等待信标列表加载。",
+      "nodes": {
+        "ALAS_OS_ASH_META_ENTRANCE": "灰烬 META 活动入口",
+        "ALAS_OS_ASH_ASH_SHOWDOWN": "灰烬对决入口",
+        "ALAS_OS_HANDLER_ASH_POPUP_CHECK": "确认灰烬活动弹窗",
+        "ALAS_OS_ASH_BEACON_LIST": "信标列表"
+      }
+    },
+    "B3": {
+      "zh": "在灰烬对决页检查信标点数，点数足够就进入信标列表发起挑战。",
+      "nodes": {
+        "ALAS_OS_ASH_ASH_SHOWDOWN": "灰烬对决入口",
+        "ALAS_OS_ASH_META_BEACON_FLAG": "META 信标标记",
+        "ALAS_OS_ASH_META_BEACON_DATA": "META 信标数据",
+        "ALAS_OS_ASH_META_MAIN_BEACON_ENTRANCE": "META 主信标入口",
+        "ALAS_OS_ASH_BEACON_LIST": "信标列表"
+      }
+    },
+    "B4": {
+      "zh": "在信标列表里确认信标标记，准备发起一次信标挑战。",
+      "nodes": {
+        "ALAS_OS_ASH_META_BEACON_FLAG": "META 信标标记"
+      }
+    },
+    "B5": {
+      "zh": "处理档案类信标或未知页面：能打就点开始入口，否则退出灰烬活动。",
+      "nodes": {
+        "ALAS_OS_ASH_META_DOSSIER_FLAG": "META 档案标记",
+        "ALAS_OS_ASH_META_MAIN_DOSSIER_ENTRANCE": "META 主档案入口",
+        "ALAS_OS_ASH_META_BEGIN_ENTRANCE": "META 开始入口",
+        "ALAS_OS_ASH_ASH_QUIT": "退出灰烬活动"
+      }
+    },
+    "B6": {
+      "zh": "点击开始入口发起一次 META 挑战，并确认弹窗。",
+      "nodes": {
+        "ALAS_OS_ASH_META_BEGIN_ENTRANCE": "META 开始入口",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "检查是否出现求援入口，有就先请求好友支援。",
+      "nodes": {
+        "ALAS_OS_ASH_HELP_ENTER": "进入求援界面"
+      }
+    },
+    "B8": {
+      "zh": "进入求援界面，依次选择三个支援位并确认，然后返回。",
+      "nodes": {
+        "ALAS_OS_ASH_HELP_ENTER": "进入求援界面",
+        "ALAS_OS_ASH_HELP_1": "求援位 1",
+        "ALAS_OS_ASH_HELP_2": "求援位 2",
+        "ALAS_OS_ASH_HELP_3": "求援位 3",
+        "ALAS_OS_ASH_HELP_CONFIRM": "确认求援",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B9": {
+      "zh": "开始灰烬战斗，跟踪战斗状态并处理物品和确认弹窗，直到拿到信标奖励。",
+      "nodes": {
+        "ALAS_OS_ASH_ASH_START": "开始灰烬战斗",
+        "ALAS_COMBAT_BATTLE_STATUS_A": "战斗状态 A",
+        "ALAS_OS_ASH_BATTLE_STATUS": "灰烬战斗状态",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B10": {
+      "zh": "循环领取信标奖励并处理弹窗，领完回到 META 活动页。",
+      "nodes": {
+        "ALAS_OS_ASH_BEACON_REWARD": "信标奖励",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_OS_ASH_META_ENTRANCE": "灰烬 META 活动入口"
+      }
+    },
+    "B11": {
+      "zh": "根据信标列表还是档案列表，判断本次攻略属于哪一类。",
+      "nodes": {
+        "ALAS_OS_ASH_BEACON_LIST": "信标列表"
+      }
+    },
+    "B12": {
+      "zh": "记录本次获得的档案或信标类别，并确认弹窗。",
+      "nodes": {
+        "ALAS_OS_ASH_DOSSIER_LIST": "档案列表",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B13": {
+      "zh": "检查 META 是否自动攻击中、伤害是否达标，满足条件就等待或结束任务。",
+      "nodes": {
+        "ALAS_OS_ASH_META_AUTO_ATTACKING": "META 自动攻击中",
+        "ALAS_OS_ASH_META_DAMAGE": "META 伤害值",
+        "ALAS_OS_ASH_META_INNER_PAGE_DAMAGE": "META 内页有伤害",
+        "ALAS_OS_ASH_META_INNER_PAGE_NOT_DAMAGE": "META 内页无伤害"
+      }
+    },
+    "B14": {
+      "zh": "检查是否还有剩余信标，没有就退出灰烬活动结束任务。",
+      "nodes": {
+        "ALAS_OS_ASH_BEACON_REMAIN": "剩余信标数"
+      }
+    },
+    "B15": {
+      "zh": "信标档位不够时切换到下一档，并读取档案数据后重新判断状态。",
+      "nodes": {
+        "ALAS_OS_ASH_BEACON_NEXT": "下一个信标",
+        "ALAS_OS_ASH_BEACON_TIER": "信标档位",
+        "ALAS_OS_ASH_META_DOSSIER_DATA": "META 档案数据"
+      }
+    },
+    "B16": {
+      "zh": "退出灰烬 META 页面并返回上一层。",
+      "nodes": {
+        "ALAS_OS_ASH_ASH_QUIT": "退出灰烬活动",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B17": {
+      "zh": "信标挑战全部完成，领取奖励后任务结束。",
+      "nodes": {}
+    }
+  }
+}

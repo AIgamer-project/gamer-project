@@ -1,0 +1,136 @@
+{
+  "task": "TASK_RESEARCH",
+  "summary": "自动管理科研：领取已完成的科研成果和队列奖励，再把待研究项目加入队列并重新排期。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经科研菜单进入科研页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_reshmenu": "从主界面进入科研菜单",
+        "NAV_STEP_page_reshmenu_to_page_research": "从科研菜单进入科研页"
+      }
+    },
+    "B2": {
+      "zh": "从科研项目列表进入科研队列页。",
+      "nodes": {
+        "ALAS_RESEARCH_RESEARCH_GOTO_QUEUE": "进入科研队列"
+      }
+    },
+    "B3": {
+      "zh": "循环领取科研成果和队列奖励，确认弹窗直到队列里没有可领奖励。",
+      "nodes": {
+        "ALAS_RESEARCH_GET_ITEMS_RESEARCH_SAVE": "领取科研成果并关闭弹窗",
+        "ALAS_RESEARCH_QUEUE_CLAIM_REWARD": "领取科研队列奖励",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B4": {
+      "zh": "读取科研队列剩余时间后退出队列，回到科研页。",
+      "nodes": {
+        "ALAS_RESEARCH_QUEUE_REMAIN": "读取科研队列剩余时间",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头退出队列"
+      }
+    },
+    "B5": {
+      "zh": "确认已回到科研页的稳定画面。",
+      "nodes": {
+        "PAGE_page_research": "确认处于科研页"
+      }
+    },
+    "B6": {
+      "zh": "等待科研完成动画加载完毕，逐个检查五个槽位的研究状态。",
+      "nodes": {
+        "ALAS_RESEARCH_STATUS_1": "检查科研槽位 1 状态",
+        "ALAS_RESEARCH_STATUS_2": "检查科研槽位 2 状态",
+        "ALAS_RESEARCH_STATUS_3": "检查科研槽位 3 状态",
+        "ALAS_RESEARCH_STATUS_4": "检查科研槽位 4 状态",
+        "ALAS_RESEARCH_STATUS_5": "检查科研槽位 5 状态",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息栏提示"
+      }
+    },
+    "B7": {
+      "zh": "检查是否有已完成的项目，有就领取第 6 个科研奖励。",
+      "nodes": {
+        "ALAS_RESEARCH_RESEARCH_FINISHED": "科研已完成"
+      }
+    },
+    "B8": {
+      "zh": "循环领取第 6 个科研成果，条件不满足就停止项目或退出详情。",
+      "nodes": {
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_COMBAT_GET_ITEMS_3": "处理获得物品弹窗（三）",
+        "ALAS_RESEARCH_RESEARCH_STOP": "停止当前科研项目",
+        "ALAS_RESEARCH_RESEARCH_START": "开始科研项目",
+        "ALAS_RESEARCH_RESEARCH_DETAIL_QUIT": "退出科研详情页"
+      }
+    },
+    "B9": {
+      "zh": "检查是否有待研究或进行中的项目，可启动就加入队列。",
+      "nodes": {
+        "ALAS_RESEARCH_RESEARCH_PENDING": "科研项目待开始",
+        "ALAS_RESEARCH_RESEARCH_RUNNING": "科研项目进行中"
+      }
+    },
+    "B10": {
+      "zh": "把第 6 个项目启动并加入科研队列。",
+      "nodes": {
+        "ALAS_RESEARCH_ENTRANCE_3": "进入第 3 个科研入口",
+        "ALAS_RESEARCH_RESEARCH_START": "开始科研项目",
+        "ALAS_RESEARCH_RESEARCH_QUEUE_ADD": "加入科研队列"
+      }
+    },
+    "B11": {
+      "zh": "循环筛选科研项目并加入队列，队列满或项目不可用就退出详情。",
+      "nodes": {
+        "ALAS_RESEARCH_RESEARCH_LAB": "进入科研实验室",
+        "ALAS_RESEARCH_QUEUE_CHECK": "检查科研队列状态",
+        "ALAS_RESEARCH_RESEARCH_START": "开始科研项目",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_RESEARCH_RESEARCH_UNAVAILABLE": "科研项目不可用",
+        "ALAS_RESEARCH_RESEARCH_DETAIL_QUIT": "退出科研详情页"
+      }
+    },
+    "B12": {
+      "zh": "检查第 3 槽是否还有等待中的研究，决定是否选第 6 个项目。",
+      "nodes": {
+        "ALAS_RESEARCH_STATUS_3": "检查科研槽位 3 状态"
+      }
+    },
+    "B13": {
+      "zh": "从第 6 个槽位启动科研，需要时先执行科研重置。",
+      "nodes": {
+        "ALAS_RESEARCH_RESEARCH_LAB": "进入科研实验室",
+        "ALAS_RESEARCH_RESET_AVAILABLE": "科研重置可用",
+        "ALAS_RESEARCH_RESEARCH_START": "开始科研项目"
+      }
+    },
+    "B14": {
+      "zh": "检查科研队列是否已满且无项目可启动。",
+      "nodes": {
+        "ALAS_RESEARCH_QUEUE_CHECK": "检查科研队列状态"
+      }
+    },
+    "B15": {
+      "zh": "队列已空且没有科研项目可启动，延迟到服务器更新后结束。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "结束时间已到，重新读取科研队列的剩余时间。",
+      "nodes": {
+        "ALAS_RESEARCH_QUEUE_REMAIN": "读取科研队列剩余时间"
+      }
+    },
+    "B17": {
+      "zh": "再次进入队列刷新剩余时间，然后退出回到科研页。",
+      "nodes": {
+        "ALAS_RESEARCH_RESEARCH_GOTO_QUEUE": "进入科研队列",
+        "ALAS_RESEARCH_QUEUE_REMAIN": "读取科研队列剩余时间",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头退出队列"
+      }
+    },
+    "B18": {
+      "zh": "根据科研结束时间设置延迟，任务正常结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "task": "TASK_COALITION",
+  "summary": "自动反复打联合行动活动关卡，直到达到石油、点数或次数上限。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入作战菜单，为进入联合行动页做准备。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单"
+      }
+    },
+    "B2": {
+      "zh": "确认已经进入联合行动页，进不去就提前结束。",
+      "nodes": {
+        "PAGE_page_coalition": "确认已进入联合行动页"
+      }
+    },
+    "B3": {
+      "zh": "识别石油数量，低于设定上限就停止任务。",
+      "nodes": {
+        "ALAS_CAMPAIGN_OCR_OIL_CHECK": "检查石油是否满足条件",
+        "ALAS_CAMPAIGN_OCR_OIL": "识别石油数量"
+      }
+    },
+    "B4": {
+      "zh": "把活动切换到战斗模式，并确认当前处于联合行动中。",
+      "nodes": {
+        "ALAS_COALITION_FROSTFALL_MODE_BATTLE": "切换为战斗模式",
+        "ALAS_COALITION_FROSTFALL_COALITION_CHECK": "确认处于联合行动中"
+      }
+    },
+    "B5": {
+      "zh": "识别当前活动点数，用于判断是否达到停止条件。",
+      "nodes": {
+        "ALAS_COALITION_DAL_PT_OCR": "识别活动点数（PT）"
+      }
+    },
+    "B6": {
+      "zh": "进入活动区域并选择难度，配置好舰队后开始战斗准备。",
+      "nodes": {
+        "ALAS_COALITION_DAL_AREA1": "选择 DAL 活动区域 1",
+        "ALAS_COALITION_DAL_NORMAL": "选择 DAL 普通难度",
+        "ALAS_COALITION_DAL_FLEET_PREPARATION": "进入 DAL 舰队准备页",
+        "ALAS_COALITION_DAL_SWITCH_SINGLE": "切换为单舰队",
+        "ALAS_COALITION_DAL_SWITCH_MULTI": "切换为多舰队",
+        "ALAS_COALITION_EMPTY_FLAGSHIP": "旗舰位置为空",
+        "ALAS_COALITION_FLEET_NOT_PREPARED": "舰队未编成",
+        "ALAS_HANDLER_GUILD_POPUP_CANCEL": "取消公会弹窗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B7": {
+      "zh": "识别金币数量，检查是否触发金币或石油的停止条件。",
+      "nodes": {
+        "ALAS_CAMPAIGN_OCR_COIN": "识别金币数量"
+      }
+    },
+    "B8": {
+      "zh": "循环进行战斗，处理自律搜索、结算、奖励和获得舰船等弹窗。",
+      "nodes": {
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK": "检查自律搜索状态",
+        "ALAS_HANDLER_AUTO_SEARCH_MENU_CONTINUE": "继续自律搜索",
+        "ALAS_COMBAT_BATTLE_STATUS_A": "战斗结算状态 A",
+        "ALAS_COMBAT_BATTLE_STATUS_C": "战斗结算状态 C",
+        "ALAS_COALITION_COALITION_REWARD_CONFIRM": "确认联合行动奖励",
+        "ALAS_COMBAT_GET_SHIP": "获得舰船",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B9": {
+      "zh": "再次识别活动点数，判断是否达到停止条件或任务被切换。",
+      "nodes": {
+        "ALAS_COALITION_DAL_PT_OCR": "识别活动点数（PT）"
+      }
+    },
+    "B10": {
+      "zh": "从难度页或准备页退出，回到联合行动页。",
+      "nodes": {
+        "ALAS_COALITION_DAL_DIFFICULTY_EXIT": "退出 DAL 难度页",
+        "ALAS_COALITION_NEONCITY_PREPARATION_EXIT": "退出霓虹城准备页",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头"
+      }
+    },
+    "B11": {
+      "zh": "确认已回到联合行动页，准备判断下一轮是否继续。",
+      "nodes": {
+        "PAGE_page_coalition": "确认已进入联合行动页"
+      }
+    },
+    "B12": {
+      "zh": "遇到结束脚本的提示时取消弹窗，正常结束任务。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口"
+      }
+    },
+    "B13": {
+      "zh": "达到时间限制或任务被切换时确认弹窗，强制停止任务。",
+      "nodes": {
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B14": {
+      "zh": "回到联合行动页后重新识别点数，继续下一轮循环。",
+      "nodes": {
+        "ALAS_COALITION_FROSTFALL_COALITION_CHECK": "确认处于联合行动中"
+      }
+    },
+    "B15": {
+      "zh": "战斗结束或达成条件后，任务正常结束。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "达到石油、点数或次数上限，任务结束。",
+      "nodes": {}
+    },
+    "B17": {
+      "zh": "活动入口不可用或任务被切换，提前结束。",
+      "nodes": {}
+    }
+  }
+}

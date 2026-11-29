@@ -1,0 +1,79 @@
+{
+  "task": "TASK_ISLAND_SEASON_TASK",
+  "summary": "自动领取岛屿赛季任务奖励，并根据任务目标更新岛屿生产规划。",
+  "blocks": {
+    "B1": {
+      "zh": "从岛屿页进入赛季任务页。",
+      "nodes": {
+        "NAV_STEP_page_island_to_page_island_season": "从岛屿页进入赛季任务页"
+      }
+    },
+    "B2": {
+      "zh": "领取弹出提示中的赛季任务奖励，并确认弹窗。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL": "一键领取赛季任务奖励",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B3": {
+      "zh": "循环一键领取赛季任务奖励，直到没有新奖励可领。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL": "一键领取赛季任务奖励",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B4": {
+      "zh": "把赛季任务列表滚到顶部。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_SCROLL_AREA": "滚动赛季任务列表"
+      }
+    },
+    "B5": {
+      "zh": "逐格扫描任务列表，查找已完成的赛季任务，必要时翻页。",
+      "nodes": {
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED": "匹配已完成的赛季任务",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD": "匹配赛季任务奖励图标",
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_SCROLL_AREA": "滚动赛季任务列表"
+      }
+    },
+    "B6": {
+      "zh": "检查是否识别到赛季任务奖励，判断任务目标是否发生变化。",
+      "nodes": {
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD": "匹配赛季任务奖励图标"
+      }
+    },
+    "B7": {
+      "zh": "目标变化时更新岛屿生产目标，并重新运行生产规划。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL": "一键领取赛季任务奖励"
+      }
+    },
+    "B8": {
+      "zh": "任务目标没有变化，正常结束。",
+      "nodes": {}
+    },
+    "B9": {
+      "zh": "目标已更新并完成生产规划，正常结束。",
+      "nodes": {}
+    },
+    "B10": {
+      "zh": "反复识别奖励图标和已完成任务，定位任务栏位置。",
+      "nodes": {
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD": "匹配赛季任务奖励图标",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED": "匹配已完成的赛季任务"
+      }
+    },
+    "B11": {
+      "zh": "检查是否弹出获得物品窗口。",
+      "nodes": {
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）"
+      }
+    },
+    "B12": {
+      "zh": "没有可领取的奖励，跳过领取直接开始扫描任务。",
+      "nodes": {
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL": "一键领取赛季任务奖励"
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "task": "TASK_WAR_ARCHIVES",
+  "summary": "用数据密钥反复刷战争档案关卡，自动进图、打完结算掉落，直到密钥耗尽或触发停止条件。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经作战菜单进入档案页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "NAV_STEP_page_campaign_menu_to_page_archives": "从作战菜单进入档案页"
+      }
+    },
+    "B2": {
+      "zh": "确认已经进入战争档案页，拖拽意外退出时在这里恢复。",
+      "nodes": {
+        "ALAS_UI_WAR_ARCHIVES_CHECK": "确认在战争档案页",
+        "PAGE_page_archives": "确认在档案页"
+      }
+    },
+    "B3": {
+      "zh": "按任务设置切换 EX 或 SP 模式（开哪个关哪个）。",
+      "nodes": {
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_ON": "开启 EX 模式",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_OFF": "关闭 EX 模式",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SP_ON": "开启 SP 模式",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SP_OFF": "关闭 SP 模式"
+      }
+    },
+    "B4": {
+      "zh": "在档案关卡列表里滚动查找目标活动入口，直到找到对应关卡。",
+      "nodes": {
+        "ALAS_WAR_ARCHIVES_TEMPLATE_TEMPESTA_AND_THE_SLEEPING_SEA": "识别「暴风雨与沉睡之海」档案入口",
+        "ALAS_WAR_ARCHIVES_TEMPLATE_THE_WAY_HOME_IN_THE_NIGHT": "识别「夜色中的归途」档案入口",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SCROLL": "滚动档案关卡列表"
+      }
+    },
+    "B5": {
+      "zh": "点击找到的活动入口，进入档案关卡地图。",
+      "nodes": {
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK": "确认在档案关卡地图"
+      }
+    },
+    "B6": {
+      "zh": "识别数据密钥剩余次数，耗尽就结束任务。",
+      "nodes": {
+        "ALAS_WAR_ARCHIVES_OCR_DATA_KEY_CAMPAIGN": "识别数据密钥剩余次数"
+      }
+    },
+    "B7": {
+      "zh": "战斗中按提示消耗数据密钥。",
+      "nodes": {
+        "ALAS_HANDLER_USE_DATA_KEY": "使用数据密钥",
+        "ALAS_HANDLER_USE_DATA_KEY_NOTIFIED": "已弹出使用数据密钥提示"
+      }
+    },
+    "B8": {
+      "zh": "关闭自动搜索菜单后再识别界面，避免菜单遮挡。",
+      "nodes": {
+        "ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT": "退出自动搜索菜单",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK": "确认自动搜索状态"
+      }
+    },
+    "B9": {
+      "zh": "在档案关卡地图里选章节和 EX 关卡，进入战斗准备。",
+      "nodes": {
+        "ALAS_CAMPAIGN_CHAPTER_NEXT": "切换到下一个章节",
+        "ALAS_CAMPAIGN_SWITCH_2_EX": "切换到 EX 关卡",
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备"
+      }
+    },
+    "B10": {
+      "zh": "循环打档案关卡，确认战斗胜利并领取掉落和舰船，直到回到关卡地图。",
+      "nodes": {
+        "ALAS_COMBAT_BATTLE_STATUS_S": "识别战斗胜利（S 胜）",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM": "确认战斗自动化",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_GET_ITEMS_1": "领取战斗掉落 1",
+        "ALAS_COMBAT_GET_ITEMS_2": "领取战斗掉落 2",
+        "ALAS_COMBAT_GET_ITEMS_3": "领取战斗掉落 3",
+        "ALAS_COMBAT_GET_SHIP": "领取获得的舰船"
+      }
+    },
+    "B11": {
+      "zh": "检查石油和通用停止条件，命中就准备收尾。",
+      "nodes": {
+        "ALAS_CAMPAIGN_OCR_OIL_CHECK": "识别石油检查界面",
+        "ALAS_CAMPAIGN_OCR_OIL": "识别剩余石油"
+      }
+    },
+    "B12": {
+      "zh": "结算金币并判断是否还有下一场，没有就收尾。",
+      "nodes": {
+        "ALAS_CAMPAIGN_OCR_COIN": "识别金币数量"
+      }
+    },
+    "B13": {
+      "zh": "任务收尾，从档案页返回作战菜单后结束。",
+      "nodes": {
+        "NAV_STEP_page_archives_to_page_campaign_menu": "从档案页返回作战菜单"
+      }
+    },
+    "B14": {
+      "zh": "还在档案关卡地图，继续下一场战斗。",
+      "nodes": {
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK": "确认在档案关卡地图"
+      }
+    },
+    "B15": {
+      "zh": "数据密钥耗尽或触发停止条件，延到服务器更新后结束任务。",
+      "nodes": {}
+    },
+    "B16": {
+      "zh": "进不了档案页或找不到活动入口，需要人工接管后结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "task": "TASK_PRIVATE_QUARTERS",
+  "summary": "在私密港湾购买每周礼物，并进入房间与舰船互动提升好感度。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入宿舍菜单，再进入私密港湾。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_dormmenu": "从主界面进入宿舍菜单",
+        "NAV_STEP_page_dormmenu_to_page_private_quarters": "从宿舍菜单进入私密港湾"
+      }
+    },
+    "B2": {
+      "zh": "进入私密港湾后，先清理信息条提示和确认弹窗。",
+      "nodes": {
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B3": {
+      "zh": "检查是否需要逛商店（购买了玫瑰或蛋糕，且不是台服）。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_ENTER": "进入私密港湾商店"
+      }
+    },
+    "B4": {
+      "zh": "进入私密港湾商店，切到天狼星区域的礼物页签。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_ENTER": "进入私密港湾商店",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CHECK": "确认已进入商店",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS": "选择天狼星"
+      }
+    },
+    "B5": {
+      "zh": "循环购买每周的玫瑰和蛋糕，设置数量并用金币或宝石确认支付。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_CHECK": "检查每周玫瑰商品",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_GET": "购买每周玫瑰",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_CAKES_GET": "购买每周蛋糕",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_AMOUNT_MAX": "数量设为最大",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CONFIRM_AMOUNT": "确认购买数量",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GEMS": "使用宝石支付",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GOLD_COINS": "使用金币支付"
+      }
+    },
+    "B6": {
+      "zh": "退出商店，回到私密港湾页面。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_BACK": "退出商店",
+        "ALAS_UI_PRIVATE_QUARTERS_CHECK": "确认在私密港湾页面"
+      }
+    },
+    "B7": {
+      "zh": "检查是否有可互动的目标舰船（天狼星），不支持则跳过互动。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS": "选择天狼星"
+      }
+    },
+    "B8": {
+      "zh": "反复尝试读取每日剩余互动次数。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_DAILY_COUNT": "读取每日互动次数"
+      }
+    },
+    "B9": {
+      "zh": "判断每日互动次数是否已用尽，用尽则退出子任务。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_DAILY_COUNT": "读取每日互动次数"
+      }
+    },
+    "B10": {
+      "zh": "在房间之间左右翻页，寻找目标场景（海滩、阁楼、别墅）。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LEFT": "向左翻页",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_RIGHT": "向右翻页",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_BEACH": "海滩场景按钮",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_LOFT": "阁楼场景按钮",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_VILLA": "别墅场景按钮"
+      }
+    },
+    "B11": {
+      "zh": "进入房间寻找互动目标，跳过对话、取消下载弹窗；好感度已满则放弃本次。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS": "选择天狼星",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_LOADING_CHECK": "检查是否正在加载",
+        "ALAS_HANDLER_POPUP_CANCEL": "取消弹出窗口",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_SAFE_CLICK_AREA": "房间内安全点击区域",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_CHECK": "确认已进入房间",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_INTIMACY_MAX": "目标好感度已满",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_1": "检查互动目标（一）"
+      }
+    },
+    "B12": {
+      "zh": "点击房间内的目标反复进行互动，未就绪时退回房间重新尝试。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CLICK_AREA": "点击房间内目标",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT": "进行互动",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT_CHECK": "确认互动状态",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_BACK": "退出房间"
+      }
+    },
+    "B13": {
+      "zh": "退出房间回到私密港湾，并处理信息条提示。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_BACK": "退出房间",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_CHECK": "确认已进入房间",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_SAFE_CLICK_AREA": "房间内安全点击区域",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示"
+      }
+    },
+    "B14": {
+      "zh": "检查互动目标是否出现，决定是否重试寻找房间。",
+      "nodes": {
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_2": "检查互动目标（二）"
+      }
+    },
+    "B15": {
+      "zh": "离开私密港湾，回到主界面。",
+      "nodes": {
+        "NAV_STEP_page_private_quarters_to_page_main": "从私密港湾返回主界面"
+      }
+    },
+    "B16": {
+      "zh": "商店未开、每日互动次数用尽、目标不支持或重试耗尽，正常结束。",
+      "nodes": {}
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "task": "TASK_DAILY",
+  "summary": "自动逐项完成每日任务，进入对应每日关卡打完或跳过并领取奖励，直到全部每日都打过一遍。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经作战菜单进入每日页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "NAV_STEP_page_campaign_menu_to_page_daily": "从作战菜单进入每日页"
+      }
+    },
+    "B2": {
+      "zh": "检查是否有紧急模块开发活动入口，决定后续用哪套关卡和舰队配置。",
+      "nodes": {
+        "ALAS_DAILY_ENTRANCE_EMERGENCY_MODULE_DEVELOPMENT": "识别紧急模块开发活动入口"
+      }
+    },
+    "B3": {
+      "zh": "按已勾选的数量跳过前面几个每日任务，找到第一个要打的。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_NEXT": "切换到下一个每日任务"
+      }
+    },
+    "B4": {
+      "zh": "循环扫描 7 个每日任务，跳过未激活、没次数或没配置的，找到要打的那个后进入作战菜单。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_ACTIVE": "识别当前每日任务可打",
+        "ALAS_DAILY_OCR_REMAIN": "识别每日任务剩余次数",
+        "ALAS_DAILY_DAILY_NEXT": "切换到下一个每日任务",
+        "PAGE_page_daily": "确认在每日页"
+      }
+    },
+    "B5": {
+      "zh": "点进这个每日任务，确认已经进入关卡界面。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_ENTER": "进入每日任务",
+        "ALAS_DAILY_DAILY_ENTER_CHECK": "确认已进入每日任务"
+      }
+    },
+    "B6": {
+      "zh": "检查每日任务是否未解锁，锁住就返回。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_LOCKED": "每日任务未解锁"
+      }
+    },
+    "B7": {
+      "zh": "按当前每日的序号选择对应的关卡入口。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_MISSION_1": "选择每日关卡 1",
+        "ALAS_DAILY_DAILY_MISSION_2": "选择每日关卡 2",
+        "ALAS_DAILY_DAILY_MISSION_3": "选择每日关卡 3"
+      }
+    },
+    "B8": {
+      "zh": "处理进战斗前的各种弹窗和选项，跳过券可用就用，否则进入普通战斗并领掉落。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_ENTER_CHECK": "确认已进入每日任务",
+        "ALAS_DAILY_DAILY_SKIP": "使用每日跳过券",
+        "ALAS_DAILY_DAILY_NORMAL_RUN": "进入普通战斗",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM": "确认战斗自动化",
+        "ALAS_HANDLER_GUILD_POPUP_CANCEL": "取消公会弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "领取战斗掉落 1",
+        "ALAS_COMBAT_GET_ITEMS_2": "领取战斗掉落 2",
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备"
+      }
+    },
+    "B9": {
+      "zh": "按剩余次数循环切换舰队并开打，直到把这个每日打完。",
+      "nodes": {
+        "ALAS_DAILY_OCR_DAILY_FLEET_INDEX": "识别当前舰队编号",
+        "ALAS_DAILY_DAILY_FLEET_PREV": "切换到上一支舰队",
+        "ALAS_DAILY_DAILY_FLEET_NEXT": "切换到下一支舰队",
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM": "确认战斗自动化",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口"
+      }
+    },
+    "B10": {
+      "zh": "遇到补给线中断这类特殊每日就返回，不再继续打。",
+      "nodes": {
+        "ALAS_DAILY_DAILY_SKIP": "使用每日跳过券"
+      }
+    },
+    "B11": {
+      "zh": "处理信息栏提示，返回每日页。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_UI_DAILY_CHECK": "确认在每日页",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息栏提示"
+      }
+    },
+    "B12": {
+      "zh": "每轮结束后回作战菜单再进每日页，重置每日顺序，准备重新扫描。",
+      "nodes": {
+        "NAV_STEP_page_daily_to_page_campaign_menu": "从每日页返回作战菜单",
+        "NAV_STEP_page_campaign_menu_to_page_daily": "从作战菜单进入每日页"
+      }
+    },
+    "B13": {
+      "zh": "检查是否还在每日页，全部每日都已完成就结束，否则回去继续扫下一轮。",
+      "nodes": {
+        "PAGE_page_daily": "确认在每日页"
+      }
+    },
+    "B14": {
+      "zh": "所有每日任务已处理完，延到服务器更新后结束任务。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "提前返回分支，退回每日页后进行下一轮扫描。",
+      "nodes": {
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "ALAS_UI_DAILY_CHECK": "确认在每日页"
+      }
+    }
+  }
+}

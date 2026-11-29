@@ -1,0 +1,89 @@
+{
+  "shards": [
+    {
+      "idx": 0,
+      "tasks": [
+        "TASK_FREEBIES",
+        "TASK_STORAGE",
+        "TASK_TACTICAL",
+        "TASK_ISLAND_SEASON_TASK"
+      ],
+      "bytes": 25532
+    },
+    {
+      "idx": 1,
+      "tasks": [
+        "TASK_ISLAND_PRODUCTION",
+        "TASK_WAR_ARCHIVES",
+        "TASK_DAILY",
+        "TASK_DORM",
+        "TASK_EXERCISE"
+      ],
+      "bytes": 29105
+    },
+    {
+      "idx": 2,
+      "tasks": [
+        "TASK_GUILD",
+        "TASK_RESEARCH",
+        "TASK_AWAKEN",
+        "TASK_OPSI_OBSCURE",
+        "TASK_HARD"
+      ],
+      "bytes": 28366
+    },
+    {
+      "idx": 3,
+      "tasks": [
+        "TASK_ISLAND_ORDER",
+        "TASK_COMMISSION",
+        "TASK_EQUIPMENT",
+        "TASK_METAREWARD"
+      ],
+      "bytes": 24859
+    },
+    {
+      "idx": 4,
+      "tasks": [
+        "TASK_EVENT_SHOP",
+        "TASK_COALITION",
+        "TASK_MINIGAME",
+        "TASK_REWARD",
+        "TASK_OPSI_SHOP"
+      ],
+      "bytes": 29030
+    },
+    {
+      "idx": 5,
+      "tasks": [
+        "TASK_MEOWFFICER",
+        "TASK_OPSI_ASH_BEACON",
+        "TASK_RETIRE",
+        "TASK_MAIN",
+        "TASK_SHOP_FREQUENT"
+      ],
+      "bytes": 29092
+    },
+    {
+      "idx": 6,
+      "tasks": [
+        "TASK_PRIVATE_QUARTERS",
+        "TASK_OPSI_EXPLORE",
+        "TASK_SHOP_ONCE",
+        "TASK_EVENTSTORY",
+        "TASK_EVENT"
+      ],
+      "bytes": 29191
+    },
+    {
+      "idx": 7,
+      "tasks": [
+        "TASK_OPSI_DAILY",
+        "TASK_HOSPITAL",
+        "TASK_ISLAND_COLLECT",
+        "TASK_RAID"
+      ],
+      "bytes": 24862
+    }
+  ]
+}

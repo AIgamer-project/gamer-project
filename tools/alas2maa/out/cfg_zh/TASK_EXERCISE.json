@@ -1,0 +1,95 @@
+{
+  "task": "TASK_EXERCISE",
+  "summary": "按设定策略自动打演习：挑选对手、进入战斗、刷新对手，次数打完或不足后延到服务器更新再继续。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面经作战菜单进入演习页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_campaign_menu": "从主界面进入作战菜单",
+        "NAV_STEP_page_campaign_menu_to_page_exercise": "从作战菜单进入演习页"
+      }
+    },
+    "B2": {
+      "zh": "读取演习周期剩余时间和当日刷新次数，并检查信息栏提示。",
+      "nodes": {
+        "ALAS_EXERCISE_OCR_PERIOD_REMAIN": "识别演习周期剩余时间",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息栏提示"
+      }
+    },
+    "B3": {
+      "zh": "判断当前是否处于提督试炼的设定时段。",
+      "nodes": {
+        "ALAS_EXERCISE_OCR_PERIOD_REMAIN": "识别演习周期剩余时间"
+      }
+    },
+    "B4": {
+      "zh": "在设定时段内把保留次数清零，准备用光所有演习次数。",
+      "nodes": {
+        "ALAS_UI_EXERCISE_CHECK": "确认在演习页"
+      }
+    },
+    "B5": {
+      "zh": "读取剩余演习次数，按策略挑对手并进入演习准备，次数够就一直打。",
+      "nodes": {
+        "ALAS_EXERCISE_OCR_EXERCISE_REMAIN": "识别剩余演习次数",
+        "ALAS_EXERCISE_OPPONENT_1": "演习对手 1",
+        "ALAS_EXERCISE_OPPONENT_2": "演习对手 2",
+        "ALAS_EXERCISE_OPPONENT_3": "演习对手 3",
+        "ALAS_EXERCISE_OPPONENT_4": "演习对手 4",
+        "ALAS_EXERCISE_EXERCISE_PREPARATION": "进入演习准备"
+      }
+    },
+    "B6": {
+      "zh": "按排序后的对手列表发起挑战，能打赢就返回成功。",
+      "nodes": {
+        "ALAS_EXERCISE_EXERCISE_PREPARATION": "进入演习准备"
+      }
+    },
+    "B7": {
+      "zh": "进入战斗准备并开打，识别双方血量区域、处理安全区点击直到战斗结束。",
+      "nodes": {
+        "ALAS_COMBAT_BATTLE_PREPARATION": "进入战斗准备",
+        "ALAS_EXERCISE_ATTACKER_HP_AREA": "识别我方（进攻方）血量区域",
+        "ALAS_EXERCISE_DEFENDER_HP_AREA": "识别敌方（防守方）血量区域",
+        "ALAS_EXERCISE_CLICK_SAFE_AREA": "点击演习安全区域"
+      }
+    },
+    "B8": {
+      "zh": "已到刷新上限就停止换对手，否则刷新对手后重新挑选。",
+      "nodes": {
+        "ALAS_EXERCISE_NEW_OPPONENT": "刷新演习对手"
+      }
+    },
+    "B9": {
+      "zh": "打不过最易对手时刷新对手再试。",
+      "nodes": {
+        "ALAS_EXERCISE_NEW_OPPONENT": "刷新演习对手"
+      }
+    },
+    "B10": {
+      "zh": "按经验收益策略继续找对手，刷新次数没用完就重试，用完后接受失败继续打。",
+      "nodes": {
+        "ALAS_EXERCISE_OPPONENT_0_0": "对手列表第 1 行第 1 格",
+        "ALAS_EXERCISE_OPPONENT_1_0": "对手列表第 2 行第 1 格",
+        "ALAS_EXERCISE_OPPONENT_2_0": "对手列表第 3 行第 1 格",
+        "ALAS_EXERCISE_OPPONENT_3_0": "对手列表第 4 行第 1 格",
+        "ALAS_EXERCISE_NEW_OPPONENT": "刷新演习对手",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息栏提示"
+      }
+    },
+    "B11": {
+      "zh": "检查剩余演习次数，决定是延到服务器更新还是按失败间隔调度。",
+      "nodes": {
+        "ALAS_EXERCISE_OCR_EXERCISE_REMAIN": "识别剩余演习次数"
+      }
+    },
+    "B12": {
+      "zh": "次数不足或刷新次数用尽，延到服务器更新后结束演习任务。",
+      "nodes": {}
+    },
+    "B13": {
+      "zh": "本次演习未成功，按失败间隔设置下次运行后结束。",
+      "nodes": {}
+    }
+  }
+}

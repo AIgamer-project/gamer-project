@@ -1,0 +1,130 @@
+{
+  "task": "TASK_STORAGE",
+  "summary": "在仓库里自动开启宝箱，装备满时拆解装备腾出空间，直到达到目标数量。",
+  "blocks": {
+    "B1": {
+      "zh": "从主界面进入仓库，确认已到仓库页。",
+      "nodes": {
+        "NAV_STEP_page_main_to_page_storage": "从主界面进入仓库",
+        "ALAS_UI_STORAGE_CHECK": "确认已进入仓库页"
+      }
+    },
+    "B2": {
+      "zh": "进入物资页，等待画面稳定并确认识别成功。",
+      "nodes": {
+        "ALAS_STORAGE_MATERIAL_ENTER": "进入仓库物资页",
+        "ALAS_STORAGE_MATERIAL_CHECK": "确认当前在物资页",
+        "ALAS_STORAGE_MATERIAL_STABLE_CHECK": "确认物资页画面稳定"
+      }
+    },
+    "B3": {
+      "zh": "在当前页匹配 T1 到 T4 级宝箱，找到就开箱，找不到就转去拆卸。",
+      "nodes": {
+        "ALAS_STORAGE_TEMPLATE_BOX_T1": "匹配 T1 级宝箱",
+        "ALAS_STORAGE_TEMPLATE_BOX_T2": "匹配 T2 级宝箱",
+        "ALAS_STORAGE_TEMPLATE_BOX_T3": "匹配 T3 级宝箱",
+        "ALAS_STORAGE_TEMPLATE_BOX_T4": "匹配 T4 级宝箱"
+      }
+    },
+    "B4": {
+      "zh": "循环使用宝箱并调整使用数量，处理获得的物品和装备弹窗；装备满则转去腾空间。",
+      "nodes": {
+        "ALAS_STORAGE_BOX_USE": "使用宝箱",
+        "ALAS_STORAGE_BOX_AMOUNT_OCR": "识别宝箱可使用数量",
+        "ALAS_SHOP_AMOUNT_MAX": "数量设为最大",
+        "ALAS_SHOP_AMOUNT_PLUS": "增加数量",
+        "ALAS_SHOP_AMOUNT_MINUS": "减少数量",
+        "ALAS_STORAGE_BOX_AMOUNT_CONFIRM": "确认使用宝箱数量",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_RETIRE_EQUIP_CONFIRM": "确认装备",
+        "ALAS_RETIRE_EQUIP_CONFIRM_2": "再次确认装备"
+      }
+    },
+    "B5": {
+      "zh": "物资列表翻到下一页，继续找箱子。",
+      "nodes": {
+        "ALAS_STORAGE_METERIAL_SCROLL": "物资列表翻页",
+        "ALAS_STORAGE_MATERIAL_CHECK": "确认当前在物资页"
+      }
+    },
+    "B6": {
+      "zh": "检查是否出现装备已满提示。",
+      "nodes": {
+        "ALAS_STORAGE_EQUIPMENT_FULL": "装备已满"
+      }
+    },
+    "B7": {
+      "zh": "装备已满时进入拆卸，并设置装备筛选条件。",
+      "nodes": {
+        "ALAS_STORAGE_EQUIPMENT_FULL": "装备已满",
+        "ALAS_STORAGE_DISASSEMBLE_CANCEL": "拆卸页取消按钮",
+        "ALAS_STORAGE_EQUIPMENT_FILTER": "设置装备筛选",
+        "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM": "确认装备筛选"
+      }
+    },
+    "B8": {
+      "zh": "从物资页切到装备拆卸页。",
+      "nodes": {
+        "ALAS_STORAGE_EQUIPMENT_ENTER": "进入装备页",
+        "ALAS_STORAGE_DISASSEMBLE": "进入拆卸页",
+        "ALAS_STORAGE_DISASSEMBLE_CANCEL": "拆卸页取消按钮"
+      }
+    },
+    "B9": {
+      "zh": "循环确认拆卸装备，处理弹窗和提示条，直到回到拆卸页。",
+      "nodes": {
+        "ALAS_STORAGE_DISASSEMBLE_CONFIRM": "确认拆卸装备",
+        "ALAS_STORAGE_DISASSEMBLE_POPUP_CONFIRM": "确认拆卸弹窗",
+        "ALAS_COMBAT_GET_ITEMS_1": "处理获得物品弹窗（一）",
+        "ALAS_COMBAT_GET_ITEMS_2": "处理获得物品弹窗（二）",
+        "ALAS_HANDLER_POPUP_CONFIRM": "确认弹出窗口",
+        "ALAS_HANDLER_INFO_BAR_DETECT": "检测信息条提示"
+      }
+    },
+    "B10": {
+      "zh": "识别本次已拆卸的数量，判断是否达到目标。",
+      "nodes": {
+        "ALAS_STORAGE_DISASSEMBLE_COUNT_OCR": "识别已拆卸数量",
+        "ALAS_STORAGE_DISASSEMBLE_CONFIRM": "确认拆卸装备"
+      }
+    },
+    "B11": {
+      "zh": "逐格识别装备栏中的装备数量，确定要拆解哪些装备。",
+      "nodes": {
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_0_0": "装备栏第 1 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_1_0": "装备栏第 2 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_2_0": "装备栏第 3 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_3_0": "装备栏第 4 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_4_0": "装备栏第 5 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_5_0": "装备栏第 6 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_6_2": "装备栏第 7 行第 3 格"
+      }
+    },
+    "B12": {
+      "zh": "循环拆解装备，直到装备栏清空或达到目标数量。",
+      "nodes": {
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_0_0": "装备栏第 1 行第 1 格",
+        "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM": "确认装备筛选",
+        "ALAS_STORAGE_DISASSEMBLE_CANCEL": "拆卸页取消按钮"
+      }
+    },
+    "B13": {
+      "zh": "恢复筛选并返回物资页，然后退出仓库回到主界面。",
+      "nodes": {
+        "ALAS_STORAGE_DISASSEMBLE_CANCEL": "拆卸页取消按钮",
+        "ALAS_STORAGE_MATERIAL_ENTER": "进入仓库物资页",
+        "ALAS_UI_BACK_ARROW": "点击返回箭头",
+        "NAV_STEP_page_storage_to_page_main": "从仓库返回主界面"
+      }
+    },
+    "B14": {
+      "zh": "达到目标数量或没有箱子可用，正常结束。",
+      "nodes": {}
+    },
+    "B15": {
+      "zh": "无法进入物资页或仓库页识别失败，提前结束。",
+      "nodes": {}
+    }
+  }
+}
