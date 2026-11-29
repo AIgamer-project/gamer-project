@@ -18,20 +18,20 @@ import threading
 import time
 import traceback
 
-ALAS = os.environ.get("ALAS_ROOT") or r"D:\cangku\AlasApp_0.4.8_fullcn\AzurLaneAutoScript"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bridge_conf  # noqa: E402
+
+CONF = bridge_conf.defaults()
+ALAS = CONF["alas_root"]
 sys.path.insert(0, ALAS)
 os.chdir(ALAS)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import cv2  # noqa: E402
-import numpy as np  # noqa: E402
-from module.config.config import AzurLaneConfig  # noqa: E402
-from alas_stub import StubDevice  # noqa: E402
+ADB = CONF["adb"]
+SERIAL = CONF["serial"]
+PACKAGE = CONF["package"]
+ACTIVITY = CONF["activity"]
 
-ADB = r"D:\MuMu Player 12\nx_main\adb.exe"
-SERIAL = "127.0.0.1:16384"
-PACKAGE = "com.bilibili.azurlane"
-ACTIVITY = "com.manjuu.azurlane.MainActivity"
+from alas_stub import StubDevice  # noqa: E402  纯 stdlib，不拖 cv2
 
 TASKS = {
     "daily": ("module.daily.daily", "Daily", "Daily"),
@@ -44,7 +44,7 @@ TASKS = {
 }
 try:                                   # 优先用 alas.py 里的映射，避免类名漂移
     import registry as _reg
-    for _t, _mc in _reg.load().items():
+    for _t, _mc in _reg.load(ALAS).items():
         TASKS.setdefault(_t, (_mc[0], _mc[1], _reg.config_task(_t)))
 except Exception as _exc:
     print("[bridge] registry fallback: %s" % _exc, file=sys.stderr)
@@ -57,6 +57,8 @@ def adb(*args, timeout=40):
 
 def grab():
     """取一帧 RGB；失败返回 None（不抛，避免打断 ALAS 循环）。"""
+    import cv2
+    import numpy as np
     try:
         proc = adb("exec-out", "screencap", "-p")
         arr = cv2.imdecode(np.frombuffer(proc.stdout, np.uint8), cv2.IMREAD_COLOR)
@@ -200,14 +202,37 @@ def goto_main(dev, cfg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--task", required=True)
+    ap.add_argument("--task", default=None, help="任务名；--check 时可不填")
     ap.add_argument("--config", default="bridge")
     ap.add_argument("--steps", type=int, default=400)
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--until-done", action="store_true")
     ap.add_argument("--max-seconds", type=int, default=900)
     ap.add_argument("--no-prep", action="store_true", help="跳过 goto_main 前置")
+    ap.add_argument("--alas-root", default=None)
+    ap.add_argument("--adb", default=None)
+    ap.add_argument("--serial", default=None)
+    ap.add_argument("--package", default=None)
+    ap.add_argument("--activity", default=None)
+    ap.add_argument("--check", action="store_true",
+                    help="device-free：只报任务表与配置，不连设备")
     args = ap.parse_args()
+
+    if args.check:
+        import registry as _reg
+        conf = bridge_conf.defaults()
+        for key in ("alas_root", "adb", "serial", "package", "activity", "config"):
+            value = getattr(args, key)
+            if value:
+                conf[key] = value
+        tasks = _reg.load(conf["alas_root"])
+        dst, err = bridge_conf.ensure_bridge_config(conf)
+        print("RESULT " + json.dumps({
+            "alas_root": conf["alas_root"], "adb": conf["adb"], "serial": conf["serial"],
+            "package": conf["package"], "bridge_config": dst, "config_error": err,
+            "tasks": len(tasks), "task_names": sorted(tasks),
+        }, ensure_ascii=False))
+        return 0
 
     out = {"task": args.task, "ok": False, "done": False, "steps": 0,
            "dry": args.dry, "actions": [], "error": None}
@@ -218,6 +243,7 @@ def main():
         return 1
 
     mod_path, cls_name, cfg_task = TASKS[args.task]
+    from module.config.config import AzurLaneConfig  # 延迟导入：--check 不需要
     dev = LiveDevice(dry=args.dry, max_actions=args.steps)
     cfg = AzurLaneConfig(args.config, task=cfg_task)
     mod = __import__(mod_path, fromlist=[cls_name])
