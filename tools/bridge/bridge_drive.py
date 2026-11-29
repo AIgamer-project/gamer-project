@@ -1,0 +1,167 @@
+# -*- coding: utf-8 -*-
+"""桥的驱动端：ALAS 任务线程 + 真设备闭环（截图 -> 决策 -> adb 点击 -> 新截图）。
+
+用法（ALAS toolkit python）：
+    python bridge_drive.py --task daily --steps 8 --delay 1.2
+    python bridge_drive.py --task daily --steps 1 --dry   # 只决策不点（零游戏成本）
+
+原理：
+  - ALAS 任务在子线程里跑，StubDevice.screenshot() 阻塞等待"下一帧"
+  - 主线程从设备取帧喂进去，拿到动作后执行 adb tap，再取新帧
+  - 这样 ALAS 的 while 循环天然变成"一步一帧"，状态全在它自己对象里，不用改 ALAS 一行代码
+"""
+import argparse
+import os
+import queue
+import subprocess
+import sys
+import threading
+import time
+import traceback
+
+ALAS = os.environ.get("ALAS_ROOT") or r"D:\cangku\AlasApp_0.4.8_fullcn\AzurLaneAutoScript"
+sys.path.insert(0, ALAS)
+os.chdir(ALAS)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import cv2  # noqa: E402
+from module.config.config import AzurLaneConfig  # noqa: E402
+from alas_stub import StubDevice  # noqa: E402
+
+ADB = r"D:\MuMu Player 12\nx_main\adb.exe"
+SERIAL = "127.0.0.1:16384"
+
+TASKS = {
+    "daily":      ("module.daily.daily", "Daily", "Daily"),
+    "commission": ("module.commission.commission", "Commission", "Commission"),
+    "research":   ("module.research.research", "Research", "Research"),
+    "exercise":   ("module.exercise.exercise", "Exercise", "Exercise"),
+    "dorm":       ("module.dorm.dorm", "Dorm", "Dorm"),
+    "freebies":   ("module.freebies.freebies", "Freebies", "Freebies"),
+    "tactical":   ("module.tactical.tactical", "Tactical", "Tactical"),
+}
+
+
+def adb(*args, timeout=30):
+    return subprocess.run([ADB, "-s", SERIAL] + list(args),
+                          capture_output=True, timeout=timeout)
+
+
+def grab():
+    """取一帧，返回 RGB ndarray。"""
+    proc = adb("exec-out", "screencap", "-p", timeout=40)
+    arr = cv2.imdecode(__import__("numpy").frombuffer(proc.stdout, __import__("numpy").uint8),
+                       cv2.IMREAD_COLOR)
+    if arr is None:
+        raise RuntimeError("screencap failed: %d bytes" % len(proc.stdout))
+    return cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)
+
+
+def tap(x, y):
+    adb("shell", "input", "tap", str(int(x)), str(int(y)))
+
+
+class BridgeDevice(StubDevice):
+    """截图阻塞等帧、点击上报动作的 StubDevice。"""
+
+    REFRESH_EVERY = 25      # 连续这么多次 screenshot 没点击，也强制换一帧
+    FRAME_TIMEOUT = 40
+
+    def __init__(self, first_frame, blocking=True):
+        super().__init__(first_frame)
+        self.blocking = blocking
+        self.frame_q = queue.Queue()
+        self.action_q = queue.Queue()
+        self.calls_since_frame = 0
+        self.stop_flag = threading.Event()
+
+    def screenshot(self, *args, **kwargs):
+        self.calls_since_frame += 1
+        if self.calls_since_frame >= self.REFRESH_EVERY and self.blocking:
+            self.image = self._wait_frame()
+        return self.image
+
+    def _wait_frame(self):
+        self.calls_since_frame = 0
+        try:
+            return self.frame_q.get(timeout=self.FRAME_TIMEOUT)
+        except queue.Empty:
+            raise RuntimeError("bridge: 等新帧超时（驱动端没喂图）")
+
+    def click(self, button, *args, **kwargs):
+        rec = super().click(button, *args, **kwargs)
+        self.action_q.put(rec)
+        if self.blocking:
+            # 点完之后要等新一帧，ALAS 下一次 screenshot() 才继续
+            self.image = self._wait_frame()
+        return rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--task", required=True)
+    ap.add_argument("--config", default="template")
+    ap.add_argument("--steps", type=int, default=8)
+    ap.add_argument("--delay", type=float, default=1.2, help="点击后等 UI 动画的秒数")
+    ap.add_argument("--dry", action="store_true", help="只决策不点击")
+    args = ap.parse_args()
+
+    if args.task not in TASKS:
+        print("RESULT " + str({"ok": False, "error": "unknown task"}))
+        return 1
+    mod_path, cls_name, cfg_task = TASKS[args.task]
+
+    first = grab()
+    dev = BridgeDevice(first, blocking=not args.dry)
+    cfg = AzurLaneConfig(args.config, task=cfg_task)
+    mod = __import__(mod_path, fromlist=[cls_name])
+    obj = getattr(mod, cls_name)(cfg, device=dev)
+
+    err = {}
+
+    def worker():
+        try:
+            obj.run()
+        except Exception as exc:  # 任务内部异常要能传出来
+            err["error"] = "%s: %s" % (type(exc).__name__, exc)
+            err["trace"] = traceback.format_exc().splitlines()[-8:]
+            dev.action_q.put({"type": "error"})
+
+    th = threading.Thread(target=worker, daemon=True)
+    th.start()
+
+    actions = []
+    ok = True
+    for step in range(args.steps):
+        try:
+            act = dev.action_q.get(timeout=60)
+        except queue.Empty:
+            ok = False
+            err.setdefault("error", "等动作超时（ALAS 卡住或任务已结束）")
+            break
+        if act.get("type") == "error":
+            ok = False
+            break
+        actions.append(act)
+
+        if act.get("type") == "click" and act.get("xy"):
+            if args.dry:
+                dev.frame_q.put(dev.image)      # 不点：把同一帧还给它，避免死等
+            else:
+                tap(*act["xy"])
+                time.sleep(args.delay)
+                dev.frame_q.put(grab())
+        # 其他动作（drag/swipe）暂时不执行，只记录
+        if dev.stop_flag.is_set():
+            break
+
+    out = {"task": args.task, "ok": ok, "steps": len(actions), "dry": args.dry,
+           "actions": actions, "error": err.get("error")}
+    if err.get("trace"):
+        out["trace"] = err["trace"]
+    print("RESULT " + __import__("json").dumps(out, ensure_ascii=False))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
