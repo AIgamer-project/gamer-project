@@ -14,7 +14,30 @@
 | `ocr_cnocr.py` / `ocr_powers2.py` | 直连 cnocr（ALAS 自带模型） | 模型能加载，报 `Slicing stop 128 exceeds limit of 1` |
 | `ocr_digit.py` | 自定 `Button(area)` + `Digit` | 全部读成 0 |
 
-## 下一步（最短路径）
-在 ALAS 环境里用它自己的 device 管线跑一次 `Exercise`，确认 ALAS 本尊能否读出战力：
-- 能 → 把那条调用链（`OCR_MODEL.azur_lane` + `Digit.ocr(device.image)`）逐行抄过来
-- 不能 → 说明这套 OCR 模型与当前游戏 UI 有代差，转 C 方案（战力档位模板分类）
+## 结论：通了（关键在通道顺序）
+**根因**：ALAS 的 `device.image` 是 **RGB**，`cv2.imread` 给的是 BGR。
+`extract_letters()` 按通道算颜色距离，一旦通道反了，(255,223,57) 的黄色掩码把所有数字全滤掉 → 读数恒为 0。
+
+**修法**：`image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)` 之后再喂 `Digit.ocr()`。
+
+**实测（真机 0/10 次数画面）**：
+```
+[[15693, 13175], [10296, 5661], [14848, 13401], [18491, 16154]]
+totals [28868, 15957, 28249, 34645] -> 最弱 = 卡 2
+```
+与画面目视读数逐位一致。
+
+## 用法
+```
+# 只看会选哪张，不点任何东西（零游戏成本）
+tools\ocr\run_exercise_once.ps1 dry
+
+# 真打一局：截图 -> OCR -> 选最弱 -> 选卡 -> 开始 -> 出击
+tools\ocr\run_exercise_once.ps1
+```
+必须用 ALAS 的 toolkit python（带 cv2 + cnocr + 本地 azur_lane 模型）。
+
+## MAA 自身 OCR（B 方案）的现状
+- 引擎 dll 齐（`fastdeploy_ppocr_maa.dll` / `onnxruntime_maa.dll`），但原本**一个 .onnx 都没有**
+- 已从 `D:\cangku\MAA-v5.26.0-win-x64\resource\PaddleOCR` 铺到 `resource/PaddleOCR/{det,rec}/inference.onnx` + `rec/keys.txt`
+- **仍然崩**（`exit=-1073741819`，访问冲突）→ 根因不在模型文件，在 OCR 结果解析（`MaaTaskerGetRecognitionDetail` 的 detail/text 字段处理），需要单独修绑定
