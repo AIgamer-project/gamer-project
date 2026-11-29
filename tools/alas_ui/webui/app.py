@@ -12,6 +12,8 @@ from module.webui.fake_pil_module import import_fake_pil_module
 
 import_fake_pil_module()
 
+_LAST_ALIVE = {}  # [fork] 缓存最近一次读到的调度器状态（配置文件被写锁时可回退）
+
 from pywebio import config as webconfig
 from pywebio.input import file_upload, input, input_group, select
 from pywebio.output import (
@@ -609,8 +611,8 @@ class AlasGUI(Frame):
 
         cfg = config_name or getattr(getattr(self, "alas", None), "config_name", None) or "alas"
         alive = False
-        try:
-            state = None
+        state = None
+        for _ in range(3):
             try:
                 import json as _j
                 import time as _t
@@ -619,17 +621,25 @@ class AlasGUI(Frame):
                     state = _j.load(fp)
                 if _t.time() - float(state.get("ts") or 0) > 600:
                     state = None
+                break
             except Exception:
                 state = None
+                import time as _t2
+                _t2.sleep(0.05)
 
-            if state is not None:
-                alive = bool(state.get("alive"))
-            else:
+        if state is not None:
+            _LAST_ALIVE["value"] = bool(state.get("alive"))
+            alive = bool(state.get("alive"))
+        elif "value" in _LAST_ALIVE:
+            alive = _LAST_ALIVE["value"]
+        else:
+            try:
                 from module.webui.process_manager import ProcessManager
 
                 alive = bool(ProcessManager.get_manager(cfg).alive)
-        except Exception:
-            alive = False
+            except Exception:
+                alive = False
+        _LAST_ALIVE["value"] = alive
 
         tasks = []
         try:
@@ -652,18 +662,23 @@ class AlasGUI(Frame):
         if not self.visible:
             return
 
-        state = self._api_state()
-        if state is None:
-            return
+        # [fork] 队列仍用 ALAS 自己的 config，但"是否在跑"统一取 API / 状态文件
+        try:
+            self.alas_config.load()
+            self.alas_config.get_next_task()
+            _pending = list(self.alas_config.pending_task)
+            waiting = list(self.alas_config.waiting_task)
+        except Exception:
+            _pending, waiting = [], []
 
-        alive = bool(state.get("alive"))
-        tasks = [x for x in (state.get("tasks") or []) if x.get("enable")]
-        tasks.sort(key=lambda x: str(x.get("next_run")))
-        if tasks and alive:
-            running, pending = tasks[:1], tasks[1:]
+        alive = bool(self._api_state().get("alive"))
+        if _pending:
+            if alive:
+                running, pending = _pending[:1], _pending[1:]
+            else:
+                running, pending = [], _pending
         else:
-            running, pending = [], tasks
-        waiting = []
+            running, pending = [], []
 
         def put_task(func):
             name = func.get("task") if isinstance(func, dict) else getattr(func, "command", str(func))
@@ -1197,9 +1212,12 @@ class AlasGUI(Frame):
         # original single-instance semantics and avoid resetting its
         # internal state generator.
         if not hasattr(self, "state_switch"):
+            # [fork] 渲染期取一次 API 状态，Switch 与顶部文字同源（页面每 8s 重载会刷新）
+            _st0 = self._api_state()
+            _alive_state = 1 if _st0.get("alive") else 0
             self.state_switch = Switch(
                 status=self.set_status,
-                get_state=lambda: getattr(getattr(self, "alas", -1), "state", 0),
+                get_state=lambda: _alive_state,
                 name="state",
             )
         self.set_aside()
@@ -1209,11 +1227,13 @@ class AlasGUI(Frame):
         self.alas_name = ""
         if hasattr(self, "alas"):
             del self.alas
-        # [fork] 顶部状态改为读加装 API（与 /api/alas/{cfg}/scheduler 同一份真相）
-        _st = self._api_state()
-        self.set_status(1 if _st.get("alive") else 0)
+        # [fork] 首页也自动重载：窗口打开后 API 侧的状态变化才能被渲染出来
+        self._auto_reload(8)
+        # [fork] 顶部状态与按钮同源：都读加装 API / 状态文件
+        _st2 = self._api_state()
+        self.set_status(1 if _st2.get("alive") else 0)
         try:
-            put_text("api_pid=%s alive=%s" % (_st.get("pid"), _st.get("alive"))).style("--arg-help--")
+            put_text("api_pid=%s alive=%s" % (_st2.get("pid"), _st2.get("alive"))).style("--arg-help--")
         except Exception:
             pass
 
