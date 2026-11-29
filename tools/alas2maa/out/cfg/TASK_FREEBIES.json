@@ -1,0 +1,231 @@
+{
+  "task": "TASK_FREEBIES",
+  "entry": "page_reward",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_reward"],
+      "next": "B2",
+      "note": "Freebies.run(): if config.BattlePass_Collect → BattlePass.run(): self.ui_ensure(page_reward)"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_FREEBIES_BATTLE_PASS_RED_DOT"],
+      "next": "B3",
+      "on_fail": "B5",
+      "note": "BattlePass.run(): if self.battle_pass_red_dot_appear()——REWARD_GOTO_BATTLE_PASS 出现且 BATTLE_PASS_RED_DOT r 值达标才进入，否则跳过"
+    },
+    "B3": {
+      "kind": "action",
+      "do": ["ALAS_UI_REWARD_GOTO_BATTLE_PASS", "NAV_STEP_page_reward_to_page_battle_pass"],
+      "next": "B4",
+      "note": "battle_pass_enter(): ui_click(REWARD_GOTO_BATTLE_PASS, appear_button=appear, check_button=BATTLE_PASS_CHECK, additional=self.handle_battle_pass_popup)"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_REWARD_RECEIVE",
+        "ALAS_FREEBIES_REWARD_RECEIVE_SP",
+        "ALAS_FREEBIES_REWARD_RECEIVE_WHITE",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE_BATTLEPASS",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_HANDLER_GET_ITEMS_SHIP_1",
+        "ALAS_HANDLER_GET_SKIN",
+        "ALAS_COMBAT_GET_SHIP"
+      ],
+      "repeat": {"check": ["PAGE_page_battle_pass"], "max": 15},
+      "next": "B5",
+      "note": "battle_pass_receive(): while 1——REWARD_RECEIVE(_SP/_WHITE) 点击、cn/jp/en 的 POPUP_CONFIRM_WHITE_BATTLEPASS、handle_popup_confirm、handle_get_items/get_ship/get_skin；end: BATTLE_PASS_CHECK 且无 RECEIVE/RECEIVE_WHITE 且 confirm_timer.reached() break"
+    },
+    "B5": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_battle_pass_to_page_reward",
+        "NAV_STEP_page_reward_to_page_main",
+        "NAV_STEP_page_main_to_page_campaign_menu",
+        "NAV_STEP_page_campaign_menu_to_page_archives"
+      ],
+      "next": "B6",
+      "note": "Freebies.run(): if config.DataKey_Collect → DataKey.run(): self.ui_ensure(page_archives)；B4 结束后先从 battle_pass 退回 reward"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_FREEBIES_DATA_KEY_COLLECTED", "ALAS_FREEBIES_OCR_DATA_KEY"],
+      "next": "B10",
+      "on_fail": "B7",
+      "note": "data_key_collect(): if appear(DATA_KEY_COLLECTED) return False；DATA_KEY.ocr 后 if not ForceCollect and remain<=0 return False——两条分支都跳过领取"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_DATA_KEY_COLLECT",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES"
+      ],
+      "repeat": {"check": ["ALAS_FREEBIES_DATA_KEY_COLLECTED"], "max": 10},
+      "next": "B8",
+      "note": "_data_key_collect(): while 1——点 DATA_KEY_COLLECT、GET_ITEMS_1 时再点 DATA_KEY_COLLECT、handle_popup_confirm('DATA_KEY_LIMIT')、误退 campaign_menu 时点 GOTO_WAR_ARCHIVES；end: WAR_ARCHIVES_CHECK && DATA_KEY_COLLECTED break"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_archives_to_page_campaign_menu",
+        "NAV_STEP_page_campaign_menu_to_page_main_white",
+        "NAV_STEP_page_main_white_to_page_mail",
+        "ALAS_FREEBIES_MAIL_ENTER"
+      ],
+      "next": "B9",
+      "note": "DataKey.run() 末尾 interval_clear([page_archives, page_campaign_menu])；Freebies.run() 无条件执行 MailWhite.run() → ui_ensure(page_main) 后 _mail_enter()"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_MAIL_MANAGE",
+        "ALAS_FREEBIES_MAIL_ENTER",
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+        "ALAS_FREEBIES_MAIL_WHITE_EMPTY",
+        "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2"
+      ],
+      "repeat": {"check": ["ALAS_FREEBIES_MAIL_BATCH_CLAIM"], "max": 12},
+      "next": "B10",
+      "note": "_mail_enter(): while 1——MAIL_BATCH_CLAIM 出现返回 True；MAIL_WHITE_EMPTY 或 GOTO_MAIN_WHITE 超时返回 False；点击 MAIL_MANAGE / page_mail / _handle_mail_reward（GET_ITEMS→MAIL_BATCH_CLAIM）"
+    },
+    "B10": {
+      "kind": "check",
+      "do": ["ALAS_FREEBIES_MAIL_SELECT_MERIT"],
+      "next": "B11",
+      "on_fail": "B12",
+      "note": "mail_claim(): if merit: mail_select_setting.set(contains=['merit']) 后 _mail_claim_execute()"
+    },
+    "B11": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2"
+      ],
+      "repeat": {"check": ["PAGE_page_mail"], "max": 10},
+      "next": "B12",
+      "note": "_mail_claim_execute(): while 1——未 claimed 时点 MAIL_BATCH_CLAIM，handle_popup_confirm('MAIL_CLAIM') 或 _handle_mail_reward 置 claimed；claimed 且 MAIL_BATCH_CLAIM 再出现则 break"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["ALAS_FREEBIES_MAIL_SELECT_COINS", "ALAS_FREEBIES_MAIL_SELECT_OIL"],
+      "next": "B13",
+      "on_fail": "B14",
+      "note": "mail_claim(): if maintenance: set(contains=['coins','oil']) 后 _mail_claim_execute()"
+    },
+    "B13": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_MAIL_SELECT_GEMS",
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1"
+      ],
+      "repeat": {"check": ["PAGE_page_mail"], "max": 4},
+      "next": "B14",
+      "note": "mail_claim() maintenance 分支做两轮 _mail_enter()+_mail_claim_execute()，第二轮 set(contains=['coins','oil','gems'])（GEMS 选择在此）"
+    },
+    "B14": {
+      "kind": "check",
+      "do": ["ALAS_FREEBIES_MAIL_SELECT_CUBE"],
+      "next": "B15",
+      "on_fail": "B16",
+      "note": "mail_claim(): if trade_license: set(contains=['coins','oil','cube']) 后 _mail_claim_execute()"
+    },
+    "B15": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_MAIL_BATCH_CLAIM",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1"
+      ],
+      "repeat": {"check": ["PAGE_page_mail"], "max": 8},
+      "next": "B16",
+      "note": "mail_claim() trade_license 分支的 _mail_enter()+_mail_claim_execute()，领取电子券相关邮件"
+    },
+    "B16": {
+      "kind": "check",
+      "do": ["ALAS_FREEBIES_MAIL_SELECT_ALL"],
+      "next": "B17",
+      "on_fail": "B18",
+      "note": "mail_claim(): if delete: mail_select_all_setting.set(contains=['all']) 后 _mail_delete()"
+    },
+    "B17": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_MAIL_BATCH_DELETE",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1"
+      ],
+      "repeat": {"check": ["ALAS_FREEBIES_MAIL_BATCH_DELETE"], "max": 8},
+      "next": "B18",
+      "note": "_mail_delete(): while 1——未 deleted 时点 MAIL_BATCH_DELETE，handle_popup_confirm('MAIL_CLAIM') 置 deleted；deleted 且再出现 MAIL_BATCH_DELETE 则 break"
+    },
+    "B18": {
+      "kind": "loop",
+      "do": [
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+        "ALAS_FREEBIES_MAIL_MANAGE",
+        "ALAS_UI_WHITE_GOTO_MAIN_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2"
+      ],
+      "repeat": {"check": ["PAGE_page_main_white"], "max": 10},
+      "next": "B19",
+      "note": "mail_claim(): 最后 self._mail_quit()——while 1 处理 MAIL_QUIT 弹窗、MAIL_BATCH_CLAIM→MAIL_MANAGE、GOTO_MAIN_WHITE，到 page_main 才 break"
+    },
+    "B19": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_white_to_page_shop", "NAV_STEP_page_shop_to_page_supply_pack"],
+      "next": "B20",
+      "note": "Freebies.run(): if config.SupplyPack_Collect → SupplyPack.run(): ui_ensure(page_shop); goto_supply_pack()"
+    },
+    "B20": {
+      "kind": "loop",
+      "do": ["ALAS_UI_SUPPLY_PACK_CHECK", "ALAS_FREEBIES_FREE_SUPPLY_PACK"],
+      "repeat": {"check": ["PAGE_page_supply_pack"], "max": 9},
+      "next": "B21",
+      "note": "goto_supply_pack(): for _ in self.loop() 中 match/click page_supply_pack.check_button；supply_pack_find(): for _ in range(9) 左滑找 FREE_SUPPLY_PACK"
+    },
+    "B21": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_SHOP_OCR_OIL", "ALAS_SHOP_SHOP_OCR_OIL_CHECK", "ALAS_FREEBIES_FREE_SUPPLY_PACK"],
+      "next": "B22",
+      "on_fail": "B23",
+      "note": "SupplyPack.run(): if get_oil() < 21000 and get_server_weekday() >= SupplyPack_DayOfWeek → supply_pack_buy(FREE_SUPPLY_PACK)；否则记 'Delaying free week supply pack' 跳过"
+    },
+    "B22": {
+      "kind": "loop",
+      "do": [
+        "ALAS_FREEBIES_FREE_SUPPLY_PACK",
+        "ALAS_FREEBIES_BUY_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2"
+      ],
+      "repeat": {"check": ["PAGE_page_supply_pack"], "max": 8},
+      "next": "B23",
+      "note": "supply_pack_buy(): while 1——点 supply_pack（click_count>=3 break）、BUY_CONFIRM、handle_popup_confirm('BUY_SUPPLY_PACK')、GET_ITEMS_1/2；end: page_supply_pack.check_button 且 supply_pack 消失且 confirm_timer.reached() break"
+    },
+    "B23": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_supply_pack_to_page_main"],
+      "next": "B24",
+      "note": "Freebies.run() 末尾 self.config.task_delay(server_update=True)"
+    },
+    "B24": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "Freebies.run() 的 BattlePass/DataKey/Mail/SupplyPack 四个子模块全部结束后正常结束"
+    }
+  },
+  "exits": ["B24"]
+}

@@ -1,0 +1,135 @@
+{
+  "task": "TASK_MINIGAME",
+  "entry": "page_academy",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["PAGE_page_academy"],
+      "next": "B2",
+      "note": "run(): self.ui_ensure(page_academy)——TEMP 注释说明分两步进 page_game_room，先确保学院页（用 page_academy 的 check 表示入口）"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": ["ALAS_UI_ACADEMY_GOTO_GAME_ROOM", "ALAS_HANDLER_POPUP_CONFIRM"],
+      "repeat": {"check": ["PAGE_page_game_room"], "max": 10},
+      "next": "B3",
+      "note": "run(): for _ in self.loop()——ui_page_appear(page_game_room) break；page_academy 时 click ACADEMY_GOTO_GAME_ROOM；handle_popup_confirm('MINIGAME_ENTER') 处理月度票上限确认"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": ["ALAS_MINIGAME_COIN_POPUP", "ALAS_MINIGAME_BACK", "ALAS_HANDLER_POPUP_CONFIRM"],
+      "repeat": {"check": ["ALAS_MINIGAME_GOTO_CHOOSE_GAME"], "max": 10},
+      "next": "B4",
+      "note": "go_to_main_page(): while 1——ui_additional、COIN_POPUP、GAME_ROOM_CHECK && !GOTO_CHOOSE_GAME 时点 BACK；GOTO_CHOOSE_GAME 出现 break"
+    },
+    "B4": {
+      "kind": "check",
+      "do": ["ALAS_MINIGAME_COIN_HOLDER"],
+      "next": "B5",
+      "on_fail": "B13",
+      "note": "run(): coin_count = self.get_coin_amount()（OCR_COIN，>=40 截断为 40）；coin_count == 0 时 break 结束任务"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_MINIGAME_COIN", "ALAS_MINIGAME_COIN_POPUP", "ALAS_MINIGAME_BACK"],
+      "next": "B6",
+      "on_fail": "B7",
+      "note": "run(): if coin_count <= 30 and not coin_collected → coin_collected=True 后 if self.collect_coin(): continue"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MINIGAME_COIN",
+        "ALAS_MINIGAME_COIN_POPUP",
+        "ALAS_MINIGAME_BACK",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_MINIGAME_GOTO_CHOOSE_GAME"], "max": 10},
+      "next": "B7",
+      "note": "collect_coin(): while 1——ui_additional、COIN_POPUP、非 GOTO_CHOOSE_GAME 时点 BACK、COIN 出现点一次并置 coin_collected=True；GOTO_CHOOSE_GAME break"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MINIGAME_GOTO_CHOOSE_GAME",
+        "ALAS_UI_WHITE_POPUP_CONFIRM_WHITE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_MINIGAME_MINIGAME_SCROLL_AREA"], "max": 10},
+      "next": "B8",
+      "note": "MinigameRun.minigame_run(): while 1 进入 MINIGAME_SCROLL——GAME_ROOM_CHECK && !GOTO_CHOOSE_GAME && MINIGAME_SCROLL.appear(main=self) break；deal_popup()；点 GOTO_CHOOSE_GAME"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_FIRST_TIME",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_SAFE_AREA",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ENTRANCE",
+        "ALAS_MINIGAME_GOTO_CHOOSE_GAME",
+        "ALAS_MINIGAME_MINIGAME_SCROLL_AREA"
+      ],
+      "repeat": {"check": ["ALAS_MINIGAME_NEW_YEAR_CHALLENGE_START"], "max": 12},
+      "next": "B9",
+      "note": "NewYearChallenge.choose_game(): while 1——NEW_YEAR_CHALLENGE_START 出现 break；GOTO_CHOOSE_GAME / ENTRANCE 点击；page_game_room 下 MINIGAME_SCROLL.set_bottom() 向下翻"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ADD_COIN",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_COIN_COST_HOLDER",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_DEC_COIN",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_MINIGAME_NEW_YEAR_CHALLENGE_START"], "max": 8},
+      "next": "B10",
+      "on_fail": "B11",
+      "note": "NewYearChallenge.use_coin()→use_coin_new_year_challenge(count=5): while 1——ADD_COIN 连点 4 次并 OCR coin_cost；cost<=0 return False（走 B11 直接退出），否则 True"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_START",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_CHOOSING",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_1",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_2",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_TMP_3",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_RED_BUTTON",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_YELLOW_BUTTON",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_BLUE_BUTTON",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_SCORE_HOLDER",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_STOP_PLAY"
+      ],
+      "repeat": {"check": ["ALAS_MINIGAME_NEW_YEAR_CHALLENGE_END"], "max": 15},
+      "next": "B11",
+      "note": "NewYearChallenge.play_game(): while 1——CHOOSING 时 new_year_challenge_turn() 按 TMP_1~3 颜色点 RED/YELLOW/BLUE；score>1000 点 STOP_PLAY；START 第一次点开始；END 出现 break"
+    },
+    "B11": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_END",
+        "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_EXIT",
+        "ALAS_MINIGAME_BACK",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_MINIGAME_GOTO_CHOOSE_GAME"], "max": 10},
+      "next": "B12",
+      "note": "NewYearChallenge.exit_game(): while 1——BACK && GOTO_CHOOSE_GAME break；否则点 BACK / NEW_YEAR_CHALLENGE_END / NEW_YEAR_CHALLENGE_EXIT 退出"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["PAGE_page_game_room"],
+      "next": "B13",
+      "on_fail": "B4",
+      "note": "run(): while 1 开头 if play_count >= 10: break；minigame_run() 返回 True 时 play_count += 1 并 continue 回到 B4 下一局"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): coin_count==0、play_count>=10 或 minigame_instance 为 None 时跳出 while，末尾 self.config.task_delay(server_update=True)"
+    }
+  },
+  "exits": ["B13"]
+}

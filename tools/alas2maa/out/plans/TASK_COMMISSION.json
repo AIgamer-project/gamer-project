@@ -1,0 +1,179 @@
+{
+  "task": "TASK_COMMISSION",
+  "entry": "page_reward",
+  "source": "TASK_COMMISSION.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_reward",
+      "block": "B1",
+      "note": "run(): ui_ensure(page_reward)，从任意页面进入奖励页作为入口"
+    },
+    {
+      "run_any": [
+        "ALAS_COMMISSION_EXP_INFO_S_REWARD",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_ITEMS_3",
+        "ALAS_COMMISSION_REWARD_1",
+        "ALAS_UI_WHITE_REWARD_1_WHITE",
+        "ALAS_UI_REWARD_GOTO_COMMISSION",
+        "ALAS_UI_WHITE_REWARD_GOTO_COMMISSION_WHITE",
+        "ALAS_UI_MAIN_GOTO_REWARD",
+        "ALAS_COMMISSION_OIL_MAXED",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 30,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B2",
+      "stop_when": "PAGE_page_commission",
+      "note": "_commission_receive(): while 1 领奖循环——EXP_INFO_S_REWARD/GET_ITEMS_1~3/REWARD_1/REWARD_1_WHITE/REWARD_GOTO_COMMISSION(_WHITE)/GET_SHIP 逐一点 REWARD_SAVE_CLICK；ui_page_appear(page_commission) 即 break；appear(OIL_MAXED) 抛 OilMaxed 走 B9"
+    },
+    {
+      "run": "ALAS_HANDLER_INFO_BAR_DETECT",
+      "block": "B3",
+      "note": "run(): handle_info_bar()，清理 Launch Ceremony 反复弹出的 info_bar 与确认弹窗"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CONFIRM",
+      "block": "B3",
+      "note": "run(): handle_info_bar()，清理 Launch Ceremony 反复弹出的 info_bar 与确认弹窗"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_URGENT",
+      "block": "B4",
+      "note": "_commission_scan_all(): 先 _commission_ensure_mode('urgent') 触发懒加载强制刷新，再 _commission_ensure_mode('daily') 进入每日列表"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_DAILY",
+      "block": "B4",
+      "note": "_commission_scan_all(): 先 _commission_ensure_mode('urgent') 触发懒加载强制刷新，再 _commission_ensure_mode('daily') 进入每日列表"
+    },
+    {
+      "run_any": [
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA"
+      ],
+      "rounds": 15,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B5",
+      "stop_when": "ALAS_COMMISSION_COMMISSION_HAS_PENDING",
+      "note": "_commission_scan_list(): for _ in range(15) 逐页 commission_detect(trial=2) 并 _commission_swipe() 翻页，滑到底/无更多委托时结束"
+    },
+    {
+      "run_any": [
+        "ALAS_COMMISSION_COMMISSION_URGENT",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA"
+      ],
+      "rounds": 2,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "ALAS_COMMISSION_COMMISSION_HAS_PENDING",
+      "note": "_commission_scan_all(): for _ in range(2) 扫描 urgent 列表——ensure_mode('urgent')+swipe_to_top+_commission_scan_list()，convert_to_night() 后若非 21:00~03:00 扫到 night 委托则 continue 重扫，否则 break"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_HAS_PENDING",
+      "block": "B7",
+      "note": "_commission_choose(): 按 filter 与 running_count 过滤，分出 daily_choose / urgent_choose；running_count 达 max_commission 则无委托可启动"
+    },
+    {
+      "run_any": [
+        "ALAS_COMMISSION_COMMISSION_DAILY",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_COMMISSION_COMMISSION_START",
+        "ALAS_COMMISSION_COMMISSION_ADVICE",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_UI_BACK_ARROW",
+        "ALAS_RETIRE_DOCK_CHECK"
+      ],
+      "rounds": 4,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_COMMISSION_COMMISSION_HAS_PENDING",
+      "note": "commission_start(): for comm in daily_choose（最多 4 个）——ensure_mode('daily')+handle_info_bar()+_commission_find_and_start()；内层 _commission_start_click() while 1 处理 COMMISSION_START/POPUP_CONFIRM/DOCK_CHECK→BACK_ARROW/COMMISSION_ADVICE/count>=3，选错或找不到走 B11"
+    },
+    {
+      "run_any": [
+        "ALAS_COMMISSION_COMMISSION_URGENT",
+        "ALAS_COMMISSION_COMMISSION_SCROLL_AREA",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_COMMISSION_COMMISSION_START",
+        "ALAS_COMMISSION_COMMISSION_ADVICE",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_UI_BACK_ARROW"
+      ],
+      "rounds": 4,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B10",
+      "stop_when": "ALAS_COMMISSION_COMMISSION_HAS_PENDING",
+      "note": "commission_start(): for comm in urgent_choose——ensure_mode('urgent')+swipe_to_top+_commission_find_and_start(comm, is_urgent=True)，内层 _commission_start_click() 同 B8；选错/找不到走 B11"
+    },
+    {
+      "run": "PAGE_page_commission",
+      "block": "B12",
+      "note": "run(): Scheduler——total = daily.add_by_eq(urgent)，future_finish = sorted(total.get('finish_time'))；有完成时间则 task_delay(target=future_finish)，否则 task_delay(success=False)"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_HAS_PENDING",
+      "block": "B13",
+      "note": "run(): Delay GemsFarming——daily(pending)>0 && filtered_urgent>=1，或 filtered_urgent>=4 时延迟 GemsFarming"
+    },
+    {
+      "end": true,
+      "block": "B14",
+      "note": "run(): task_delay(minute=120, target=future_finish, task='GemsFarming')，任务结束"
+    },
+    {
+      "end": true,
+      "block": "B15",
+      "note": "run(): 无委托运行 / 不满足 GemsFarming 延迟条件，commission 任务正常结束"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_URGENT",
+      "block": "B11",
+      "on_fail_of": "B10",
+      "note": "_commission_find_and_start(): 选错委托或 for _ in range(3) 找不到时——_commission_mode_reset() + _commission_swipe_to_top()，返回 B8/B10 重试"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_DAILY",
+      "block": "B11",
+      "on_fail_of": "B10",
+      "note": "_commission_find_and_start(): 选错委托或 for _ in range(3) 找不到时——_commission_mode_reset() + _commission_swipe_to_top()，返回 B8/B10 重试"
+    },
+    {
+      "run": "ALAS_COMMISSION_COMMISSION_SCROLL_AREA",
+      "block": "B11",
+      "on_fail_of": "B10",
+      "note": "_commission_find_and_start(): 选错委托或 for _ in range(3) 找不到时——_commission_mode_reset() + _commission_swipe_to_top()，返回 B8/B10 重试"
+    },
+    {
+      "run": "ALAS_DORM_DORM_BUY_FOOD_ENTER",
+      "block": "B9",
+      "on_fail_of": "B2",
+      "note": "commission_receive(): for _ in range(3) 的 OilMaxed 分支——except OilMaxed → RewardDorm.dorm_food_run(amount=10) → ui_ensure(page_reward) 回到 B2 重试领奖"
+    },
+    {
+      "run": "ALAS_DORM_DORM_BUY_FOOD_CONFIRM",
+      "block": "B9",
+      "on_fail_of": "B2",
+      "note": "commission_receive(): for _ in range(3) 的 OilMaxed 分支——except OilMaxed → RewardDorm.dorm_food_run(amount=10) → ui_ensure(page_reward) 回到 B2 重试领奖"
+    },
+    {
+      "run": "ALAS_UI_DORM_GOTO_MAIN",
+      "block": "B9",
+      "on_fail_of": "B2",
+      "note": "commission_receive(): for _ in range(3) 的 OilMaxed 分支——except OilMaxed → RewardDorm.dorm_food_run(amount=10) → ui_ensure(page_reward) 回到 B2 重试领奖"
+    },
+    {
+      "run": "NAV_STEP_page_main_to_page_reward",
+      "block": "B9",
+      "on_fail_of": "B2",
+      "note": "commission_receive(): for _ in range(3) 的 OilMaxed 分支——except OilMaxed → RewardDorm.dorm_food_run(amount=10) → ui_ensure(page_reward) 回到 B2 重试领奖"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "task": "TASK_EVENT",
+  "entry": "page_event_list",
+  "source": "TASK_EVENT.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_event_list",
+      "block": "B1",
+      "note": "CampaignABCD.run(): 进入活动页，os.listdir 枚举 campaign/<event> 下的关卡文件"
+    },
+    {
+      "run": "ALAS_UI_EVENT_CHECK",
+      "block": "B1",
+      "note": "CampaignABCD.run(): 进入活动页，os.listdir 枚举 campaign/<event> 下的关卡文件"
+    },
+    {
+      "run": "ALAS_UI_EVENT_LIST_CHECK",
+      "block": "B1",
+      "note": "CampaignABCD.run(): 进入活动页，os.listdir 枚举 campaign/<event> 下的关卡文件"
+    },
+    {
+      "run": "ALAS_UI_CAMPAIGN_MENU_NO_EVENT",
+      "block": "B2",
+      "note": "CampaignABCD.run(): STAGE_FILTER.load(EventDaily_StageFilter)+apply() 后 if not stages → Scheduler_Enable=False, task_stop"
+    },
+    {
+      "run": "ALAS_UI_EVENT_LIST_CHECK",
+      "block": "B3",
+      "note": "CampaignABCD.run(): LastStage 分支——get_server_last_update>=Scheduler_NextRun 则重置为 0，否则从 last 之后切片 stages"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_EVENT_20201126_ENTRANCE",
+      "block": "B3",
+      "note": "CampaignABCD.run(): LastStage 分支——get_server_last_update>=Scheduler_NextRun 则重置为 0，否则从 last 之后切片 stages"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_CHAPTER_20241219_SP",
+      "block": "B4",
+      "note": "CampaignSP.run(): os.path.exists('./campaign/<event>/sp.py')，不存在则 'This event do not have SP, skip' 走 B6"
+    },
+    {
+      "run": "NAV_STEP_page_event_to_page_campaign",
+      "block": "B5",
+      "note": "CampaignABCD.run(): for stage in stages 调用 super().run(name=stage, total=1)，CampaignRun 确保活动关卡页"
+    },
+    {
+      "run": "ALAS_UI_CAMPAIGN_CHECK",
+      "block": "B5",
+      "note": "CampaignABCD.run(): for stage in stages 调用 super().run(name=stage, total=1)，CampaignRun 确保活动关卡页"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_SWITCH_2_EX",
+      "block": "B5",
+      "note": "CampaignABCD.run(): for stage in stages 调用 super().run(name=stage, total=1)，CampaignRun 确保活动关卡页"
+    },
+    {
+      "run_any": [
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_COMBAT_COMBAT_AUTO",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_EXP_INFO_S",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "PAGE_page_event",
+      "note": "CampaignABCD.run(): super().run(total=1) 内部 CampaignBase.run() 打完当前 stage 后回到 page_event；捕获 TaskEnd/ScriptEnd('Campaign name error')"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CANCEL",
+      "block": "B7",
+      "note": "CampaignABCD.run(): if self.run_count>0 记录 EventDaily_LastStage=stage 并 task_delay(minute=0)，否则 task_stop"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B7",
+      "note": "CampaignABCD.run(): if self.run_count>0 记录 EventDaily_LastStage=stage 并 task_delay(minute=0)，否则 task_stop"
+    },
+    {
+      "run": "ALAS_UI_EVENT_CHECK",
+      "block": "B8",
+      "note": "CampaignABCD.run(): if self.config.task_switched() → task_stop()；for 循环走完后 task_delay(server_update=True)"
+    },
+    {
+      "run": "PAGE_page_event",
+      "block": "B8",
+      "note": "CampaignABCD.run(): if self.config.task_switched() → task_stop()；for 循环走完后 task_delay(server_update=True)"
+    },
+    {
+      "run": "ALAS_UI_MAIN_GOTO_EVENT_LIST",
+      "block": "B9",
+      "note": "MaritimeEscort.run(): ui_goto_main() + ui_click(MAIN_GOTO_ESCORT, check_button=ESCORT_CHECK) 进入海上护航页"
+    },
+    {
+      "run": "ALAS_EVENT_MAIN_GOTO_ESCORT",
+      "block": "B9",
+      "note": "MaritimeEscort.run(): ui_goto_main() + ui_click(MAIN_GOTO_ESCORT, check_button=ESCORT_CHECK) 进入海上护航页"
+    },
+    {
+      "run": "ALAS_EVENT_ESCORT_CHECK",
+      "block": "B9",
+      "note": "MaritimeEscort.run(): ui_goto_main() + ui_click(MAIN_GOTO_ESCORT, check_button=ESCORT_CHECK) 进入海上护航页"
+    },
+    {
+      "run": "ALAS_EVENT_ESCORT_REMAIN",
+      "block": "B10",
+      "note": "MaritimeEscort.run(): OCR_REMAIN.ocr()，current>0 才 run_escort()，否则 'Maritime escort already finished'"
+    },
+    {
+      "run": "ALAS_EVENT_ESCORT_HARD_ENTRANCE",
+      "block": "B11",
+      "note": "MaritimeEscort.run_escort(): enter_map(ESCORT_HARD_ENTRANCE, mode='escort') 后立即 withdraw() 拿约 70% 奖励"
+    },
+    {
+      "run": "ALAS_MAP_WITHDRAW",
+      "block": "B11",
+      "note": "MaritimeEscort.run_escort(): enter_map(ESCORT_HARD_ENTRANCE, mode='escort') 后立即 withdraw() 拿约 70% 奖励"
+    },
+    {
+      "run": "ALAS_UI_IDLE",
+      "block": "B12",
+      "note": "MaritimeEscort.run(): 收尾 self.config.task_delay(server_update=True)"
+    },
+    {
+      "end": true,
+      "block": "B14",
+      "note": "Event 系列 run() 正常收尾：task_delay(server_update=True)"
+    },
+    {
+      "end": true,
+      "block": "B15",
+      "note": "Event 系列 run() 的 task_stop 分支：无关卡满足 filter、SP 不存在、任务被切换"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CANCEL",
+      "block": "B13",
+      "on_fail_of": "B6",
+      "note": "CampaignABCD.run()/CampaignSP.run() 的 TaskEnd 与 ScriptEnd 异常处理分支，清理异常弹窗后结束"
+    }
+  ]
+}

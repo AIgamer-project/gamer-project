@@ -1,0 +1,184 @@
+{
+  "task": "TASK_ISLAND_ORDER",
+  "entry": "page_island_order",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_island_phone_to_page_island_order"],
+      "next": "B2",
+      "note": "run(): self.ui_ensure(page_island_order)，并重置 self.next_runtime = [] 与 self.update_production_plan = False"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND",
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT",
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"],
+        "max": 10
+      },
+      "next": "B3",
+      "on_fail": "B13",
+      "note": "run(): for _ in self.loop() 调用 detect_all_orders()——detect_orders(COLOR_REGULAR_COOLDOWN/REGULAR/URGENT/SEASON)，按钮坐标距离 <10 的 regular 视为 cooldown 剔除，urgent/season 多于 1 个只留第一个；识别不到订单页走 B13"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK"],
+        "max": 5
+      },
+      "next": "B4",
+      "on_fail": "B14",
+      "note": "run_any_order(): for order in self.urgent_orders → execute_order(order, is_urgent=True)——handle_island_additional()+handle_info_bar()，click_order() 每 1 秒点订单直到 ISLAND_ORDER_REQUIREMENTS_CHECK 出现；超时走 B14 只延迟不提交"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_LEVEL_UP",
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA",
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT",
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"],
+        "max": 20
+      },
+      "next": "B5",
+      "on_fail": "B15",
+      "note": "execute_order()/submit_order(is_urgent=True): confirm_timer=Timer(3,count=6).start()，for _ in self.loop(timeout=20)——handle_island_additional/level_up 点安全区；点 ACCEPT_URGENT 后 ISLAND_ORDER_BACKGROUND 或 ACCEPT 出现即判提交成功；超时走 B15"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK",
+        "ALAS_ISLAND_ISLAND_ORDER_REJECT",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP",
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"],
+        "max": 10
+      },
+      "next": "B6",
+      "on_fail": "B16",
+      "note": "run_any_order(): for order in self.regular_orders → execute_order(is_urgent=False)——scan_current_order_requirements()+is_order_satisfied()；满足则 submit_order 返回 True，不满足则走 B16 reject_order() 并记 next_runtime"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_ACCEPT",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK",
+        "ALAS_ISLAND_ISLAND_ORDER_LEVEL_UP",
+        "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"],
+        "max": 5
+      },
+      "next": "B7",
+      "on_fail": "B17",
+      "note": "run_any_order(): for order in self.season_orders → execute_order(is_season=True)——满足则 submit_order 返回 True；不满足则 get_season_order_id()+update_stuck_season_order() 后跳过，走 B17"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["PAGE_page_island_order"],
+      "next": "B8",
+      "on_fail": "B2",
+      "note": "run(): if self.run_any_order(): continue——urgent/regular/season 任一提交成功即回 B2 重新 detect_all_orders()；否则 break 进入 B8 收尾"
+    },
+    "B8": {
+      "kind": "check",
+      "do": ["ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"],
+      "next": "B9",
+      "note": "run(): if not self.season_orders: self.update_stuck_season_order(EMPTY_SEASON_ORDER_ID)；若 update_production_plan 为 True 则 IslandProductionPlanner(self.config, self.device).run()"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME",
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP"],
+        "max": 10
+      },
+      "next": "B10",
+      "on_fail": "B18",
+      "note": "run(): for order in self.regular_cooldown_orders——get_order_remain_time(order) 读剩余时间；OCR 为 0 则 click_order(order) 后再读 cooldown_time_ocr，结果 append 到 self.next_runtime；点不进去走 B18"
+    },
+    "B10": {
+      "kind": "check",
+      "do": ["ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME"],
+      "next": "B11",
+      "on_fail": "B12",
+      "note": "run(): if self.next_runtime: next_runtime = min(self.next_runtime)，task_delay(target=next_runtime, server_update=True)；否则 task_delay(server_update=True)"
+    },
+    "B11": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): Next order runtime——有 next_runtime（拒绝/冷却/延迟的订单）时按最早时间 self.config.task_delay(target=..., server_update=True) 结束"
+    },
+    "B12": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 无待等订单时间，self.config.task_delay(server_update=True) 正常结束"
+    },
+    "B13": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_ORDER_BACKGROUND"],
+      "next": "B7",
+      "note": "run(): detect_all_orders() 未识别到任何订单（No order can submitted 的 break 分支），跳过订单处理直接进入 B8 收尾"
+    },
+    "B14": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME"],
+      "next": "B5",
+      "note": "execute_order() 的 urgent 不满足分支: get_order_remain_time(order_button)，OCR 为 0 则默认 8 小时，next_runtime.append(datetime.now()+remain_time) 后返回 False，继续 regular 订单"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "execute_order()/submit_order(): Submit order timeout, something may be wrong——提交超时返回 False，本轮 task_delay(server_update=True) 结束"
+    },
+    "B16": {
+      "kind": "action",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_REJECT",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME"
+      ],
+      "next": "B6",
+      "note": "execute_order() 的 regular 不满足分支: reject_order() 循环点 ISLAND_ORDER_REJECT 直到 ISLAND_ORDER_COOLDOWN_SPEED_UP，读 cooldown_remain_time 记入 next_runtime 并返回 True，继续 season 订单"
+    },
+    "B17": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA"],
+      "next": "B7",
+      "note": "execute_order() 的 season 不满足分支: get_season_order_id(requirements, get_configured_season(config)) + update_stuck_season_order(...)，设置 update_production_plan 后返回 False"
+    },
+    "B18": {
+      "kind": "action",
+      "do": [
+        "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK",
+        "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME"
+      ],
+      "next": "B10",
+      "note": "run() 的 cooldown 分支: Order remain time ocr error, click to check——click_order(order) 进入需求页后重读 cooldown_time_ocr，再计入 next_runtime"
+    }
+  },
+  "exits": ["B11", "B12", "B15"]
+}

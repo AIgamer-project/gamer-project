@@ -1,0 +1,152 @@
+{
+  "task": "TASK_TACTICAL",
+  "entry": "page_reward",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_reward"],
+      "next": "B2",
+      "note": "run(): ui_ensure(page_reward)，tactical_class_receive() 从奖励页开始处理战术学院"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_TACTICAL_ADD_NEW_STUDENT",
+        "ALAS_TACTICAL_RAPID_TRAINING",
+        "ALAS_UI_TACTICAL_CHECK",
+        "ALAS_UI_TACTICAL_CHECK_2",
+        "ALAS_TACTICAL_REWARD_2",
+        "ALAS_UI_WHITE_REWARD_2_WHITE",
+        "ALAS_UI_REWARD_GOTO_TACTICAL",
+        "ALAS_UI_WHITE_REWARD_GOTO_TACTICAL_WHITE",
+        "ALAS_UI_MAIN_GOTO_REWARD",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_HANDLER_MISSION_POPUP_GO",
+        "ALAS_HANDLER_MISSION_POPUP_ACK",
+        "ALAS_UI_REWARD_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_UI_REWARD_CHECK"],
+        "max": 30
+      },
+      "next": "B3",
+      "on_fail": "B15",
+      "note": "tactical_class_receive(): while 1——ADD_NEW_STUDENT / handle_rapid_training / REWARD_2(_WHITE) / REWARD_GOTO_TACTICAL(_WHITE) / ui_main_appear_then_click(page_reward) / POPUP_CONFIRM / MISSION_POPUP_GO→ACK；received && REWARD_CHECK → break"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_RETIRE_DOCK_CHECK"],
+      "next": "B4",
+      "on_fail": "B5",
+      "note": "tactical_class_receive(): 出现 DOCK_CHECK → 处理 pre-selected ship / select_suitable_ship()"
+    },
+    "B4": {
+      "kind": "action",
+      "do": [
+        "ALAS_RETIRE_DOCK_EMPTY",
+        "ALAS_RETIRE_SHIP_CONFIRM",
+        "ALAS_UI_BACK_ARROW"
+      ],
+      "next": "B5",
+      "note": "select_suitable_ship(): dock_favourite_set + dock_filter_set，DOCK_EMPTY 则放弃，否则选 LV>=min_level 的船并 dock_select_confirm(SHIP_CONFIRM)"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_TACTICAL_SKILL_CONFIRM"],
+      "next": "B6",
+      "on_fail": "B7",
+      "note": "tactical_class_receive(): 出现 SKILL_CONFIRM → _tactical_skill_choose()"
+    },
+    "B6": {
+      "kind": "action",
+      "do": [
+        "ALAS_TACTICAL_SKILL_GRIDS_0_0",
+        "ALAS_TACTICAL_SKILL_GRIDS_0_1",
+        "ALAS_TACTICAL_SKILL_GRIDS_0_2",
+        "ALAS_TACTICAL_SKILL_CONFIRM"
+      ],
+      "next": "B7",
+      "note": "_tactical_skill_choose(): find_not_full_level_skill() 找未满级技能 → _tactical_skill_select() → 点 SKILL_CONFIRM；无可用技能则 study_finished=True"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_TACTICAL_TACTICAL_CLASS_START"],
+      "next": "B8",
+      "on_fail": "B9",
+      "note": "tactical_class_receive(): 出现 TACTICAL_CLASS_START → _tactical_books_choose() 选教材"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_TACTICAL_BOOKS_GRID_0_0",
+        "ALAS_TACTICAL_BOOKS_GRID_0_1",
+        "ALAS_TACTICAL_BOOKS_GRID_1_0",
+        "ALAS_TACTICAL_BOOKS_GRID_1_1",
+        "ALAS_TACTICAL_OCR_SKILL_EXP",
+        "ALAS_TACTICAL_TACTICAL_CLASS_START",
+        "ALAS_TACTICAL_TACTICAL_CLASS_CANCEL"
+      ],
+      "repeat": {
+        "check": ["ALAS_TACTICAL_TACTICAL_CLASS_START"],
+        "max": 6
+      },
+      "next": "B9",
+      "on_fail": "B9",
+      "note": "_tactical_books_choose(): _tactical_books_get()(最多15次) → _tactical_book_select(first) → _tactical_books_filter_exp() → BOOK_FILTER；有书点 START，无书点 CANCEL"
+    },
+    "B9": {
+      "kind": "check",
+      "do": ["ALAS_TACTICAL_BOOK_EMPTY_POPUP"],
+      "next": "B10",
+      "on_fail": "B11",
+      "note": "tactical_class_receive(): BOOK_EMPTY_POPUP → study_finished=True, received=True, book_empty=True"
+    },
+    "B10": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW"],
+      "next": "B11",
+      "note": "tactical_class_receive(): book_empty 时 tactical_finish = get_server_next_update(Scheduler_ServerUpdate)，延到明天"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_TACTICAL_TACTICAL_META"],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "tactical_class_receive(): 误入 META 技能页 → BACK_ARROW 退出并 dock_select_index += 1 选下一艘船"
+    },
+    "B12": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW"],
+      "next": "B13",
+      "note": "tactical_class_receive(): META skill found, exit"
+    },
+    "B13": {
+      "kind": "check",
+      "do": ["ALAS_UI_TACTICAL_CHECK_2", "ALAS_UI_BACK_ARROW"],
+      "next": "B14",
+      "on_fail": "B14",
+      "note": "tactical_class_receive(): 非 START 且 ui_page_appear(page_tactical) → _tactical_get_finish() 读完成时间 → BACK_ARROW，received=True"
+    },
+    "B14": {
+      "kind": "check",
+      "do": ["ALAS_UI_REWARD_CHECK"],
+      "next": "B15",
+      "on_fail": "B16",
+      "note": "run(): if self.tactical_finish → task_delay(target=...)，否则 No tactical running → task_delay(success=False)"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): tactical_finish 非空，按完成时间 task_delay 后结束"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 无战术学院任务运行，task_delay(success=False) 结束"
+    }
+  },
+  "exits": ["B15", "B16"]
+}

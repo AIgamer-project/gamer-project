@@ -1,0 +1,137 @@
+{
+  "task": "TASK_MAIN",
+  "entry": "page_campaign",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_campaign_menu",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+        "ALAS_UI_CAMPAIGN_CHECK"
+      ],
+      "next": "B2",
+      "note": "CampaignRun.run(): handle_stage_name()+load_campaign() 之后 ui_ensure(page_campaign)，从主界面经战役菜单进入作战页"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["PAGE_page_campaign", "ALAS_CAMPAIGN_OCR_EVENT_PT"],
+      "next": "B3",
+      "on_fail": "B15",
+      "note": "CampaignRun.run() while 1 开头：total/run_count 结束判断与 campaign.event_time_limit_triggered()，命中则 task_stop"
+    },
+    "B3": {
+      "kind": "action",
+      "do": ["ALAS_MAP_WITHDRAW"],
+      "next": "B4",
+      "on_fail": "B5",
+      "note": "CampaignRun.run(): is_in_map() 为真时已处于地图中，先 withdraw() 撤退（except CampaignEnd: pass），再重新确保 UI"
+    },
+    "B4": {
+      "kind": "action",
+      "do": [
+        "ALAS_UI_CAMPAIGN_CHECK",
+        "ALAS_UI_BACK_ARROW",
+        "ALAS_MAP_MAP_PREPARATION_CANCEL"
+      ],
+      "next": "B5",
+      "note": "CampaignRun.run(): withdraw() 之后 campaign.ensure_campaign_ui(name=self.stage, mode=mode) 回到关卡选择页"
+    },
+    "B5": {
+      "kind": "action",
+      "do": [
+        "ALAS_CAMPAIGN_CHAPTER_NEXT",
+        "ALAS_CAMPAIGN_CHAPTER_PREV",
+        "ALAS_CAMPAIGN_SWITCH_1_NORMAL",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_CAMPAIGN_COMMISSION_NOTICE_AT_CAMPAIGN"
+      ],
+      "next": "B6",
+      "on_fail": "B15",
+      "note": "ensure_campaign_ui 选章节+normal 模式，disable_raid_on_event()，handle_commission_notice() 发现委托通知则 task_call('Commission') 并 task_stop"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_HARD_OCR_HARD_REMAIN"],
+      "next": "B7",
+      "on_fail": "B15",
+      "note": "CampaignRun.run(): page_campaign 且 MODE_SWITCH_1=='normal' 时 OCR_HARD_REMAIN 读困难剩余次数，为 0 则 task_delay(server_update) 并 break"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_CAMPAIGN_OCR_OIL", "ALAS_CAMPAIGN_OCR_EVENT_PT"],
+      "next": "B8",
+      "on_fail": "B15",
+      "note": "CampaignRun.run(): triggered_stop_condition(oil_check=not in_auto_search_menu)，石油/PT/新船/等级限制命中则 break"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "ALAS_MAP_FLEET_PREPARATION",
+        "ALAS_MAP_FLEET_1_IN_USE",
+        "ALAS_MAP_FLEET_2_IN_USE",
+        "ALAS_MAP_FLEET_PREPARATION_CHECK"
+      ],
+      "next": "B9",
+      "note": "CampaignBase.run(): emotion.check_reduce()+enter_map(ENTRANCE)，非自动搜索时 handle_map_fleet_lock()+map_init(MAP)"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_COMBAT_COMBAT_AUTO",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_EXP_INFO_S",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["PAGE_page_campaign"],
+        "max": 20
+      },
+      "next": "B10",
+      "on_fail": "B13",
+      "note": "CampaignBase.run(): for _ in range(20) 执行 execute_a_battle()/auto_search_execute_a_battle()，except CampaignEnd 时 return True 跳出战斗循环"
+    },
+    "B10": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_POPUP_CANCEL", "ALAS_CAMPAIGN_OCR_COIN"],
+      "next": "B11",
+      "note": "CampaignRun.run(): campaign.run() 返回后 run_count+=1，StopCondition_RunCount-=1；捕获 ScriptEnd 则直接 break"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_COMBAT_GET_SHIP", "ALAS_MAP_WITHDRAW"],
+      "next": "B12",
+      "on_fail": "B15",
+      "note": "CampaignRun.run(): 战后 triggered_stop_condition(oil_check=False)，以及 MAP_IS_ONE_TIME_STAGE/STAGE_LOOP 的单次关卡限制分支"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["PAGE_page_campaign", "ALAS_UI_IDLE"],
+      "next": "B13",
+      "on_fail": "B15",
+      "note": "CampaignRun.run(): task_switched() 为真则 ensure_auto_search_exit()+task_stop()"
+    },
+    "B13": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT"],
+      "next": "B14",
+      "note": "CampaignRun.run(): while 结束后 self.campaign.ensure_auto_search_exit() 关闭自动搜索菜单"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "CampaignRun.run(): while 1 正常耗尽 total/循环条件后退出，主线任务结束"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "CampaignRun.run(): 各类 break/task_stop 分支——时间限制、困难次数为 0、停止条件、委托通知、任务切换"
+    }
+  },
+  "exits": ["B14", "B15"]
+}

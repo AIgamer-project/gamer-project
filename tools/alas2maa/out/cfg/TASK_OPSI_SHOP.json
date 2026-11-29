@@ -1,0 +1,128 @@
+{
+  "task": "TASK_OPSI_SHOP",
+  "entry": "page_os",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["TASK_OS_OPEN"],
+      "next": "B2",
+      "note": "os_shop() 入口：ui_ensure(page_os) 进入大世界页"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_ZONE_SAFE",
+        "ALAS_OS_GLOBE_GOTO_MAP",
+        "ALAS_OS_HANDLER_IN_MAP"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ZONE_ENTRANCE"],
+        "max": 8
+      },
+      "next": "B3",
+      "note": "os_shop(): if not self.zone.is_azur_port → globe_goto(self.zone_nearest_azur_port(self.zone)) 前往最近的 Azur Port"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_PORT_ENTER",
+        "ALAS_OS_HANDLER_PORT_DOCK_CHECK",
+        "ALAS_OS_HANDLER_MAP_WORLD"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_PORT_GOTO_SUPPLY"],
+        "max": 8
+      },
+      "next": "B4",
+      "note": "port_enter(): for _ in self.loop() 直到 PORT_CHECK(=PORT_GOTO_SUPPLY) 出现；中途 appear_then_click(PORT_ENTER)+handle_map_event()"
+    },
+    "B4": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_PORT_GOTO_SUPPLY", "ALAS_OS_SHOP_PORT_SUPPLY_CHECK"],
+      "next": "B5",
+      "note": "port_shop_enter(): ui_click(PORT_GOTO_SUPPLY, check_button=PORT_SUPPLY_CHECK) 进入港口补给商店并等待动画"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_OS_SHOP_OS_SHOP_CHECK"],
+      "next": "B6",
+      "on_fail": "B10",
+      "note": "os_shop(): if self.appear(OS_SHOP_CHECK) 港口有商店 → handle_port_supply_buy()（B6）；else 无商店跳到下次重置（B10）"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_SHOP_OS_SHOP_SCROLL_AREA",
+        "ALAS_OS_SHOP_OS_SHOP_PURPLE_COINS",
+        "ALAS_OS_SHOP_SHOP_YELLOW_COINS",
+        "ALAS_OS_SHOP_SHOP_BUY_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_SHOP_PORT_SUPPLY_CHECK"],
+        "max": 20
+      },
+      "next": "B7",
+      "on_fail": "B9",
+      "note": "handle_port_supply_buy(): scan_all()+items_filter_in_os_shop()+os_shop_get_coins() 后 while len(items) 逐件购买；金币不足/买空则 break 走 B9"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_OS_SHOP_SHOP_PURPLE_COINS"],
+      "next": "B8",
+      "on_fail": "B9",
+      "note": "handle_port_supply_buy(): all(item.cost=='PurpleCoins') 判定黄币商品是否买空，not_empty=False 则走 B9 计算下次重置"
+    },
+    "B8": {
+      "kind": "action",
+      "do": ["ALAS_OS_SHOP_SHOP_BUY_CONFIRM", "ALAS_COMBAT_GET_ITEMS_1"],
+      "next": "B9",
+      "note": "handle_port_supply_buy(): os_shop_buy_execute(_item) 成功 → count+=1、skip_get_coins=False 后继续下一件；结束返回 True"
+    },
+    "B9": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_SHOP_OS_SHOP_SAFE_AREA",
+        "ALAS_UI_BACK_ARROW",
+        "ALAS_OS_HANDLER_PORT_GOTO_SUPPLY"
+      ],
+      "next": "B11",
+      "note": "port_shop_quit(): ui_back(appear_button=PORT_SUPPLY_CHECK, check_button=PORT_CHECK) 退出补给商店回到港口"
+    },
+    "B10": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_PORT_GOTO_SUPPLY"],
+      "next": "B11",
+      "note": "os_shop(): else 分支——港口没有 OS_SHOP_CHECK，next_reset=get_os_next_reset()，跳过本月商店"
+    },
+    "B11": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "ALAS_OS_HANDLER_IN_MAP"],
+      "next": "B12",
+      "note": "port_quit(): ui_back(appear_button=PORT_CHECK, check_button=is_in_map)+wait_os_map_buttons() 退出港口回地图"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["ALAS_OS_SHOP_SHOP_YELLOW_COINS"],
+      "next": "B13",
+      "on_fail": "B14",
+      "note": "os_shop(): _os_shop_delay(not_empty)——not_empty 为真取 get_server_next_update(Scheduler_ServerUpdate)（B13）；为假按 remain 计算（B14）"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "os_shop(): task_delay(target=next_reset)+task_stop()，有商店/买空黄币商品时下次服务器更新结束"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "_os_shop_delay(): not_empty=False 分支——remain==0 用 server update；remain<7 提前一天；否则 +6 天；task_delay+task_stop() 结束"
+    }
+  },
+  "exits": ["B13", "B14"]
+}

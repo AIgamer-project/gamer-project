@@ -1,0 +1,147 @@
+{
+  "task": "TASK_METAREWARD",
+  "entry": "page_meta",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "check",
+      "do": ["PAGE_page_meta"],
+      "next": "B2",
+      "on_fail": "B8",
+      "note": "MetaReward.run(category)：category='beacon' -> BeaconReward(...).run()（B2，page_meta）；category='dossier' -> DossierReward(...).run()（B8，档案页）；其他值仅 logger 提示后结束"
+    },
+    "B2": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_reshmenu",
+        "NAV_STEP_page_reshmenu_to_page_meta",
+        "PAGE_page_meta"
+      ],
+      "next": "B3",
+      "note": "BeaconReward.run()：SERVER 不在 cn/en/jp 时 logger 提示并 return；ui_ensure(page_meta) 作为入口"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_META_REWARD_SYNC_ENTER",
+        "ALAS_META_REWARD_SYNC_ENTER2",
+        "ALAS_META_REWARD_SYNC_TAP",
+        "ALAS_META_REWARD_SYNC_REWARD_NOTICE",
+        "ALAS_META_REWARD_META_REWARD_NOTICE"
+      ],
+      "repeat": {
+        "check": ["ALAS_META_REWARD_REWARD_ENTER"],
+        "max": 6
+      },
+      "next": "B4",
+      "on_fail": "B12",
+      "note": "BeaconReward.meta_wait_reward_page()：Timer(2,count=6) 等 REWARD_ENTER / SYNC_ENTER / SYNC_ENTER2 / SYNC_TAP / sync 红点 / reward 红点，命中即 break"
+    },
+    "B4": {
+      "kind": "check",
+      "do": [
+        "ALAS_META_REWARD_SYNC_REWARD_NOTICE",
+        "ALAS_META_REWARD_SYNC_TAP"
+      ],
+      "next": "B5",
+      "on_fail": "B6",
+      "note": "BeaconReward.run()：if self.meta_sync_notice_appear() -> meta_sync_receive()；否则 logger 'No meta sync red dot or sync tap' 跳过"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_META_REWARD_SYNC_ENTER",
+        "ALAS_META_REWARD_SYNC_REWARD_NOTICE",
+        "ALAS_META_REWARD_SYNC_TAP",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_SHIP"
+      ],
+      "repeat": {
+        "check": ["ALAS_META_REWARD_REWARD_ENTER"],
+        "max": 15
+      },
+      "next": "B6",
+      "on_fail": "B12",
+      "note": "BeaconReward.meta_sync_receive() while：REWARD_ENTER 出现 break；en 服 SYNC_ENTER 直接 break / SYNC_ENTER2 无 notice break，非 en 服 SYNC_ENTER 无 notice break；POPUP_CONFIRM('META_REWARD')/GET_ITEMS/GET_SHIP；SYNC_REWARD_NOTICE -> click SYNC_ENTER；SYNC_TAP 点击"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_META_REWARD_META_REWARD_NOTICE"],
+      "next": "B7",
+      "on_fail": "B12",
+      "note": "BeaconReward.run()：if self.meta_reward_notice_appear() -> meta_reward_receive()；否则 'No meta reward red dot' 跳过"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_META_REWARD_REWARD_ENTER",
+        "ALAS_META_REWARD_REWARD_RECEIVE",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_SHIP"
+      ],
+      "repeat": {
+        "check": ["ALAS_META_REWARD_REWARD_CHECK"],
+        "max": 20
+      },
+      "next": "B12",
+      "on_fail": "B12",
+      "note": "BeaconReward.meta_reward_receive() while：REWARD_CHECK 出现且 REWARD_RECEIVE 变灰 break；REWARD_ENTER 点击 / match_template_color(REWARD_RECEIVE) 点击 / handle_popup_confirm('META_REWARD') / handle_get_items / handle_get_ship"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_ASH_META_MAIN_DOSSIER_ENTRANCE",
+        "ALAS_OS_ASH_DOSSIER_LIST"
+      ],
+      "next": "B9",
+      "note": "DossierReward.run()：SERVER 校验后 OpsiAshBeacon(self.config, self.device).ensure_dossier_page() 进入档案页"
+    },
+    "B9": {
+      "kind": "check",
+      "do": ["ALAS_META_REWARD_DOSSIER_REWARD_RECEIVE"],
+      "next": "B10",
+      "on_fail": "B12",
+      "note": "DossierReward.run()：if self.meta_reward_notice_appear()（DOSSIER_REWARD_RECEIVE 红点）-> meta_reward_enter() + meta_reward_receive()，否则直接返回"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_DOSSIER_LIST",
+        "ALAS_META_REWARD_DOSSIER_REWARD_ENTER"
+      ],
+      "repeat": {
+        "check": ["ALAS_META_REWARD_DOSSIER_REWARD_CHECK"],
+        "max": 8
+      },
+      "next": "B11",
+      "on_fail": "B12",
+      "note": "DossierReward.meta_reward_enter() while：appear(DOSSIER_LIST) -> device.click(DOSSIER_REWARD_ENTER)；appear(DOSSIER_REWARD_CHECK) -> break"
+    },
+    "B11": {
+      "kind": "loop",
+      "do": [
+        "ALAS_META_REWARD_DOSSIER_REWARD_RECEIVE",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_SHIP"
+      ],
+      "repeat": {
+        "check": ["ALAS_META_REWARD_DOSSIER_REWARD_CHECK"],
+        "max": 20
+      },
+      "next": "B12",
+      "on_fail": "B12",
+      "note": "DossierReward.meta_reward_receive() while：match_template_color(DOSSIER_REWARD_RECEIVE) 点击 / handle_popup_confirm('DOSSIER_REWARD') / GET_ITEMS / GET_SHIP；RECEIVE 消失且 confirm_timer.reached() -> break"
+    },
+    "B12": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "BeaconReward.run() / DossierReward.run() 结束：两个分支都没有 task_delay，MetaReward 正常退出"
+    }
+  },
+  "exits": ["B12"]
+}

@@ -1,0 +1,224 @@
+{
+  "task": "TASK_SHOP_ONCE",
+  "entry": "page_munitions",
+  "source": "TASK_SHOP_ONCE.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_shop",
+      "block": "B1",
+      "note": "RewardShop.run_once(): ui_goto_shop() 经 page_academy 进入 page_munitions，随后 device.click_record_clear()"
+    },
+    {
+      "run": "ALAS_UI_ACADEMY_GOTO_MUNITIONS",
+      "block": "B1",
+      "note": "RewardShop.run_once(): ui_goto_shop() 经 page_academy 进入 page_munitions，随后 device.click_record_clear()"
+    },
+    {
+      "run": "ALAS_SHOP_NAV_GENERAL",
+      "block": "B2",
+      "note": "run_once() 第一段：shop_nav_250814.set(NAV_GENERAL) + shop_tab_250814.set(TAB_MERIT)，调用 MeritShop_250814.run()"
+    },
+    {
+      "run": "ALAS_SHOP_TAB_MERIT",
+      "block": "B2",
+      "note": "run_once() 第一段：shop_nav_250814.set(NAV_GENERAL) + shop_tab_250814.set(TAB_MERIT)，调用 MeritShop_250814.run()"
+    },
+    {
+      "run_any": [
+        "ALAS_SHOP_SHOP_OCR_BALANCE",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 12,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B3",
+      "stop_when": "ALAS_UI_SHOP_BACK_ARROW",
+      "note": "MeritShop_250814.run(): for _ in range(2) 调 shop_buy()；shop_buy_execute() 的 while 1 处理 SHOP_BUY_CONFIRM/遮挡/info_bar，回到 BACK_ARROW 才结束"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_REFRESH_CHECK",
+      "block": "B4",
+      "note": "MeritShop_250814.run(): refresh = config.MeritShop_Refresh；shop_refresh() 返回 True 时 continue 进入下一轮购买"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_REFRESH",
+      "block": "B4",
+      "note": "MeritShop_250814.run(): refresh = config.MeritShop_Refresh；shop_refresh() 返回 True 时 continue 进入下一轮购买"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CONFIRM",
+      "block": "B4",
+      "note": "MeritShop_250814.run(): refresh = config.MeritShop_Refresh；shop_refresh() 返回 True 时 continue 进入下一轮购买"
+    },
+    {
+      "run": "ALAS_SHOP_NAV_GENERAL",
+      "block": "B5",
+      "note": "run_once() 第二段：click_record_clear() -> NAV_GENERAL + TAB_GUILD -> GuildShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_SELECT 调 shop_buy_select_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_TAB_GUILD",
+      "block": "B5",
+      "note": "run_once() 第二段：click_record_clear() -> NAV_GENERAL + TAB_GUILD -> GuildShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_SELECT 调 shop_buy_select_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT",
+      "block": "B5",
+      "note": "run_once() 第二段：click_record_clear() -> NAV_GENERAL + TAB_GUILD -> GuildShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_SELECT 调 shop_buy_select_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_SELECT_PLUS",
+      "block": "B5",
+      "note": "run_once() 第二段：click_record_clear() -> NAV_GENERAL + TAB_GUILD -> GuildShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_SELECT 调 shop_buy_select_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_SELECT_MINUS",
+      "block": "B5",
+      "note": "run_once() 第二段：click_record_clear() -> NAV_GENERAL + TAB_GUILD -> GuildShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_SELECT 调 shop_buy_select_execute()"
+    },
+    {
+      "run_any": [
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT",
+        "ALAS_SHOP_SELECT_PLUS",
+        "ALAS_SHOP_SELECT_MINUS",
+        "ALAS_SHOP_SHOP_OCR_BALANCE"
+      ],
+      "rounds": 12,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "ALAS_UI_SHOP_BACK_ARROW",
+      "note": "GuildShop_250814.run(): for _ in range(2) shop_buy()；shop_buy_select_execute() 用 SELECT_PLUS/SELECT_MINUS 调数量；_currency < 110 时跳过刷新"
+    },
+    {
+      "run": "ALAS_SHOP_NAV_MONTHLY",
+      "block": "B7",
+      "note": "run_once() 第三段：click_record_clear() -> NAV_MONTHLY + TAB_CORE_MONTHLY -> CoreShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_AMOUNT 调 shop_buy_amount_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_TAB_CORE_MONTHLY",
+      "block": "B7",
+      "note": "run_once() 第三段：click_record_clear() -> NAV_MONTHLY + TAB_CORE_MONTHLY -> CoreShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_AMOUNT 调 shop_buy_amount_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT",
+      "block": "B7",
+      "note": "run_once() 第三段：click_record_clear() -> NAV_MONTHLY + TAB_CORE_MONTHLY -> CoreShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_AMOUNT 调 shop_buy_amount_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_AMOUNT_MAX",
+      "block": "B7",
+      "note": "run_once() 第三段：click_record_clear() -> NAV_MONTHLY + TAB_CORE_MONTHLY -> CoreShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_AMOUNT 调 shop_buy_amount_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_AMOUNT_PLUS",
+      "block": "B7",
+      "note": "run_once() 第三段：click_record_clear() -> NAV_MONTHLY + TAB_CORE_MONTHLY -> CoreShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_AMOUNT 调 shop_buy_amount_execute()"
+    },
+    {
+      "run": "ALAS_SHOP_AMOUNT_MINUS",
+      "block": "B7",
+      "note": "run_once() 第三段：click_record_clear() -> NAV_MONTHLY + TAB_CORE_MONTHLY -> CoreShop_250814.run()；shop_buy_handle() 见 SHOP_BUY_CONFIRM_AMOUNT 调 shop_buy_amount_execute()"
+    },
+    {
+      "run_any": [
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT",
+        "ALAS_SHOP_AMOUNT_MAX",
+        "ALAS_SHOP_AMOUNT_PLUS",
+        "ALAS_SHOP_AMOUNT_MINUS"
+      ],
+      "rounds": 12,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_SHOP_SHOP_BUY_CONFIRM",
+      "note": "ShopClerk.shop_buy_amount_execute(): 先 AMOUNT_MAX，OCR_SHOP_AMOUNT 读上限后用 AMOUNT_MINUS/AMOUNT_PLUS 经 ui_ensure_index 调整，最后点 SHOP_BUY_CONFIRM_AMOUNT"
+    },
+    {
+      "run": "ALAS_SHOP_NAV_MONTHLY",
+      "block": "B9",
+      "note": "run_once() 第四段：click_record_clear() -> NAV_MONTHLY + TAB_MEDAL -> MedalShop2_250814.run()；入口先 MEDAL_SHOP_SCROLL_250814.set_top()"
+    },
+    {
+      "run": "ALAS_SHOP_TAB_MEDAL",
+      "block": "B9",
+      "note": "run_once() 第四段：click_record_clear() -> NAV_MONTHLY + TAB_MEDAL -> MedalShop2_250814.run()；入口先 MEDAL_SHOP_SCROLL_250814.set_top()"
+    },
+    {
+      "run": "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814",
+      "block": "B9",
+      "note": "run_once() 第四段：click_record_clear() -> NAV_MONTHLY + TAB_MEDAL -> MedalShop2_250814.run()；入口先 MEDAL_SHOP_SCROLL_250814.set_top()"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_SELECT_STOCK",
+      "block": "B10",
+      "note": "MedalShop2_250814.run(): while 1 首行 shop_items().get_soldout_count() > 0 时提前 break（售罄商品被排到列表后面）"
+    },
+    {
+      "run": "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814",
+      "block": "B10",
+      "note": "MedalShop2_250814.run(): while 1 首行 shop_items().get_soldout_count() > 0 时提前 break（售罄商品被排到列表后面）"
+    },
+    {
+      "run_any": [
+        "ALAS_SHOP_SHOP_BUY_CONFIRM",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_SELECT",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 12,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B11",
+      "stop_when": "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814",
+      "note": "MedalShop2_250814.run(): shop_buy() 内 shop_buy_handle() 同时识别 SHOP_BUY_CONFIRM_SELECT 与 SHOP_BUY_CONFIRM_AMOUNT 两种确认界面"
+    },
+    {
+      "run": "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814",
+      "block": "B12",
+      "note": "MedalShop2_250814.run(): scroll.at_bottom() 则 break，否则 next_page(page=0.66) 并 del_cached_property(shop_grid/shop_medal_items) 重新识别商品"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_CLICK_SAFE_AREA",
+      "block": "B12",
+      "note": "MedalShop2_250814.run(): scroll.at_bottom() 则 break，否则 next_page(page=0.66) 并 del_cached_property(shop_grid/shop_medal_items) 重新识别商品"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_REFRESH_CHECK",
+      "block": "B13",
+      "note": "四个商店共用的刷新收尾：GuildShop.run() 中 _currency >= 110 才允许 SHOP_REFRESH_CHECK -> SHOP_REFRESH -> POPUP_CONFIRM"
+    },
+    {
+      "run": "ALAS_SHOP_SHOP_REFRESH",
+      "block": "B13",
+      "note": "四个商店共用的刷新收尾：GuildShop.run() 中 _currency >= 110 才允许 SHOP_REFRESH_CHECK -> SHOP_REFRESH -> POPUP_CONFIRM"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CONFIRM",
+      "block": "B13",
+      "note": "四个商店共用的刷新收尾：GuildShop.run() 中 _currency >= 110 才允许 SHOP_REFRESH_CHECK -> SHOP_REFRESH -> POPUP_CONFIRM"
+    },
+    {
+      "run": "ALAS_UI_SHOP_BACK_ARROW",
+      "block": "B14",
+      "note": "RewardShop.run_once() 结尾：四个商店依次跑完后 task_delay(server_update=True)，SHOP_BACK_ARROW 退出商城"
+    },
+    {
+      "run": "NAV_STEP_page_shop_to_page_main",
+      "block": "B14",
+      "note": "RewardShop.run_once() 结尾：四个商店依次跑完后 task_delay(server_update=True)，SHOP_BACK_ARROW 退出商城"
+    },
+    {
+      "end": true,
+      "block": "B15",
+      "note": "正常结束：MedalShop2.run() 售罄提前 break 或四个商店全部执行完毕"
+    },
+    {
+      "end": true,
+      "block": "B16",
+      "note": "异常结束分支：shop_buy() 检测到余额不足（_currency<=0）或购买循环未能回到 BACK_ARROW 而提前返回"
+    }
+  ]
+}

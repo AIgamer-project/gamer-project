@@ -1,0 +1,134 @@
+{
+  "task": "TASK_STORAGE",
+  "entry": "page_storage",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_storage", "ALAS_UI_STORAGE_CHECK"],
+      "next": "B2",
+      "note": "StorageHandler.storage_use_box() / storage_disassemble_equipment(): ui_goto_storage() -> ui_ensure(page_storage)，以 STORAGE_CHECK 确认已到仓库页"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": ["ALAS_STORAGE_MATERIAL_ENTER", "ALAS_STORAGE_MATERIAL_CHECK", "ALAS_STORAGE_MATERIAL_STABLE_CHECK"],
+      "repeat": {"check": ["ALAS_STORAGE_MATERIAL_CHECK"], "max": 5},
+      "next": "B3",
+      "on_fail": "B15",
+      "note": "StorageUI._storage_enter_material(): while 1 处理 DISASSEMBLE_CANCEL/DISASSEMBLE/STORAGE_CHECK -> MATERIAL_ENTER，直到 MATERIAL_CHECK 出现并稳定"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_STORAGE_TEMPLATE_BOX_T1", "ALAS_STORAGE_TEMPLATE_BOX_T2", "ALAS_STORAGE_TEMPLATE_BOX_T3", "ALAS_STORAGE_TEMPLATE_BOX_T4"],
+      "next": "B4",
+      "on_fail": "B10",
+      "note": "_storage_use_box_execute(): MATERIAL_SCROLL.appear 时 T1 置底、T2~T4 置顶；_storage_box_template(rarity) 匹配当前页箱子，匹配不到则转拆卸分支"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_STORAGE_BOX_USE",
+        "ALAS_STORAGE_BOX_AMOUNT_OCR",
+        "ALAS_SHOP_AMOUNT_MAX",
+        "ALAS_SHOP_AMOUNT_PLUS",
+        "ALAS_SHOP_AMOUNT_MINUS",
+        "ALAS_STORAGE_BOX_AMOUNT_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_RETIRE_EQUIP_CONFIRM",
+        "ALAS_RETIRE_EQUIP_CONFIRM_2"
+      ],
+      "repeat": {"check": ["ALAS_STORAGE_MATERIAL_CHECK"], "max": 10},
+      "next": "B5",
+      "on_fail": "B9",
+      "note": "_storage_use_one_box(): while 1 点 BOX_USE，BOX_AMOUNT_CONFIRM 后 _handle_use_box_amount() 用 AMOUNT_MAX/PLUS/MINUS 调数量，再处理 GET_ITEMS/EQUIP_CONFIRM；EQUIPMENT_FULL 抛 StorageFull 走 B9"
+    },
+    "B5": {
+      "kind": "action",
+      "do": ["ALAS_STORAGE_METERIAL_SCROLL", "ALAS_STORAGE_MATERIAL_CHECK"],
+      "next": "B6",
+      "note": "_storage_use_box_execute(): 每页 _storage_use_box_in_page() 后若未达目标且未 at_bottom，则 MATERIAL_SCROLL.next_page() 翻页继续"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_STORAGE_EQUIPMENT_FULL"],
+      "next": "B7",
+      "on_fail": "B8",
+      "note": "storage_use_box() 的 try/except StorageFull：捕捉到 EQUIPMENT_FULL 才进入拆卸腾空间，否则走 B8 直接进入拆卸确认页"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_STORAGE_EQUIPMENT_FULL", "ALAS_STORAGE_DISASSEMBLE_CANCEL", "ALAS_STORAGE_EQUIPMENT_FILTER", "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM"],
+      "next": "B9",
+      "note": "handle_storage_full(): ui_click(EQUIPMENT_FULL, check_button=DISASSEMBLE_CANCEL) 进入拆卸，equipment_filter_set(rarity) 后调用 _storage_disassemble_equipment_execute()"
+    },
+    "B8": {
+      "kind": "action",
+      "do": ["ALAS_STORAGE_EQUIPMENT_ENTER", "ALAS_STORAGE_DISASSEMBLE", "ALAS_STORAGE_DISASSEMBLE_CANCEL"],
+      "next": "B9",
+      "note": "StorageUI._storage_enter_disassemble(): while 1 在 material/equipment/design 之间点 EQUIPMENT_ENTER 或 DISASSEMBLE，直到 DISASSEMBLE_CANCEL 出现"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_STORAGE_DISASSEMBLE_CONFIRM",
+        "ALAS_STORAGE_DISASSEMBLE_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "repeat": {"check": ["ALAS_STORAGE_DISASSEMBLE_CANCEL"], "max": 10},
+      "next": "B10",
+      "on_fail": "B14",
+      "note": "_storage_disassemble_equipment_execute_once(): while 1 处理 GET_ITEMS_1/2 -> DISASSEMBLE_CONFIRM、DISASSEMBLE_POPUP_CONFIRM 与 info_bar；回到 DISASSEMBLE_CANCEL 才 break"
+    },
+    "B10": {
+      "kind": "action",
+      "do": ["ALAS_STORAGE_DISASSEMBLE_COUNT_OCR", "ALAS_STORAGE_DISASSEMBLE_CONFIRM"],
+      "next": "B11",
+      "note": "OCR_DISASSEMBLE_COUNT 读取本次已拆数量，与 amount 比较；未达标时由外层 while 继续下一轮拆卸"
+    },
+    "B11": {
+      "kind": "check",
+      "do": [
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_0_0",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_1_0",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_2_0",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_3_0",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_4_0",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_5_0",
+        "ALAS_STORAGE_EQUIPMENT_GRIDS_6_2"
+      ],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "EQUIPMENT_ITEMS.predict() 在 EQUIPMENT_GRIDS 7x3 上逐格 OCR 数量，cumsum 累计要选的装备；没有可选装备时提前结束"
+    },
+    "B12": {
+      "kind": "loop",
+      "do": ["ALAS_STORAGE_EQUIPMENT_GRIDS_0_0", "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM", "ALAS_STORAGE_DISASSEMBLE_CANCEL"],
+      "repeat": {"check": ["ALAS_STORAGE_EQUIPMENT_EMPTY"], "max": 7},
+      "next": "B13",
+      "note": "_storage_disassemble_equipment_execute(): while 1 检查 EQUIPMENT_EMPTY 或 disassembled >= amount 才 break，否则继续 execute_once()"
+    },
+    "B13": {
+      "kind": "action",
+      "do": ["ALAS_STORAGE_DISASSEMBLE_CANCEL", "ALAS_STORAGE_MATERIAL_ENTER", "ALAS_UI_BACK_ARROW", "NAV_STEP_page_storage_to_page_main"],
+      "next": "B14",
+      "note": "拆卸/开箱结束后 equipment_filter_set() 恢复筛选，DISASSEMBLE_CANCEL -> BACK_ARROW 退出仓库页回主界面"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "正常结束：达到目标数量、无箱子可用（storage_has_boxes=False）或拆卸循环提前 break"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "_storage_enter_material() 无法进入 MATERIAL_CHECK，仓库页识别失败时提前结束"
+    }
+  },
+  "exits": ["B14", "B15"]
+}

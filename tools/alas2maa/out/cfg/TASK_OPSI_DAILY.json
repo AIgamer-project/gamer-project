@@ -1,0 +1,183 @@
+{
+  "task": "TASK_OPSI_DAILY",
+  "entry": "page_os",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["TASK_OS_OPEN"],
+      "next": "B2",
+      "note": "os_daily() 入口：ui_ensure(page_os) 进入大世界页"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_STORAGE_ENTER",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OFFENSE",
+        "ALAS_OS_HANDLER_STORAGE_USE",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_SURVIVAL",
+        "ALAS_OS_HANDLER_STORATE_SCROLL"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_STORAGE_CHECK"],
+        "max": 8
+      },
+      "next": "B3",
+      "note": "os_daily(): if OpsiDaily_UseTuningSample → tuning_sample_use()；storage_sample_use_all() 用掉全部调谐样本后 storage_quit()"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_MAP_GOTO_GLOBE",
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_ENTER",
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_MISSION_OVERVIEW_CHECK"],
+        "max": 5
+      },
+      "next": "B4",
+      "note": "os_mission_overview_accept(): os_map_goto_globe(unpin=False) 后 ui_click(MISSION_OVERVIEW_ENTER, check_button=MISSION_OVERVIEW_CHECK) 进入任务总览"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_ACCEPT",
+        "ALAS_OS_HANDLER_MISSION_OVERVIEW_ACCEPT_SINGLE",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_MISSION_OVERVIEW_EMPTY"],
+        "max": 10
+      },
+      "next": "B5",
+      "on_fail": "B6",
+      "note": "os_mission_overview_accept(): for _ in self.loop() 中 MISSION_OVERVIEW_EMPTY → success=True break；info_bar_count() 任务达上限 → success=False break（B6）"
+    },
+    "B5": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "ALAS_OS_GLOBE_GOTO_MAP", "ALAS_OS_HANDLER_MAP_WORLD"],
+      "next": "B7",
+      "note": "os_mission_overview_accept(): 接完任务后 ui_back 到 globe，再 os_globe_goto_map() 回地图，返回 success=True"
+    },
+    "B6": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_INFO_BAR_DETECT", "ALAS_UI_BACK_ARROW", "ALAS_OS_GLOBE_GOTO_MAP"],
+      "next": "B7",
+      "note": "os_mission_overview_accept(): info_bar_count() 分支——无法再接任务 success=False，ui_back 退出总览回地图"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_MISSION_ENTER", "ALAS_OS_HANDLER_MISSION_MAP_CHECK"],
+      "next": "B8",
+      "note": "os_finish_daily_mission(): while True 首步 os_get_next_mission() → os_mission_enter() 打开任务列表"
+    },
+    "B8": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_MISSION_MONTHLY_BOSS"],
+      "next": "B9",
+      "on_fail": "B10",
+      "note": "os_get_next_mission(): if appear(MISSION_MONTHLY_BOSS) 调整 checkout_offset=(-20,100,20,150) 以扫描月 BOSS 下方的任务"
+    },
+    "B9": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_MISSION_CHECKOUT"],
+      "next": "B10",
+      "on_fail": "B15",
+      "note": "os_get_next_mission(): match_template_color(MISSION_CHECKOUT, offset=checkout_offset) 无剩余任务 → os_mission_quit() return False（B15）"
+    },
+    "B10": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_MISSION_CHECK"],
+      "next": "B11",
+      "on_fail": "B15",
+      "note": "os_get_next_mission(): is_in_opsi_explore() 分支——OpsiExplore 在调度时只接任务不领奖 → os_mission_quit() return False（B15）"
+    },
+    "B11": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MISSION_CHECKOUT",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_OS_ZONE_PINNED"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_MISSION_MAP_CHECK"],
+        "max": 10
+      },
+      "next": "B12",
+      "note": "os_get_next_mission(): for _ in self.loop() 点 MISSION_CHECKOUT + popup_confirm('OS_MISSION_CHECKOUT')；is_zone_pinned() 返回 pinned_at_archive_zone/pinned_at_mission_zone"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_MISSION_CHECKOUT"],
+      "next": "B13",
+      "on_fail": "B14",
+      "note": "os_finish_daily_mission(): result != 'pinned_at_archive_zone' → zone_init()；result == 'already_at_mission_zone' → globe_goto(zone, refresh=True)"
+    },
+    "B13": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_FLEET_BAR",
+        "ALAS_OS_FLEET_1",
+        "ALAS_OS_HANDLER_ORDER_SCAN",
+        "ALAS_OS_HANDLER_ORDER_SUBMARINE"
+      ],
+      "next": "B14",
+      "note": "os_finish_daily_mission(): fleet_set(self.config.OpsiFleet_Fleet) + os_order_execute(recon_scan=False, submarine_call=...)"
+    },
+    "B14": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_COMBAT_BATTLE_STATUS_A",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK",
+        "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD",
+        "ALAS_OS_FLEET_EMP_DEBUFF"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 30
+      },
+      "next": "B16",
+      "on_fail": "B15",
+      "note": "os_finish_daily_mission(): run_auto_search(question, rescan)+handle_after_auto_search()+count+=1，继续 while 直到 os_get_next_mission() 返回 False"
+    },
+    "B15": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_MISSION_QUIT", "ALAS_UI_BACK_ARROW", "ALAS_OS_HANDLER_MAP_WORLD"],
+      "next": "B16",
+      "note": "os_get_next_mission(): return False 分支——os_mission_quit() 关闭任务列表，os_finish_daily_mission() 的 while True break"
+    },
+    "B16": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_PORT_MISSION_RED_DOT"],
+      "next": "B17",
+      "on_fail": "B18",
+      "note": "os_daily(): if self.is_in_opsi_explore() → os_port_mission()（B17）并 break；elif success → 直接 break（B18）"
+    },
+    "B17": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_ZONE_SAFE",
+        "ALAS_OS_GLOBE_GOTO_MAP",
+        "ALAS_COMBAT_BATTLE_STATUS_A"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 8
+      },
+      "next": "B18",
+      "note": "os_port_mission(): ports 列表（np.random>0.5 时 reverse）for port: globe_goto(port)+run_auto_search()+handle_after_auto_search()，结束后 break"
+    },
+    "B18": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "os_daily(): while True 结束后 config.task_delay(server_update=True)，任务结束"
+    }
+  },
+  "exits": ["B18"]
+}

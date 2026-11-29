@@ -1,0 +1,145 @@
+{
+  "task": "TASK_WAR_ARCHIVES",
+  "entry": "page_main",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_campaign_menu",
+        "NAV_STEP_page_campaign_menu_to_page_archives"
+      ],
+      "next": "B2",
+      "note": "CampaignWarArchives.run(): self.config.override(USE_DATA_KEY=True) 后 super().run()；CampaignBase.ui_goto_archives_campaign() 首次运行 ui_ensure(page_archives)，从 page_main 经 campaign_menu 进入档案页"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_UI_WAR_ARCHIVES_CHECK", "PAGE_page_archives"],
+      "next": "B3",
+      "on_fail": "B16",
+      "note": "ui_goto_archives_campaign(): ensure_auto_search_exit() 后 first_run or not appear(WAR_ARCHIVES_CAMPAIGN_CHECK) 时 ui_ensure(page_archives)；WAR_ARCHIVES_CHECK 用于拖拽意外退出后的恢复"
+    },
+    "B3": {
+      "kind": "action",
+      "do": [
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_ON",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_OFF",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SP_ON",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SP_OFF"
+      ],
+      "next": "B4",
+      "note": "ui_goto_archives_campaign(mode='ex') / ui_goto_sp(): WAR_ARCHIVES_SWITCH.set(mode)——EX_ON/EX_OFF 或 SP_ON/SP_OFF 两个 selector 状态"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_WAR_ARCHIVES_TEMPLATE_TEMPESTA_AND_THE_SLEEPING_SEA",
+        "ALAS_WAR_ARCHIVES_TEMPLATE_THE_WAY_HOME_IN_THE_NIGHT",
+        "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SCROLL"
+      ],
+      "repeat": {
+        "check": ["ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK"],
+        "max": 20
+      },
+      "next": "B5",
+      "on_fail": "B16",
+      "note": "_search_archives_entrance(): while 1——_get_archives_entrance 用 dic_archives_template 做模板匹配(sim>=0.85)；未加载完则 _archives_loading_complete() 等待；WAR_ARCHIVES_SCROLL at_bottom→set_top 否则 next_page(0.66)，swipe_count>=20 放弃返回 None（B16）"
+    },
+    "B5": {
+      "kind": "action",
+      "do": ["ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK"],
+      "next": "B6",
+      "note": "ui_goto_archives_campaign(): entrance 找到后 ui_click(entrance, appear_button=WAR_ARCHIVES_CHECK, check_button=WAR_ARCHIVES_CAMPAIGN_CHECK) 进入档案关卡地图；找不到则 RequestHumanTakeover"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_WAR_ARCHIVES_OCR_DATA_KEY_CAMPAIGN"],
+      "next": "B7",
+      "on_fail": "B15",
+      "note": "triggered_stop_condition(oil_check=True): 先 appear(WAR_ARCHIVES_CAMPAIGN_CHECK, offset=(20,20))，再 DATA_KEY_CAMPAIGN.ocr 得 current/remain/total；remain==total 表示数据密钥耗尽→task_delay(server_update=True) 返回 True（B15）"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_USE_DATA_KEY", "ALAS_HANDLER_USE_DATA_KEY_NOTIFIED"],
+      "next": "B8",
+      "note": "CampaignWarArchives.run(): override(USE_DATA_KEY=True) 生效，战斗中 handler 识别 USE_DATA_KEY / USE_DATA_KEY_NOTIFIED 并消耗数据密钥"
+    },
+    "B8": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT", "ALAS_HANDLER_AUTO_SEARCH_CHECK"],
+      "next": "B9",
+      "note": "can_use_auto_search_continue(): return False——自动搜索菜单有模糊背景且遮挡 DATA_KEY_CAMPAIGN，因此关闭菜单后再 OCR"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_CAMPAIGN_CHAPTER_NEXT",
+        "ALAS_CAMPAIGN_SWITCH_2_EX",
+        "ALAS_COMBAT_BATTLE_PREPARATION"
+      ],
+      "repeat": {
+        "check": ["ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK"],
+        "max": 10
+      },
+      "next": "B10",
+      "note": "CampaignRun.run(): 在档案关卡地图内选章节/EX 关卡并进入 BATTLE_PREPARATION；已在 WAR_ARCHIVES_CAMPAIGN_CHECK 则跳过重复切换"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_COMBAT_BATTLE_STATUS_S",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_ITEMS_3",
+        "ALAS_COMBAT_GET_SHIP"
+      ],
+      "repeat": {
+        "check": ["ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK"],
+        "max": 15
+      },
+      "next": "B11",
+      "note": "CampaignRun.run(): 战斗循环——BATTLE_STATUS / AUTOMATION_CONFIRM / POPUP_CONFIRM 与 GET_ITEMS_1~3、GET_SHIP 掉落结算；回到 WAR_ARCHIVES_CAMPAIGN_CHECK 视为一场结束"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_CAMPAIGN_OCR_OIL_CHECK", "ALAS_CAMPAIGN_OCR_OIL"],
+      "next": "B12",
+      "on_fail": "B15",
+      "note": "triggered_stop_condition(): 数据密钥未耗尽时 return super().triggered_stop_condition(oil_check)——OilLimit / RunCount / 时间限制等通用停止条件命中则结束（B15）"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["ALAS_CAMPAIGN_OCR_COIN"],
+      "next": "B13",
+      "on_fail": "B14",
+      "note": "CampaignRun.run(): 奖励结算与调度判断——无更多可打关卡或达到停止条件走 B13 收尾；否则 B14 继续下一轮"
+    },
+    "B13": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_archives_to_page_campaign_menu"],
+      "next": "B15",
+      "note": "CampaignRun.run(): 任务收尾，离开 page_archives 回到 campaign_menu 后结束"
+    },
+    "B14": {
+      "kind": "check",
+      "do": ["ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK"],
+      "next": "B9",
+      "note": "CampaignRun.run(): while 1 下一场——first_run 已在 ui_goto_archives_campaign() 末尾置 False，后续不再 ui_ensure(page_archives)，直接在关卡地图内重复 B9~B12"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 数据密钥耗尽 / 通用 stop_condition 命中，task_delay(server_update=True) 后正常结束"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 无法进入档案页或 _search_archives_entrance 返回 None，RequestHumanTakeover 结束"
+    }
+  },
+  "exits": ["B15", "B16"]
+}

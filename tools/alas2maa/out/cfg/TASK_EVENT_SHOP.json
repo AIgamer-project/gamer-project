@@ -1,0 +1,180 @@
+{
+  "task": "TASK_EVENT_SHOP",
+  "entry": "page_main",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_shop"],
+      "next": "B2",
+      "note": "run(): self.ui_goto_main() + self.ui_ensure(page_shop)，从 page_main 进入商店页作为入口"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": ["ALAS_UI_SHOP_GOTO_MUNITIONS"],
+      "repeat": {
+        "check": ["ALAS_UI_MUNITIONS_CHECK"],
+        "max": 4
+      },
+      "next": "B3",
+      "note": "run(): for _ in self.loop()——等 page_munitions.check_button(threshold=20) 出现；timeout=Timer(2,count=4) 到点则 device.click(SHOP_GOTO_MUNITIONS) 并 reset"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_NAV_GENERAL", "ALAS_SHOP_EVENT_NO_NAV_EVENT_CHECK"],
+      "next": "B4",
+      "on_fail": "B18",
+      "note": "run(): if appear(NAV_GENERAL, offset=(5,5))——内含 appear(NO_NAV_EVENT_CHECK, offset=(5,5)) 则写日志、task_delay(server_update=True) return False（B18）"
+    },
+    "B4": {
+      "kind": "action",
+      "do": ["ALAS_SHOP_NAV_EVENT"],
+      "next": "B5",
+      "note": "run(): ui_click(NAV_EVENT, check_button=NAV_EVENT, appear_button=NAV_GENERAL) 从通用商店切到活动商店标签"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["NAV_PICK_0_MAIN"],
+      "next": "B6",
+      "note": "run(): count, navbar = event_shop_tab_count_and_navbar（按标签颜色与间隙算 count，构造 EVENT_SHOP_TAB_GRID），for i in range(count) 用 navbar.set(left=i+1) 逐个处理活动商店"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": ["ALAS_SHOP_SHOP_OCR_BALANCE"],
+      "repeat": {
+        "check": ["ALAS_SHOP_SHOP_OCR_BALANCE"],
+        "max": 6
+      },
+      "next": "B7",
+      "note": "_run(): event_shop_load_ensure()——for _ in self.loop() 颜色采样 SHOP_OCR_BALANCE 确认商店已加载，ensure_timeout=Timer(3,count=6) 超时抛 GameStuckError"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_EVENT_TEMPLATE_COST_PRICE_BACKGROUND",
+        "ALAS_SHOP_SELECT_GRID_5X1_0_0",
+        "ALAS_SHOP_EVENT_EVENT_SHOP_SCROLL_AREA",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "repeat": {
+        "check": ["ALAS_SHOP_EVENT_EVENT_SHOP_SCROLL_AREA"],
+        "max": 7
+      },
+      "next": "B8",
+      "on_fail": "B16",
+      "note": "scan_all(): EVENT_SHOP_SCROLL.set_top → while 1 event_shop_get_items(scroll_pos)（ensure_no_info_bar，for attempt in range(3)，0/0 无效计数抛 ItemNotFoundException→B16）；去重 old_last_row/new_first_row，at_bottom 则 break，否则 EVENT_SHOP_SCROLL.next_page(0.66)"
+    },
+    "B8": {
+      "kind": "check",
+      "do": [],
+      "next": "B9",
+      "on_fail": "B17",
+      "note": "_run(): if not len(items) → logger.warning('No items found in event shop.')，当前商店直接返回 True（B17）"
+    },
+    "B9": {
+      "kind": "action",
+      "do": [
+        "ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE",
+        "ALAS_SHOP_EVENT_SHOP_EVENT_20240521",
+        "ALAS_SHOP_SHOP_OCR_BALANCE",
+        "ALAS_SHOP_EVENT_SHOP_OCR_BALANCE_SECOND"
+      ],
+      "next": "B10",
+      "note": "get_current_pts(): event_shop_get_pt / event_shop_get_urpt——is_pt_reversed 黑名单 SHOP_EVENT_20240521 决定 OCR 用 SHOP_OCR_BALANCE 还是 SHOP_OCR_BALANCE_SECOND；is_event_ended 读 SHOP_EVENT_DEADLINE（忽略截止日或 (deadline-now).days<7）"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_SELECT_GRID_5X1_1_0",
+        "ALAS_SHOP_SHOP_OCR_OIL",
+        "ALAS_SHOP_SHOP_OCR_OIL_CHECK",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE"],
+        "max": 6
+      },
+      "next": "B11",
+      "note": "handle_items_related_with_urpt(): ship_items.sort(key=price) → while ships_to_buy——current_urpt>=urpt_needed 则逐个 event_shop_buy_item；不足且 is_event_ended 则买 URpt 库存凑数，否则 preserve_pt((needed-current)*URPT_PRICE_IN_PT) 并 pop 最贵船"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE"],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "handle_unobtained_items(): buy_unobtained_items=False 直接返回；未结束则 preserve_pt(sum(price)) 并跳过（B13），避免提前花光点数"
+    },
+    "B12": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_SELECT_GRID_5X1_2_0",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE"],
+        "max": 5
+      },
+      "next": "B13",
+      "note": "handle_unobtained_items(): is_event_ended 后 for item in unobtained_items——逐个 event_shop_buy_item，count>1 的减 1 放入 multiple_items 交由 FILTER 决定是否重扫"
+    },
+    "B13": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_SELECT_GRID_5X1_3_0"],
+      "next": "B14",
+      "note": "_run(): FILTER.load(preset='custom' ? CustomFilter : EVENT_SHOP_PRESET_FILTER) → FILTER.apply(items) → items += urpt_related_items；过滤后为空则 return True（B17）"
+    },
+    "B14": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_SHOP_OCR_OIL",
+        "ALAS_SHOP_SHOP_OCR_BALANCE",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_SHOP_AMOUNT_MAX",
+        "ALAS_SHOP_AMOUNT_MINUS",
+        "ALAS_SHOP_AMOUNT_PLUS",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM",
+        "ALAS_SHOP_EVENT_SHOP_EVENT_BUY_CONFIRM",
+        "ALAS_UI_WHITE_BACK_ARROW_WHITE",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_MEOWFFICER_MEOWFFICER_GET_CHECK",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_3"
+      ],
+      "repeat": {
+        "check": ["ALAS_SHOP_SHOP_OCR_BALANCE"],
+        "max": 15
+      },
+      "next": "B15",
+      "on_fail": "B16",
+      "note": "_run(): for item in items——calculate_affordable_amount（Oil 用 get_oil 限 25000、URpt 用 urpt、pt 扣 pt_preserved），<=0 则 ended?continue:break；<count 买 amount；event_shop_buy_item_execute() 的 for loop 处理 AMOUNT_MAX/±/SHOP_BUY_CONFIRM_AMOUNT/SHOP_BUY_CONFIRM/SHOP_EVENT_BUY_CONFIRM/popup/BACK_ARROW_WHITE，并先 event_shop_handle_obstruct（info_bar/get_meowfficer/GET_SHIP/GET_ITEMS→CLICK_SAFE_AREA）"
+    },
+    "B15": {
+      "kind": "check",
+      "do": ["NAV_PICK_0_MAIN"],
+      "next": "B5",
+      "note": "run(): for i in range(count) 处理下一个活动商店标签；del_cached_property(self, 'is_event_ended' / 'event_shop_has_urpt' / 'is_pt_reversed') 清缓存后回到 B5"
+    },
+    "B16": {
+      "kind": "action",
+      "do": ["ALAS_SHOP_NAV_GENERAL", "ALAS_SHOP_NAV_EVENT"],
+      "next": "B14",
+      "note": "run(): except ItemNotFoundError——count>=2 时 navbar.set 左右来回切换；否则 NAV_GENERAL↔NAV_EVENT 切换重进；for _ in range(7) 最多重试 7 次"
+    },
+    "B17": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 全部商店处理完成 / 当前商店无商品，task_delay(server_update=True) return True 结束"
+    },
+    "B18": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): NO_NAV_EVENT_CHECK 命中表示当前没有活动商店，task_delay(server_update=True) return False 提前结束"
+    }
+  },
+  "exits": ["B17", "B18"]
+}

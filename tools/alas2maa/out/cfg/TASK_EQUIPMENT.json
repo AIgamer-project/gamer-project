@@ -1,0 +1,121 @@
+{
+  "task": "TASK_EQUIPMENT",
+  "entry": "page_fleet",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_fleet", "ALAS_EQUIPMENT_FLEET_ENTER", "ALAS_EQUIPMENT_FLEET_ENTER_FLAGSHIP"],
+      "next": "B2",
+      "note": "Equipment 任务入口：进入 page_fleet 后由 FLEET_ENTER / FLEET_ENTER_FLAGSHIP 展开舰队详情"
+    },
+    "B2": {
+      "kind": "action",
+      "do": ["ALAS_EQUIPMENT_FLEET_DETAIL_ENTER", "ALAS_EQUIPMENT_SHIP_INFO_EQUIPMENT_CHECK", "ALAS_EQUIPMENT_EQUIPMENT_OPEN"],
+      "next": "B3",
+      "note": "Equipment.ship_info_enter(): while 1 长点击进入 ship_detail 直到 EQUIPMENT_OPEN 出现；long_click 退化成普通点击回 dock 时点 BACK_ARROW 重试"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": ["ALAS_EQUIPMENT_SWIPE_AREA", "ALAS_EQUIPMENT_SWIPE_CHECK", "ALAS_EQUIPMENT_EQUIPMENT_OPEN"],
+      "repeat": {"check": ["ALAS_EQUIPMENT_SHIP_INFO_EQUIPMENT_CHECK"], "max": 10},
+      "next": "B4",
+      "on_fail": "B14",
+      "note": "Equipment._ship_view_swipe(): while 1 滑 SWIPE_AREA，用 SWIPE_CHECK 判断是否同一艘船；同一艘超过一次或出现 RETIRE_EQUIP_CONFIRM 返回 False 走 B14"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": ["ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE", "ALAS_EQUIPMENT_EQUIPMENT_CODE_PAGE_CHECK"],
+      "repeat": {"check": ["ALAS_EQUIPMENT_EQUIPMENT_CODE_PAGE_CHECK"], "max": 5},
+      "next": "B5",
+      "on_fail": "B12",
+      "note": "EquipmentCodeHandler._code_enter(): while 1 appear_then_click(EQUIPMENT_CODE_ENTRANCE) 直到 EQUIPMENT_CODE_PAGE_CHECK 出现"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_EQUIPMENT_EMPTY_SHIP_R", "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5", "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5_LOCKED"],
+      "next": "B6",
+      "on_fail": "B7",
+      "note": "EquipmentCodeHandler.current_ship() 与 is_code_preview_loaded(): 等 EMPTY_SHIP_R 消失，EQUIP_5_LOCKED 决定预览检查 0..4 还是 0..5"
+    },
+    "B6": {
+      "kind": "action",
+      "do": ["ALAS_EQUIPMENT_EQUIPMENT_CODE_EXPORT", "ALAS_EQUIPMENT_EQUIPMENT_CODE_CLEAR", "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE"],
+      "next": "B8",
+      "note": "Equipment.ship_equipment_take_off() -> code_clear(): 若 ExportToConfig 且 get_code(name) 为 None，先 _code_export() 保存当前配置，再 _code_apply(code=None) 清空"
+    },
+    "B7": {
+      "kind": "action",
+      "do": [
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_TEXTBOX",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTER",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_0",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_1",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_2",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_3",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_4",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_5"
+      ],
+      "next": "B8",
+      "note": "Equipment.ship_equipment_take_on() -> code_apply(): get_code(name) 或 last_code 作为装备码，_code_input() 输入 TEXTBOX 并点 ENTER 检查 EQUIP_0~5 预览"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": ["ALAS_EQUIPMENT_EQUIPMENT_CODE_CONFIRM", "ALAS_HANDLER_POPUP_CONFIRM", "ALAS_STORAGE_EQUIPMENT_FULL"],
+      "repeat": {"check": ["ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE"], "max": 5},
+      "next": "B9",
+      "on_fail": "B11",
+      "note": "EquipmentCodeHandler._code_apply(): for _ in range(5) 依次 _code_preview_clear()->_code_input()/_code_confirm()；成功回到 CODE_ENTRANCE，失败则 handle_storage_full()"
+    },
+    "B9": {
+      "kind": "action",
+      "do": [
+        "ALAS_STORAGE_EQUIPMENT_FULL",
+        "ALAS_STORAGE_EQUIPMENT_FILTER",
+        "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM",
+        "ALAS_STORAGE_DISASSEMBLE",
+        "ALAS_STORAGE_DISASSEMBLE_CANCEL",
+        "ALAS_STORAGE_DISASSEMBLE_CONFIRM"
+      ],
+      "next": "B10",
+      "note": "StorageHandler.handle_storage_full(): ui_click(EQUIPMENT_FULL, check_button=DISASSEMBLE_CANCEL) 进入拆卸，equipment_filter_set() 后拆解腾出装备栏"
+    },
+    "B10": {
+      "kind": "action",
+      "do": [
+        "ALAS_EQUIPMENT_EQUIPMENT_CLOSE",
+        "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_HANDLER_GAME_TIPS"
+      ],
+      "next": "B11",
+      "note": "EquipmentCodeHandler._code_exit(): ui_back(check_button=EQUIPMENT_CODE_ENTRANCE) 回 ship_detail；EQUIPMENT_CLOSE 关闭装备面板并清 info_bar/game_tips"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_EQUIPMENT_FLEET_NEXT", "ALAS_EQUIPMENT_FLEET_PREV"],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "fleet_equipment_take_off/on(): while True 处理当前船后调 ship_view_next()，返回 False 表示没有下一艘船，退出循环"
+    },
+    "B12": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "NAV_STEP_page_fleet_to_page_main"],
+      "next": "B13",
+      "note": "ui_back(out) 在舰队循环结束后返回 page_fleet，再由 BACK_ARROW 回主界面"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "正常结束：所有目标舰船装备码已应用或清空，equipment_has_take_on 按本次动作置位"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "_ship_view_swipe() 返回 False：同一艘船连续滑动两次未变化或弹出 RETIRE_EQUIP_CONFIRM，提前结束装备任务"
+    }
+  },
+  "exits": ["B13", "B14"]
+}

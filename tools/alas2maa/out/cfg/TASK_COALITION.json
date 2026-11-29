@@ -1,0 +1,150 @@
+{
+  "task": "TASK_COALITION",
+  "entry": "page_main",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_campaign_menu"],
+      "next": "B2",
+      "note": "run(): _coalition_has_oil_icon=False 的事件先 ui_ensure(page_campaign_menu)，作为 coalition 页面入口"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["PAGE_page_coalition"],
+      "next": "B3",
+      "on_fail": "B17",
+      "note": "run(): ui_goto_coalition()——已经在 page_coalition 则直接返回；否则 ui_goto(page_campaign_menu) 后 is_event_entrance_available() 才 ui_goto(page_coalition)，找不到入口走 B17"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_CAMPAIGN_OCR_OIL_CHECK", "ALAS_CAMPAIGN_OCR_OIL"],
+      "next": "B4",
+      "on_fail": "B16",
+      "note": "run(): _coalition_has_oil_icon 时 triggered_stop_condition(oil_check=True)——get_oil()<max(500, OilLimit) 则 task_delay(120,240) 并 break（B16）；无 oil icon 的事件跳过本判断"
+    },
+    "B4": {
+      "kind": "action",
+      "do": ["ALAS_COALITION_FROSTFALL_MODE_BATTLE", "ALAS_COALITION_FROSTFALL_COALITION_CHECK"],
+      "next": "B5",
+      "note": "run(): coalition_ensure_mode(event, 'battle')——按事件名选 Switch/NeoncitySwitch/HorrorSwitch/VeritasSwitch 并 set('battle')；coalition_20251120(DAL) 无 mode switch 直接 return；节点表只有 FROSTFALL 等活动的 MODE_BATTLE / COALITION_CHECK，故以此代表 battle 切换与 in_coalition() 判定"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_COALITION_DAL_PT_OCR"],
+      "next": "B6",
+      "on_fail": "B16",
+      "note": "run(): triggered_stop_condition(pt_check=True)→event_pt_limit_triggered()；get_event_pt() 中 for _ in self.loop(timeout=1.5) 反复 OCR 直到 pt 不在 [999999]，超时则沿用最后一次结果"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_COALITION_DAL_AREA1",
+        "ALAS_COALITION_DAL_NORMAL",
+        "ALAS_COALITION_DAL_FLEET_PREPARATION",
+        "ALAS_COALITION_DAL_SWITCH_SINGLE",
+        "ALAS_COALITION_DAL_SWITCH_MULTI",
+        "ALAS_COALITION_EMPTY_FLAGSHIP",
+        "ALAS_COALITION_FLEET_NOT_PREPARED",
+        "ALAS_HANDLER_GUILD_POPUP_CANCEL",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_COMBAT_BATTLE_PREPARATION"],
+        "max": 8
+      },
+      "next": "B7",
+      "note": "enter_map(): for _ in self.loop()——点 coalition_get_entrance(DAL_AREA1) / DAL_NORMAL 难度 / FLEET_PREPARATION，handle_fleet_preparation 检查 FLEET_NOT_PREPARED/EMPTY_FLAGSHIP/EMPTY_VANGUARD 并切 single/multi；campaign_click>5 抛 RequestHumanTakeover；BATTLE_PREPARATION 出现即 break"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_CAMPAIGN_OCR_COIN"],
+      "next": "B8",
+      "on_fail": "B12",
+      "note": "coalition_execute_once(): emotion.check_reduce(battle=coalition_get_battles(event, stage)) 与 oil 二次 stop_condition 触发 ScriptEnd → coalition_map_exit 后 raise（B12）；TaskBalancer 的 Coin limit 也在此触发"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK",
+        "ALAS_HANDLER_AUTO_SEARCH_MENU_CONTINUE",
+        "ALAS_COMBAT_BATTLE_STATUS_A",
+        "ALAS_COMBAT_BATTLE_STATUS_C",
+        "ALAS_COALITION_COALITION_REWARD_CONFIRM",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_COALITION_FROSTFALL_COALITION_CHECK"],
+        "max": 20
+      },
+      "next": "B9",
+      "note": "coalition_combat(): combat_preparation(emotion_reduce=False) 后 while 1——auto_search_combat_execute(fleet_index=1) + coalition_combat_re_enter()；re_enter 内 while 1 点 BATTLE_STATUS / COALITION_REWARD_CONFIRM / GET_SHIP / handle_battle_status，in_coalition() 则 raise CampaignEnd"
+    },
+    "B9": {
+      "kind": "check",
+      "do": ["ALAS_COALITION_DAL_PT_OCR"],
+      "next": "B10",
+      "on_fail": "B13",
+      "note": "run(): After run——run_count+=1、StopCondition_RunCount-=1，第二次 triggered_stop_condition(pt_check=True) 命中则 break；task_switched() 为真则 task_stop()（B13）"
+    },
+    "B10": {
+      "kind": "action",
+      "do": [
+        "ALAS_COALITION_DAL_DIFFICULTY_EXIT",
+        "ALAS_COALITION_NEONCITY_PREPARATION_EXIT",
+        "ALAS_UI_BACK_ARROW"
+      ],
+      "next": "B11",
+      "note": "coalition_map_exit(): for _ in self.loop()——BATTLE_PREPARATION→BACK_ARROW，fleet_preparation→NEONCITY_PREPARATION_EXIT，DAL 难度页→DAL_DIFFICULTY_EXIT，直到 in_coalition() 或 is_in_main()"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["PAGE_page_coalition"],
+      "next": "B12",
+      "on_fail": "B14",
+      "note": "run(): while 1 顶部回到 coalition 页面后重新判断 total/run_count、event_time_limit_triggered 与 UI switches；未命中则 B14 开启下一轮"
+    },
+    "B12": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_POPUP_CANCEL"],
+      "next": "B15",
+      "note": "run(): except ScriptEnd as e——logger.hr('Script end') + logger.info(str(e))，break 退出 while 1，正常结束"
+    },
+    "B13": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_POPUP_CONFIRM"],
+      "next": "B17",
+      "note": "run(): event_time_limit_triggered() 或 task_switched() → self.config.task_stop() 强制停止任务"
+    },
+    "B14": {
+      "kind": "loop",
+      "do": ["ALAS_COALITION_FROSTFALL_COALITION_CHECK"],
+      "repeat": {
+        "check": ["ALAS_COALITION_DAL_PT_OCR"],
+        "max": 12
+      },
+      "next": "B3",
+      "note": "run(): while 1 循环体——stuck_record_clear / click_record_clear / disable_event_on_raid 后重复 B3~B11；total 达到或 PT 上限时由 B3/B5/B9 走向 B16"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): ScriptEnd（emotion/oil/战斗结束）后 break，coalition 任务正常结束"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): oil 上限 / PT 上限 / total 次数的 stop_condition 命中，break 结束"
+    },
+    "B17": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): event_time_limit_triggered() 或 task_switched() → task_stop() 结束；或 coalition 入口不可用"
+    }
+  },
+  "exits": ["B15", "B16", "B17"]
+}

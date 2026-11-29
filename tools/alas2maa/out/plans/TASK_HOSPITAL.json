@@ -1,0 +1,188 @@
+{
+  "task": "TASK_HOSPITAL",
+  "entry": "page_campaign_menu",
+  "source": "TASK_HOSPITAL.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_campaign_menu",
+      "block": "B1",
+      "note": "Hospital.run()：event_time_limit_triggered() -> task_stop()；ui_ensure(page_campaign_menu)；if is_event_entrance_available() -> ui_goto(page_hospital)"
+    },
+    {
+      "run": "ALAS_UI_EVENT_LIST_CHECK",
+      "block": "B1",
+      "note": "Hospital.run()：event_time_limit_triggered() -> task_stop()；ui_ensure(page_campaign_menu)；if is_event_entrance_available() -> ui_goto(page_hospital)"
+    },
+    {
+      "run": "PAGE_page_campaign_menu",
+      "block": "B1",
+      "note": "Hospital.run()：event_time_limit_triggered() -> task_stop()；ui_ensure(page_campaign_menu)；if is_event_entrance_available() -> ui_goto(page_hospital)"
+    },
+    {
+      "run": "PAGE_page_hospital",
+      "block": "B1",
+      "note": "Hospital.run()：event_time_limit_triggered() -> task_stop()；ui_ensure(page_campaign_menu)；if is_event_entrance_available() -> ui_goto(page_hospital)"
+    },
+    {
+      "run": "ALAS_EVENT_HOSPITAL_DAILY_RED_DOT",
+      "block": "B2",
+      "note": "Hospital.daily_reward_receive()：if not daily_red_dot_appear() -> logger 'No daily red dot' 并 return False，跳过每日奖励"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_HOSPITAL_GOTO_DAILY",
+        "PAGE_page_hospital"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B3",
+      "stop_when": "ALAS_EVENT_HOSPITAL_HOSIPITAL_CLUE_CHECK",
+      "note": "daily_reward_receive() 进入奖励页 while：is_in_daily_reward() break；ui_page_appear(page_hospital, interval=2) -> device.click(HOSPITAL_GOTO_DAILY)"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_DAILY_REWARD_RECEIVE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B4",
+      "stop_when": "ALAS_EVENT_HOSPITAL_HOSIPITAL_CLUE_CHECK",
+      "note": "daily_reward_receive() 领取 while：timeout Timer(1.5,count=6)；clicked 且 is_in_daily_reward() 且无 DAILY_REWARD_RECEIVE -> break；DAILY_REWARD_RECEIVE 点击；handle_get_items() -> timeout.reset() + clicked=True"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_HOSIPITAL_CLUE_CHECK"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B5",
+      "stop_when": "PAGE_page_hospital",
+      "note": "daily_reward_receive() 退出 while：ui_page_appear(page_hospital) break；is_in_daily_reward(interval=2) -> device.click(HOSIPITAL_CLUE_CHECK)，返回 True"
+    },
+    {
+      "run": "ALAS_EVENT_HOSPITAL_HOSIPITAL_GOTO_CLUE",
+      "block": "B6",
+      "note": "Hospital.run()：self.clue_enter() 从 page_hospital 进入线索页，随后 try: self.loop_aside()"
+    },
+    {
+      "run": "ALAS_EVENT_HOSPITAL_GET_CLUE",
+      "block": "B6",
+      "note": "Hospital.run()：self.clue_enter() 从 page_hospital 进入线索页，随后 try: self.loop_aside()"
+    },
+    {
+      "run": "ALAS_EVENT_HOSPITAL_CLUE_LIST",
+      "block": "B6",
+      "note": "Hospital.run()：self.clue_enter() 从 page_hospital 进入线索页，随后 try: self.loop_aside()"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_TAB_LOCATION",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST",
+        "ALAS_EVENT_HOSPITAL_INVEST_SEARCH",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B7",
+      "stop_when": "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE",
+      "note": "loop_aside() 第 1 个 while：HOSPITAL_TAB.set('LOCATION', main=self) + select_aside()；not selected -> break 后进入 CHARACTER 分支"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_TAB_CHARACTER",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST",
+        "ALAS_EVENT_HOSPITAL_INVEST_SEARCH",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE",
+      "note": "loop_aside() 第 2 个 while：HOSPITAL_TAB.set('CHARACTER') + select_aside() 逐条处理角色侧委托；not selected -> break"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_TAB_CHARACTER",
+        "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE",
+        "ALAS_EVENT_HOSPITAL_INVEST_SCROLL",
+        "ALAS_EVENT_HOSPITAL_CLUE_LIST"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B9",
+      "stop_when": "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE",
+      "note": "loop_aside() 第 3 个 while：HOSPITAL_TAB.set('CHARACTER') + aside_swipe_down() 滑到 ASIDE_NEXT_PAGE 消失后 select_aside()；not selected -> break"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_INVEST_SEARCH",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_INVEST2",
+        "ALAS_EVENT_HOSPITAL_INVEST_SCROLL",
+        "ALAS_EVENT_HOSPITAL_TEMPLATE_REMAIN_TIMES",
+        "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_PREPARE",
+        "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_EXIT",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B10",
+      "stop_when": "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_PREPARE",
+      "note": "loop_invest()：emotion.check_reduce(battle=1)；entered = invest_enter()（INVEST_SEARCH/TEMPLATE_INVEST/REMAIN_TIMES），not entered -> break；self.hospital_combat() 打一场 BATTLE_PREPARE/BATTLE_EXIT"
+    },
+    {
+      "run_any": [
+        "ALAS_EVENT_HOSPITAL_INVEST_REWARD_RECEIVE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 12,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B11",
+      "stop_when": "ALAS_EVENT_HOSPITAL_INVEST_REWARD_RECEIVE",
+      "note": "claim_invest_reward() while：invest_reward_appear() 为真才继续；clicked 且 is_in_clue() 且奖励消失 -> return True；handle_get_items() -> clicked=True；is_in_clue() 且 INVEST_REWARD_RECEIVE 出现则点击"
+    },
+    {
+      "run": "PAGE_page_hospital",
+      "block": "B12",
+      "note": "loop_aside()/loop_invest() 收尾：config.task_switched() -> task_stop()；aside reset after combat，回到线索页继续下一条 aside"
+    },
+    {
+      "run": "ALAS_EVENT_HOSPITAL_CLUE_LIST",
+      "block": "B12",
+      "note": "loop_aside()/loop_invest() 收尾：config.task_switched() -> task_stop()；aside reset after combat，回到线索页继续下一条 aside"
+    },
+    {
+      "run": "PAGE_page_hospital",
+      "block": "B13",
+      "note": "run() try 块：loop_aside() 正常结束后 config.task_delay(server_update=True)；异常分支（OilExhausted / ScriptEnd / TaskEnd）走 B14 的 clue_exit()"
+    },
+    {
+      "end": true,
+      "block": "B15",
+      "note": "Hospital.run() 结束：正常 server_update 延迟或 OilExhausted 后的 (120,240) 分钟延迟"
+    },
+    {
+      "run": "ALAS_EVENT_HOSPITAL_HOSIPITAL_GOTO_CLUE",
+      "block": "B14",
+      "on_fail_of": "B13",
+      "note": "run() except 分支：except OilExhausted -> clue_exit() + task_delay(minute=(120,240))；except ScriptEnd -> clue_exit()；except TaskEnd -> clue_exit() 后 raise"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B14",
+      "on_fail_of": "B13",
+      "note": "run() except 分支：except OilExhausted -> clue_exit() + task_delay(minute=(120,240))；except ScriptEnd -> clue_exit()；except TaskEnd -> clue_exit() 后 raise"
+    }
+  ]
+}

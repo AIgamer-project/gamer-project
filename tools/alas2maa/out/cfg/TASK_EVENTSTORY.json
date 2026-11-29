@@ -1,0 +1,143 @@
+{
+  "task": "TASK_EVENTSTORY",
+  "entry": "page_event",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_event_list",
+        "ALAS_UI_EVENT_LIST_CHECK",
+        "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
+        "PAGE_page_event"
+      ],
+      "next": "B2",
+      "note": "EventStoryBase.run()：event 为 'event_20260226_cn' 时直接 return；device.app_is_running() 为假则 app_start()；ui_goto_event_story() 中 ui_ensure(page_event)（SP 活动则 page_sp）"
+    },
+    "B2": {
+      "kind": "action",
+      "do": ["ALAS_CAMPAIGN_SWITCH_20241219_STORY"],
+      "next": "B3",
+      "note": "ui_goto_event_story()：进入活动页后 campaign_ensure_mode_20241219('story') 切到剧情模式"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_EVENTSTORY_STORY_FIRST",
+        "ALAS_EVENTSTORY_STORY_LAST",
+        "ALAS_EVENTSTORY_STORY_MIDDLE",
+        "ALAS_EVENTSTORY_BATTLE_MIDDLE",
+        "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_STORY",
+        "ALAS_EVENTSTORY_POPUP_RPG_STATUS"
+      ],
+      "repeat": {
+        "check": [
+          "ALAS_EVENTSTORY_STORY_FINISHED",
+          "ALAS_EVENTSTORY_REWARD_GOT"
+        ],
+        "max": 3
+      },
+      "next": "B4",
+      "on_fail": "B10",
+      "note": "ui_goto_event_story()：for _ in range(3) 等 get_event_story_state()!=unknown（Timer(2,count=6)）；STORY_FINISHED/REWARD_GOT/剧情入口/炼金术士入口算命中，unknown 时走 B10 重置滑动"
+    },
+    "B4": {
+      "kind": "check",
+      "do": [
+        "ALAS_EVENTSTORY_STORY_FINISHED",
+        "ALAS_EVENTSTORY_REWARD_GOT"
+      ],
+      "next": "B11",
+      "on_fail": "B5",
+      "note": "run_event_story()：state = ui_goto_event_story()；if state == 'finish': break 退出主循环，结束任务"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_HANDLER_STORY_SKIP",
+        "ALAS_HANDLER_STORY_SKIP_2",
+        "ALAS_HANDLER_STORY_SKIP_3",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_ITEMS_3",
+        "ALAS_EVENTSTORY_STORY_FIRST",
+        "ALAS_EVENTSTORY_STORY_LAST",
+        "ALAS_EVENTSTORY_STORY_MIDDLE",
+        "ALAS_EVENTSTORY_BATTLE_MIDDLE",
+        "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_STORY",
+        "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_BATTLE",
+        "ALAS_EVENTSTORY_POPUP_RPG_STATUS"
+      ],
+      "repeat": {
+        "check": [
+          "ALAS_EVENTSTORY_STORY_FINISHED",
+          "ALAS_EVENTSTORY_REWARD_GOT",
+          "ALAS_COMBAT_LOADING_BAR"
+        ],
+        "max": 25
+      },
+      "next": "B6",
+      "on_fail": "B11",
+      "note": "event_story() 主 while：先判战斗执行/加载与 STORY_FINISHED/REWARD_GOT 结束条件；再 handle_story_skip()+handle_get_items()+STORY_FIRST/LAST/MIDDLE/BATTLE_MIDDLE 点击；handle_event_story() 处理 20250724 炼金术士按钮与 20250814 POPUP_RPG_STATUS"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_COMBAT_LOADING_BAR"],
+      "next": "B7",
+      "on_fail": "B12",
+      "note": "run_event_story()：result = event_story()；if result == 'battle' 进入 B7/B8 战斗处理分支，否则到 B12 判是否 finish"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_HANDLER_POPUP_CONFIRM"],
+      "next": "B2",
+      "on_fail": "B8",
+      "note": "run_event_story()：allow_event_battle_kill_game 为真时 config.override(Error_HandleError=True) + app_stop() + app_start() + continue，重开游戏视为战斗已清；否则（event_20260908_cn）走 B8 正常战斗"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "ALAS_COMBAT_LOADING_BAR",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "next": "B2",
+      "note": "run_event_story()：allow_event_battle_kill_game 为假（event_20260908_cn）时 combat_execute(expected_end=self.combat_expected_end()) + continue，正常打剧情战"
+    },
+    "B9": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_event_to_page_main",
+        "NAV_STEP_page_sp_to_page_main"
+      ],
+      "next": "B2",
+      "note": "run_event_story()：result == 'finish' 时 ui_goto_main() 再 ui_goto_event_story()，为关闭 GET_ITEMS 回主页重新进活动页，然后继续 while"
+    },
+    "B10": {
+      "kind": "action",
+      "do": [
+        "ALAS_CAMPAIGN_SWITCH_20241219_COMBAT",
+        "ALAS_CAMPAIGN_SWITCH_20241219_STORY"
+      ],
+      "next": "B3",
+      "note": "ui_goto_event_story()：state=='unknown'（剧情入口被划走）时 campaign_ensure_mode_20241219('combat') 再 'story' 重置滑动后 continue 重试"
+    },
+    "B11": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "EventStoryBase.run()：run_event_story() 结束后 Scheduler 段为空（pass）；EventStory.run() 另有 coalition_20261124 -> EventStory20261124.run() 分支"
+    },
+    "B12": {
+      "kind": "check",
+      "do": [
+        "ALAS_EVENTSTORY_STORY_FINISHED",
+        "ALAS_EVENTSTORY_REWARD_GOT"
+      ],
+      "next": "B9",
+      "on_fail": "B2",
+      "note": "run_event_story()：result == 'finish'（STORY_FINISHED/REWARD_GOT）走 B9 的 ui_goto_main + ui_goto_event_story；否则回到 B2 继续 while"
+    }
+  },
+  "exits": ["B11"]
+}

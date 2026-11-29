@@ -1,0 +1,189 @@
+{
+  "task": "TASK_OPSI_ASH_BEACON",
+  "entry": "page_reward",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_reward"],
+      "next": "B2",
+      "note": "OpsiAshBeacon.run(): ui_ensure(page_reward)，从任意页面进入奖励页作为入口"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_META_ENTRANCE",
+        "ALAS_OS_ASH_ASH_SHOWDOWN",
+        "ALAS_OS_HANDLER_ASH_POPUP_CHECK",
+        "ALAS_OS_ASH_BEACON_LIST"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_BEACON_LIST"],
+        "max": 10
+      },
+      "next": "B3",
+      "note": "_begin_beacon(): _ensure_meta_page() 的 while 1——handle_map_event() + appear_then_click(META_ENTRANCE) 直到进入 meta 页"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_ASH_SHOWDOWN",
+        "ALAS_OS_ASH_META_BEACON_FLAG",
+        "ALAS_OS_ASH_META_BEACON_DATA",
+        "ALAS_OS_ASH_META_MAIN_BEACON_ENTRANCE",
+        "ALAS_OS_ASH_BEACON_LIST"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_BEACON_LIST"],
+        "max": 8
+      },
+      "next": "B4",
+      "on_fail": "B5",
+      "note": "_begin_meta(): ASH_SHOWDOWN 分支——_check_beacon_point() 有 100 点时点 META_MAIN_BEACON_ENTRANCE 进入信标列表；否则走 B5 处理 dossier/unknown 状态"
+    },
+    "B4": {
+      "kind": "check",
+      "do": ["ALAS_OS_ASH_META_BEACON_FLAG"],
+      "next": "B6",
+      "on_fail": "B5",
+      "note": "_begin_meta(): BEACON_LIST 分支——_check_beacon_point() 命中则 device.click(META_BEGIN_ENTRANCE) 发起信标（B6）"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_META_DOSSIER_FLAG",
+        "ALAS_OS_ASH_META_MAIN_DOSSIER_ENTRANCE",
+        "ALAS_OS_ASH_META_BEGIN_ENTRANCE",
+        "ALAS_OS_ASH_ASH_QUIT"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_DOSSIER_LIST"],
+        "max": 8
+      },
+      "next": "B6",
+      "on_fail": "B14",
+      "note": "_begin_meta(): DOSSIER_LIST 分支——current_dossier 模式点入口或 ASH_QUIT 返回；UNKNOWN 页返回 True 由 _attack_meta() 继续（B14）"
+    },
+    "B6": {
+      "kind": "action",
+      "do": ["ALAS_OS_ASH_META_BEGIN_ENTRANCE", "ALAS_HANDLER_POPUP_CONFIRM"],
+      "next": "B7",
+      "note": "_begin_meta(): 点击 META_BEGIN_ENTRANCE 开始一次 META，_attack_meta() 的 while 1 进入下一轮状态判定"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_OS_ASH_HELP_ENTER"],
+      "next": "B8",
+      "on_fail": "B10",
+      "note": "_get_state(): HELP_ENTER 出现 → MetaState.ATTACKING（B8）；BEACON_REWARD 出现 → MetaState.COMPLETE（B10）"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_HELP_ENTER",
+        "ALAS_OS_ASH_HELP_1",
+        "ALAS_OS_ASH_HELP_2",
+        "ALAS_OS_ASH_HELP_3",
+        "ALAS_OS_ASH_HELP_CONFIRM",
+        "ALAS_UI_BACK_ARROW"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_HELP_CONFIRM"],
+        "max": 8
+      },
+      "next": "B9",
+      "on_fail": "B10",
+      "note": "_pre_attack(): beacon 页 OneHitMode/RequestAssist → _ask_for_help() 点 HELP_ENTER 后依次点 HELP_3/2/1 再 HELP_CONFIRM"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_ASH_START",
+        "ALAS_COMBAT_BATTLE_STATUS_A",
+        "ALAS_OS_ASH_BATTLE_STATUS",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_BEACON_REWARD"],
+        "max": 20
+      },
+      "next": "B10",
+      "on_fail": "B14",
+      "note": "_make_an_attack(): AshCombat.combat() 中 handle_battle_preparation 点 ASH_START、handle_battle_status 点 BATTLE_STATUS；BEACON_REWARD/EMPTY/SHOWDOWN 抛 AshBeaconFinished"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_BEACON_REWARD",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_OS_ASH_META_ENTRANCE"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_ASH_SHOWDOWN"],
+        "max": 10
+      },
+      "next": "B11",
+      "note": "_handle_ash_beacon_reward(): while 1 点 BEACON_REWARD 领奖直到回到 meta 页，ui_main_appear_then_click(page_reward) 处理误入主界面"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_OS_ASH_BEACON_LIST"],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "_attack_meta(): COMPLETE 分支——根据 BEACON_LIST/DOSSIER_LIST 设置 _meta_category 为 beacon 或 dossier"
+    },
+    "B12": {
+      "kind": "action",
+      "do": ["ALAS_OS_ASH_DOSSIER_LIST", "ALAS_HANDLER_POPUP_CONFIRM"],
+      "next": "B14",
+      "note": "_attack_meta(): _meta_receive.append(_meta_category) + config.check_task_switch()，继续 while 1 循环"
+    },
+    "B13": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_ASH_META_AUTO_ATTACKING",
+        "ALAS_OS_ASH_META_DAMAGE",
+        "ALAS_OS_ASH_META_INNER_PAGE_DAMAGE",
+        "ALAS_OS_ASH_META_INNER_PAGE_NOT_DAMAGE"
+      ],
+      "next": "B14",
+      "note": "_satisfy_attack_condition(): OneHitMode 且 damage>0 → task_delay(30)+task_stop()；META_AUTO_ATTACKING → task_delay(15)+task_stop()"
+    },
+    "B14": {
+      "kind": "check",
+      "do": ["ALAS_OS_ASH_BEACON_REMAIN"],
+      "next": "B15",
+      "on_fail": "B16",
+      "note": "_get_state(): MetaState.UNDEFINED → continue 重循环；INIT 且 _begin_meta() 返回 False → break 正常结束（B16）"
+    },
+    "B15": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_ASH_BEACON_NEXT",
+        "ALAS_OS_ASH_BEACON_TIER",
+        "ALAS_OS_ASH_META_DOSSIER_DATA"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ASH_BEACON_LIST"],
+        "max": 5
+      },
+      "next": "B7",
+      "note": "_dossier_auto_attack()/AshBeaconAssist._ensure_meta_level(): BEACON_TIER 不够时点 BEACON_NEXT 切换信标档位后回到状态判定"
+    },
+    "B16": {
+      "kind": "action",
+      "do": ["ALAS_OS_ASH_ASH_QUIT", "ALAS_UI_BACK_ARROW"],
+      "next": "B17",
+      "note": "_attack_meta(): while 1 break 正常结束后退出 meta 页"
+    },
+    "B17": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "OpsiAshBeacon.run(): for meta in _meta_receive → MetaReward.run(category=meta)，清空列表后 config.task_delay(server_update=True)，任务结束"
+    }
+  },
+  "exits": ["B17"]
+}

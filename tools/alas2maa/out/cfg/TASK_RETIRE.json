@@ -1,0 +1,133 @@
+{
+  "task": "TASK_RETIRE",
+  "entry": "page_dock",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_dock", "ALAS_UI_MAIN_GOTO_DOCK"],
+      "next": "B2",
+      "note": "Retirement.handle_retirement(): 由主界面进入 page_dock，准备识别退役入口按钮"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_RETIRE_RETIRE_APPEAR_1", "ALAS_RETIRE_RETIRE_APPEAR_2", "ALAS_RETIRE_RETIRE_APPEAR_3", "ALAS_RETIRE_DOCK_CHECK"],
+      "next": "B3",
+      "on_fail": "B15",
+      "note": "handle_retirement(): retirement_appear() 同时匹配 RETIRE_APPEAR_1/2/3；未出现退役入口则本次不处理，走 B15 结束"
+    },
+    "B3": {
+      "kind": "action",
+      "do": ["ALAS_RETIRE_DOCK_FIRST_NPC", "ALAS_RETIRE_COMMON_SHIP_FILTER_DISABLE", "ALAS_RETIRE_SORT_DESC"],
+      "next": "B4",
+      "note": "retire_ships_one_click(): dock_favourite_set(wait_loading=False) + dock_sort_method_dsc_set(wait_loading=False)，DOCK_FIRST_NPC 判断首船是否 NPC"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": ["ALAS_HANDLER_INFO_BAR_DETECT", "ALAS_RETIRE_ONE_CLICK_RETIREMENT"],
+      "repeat": {"check": ["ALAS_RETIRE_SHIP_CONFIRM_2"], "max": 5},
+      "next": "B5",
+      "on_fail": "B6",
+      "note": "retire_ships_one_click(): while 1 先 handle_info_bar()，出现 info_bar 表示无船可退役走 B6；否则点 ONE_CLICK_RETIREMENT 最多 5 次直到 SHIP_CONFIRM_2"
+    },
+    "B5": {
+      "kind": "action",
+      "do": ["ALAS_RETIRE_RETIRE_SETTING_ENTER", "ALAS_RETIRE_RETIRE_SETTING_5_ALL", "ALAS_RETIRE_RETIRE_SETTING_QUIT"],
+      "next": "B4",
+      "note": "_retire_handler(): 若 total==0，quick_retire_setting_set(filter_5='all') 重置快捷退役筛选后回到 B4 再试一次"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_RETIRE_SR_SSR_CONFIRM",
+        "ALAS_RETIRE_SHIP_CONFIRM_2",
+        "ALAS_RETIRE_SHIP_CONFIRM",
+        "ALAS_RETIRE_EQUIP_CONFIRM",
+        "ALAS_RETIRE_EQUIP_CONFIRM_2",
+        "ALAS_RETIRE_GET_ITEMS_1_RETIREMENT_SAVE",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_RETIRE_IN_RETIREMENT_CHECK"], "max": 10},
+      "next": "B7",
+      "on_fail": "B14",
+      "note": "_retirement_confirm(): while 1 按层级依次处理 SR_SSR_CONFIRM/SHIP_CONFIRM_2/SHIP_CONFIRM/EQUIP_CONFIRM(_2)/GET_ITEMS_1；回到 IN_RETIREMENT_CHECK 且 executed 才 break"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_RETIRE_RETIRE_COIN", "ALAS_RETIRE_DOCK_SCROLL"],
+      "next": "B8",
+      "on_fail": "B9",
+      "note": "_retire_select_one(): RETIRE_COIN 颜色匹配判断该船是否还需保留；不需要保留则跳过保留 CV 分支"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "ALAS_RETIRE_TEMPLATE_BOGUE",
+        "ALAS_RETIRE_TEMPLATE_HERMES",
+        "ALAS_RETIRE_TEMPLATE_LANGLEY",
+        "ALAS_RETIRE_TEMPLATE_RANGER",
+        "ALAS_RETIRE_DOCK_SCROLL",
+        "ALAS_RETIRE_DOCK_SELECTED"
+      ],
+      "next": "B9",
+      "note": "keep_one_common_cv(): retirement_get_common_rarity_cv() 用 BOGUE/HERMES/LANGLEY/RANGER 模板找低等级 CV，_retire_select_one() 取消其选中状态"
+    },
+    "B9": {
+      "kind": "action",
+      "do": ["ALAS_RETIRE_DOCK_FILTER", "ALAS_RETIRE_DOCK_FILTER_CONFIRM", "ALAS_RETIRE_DOCK_EMPTY", "ALAS_RETIRE_DOCK_CHECK"],
+      "next": "B10",
+      "note": "retire_gems_farming_flagships(): dock_filter_set(index='cv', rarity='common', extra='not_level_max', sort='level') 并等待卡牌加载，DOCK_EMPTY 时提前结束"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_RETIRE_TEMPLATE_IN_BATTLE",
+        "ALAS_RETIRE_TEMPLATE_IN_COMMISSION",
+        "ALAS_RETIRE_TEMPLATE_IN_EVENT_FLEET",
+        "ALAS_RETIRE_TEMPLATE_FLEET_1",
+        "ALAS_RETIRE_DOCK_SCROLL"
+      ],
+      "repeat": {"check": ["ALAS_RETIRE_DOCK_EMPTY"], "max": 7},
+      "next": "B11",
+      "note": "retirement_get_common_rarity_cv(): 滚动条置底后最多 7 次 prev_page 从下往上找 common CV；ShipScanner 过滤 fleet/status 后点选"
+    },
+    "B11": {
+      "kind": "action",
+      "do": ["ALAS_RETIRE_DOCK_FILTER_CONFIRM", "ALAS_RETIRE_SORT_ASC", "ALAS_RETIRE_COMMON_SHIP_FILTER_ENABLE", "ALAS_RETIRE_IN_RETIREMENT_CHECK"],
+      "next": "B12",
+      "note": "_retire_handler() 收尾：dock_filter_set() 恢复默认筛选，dock_sort_method_dsc_set(True) 之外按配置恢复排序与收藏过滤"
+    },
+    "B12": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "NAV_STEP_page_dock_to_page_main"],
+      "next": "B13",
+      "note": "_retirement_quit(): ui_back(check_func=not IN_RETIREMENT_CHECK and not DOCK_CHECK) 退出退役弹窗后返回主界面"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "_retire_handler() 正常结束：设置 DOCK_FULL_TRIGGERED=True 并返回 total"
+    },
+    "B14": {
+      "kind": "action",
+      "do": [
+        "ALAS_RETIRE_RETIRE_APPEAR_3",
+        "ALAS_RETIRE_ENHANCE_RECOMMEND",
+        "ALAS_RETIRE_EMPTY_ENHANCE_SLOT_PLUS",
+        "ALAS_RETIRE_ENHANCE_CONFIRM",
+        "ALAS_RETIRE_ENHANCE_FILLED",
+        "ALAS_RETIRE_ENHANCE_RELOAD"
+      ],
+      "next": "B12",
+      "note": "handle_retirement() 的 Retirement_RetireMode=='enhance' 分支：走 _enhance_handler()，无船可强化或剩余船坞 <3 时置 _unable_to_enhance=True 转 B12"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "handle_retirement() 返回 False：未检测到 RETIRE_APPEAR_* 或 IN_RETIREMENT_CHECK，本次没有需要处理的退役"
+    }
+  },
+  "exits": ["B13", "B15"]
+}

@@ -1,0 +1,167 @@
+{
+  "task": "TASK_PRIVATE_QUARTERS",
+  "entry": "page_dormmenu",
+  "source": "TASK_PRIVATE_QUARTERS.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_dormmenu",
+      "block": "B1",
+      "note": "run(): self.ui_ensure(page_dormmenu) 后 self.ui_goto(page_private_quarters, get_ship=False)"
+    },
+    {
+      "run": "NAV_STEP_page_dormmenu_to_page_private_quarters",
+      "block": "B1",
+      "note": "run(): self.ui_ensure(page_dormmenu) 后 self.ui_goto(page_private_quarters, get_ship=False)"
+    },
+    {
+      "run": "ALAS_HANDLER_INFO_BAR_DETECT",
+      "block": "B2",
+      "note": "run(): self.handle_info_bar()，进入私密港湾后先清掉 info_bar 与确认弹窗"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CONFIRM",
+      "block": "B2",
+      "note": "run(): self.handle_info_bar()，进入私密港湾后先清掉 info_bar 与确认弹窗"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_ENTER",
+      "block": "B3",
+      "note": "pq_run(): if self.shop_filter（BuyRoses/BuyCake 拼出的 filter）且 server != 'tw' → pq_shop_weekly_items()，否则跳过商店"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_ENTER",
+      "block": "B4",
+      "note": "_pq_shop_enter(): ui_click(SHOP_ENTER, check=SHOP_CHECK, offset=(20,20))；shop_left_navbar_ensure(2) 进 Sirius 区；shop_bottom_navbar_ensure(2) 进 Gift 页签"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CHECK",
+      "block": "B4",
+      "note": "_pq_shop_enter(): ui_click(SHOP_ENTER, check=SHOP_CHECK, offset=(20,20))；shop_left_navbar_ensure(2) 进 Sirius 区；shop_bottom_navbar_ensure(2) 进 Gift 页签"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS",
+      "block": "B4",
+      "note": "_pq_shop_enter(): ui_click(SHOP_ENTER, check=SHOP_CHECK, offset=(20,20))；shop_left_navbar_ensure(2) 进 Sirius 区；shop_bottom_navbar_ensure(2) 进 Gift 页签"
+    },
+    {
+      "run_any": [
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_CHECK",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_GET",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_CAKES_GET",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_AMOUNT_MAX",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CONFIRM_AMOUNT",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GEMS",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GOLD_COINS"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B5",
+      "stop_when": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_CHECK",
+      "note": "pq_shop_weekly_items(): self.shop_buy()——shop_check_item() 要求 roses 金币>=24000 / cake 宝石>=210，shop_get_item_to_buy() 取过滤后第一个，再 shop_confirm_amount()"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_BACK",
+      "block": "B6",
+      "note": "_pq_shop_exit(): ui_click(SHOP_BACK, check=page_private_quarters.check_button, appear_button=SHOP_CHECK)"
+    },
+    {
+      "run": "ALAS_UI_PRIVATE_QUARTERS_CHECK",
+      "block": "B6",
+      "note": "_pq_shop_exit(): ui_click(SHOP_BACK, check=page_private_quarters.check_button, appear_button=SHOP_CHECK)"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS",
+      "block": "B7",
+      "note": "pq_run(): if target_interact 且 target_ship not in not_supported_filter[server]（tw 的 implacable）才继续互动，否则 return"
+    },
+    {
+      "run_any": [
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_DAILY_COUNT"
+      ],
+      "rounds": 3,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "note": "_pq_get_daily_count(retry=3): while 1——count != 0 或 retry == 0 返回；get_timer.reached() 时重 status_get_daily_count() 并 retry -= 1"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_DAILY_COUNT",
+      "block": "B9",
+      "note": "pq_run(): count = self._pq_get_daily_count(retry=3)；if count == 0 → 'Daily intimacy count exhausted, exit subtask' return"
+    },
+    {
+      "run": "NAV_STEP_page_private_quarters_to_page_main",
+      "block": "B15",
+      "note": "run(): pq_run() 返回后 self.config.task_delay(server_update=True)，离开私港湾回到主界面"
+    },
+    {
+      "end": true,
+      "block": "B16",
+      "note": "run(): 商店未开 / 每日互动次数为 0 / 不支持的目标 / 重试耗尽 等分支均正常结束"
+    },
+    {
+      "run_any": [
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LEFT",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_RIGHT",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_BEACH",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_LOFT"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B10",
+      "stop_when": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_LOCALE_VILLA",
+      "note": "_pq_goto_room_seek(): 依据 PAGE_LEFT 是否出现决定 directions 顺序；for direction in directions: while 1——appear(page_btn) return True，点 direction，settle_timer.reached() break"
+    },
+    {
+      "run_any": [
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_LOADING_CHECK",
+        "ALAS_HANDLER_POPUP_CANCEL",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_SAFE_CLICK_AREA",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_CHECK",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_INTIMACY_MAX"
+      ],
+      "rounds": 3,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B11",
+      "stop_when": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_1",
+      "note": "pq_goto_room(): for _ in range(retry=3)——_pq_goto_room_enter() 点 SHIP 进入房间、下载弹窗 POPUP_CANCEL 则失败、_pq_handle_dialogue() 跳过对话、 intimacy_max 则失败；_pq_target_appear() 看 TARGET_CHECK_1/2/3"
+    },
+    {
+      "run_any": [
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CLICK_AREA",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT_CHECK",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_BACK"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B12",
+      "stop_when": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT_CHECK",
+      "note": "pq_interact(): while 1 点 ROOM_TARGET_CLICK_AREA 直到 INTERACT；for i in range(1,4) 内层两个 while 交替点 INTERACT / 检测 INTERACT_CHECK，未就绪时点 ROOM_BACK"
+    },
+    {
+      "run_any": [
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_BACK",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_CHECK",
+        "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_SAFE_CLICK_AREA",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B13",
+      "stop_when": "ALAS_UI_PRIVATE_QUARTERS_CHECK",
+      "note": "_pq_goto_room_exit(): 非 ROOM_CHECK 且非 INTERACT 时先 _pq_handle_dialogue()；ui_click(ROOM_BACK, check=page_private_quarters.check_button, retry_wait=3)；handle_info_bar()"
+    },
+    {
+      "run": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_2",
+      "block": "B14",
+      "note": "pq_goto_room(): _pq_target_appear() 失败时 _pq_goto_room_exit() 后回到 seek/enter 重试，最多 3 次；全失败则 pq_execute_interact 返回"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "task": "TASK_OPSI_EXPLORE",
+  "entry": "page_os",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["TASK_OS_OPEN"],
+      "next": "B2",
+      "note": "os_explore() 入口：run() 中 ui_ensure(page_os)，从任意页面进入大世界页"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_ZONE_DANGEROUS",
+        "ALAS_OS_SELECT_DANGEROUS",
+        "ALAS_OS_GLOBE_GOTO_MAP",
+        "ALAS_OS_HANDLER_IN_MAP"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_ZONE_ENTRANCE"],
+        "max": 10
+      },
+      "next": "B3",
+      "on_fail": "B14",
+      "note": "_os_explore(): for zone in order 主循环，globe_focus_to(zone)+zone_type_select(types)+globe_enter(zone) 进入目标危险区；zone 已 safe 则 stop_if_safe 返回 False 走 B14 记录 LastZone 后 continue"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_STORAGE_ENTER",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OFFENSE",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_QUALITY_OFFENSE",
+        "ALAS_OS_HANDLER_STORAGE_USE",
+        "ALAS_OS_HANDLER_STORATE_SCROLL"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_STORAGE_CHECK"],
+        "max": 8
+      },
+      "next": "B4",
+      "note": "_os_explore(): if not OpsiExplore_SpecialRadar → tuning_sample_use()；storage_sample_use_all() 逐个使用 OFFENSE/SURVIVAL/COMBAT 及 QUALITY_* 调谐样本直到用尽"
+    },
+    "B4": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_STORAGE_COORDINATE_CHECKOUT", "ALAS_UI_BACK_ARROW"],
+      "next": "B5",
+      "note": "tuning_sample_use(): storage_quit() 退出仓库回到大世界地图"
+    },
+    "B5": {
+      "kind": "action",
+      "do": ["ALAS_OS_FLEET_BAR", "ALAS_OS_FLEET_CHOOSE", "ALAS_OS_FLEET_1"],
+      "next": "B6",
+      "note": "_os_explore(): fleet_set(self.config.OpsiFleet_Fleet) 切换到指定舰队"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_ORDER_ENTER",
+        "ALAS_OS_HANDLER_ORDER_SCAN",
+        "ALAS_OS_HANDLER_ORDER_CHECK",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 3
+      },
+      "next": "B7",
+      "note": "_os_explore(): os_order_execute(recon_scan=not SpecialRadar, submarine_call=...) 中 order_execute(ORDER_SCAN) 进入航海指令页点侦察扫描并确认弹窗"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_ORDER_ENTER", "ALAS_OS_HANDLER_ORDER_SUBMARINE"],
+      "next": "B8",
+      "note": "os_order_execute(): submarine_call 为真时 order_execute(ORDER_SUBMARINE) 呼叫潜艇，随后 wait_until_order_finished()"
+    },
+    "B8": {
+      "kind": "action",
+      "do": ["ALAS_OS_HANDLER_CURRENT_AP_CHECK"],
+      "next": "B9",
+      "note": "_os_explore(): _os_explore_task_delay() 把 Obscure/Shop 等其它 OpSi 任务的 NextRun 推迟到本任务之后"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_COMBAT_BATTLE_STATUS_A",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_EXP_INFO_S",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK",
+        "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 30
+      },
+      "next": "B10",
+      "on_fail": "B14",
+      "note": "_os_explore(): run_auto_search() 内 while 1 → os_auto_search_run() 反复自动战斗，含战斗准备/结算/掉落/EXP_INFO/自动搜索奖励；handle_ash_beacon_attack() 触发信标满则走 B14"
+    },
+    "B10": {
+      "kind": "check",
+      "do": ["ALAS_OS_TEMPLATE_ExplorationContainer"],
+      "next": "B11",
+      "on_fail": "B12",
+      "note": "_os_explore(): finished_combat==0 分支——'_solved_map_event' 含 is_exploration_container 视为清图完成（B11），否则 _os_explore_failed_zone.append(zone)（B12）"
+    },
+    "B11": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_FLEET_EMP_DEBUFF",
+        "ALAS_OS_HANDLER_OS_ADAPTABILITY_RECOVER",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 5
+      },
+      "next": "B12",
+      "note": "handle_after_auto_search(): handle_fleet_emp_debuff() + handle_fleet_repair(revert=False) 处理 EMP 与修复后回到地图"
+    },
+    "B12": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_TEMPLATE_LoggingTower",
+        "ALAS_OS_TEMPLATE_ScanningDevice",
+        "ALAS_OS_TEMPLATE_FleetMechanism",
+        "ALAS_OS_MAP_EXIT"
+      ],
+      "next": "B13",
+      "note": "run_auto_search(): clear_question()+map_rescan() 处理问号/记录塔/扫描装置/双舰队机关，随后 config.check_task_switch()"
+    },
+    "B13": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_ZONE_SAFE",
+        "ALAS_OS_HANDLER_CURRENT_AP_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 10
+      },
+      "next": "B15",
+      "note": "_os_explore(): globe_goto(zone, stop_if_safe=True) 返回 False 的分支——config.OpsiExplore_LastZone=zone 后 continue 下一个 zone，重新从大世界选区"
+    },
+    "B14": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_GLOBE_GOTO_MAP",
+        "ALAS_UI_BACK_ARROW"
+      ],
+      "next": "B2",
+      "on_fail": "B17",
+      "note": "os_explore(): except OSExploreError → OpsiExplore_LastZone=0, globe_goto(0) 回 NY；for _ in range(2) 重跑 _os_explore()，两次用尽仍失败走 B17"
+    },
+    "B15": {
+      "kind": "check",
+      "do": ["ALAS_OS_ZONE_ENTRANCE"],
+      "next": "B16",
+      "on_fail": "B13",
+      "note": "_os_explore(): if zone == order[-1] 到达最后一个 zone → 调用 end() 收尾"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "_os_explore().end(): LastZone=0、SpecialRadar=False、task_delay(next_reset)、task_call(OpsiDaily/OpsiShop/OpsiHazard1Leveling)、task_stop()，任务结束"
+    },
+    "B17": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "os_explore(): 2 次循环后 _os_explore_failed_zone 非空 → logger.critical('Failed to solve the locked zone') + raise GameStuckError，任务终止"
+    }
+  },
+  "exits": ["B16", "B17"]
+}

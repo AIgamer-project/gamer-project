@@ -1,0 +1,108 @@
+{
+  "task": "TASK_ISLAND_SEASON_TASK",
+  "entry": "page_island_season",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_island_to_page_island_season"],
+      "next": "B2",
+      "note": "run(): self.ui_ensure(page_island_season) + island_season_bottom_navbar_ensure(left=3) 进入赛季任务页；底栏切换无独立节点，只在此记分支"
+    },
+    "B2": {
+      "kind": "action",
+      "do": [
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "next": "B11",
+      "note": "run(): receive_all_reward() 前的 handle_island_get_items()——GET_ITEMS_1 或白条(page_island_season)出现时点 ISLAND_SEASON_TASK_RECEIVE_ALL 并处理确认弹窗"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL"],
+        "max": 10
+      },
+      "next": "B4",
+      "on_fail": "B12",
+      "note": "receive_all_reward(): confirm_timer=Timer(3,count=6)，for _ in self.loop(skip_first=False)——appear_then_click(RECEIVE_ALL, interval=2) 置 clicked=True 并重置计时；handle_island_additional() 也重置；confirm_timer.reached() 时 break"
+    },
+    "B4": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_SEASON_TASK_SCROLL_AREA"],
+      "next": "B10",
+      "note": "scan_all(): ISLAND_SEASON_TASK_SCROLL.set_top(main=self, skip_first_screenshot=False)，把赛季任务列表滚到顶部"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD",
+        "ALAS_ISLAND_ISLAND_SEASON_TASK_SCROLL_AREA"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED"],
+        "max": 15
+      },
+      "next": "B6",
+      "note": "scan_all(): while 1 对 zip(self.task_names, self.season_task_grid.buttons) 逐格 image_crop——TEMPLATE_ISLAND_SEASON_TASK_OBTAINED 命中则 early_stop=True break；task_id is None 跳过；SCROLL.at_bottom() 则 break，否则 next_page() 并 del_cached_property(season_task_grid/task_names)"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD"],
+      "next": "B7",
+      "on_fail": "B8",
+      "note": "run(): 用 unfinished_tasks 汇总 target 得 new_target，normalize_item_keys 后比较 target_changed = new_target != old_target（old_target 来自 cross_get TaskTarget）"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL"],
+      "next": "B9",
+      "note": "run() 的 target_changed 分支: item_mapping_to_yaml(new_target, use_item_name=True) → cross_set('IslandSeasonTask.IslandSeasonTask.TaskTarget', yaml_text)，随后 IslandProductionPlanner(self.config, self.device).run() 重跑生产规划"
+    },
+    "B8": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 目标未变化（target_changed=False），self.config.task_delay(server_update=True) 正常结束"
+    },
+    "B9": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 目标变化并重跑 IslandProductionPlanner 后，self.config.task_delay(server_update=True) 结束"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD"],
+        "max": 3
+      },
+      "next": "B5",
+      "note": "season_task_grid / get_task_codename(): for _ in self.loop(timeout=3) 调 get_season_task_grid() 直到 grid.buttons >= 3；_get_icons() 用 TEMPLATE_ISLAND_SEASON_REWARD 找图标行，OCR 任务名经 task_name_to_codename() 按编辑距离纠正为 codename"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_COMBAT_GET_ITEMS_1"],
+      "next": "B3",
+      "on_fail": "B3",
+      "note": "handle_island_get_items(): if appear(GET_ITEMS_1) 点 RECEIVE_ALL 返回 True；elif has_white_band() 且 page_island_season.check_button 出现则返回 False；否则点 RECEIVE_ALL 返回 True"
+    },
+    "B12": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL"],
+      "next": "B4",
+      "note": "receive_all_reward() 确认超时/无奖励可领分支: 打印 No rewards to receive，跳过领取直接进入 scan_all() 扫描"
+    }
+  },
+  "exits": ["B8", "B9"]
+}

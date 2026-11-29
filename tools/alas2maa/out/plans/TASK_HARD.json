@@ -1,0 +1,129 @@
+{
+  "task": "TASK_HARD",
+  "entry": "page_campaign",
+  "source": "TASK_HARD.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_campaign_menu",
+      "block": "B1",
+      "note": "CampaignHard.run(): to_map_file_name(Hard_HardStage)+config.override(Campaign_Mode='hard')，load_campaign 后进入战役页"
+    },
+    {
+      "run": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+      "block": "B1",
+      "note": "CampaignHard.run(): to_map_file_name(Hard_HardStage)+config.override(Campaign_Mode='hard')，load_campaign 后进入战役页"
+    },
+    {
+      "run": "ALAS_UI_CAMPAIGN_CHECK",
+      "block": "B1",
+      "note": "CampaignHard.run(): to_map_file_name(Hard_HardStage)+config.override(Campaign_Mode='hard')，load_campaign 后进入战役页"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_CHAPTER_NEXT",
+      "block": "B2",
+      "note": "CampaignHard.run(): self.campaign.ensure_campaign_ui(name=Hard_HardStage, mode='hard')，切到 hard 模式与对应章节"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_CHAPTER_PREV",
+      "block": "B2",
+      "note": "CampaignHard.run(): self.campaign.ensure_campaign_ui(name=Hard_HardStage, mode='hard')，切到 hard 模式与对应章节"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_SWITCH_1_HARD",
+      "block": "B2",
+      "note": "CampaignHard.run(): self.campaign.ensure_campaign_ui(name=Hard_HardStage, mode='hard')，切到 hard 模式与对应章节"
+    },
+    {
+      "run": "ALAS_MAP_MAP_PREPARATION_HARD",
+      "block": "B2",
+      "note": "CampaignHard.run(): self.campaign.ensure_campaign_ui(name=Hard_HardStage, mode='hard')，切到 hard 模式与对应章节"
+    },
+    {
+      "run": "ALAS_MAP_FLEET_PREPARATION",
+      "block": "B3",
+      "note": "campaign/campaign_hard/campaign_hard.py Campaign.fleet_preparation()：困难图固定舰队配置与装备"
+    },
+    {
+      "run": "ALAS_MAP_FLEET_1_IN_USE",
+      "block": "B3",
+      "note": "campaign/campaign_hard/campaign_hard.py Campaign.fleet_preparation()：困难图固定舰队配置与装备"
+    },
+    {
+      "run": "ALAS_MAP_FLEET_2_IN_USE",
+      "block": "B3",
+      "note": "campaign/campaign_hard/campaign_hard.py Campaign.fleet_preparation()：困难图固定舰队配置与装备"
+    },
+    {
+      "run": "ALAS_HARD_EQUIP_ENTER_1",
+      "block": "B3",
+      "note": "campaign/campaign_hard/campaign_hard.py Campaign.fleet_preparation()：困难图固定舰队配置与装备"
+    },
+    {
+      "run": "ALAS_HARD_OCR_HARD_REMAIN",
+      "block": "B4",
+      "note": "CampaignHard.run(): remain = OCR_HARD_REMAIN.ocr(device.image)，remain 为 0 时 for range(remain) 不执行，直接走到调度结束"
+    },
+    {
+      "run": "PAGE_page_campaign",
+      "block": "B5",
+      "note": "CampaignHard.run(): 确认仍在 hard 模式的 page_campaign，随后 logger.attr('Remain', remain) 进入运行循环"
+    },
+    {
+      "run": "ALAS_CAMPAIGN_SWITCH_1_HARD",
+      "block": "B5",
+      "note": "CampaignHard.run(): 确认仍在 hard 模式的 page_campaign，随后 logger.attr('Remain', remain) 进入运行循环"
+    },
+    {
+      "run_any": [
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_COMBAT_COMBAT_AUTO",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_EXP_INFO_S",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 3,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "PAGE_page_campaign",
+      "note": "CampaignHard.run(): for n in range(remain) 调用 self.campaign.run()，OCR alphabet='0123' 故最多 3 次；CampaignEnd 则结束本次"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CANCEL",
+      "block": "B7",
+      "note": "CampaignHard.run(): 每次 campaign.run() 之后的处理，清理战斗结束弹窗与暂停态"
+    },
+    {
+      "run": "ALAS_COMBAT_UI_PAUSE",
+      "block": "B7",
+      "note": "CampaignHard.run(): 每次 campaign.run() 之后的处理，清理战斗结束弹窗与暂停态"
+    },
+    {
+      "run": "ALAS_HANDLER_AUTO_SEARCH_MENU_EXIT",
+      "block": "B8",
+      "note": "CampaignHard.run(): self.campaign.ensure_auto_search_exit()（Campaign_UseAutoSearch=True 时关闭自动搜索菜单）"
+    },
+    {
+      "run": "ALAS_UI_IDLE",
+      "block": "B9",
+      "note": "CampaignHard.run(): 尾部调度 self.config.task_delay(server_update=True) + task_call('Reward')"
+    },
+    {
+      "run": "PAGE_page_campaign",
+      "block": "B9",
+      "note": "CampaignHard.run(): 尾部调度 self.config.task_delay(server_update=True) + task_call('Reward')"
+    },
+    {
+      "end": true,
+      "block": "B11",
+      "note": "CampaignHard.run(): 剩余次数为 0 或全部 for 循环完毕，task_delay(server_update=True) 并 task_call('Reward')，任务结束"
+    },
+    {
+      "run": "ALAS_MAP_WITHDRAW",
+      "block": "B10",
+      "on_fail_of": "B6",
+      "note": "CampaignHard.run(): for 循环中 CampaignEnd/ScriptEnd 分支，撤退后转到 ensure_auto_search_exit 收尾"
+    }
+  ]
+}

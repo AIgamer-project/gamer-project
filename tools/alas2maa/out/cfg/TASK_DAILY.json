@@ -1,0 +1,122 @@
+{
+  "task": "TASK_DAILY",
+  "entry": "page_daily",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_campaign_menu", "NAV_STEP_page_campaign_menu_to_page_daily"],
+      "next": "B2",
+      "note": "run()->daily_run_one(): self.ui_ensure(page_daily)，从任意页面进入每日页作为入口"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_DAILY_ENTRANCE_EMERGENCY_MODULE_DEVELOPMENT"],
+      "next": "B3",
+      "note": "daily_run_one(): self.emergency_module_development = self.appear(ENTRANCE_EMERGENCY_MODULE_DEVELOPMENT, offset=(25,50))，决定后续 stage/fleet 映射"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": ["ALAS_DAILY_DAILY_NEXT"],
+      "repeat": {"check": [], "max": 7},
+      "next": "B4",
+      "note": "daily_run_one(): for _ in range(max(self.daily_checked)) 的 self.next()（点击 DAILY_NEXT + _wait_daily_switch），按已勾选数量跳过前面几个每日"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": ["ALAS_DAILY_DAILY_ACTIVE", "ALAS_DAILY_OCR_REMAIN", "ALAS_DAILY_DAILY_NEXT"],
+      "repeat": {"check": ["PAGE_page_daily"], "max": 7},
+      "next": "B5",
+      "note": "daily_run_one(): while 1 扫描 daily_current 1..7；empty_index / !stage / !fleet / !is_active() / OCR_REMAIN==0 分支均 daily_check()+self.next()+continue；执行一次后 ui_goto(page_campaign_menu) break"
+    },
+    "B5": {
+      "kind": "action",
+      "do": ["ALAS_DAILY_DAILY_ENTER", "ALAS_DAILY_DAILY_ENTER_CHECK"],
+      "next": "B6",
+      "note": "daily_execute(): self.ui_click(click_button=DAILY_ENTER, check_button=daily_enter_check, appear_button=DAILY_CHECK)"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_DAILY_DAILY_LOCKED"],
+      "next": "B15",
+      "on_fail": "B7",
+      "note": "daily_execute(): if self.appear(DAILY_LOCKED) → 'Daily locked'，走 B15 的 BACK_ARROW 分支并返回 False"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_DAILY_DAILY_MISSION_1", "ALAS_DAILY_DAILY_MISSION_2", "ALAS_DAILY_DAILY_MISSION_3"],
+      "next": "B8",
+      "note": "daily_execute(): button = DAILY_MISSION_LIST[stage - 1]，用 DAILY_MISSION_1/2/3 对应 stage 1/2/3"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_DAILY_DAILY_ENTER_CHECK",
+        "ALAS_DAILY_DAILY_SKIP",
+        "ALAS_DAILY_DAILY_NORMAL_RUN",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM",
+        "ALAS_HANDLER_GUILD_POPUP_CANCEL",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2"
+      ],
+      "repeat": {"check": ["ALAS_COMBAT_BATTLE_PREPARATION"], "max": 10},
+      "next": "B9",
+      "note": "daily_enter(): while 1——DAILY_ENTER_CHECK 点 button / handle_get_items 置 reward_received / UseDailySkip 决定点 DAILY_SKIP 还是 DAILY_NORMAL_RUN / handle_combat_automation_confirm / handle_daily_additional(公会弹窗) / handle_popup_confirm；combat_appear() 返回 True"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_DAILY_OCR_DAILY_FLEET_INDEX",
+        "ALAS_DAILY_DAILY_FLEET_PREV",
+        "ALAS_DAILY_DAILY_FLEET_NEXT",
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": [], "max": 3},
+      "next": "B10",
+      "note": "daily_execute(): for n in range(remain)——ui_ensure_index(fleet, letter=OCR_DAILY_FLEET_INDEX, prev/next, fast=False) 后 self.combat(emotion_reduce=False, save_get_items=False, expected_end=daily_end, balance_hp=False)"
+    },
+    "B10": {
+      "kind": "check",
+      "do": ["ALAS_DAILY_DAILY_SKIP"],
+      "next": "B15",
+      "on_fail": "B11",
+      "note": "daily_execute(): if self.daily_current == self.supply_line_disruption_index → ui_click(BACK_ARROW, check=daily_enter_check) 并 break"
+    },
+    "B11": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "ALAS_UI_DAILY_CHECK", "ALAS_HANDLER_INFO_BAR_DETECT"],
+      "next": "B12",
+      "note": "daily_execute(): 末尾 self.ui_click(BACK_ARROW, check=DAILY_CHECK, additional=self.handle_daily_additional) 后 sleep((1,1.2)) 返回 True"
+    },
+    "B12": {
+      "kind": "loop",
+      "do": ["NAV_STEP_page_daily_to_page_campaign_menu", "NAV_STEP_page_campaign_menu_to_page_daily"],
+      "repeat": {"check": [], "max": 3},
+      "next": "B13",
+      "note": "daily_run(): while 1 每轮 daily_run_one() 结束后 ui_goto(page_campaign_menu) 重置每日顺序；emergency && config!='skip' 时把 daily_checked 重置为 [0] 重新扫描"
+    },
+    "B13": {
+      "kind": "check",
+      "do": ["PAGE_page_daily"],
+      "next": "B14",
+      "on_fail": "B4",
+      "note": "daily_run(): if max(self.daily_checked) >= 7 → 'Daily clear complete.' break，否则继续下一轮 while 1"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): daily_run() 完成后 self.config.task_delay(server_update=True)，任务结束"
+    },
+    "B15": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "ALAS_UI_DAILY_CHECK"],
+      "next": "B12",
+      "note": "daily_execute() 的提前 return False 分支（B6 的 DAILY_LOCKED 或 B10 的 supply_line_disruption）：ui_click(BACK_ARROW, check=DAILY_CHECK/DAILY_ENTER_CHECK) 后回到 daily_run 的下一轮"
+    }
+  },
+  "exits": ["B14"]
+}

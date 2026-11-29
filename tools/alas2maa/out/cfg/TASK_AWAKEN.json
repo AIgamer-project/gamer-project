@@ -1,0 +1,151 @@
+{
+  "task": "TASK_AWAKEN",
+  "entry": "page_dock",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_dock",
+        "PAGE_page_dock",
+        "ALAS_RETIRE_DOCK_FILTER",
+        "ALAS_RETIRE_DOCK_FILTER_CONFIRM"
+      ],
+      "next": "B2",
+      "note": "awaken_run(): ui_ensure(page_dock) + dock_favourite_set(enable=favourite) + dock_sort_method_dsc_set() + dock_filter_set(extra=['can_awaken_plus' if use_array else 'can_awaken'])"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_RETIRE_DOCK_EMPTY"],
+      "next": "B14",
+      "on_fail": "B3",
+      "note": "awaken_run() 主 while 顶部：if self.appear(DOCK_EMPTY) -> result='finish' break；此处 next=B14 走 run() 的 level125 二次运行判定"
+    },
+    "B3": {
+      "kind": "action",
+      "do": [
+        "ALAS_RETIRE_DOCK_FIRST_NPC",
+        "ALAS_RETIRE_DOCK_SCROLL",
+        "ALAS_RETIRE_DOCK_CHECK"
+      ],
+      "next": "B4",
+      "note": "awaken_run()：entered = self.dock_enter_first()，从 page_dock 进入第一艘可觉醒舰船的 SHIP_DETAIL/觉醒页"
+    },
+    "B4": {
+      "kind": "check",
+      "do": ["ALAS_AWAKEN_SHIP_LEVEL_CHECK"],
+      "next": "B5",
+      "on_fail": "B14",
+      "note": "awaken_run()：if not entered -> result='finish' break；is_in_awaken() 用 SHIP_LEVEL_CHECK.match_luma 确认已进入觉醒页，否则视为无船可觉醒"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_AWAKEN_OCR_SHIP_LEVEL",
+        "ALAS_AWAKEN_SHIP_LEVEL_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_AWAKEN_OCR_SHIP_LEVEL"],
+        "max": 4
+      },
+      "next": "B6",
+      "on_fail": "B14",
+      "note": "awaken_ship()：for _ in range(7) 内 get_ship_level()，ShipLevel(OCR_SHIP_LEVEL) 在 is_in_awaken() 下 OCR，Timer(2,count=4) 超时返回 0"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_AWAKEN_LEVEL_UP"],
+      "next": "B12",
+      "on_fail": "B7",
+      "note": "awaken_ship()：level>=stop_level(120/125) -> 'level_max' 换下一艘；awaken_once() 首段 LEVEL_UP.match_luma -> 'no_exp'，二者都经 awaken_exit() 后 continue"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": ["ALAS_AWAKEN_AWAKENING"],
+      "repeat": {
+        "check": ["ALAS_AWAKEN_AWAKEN_CONFIRM"],
+        "max": 6
+      },
+      "next": "B8",
+      "on_fail": "B9",
+      "note": "awaken_once() 第一段 while：Timer(3,count=6) 到点后 AWAKENING.match_luma(sim=0.7) -> device.click(AWAKENING)，直到 AWAKEN_CONFIRM 出现 break"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_AWAKEN_COST_COIN",
+        "ALAS_AWAKEN_COST_CHIP",
+        "ALAS_AWAKEN_COST_ARRAY"
+      ],
+      "repeat": {
+        "check": ["ALAS_AWAKEN_COST_COIN"],
+        "max": 6
+      },
+      "next": "B10",
+      "on_fail": "B9",
+      "note": "awaken_once() 第二段 while：_get_awaken_cost() 读 COST_COIN/COST_CHIP/COST_ARRAY；'unexpected_array'/'insufficient'/timeout 走 awaken_popup_close()（B9），result is True 才 break"
+    },
+    "B9": {
+      "kind": "action",
+      "do": [
+        "ALAS_AWAKEN_AWAKEN_CANCEL",
+        "ALAS_AWAKEN_AWAKEN_FINISH",
+        "ALAS_AWAKEN_SHIP_LEVEL_CHECK"
+      ],
+      "next": "B12",
+      "note": "awaken_popup_close()：interval_clear(AWAKEN_CANCEL) 后 while：is_in_awaken() break，AWAKEN_CANCEL / handle_awaken_finish() 反复点击；对应 'unexpected_array'/'insufficient'/'timeout' 提前返回"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_AWAKEN_AWAKEN_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_AWAKEN_AWAKEN_FINISH"
+      ],
+      "repeat": {
+        "check": ["ALAS_AWAKEN_SHIP_LEVEL_CHECK"],
+        "max": 30
+      },
+      "next": "B11",
+      "on_fail": "B9",
+      "note": "awaken_once() 第三段 while：Timer(30,count=30)；AWAKEN_CONFIRM 点击 / handle_popup_confirm('AWAKEN') / AWAKEN_FINISH 置 finished，finished 且 is_in_awaken() 才 break，超时走 awaken_popup_close()"
+    },
+    "B11": {
+      "kind": "action",
+      "do": ["ALAS_AWAKEN_AWAKEN_FINISH"],
+      "next": "B12",
+      "note": "awaken_once()：device.click_record_clear() 后返回 'success'；awaken_ship() 收到 success -> continue 继续同一船下一次觉醒"
+    },
+    "B12": {
+      "kind": "action",
+      "do": [
+        "ALAS_UI_BACK_ARROW",
+        "ALAS_AWAKEN_AWAKEN_CANCEL",
+        "ALAS_AWAKEN_AWAKEN_FINISH"
+      ],
+      "next": "B13",
+      "note": "awaken_exit()：while 直到 page_dock：is_in_awaken() 时点 BACK_ARROW / AWAKEN_CANCEL / handle_awaken_finish() / is_in_main() 时点 page_main.links[page_dock]"
+    },
+    "B13": {
+      "kind": "check",
+      "do": ["ALAS_RETIRE_DOCK_CHECK"],
+      "next": "B2",
+      "on_fail": "B14",
+      "note": "awaken_run()：result in ['no_exp','level_max'] -> continue 回到主 while 换下一艘；result in ['insufficient','timeout'] -> break 结束本次 awaken_run"
+    },
+    "B14": {
+      "kind": "check",
+      "do": ["PAGE_page_dock"],
+      "next": "B1",
+      "on_fail": "B15",
+      "note": "run()：LevelCap=='level125' 时 awaken_run(use_array=True) 若 result!='timeout' 再 awaken_run() 一轮（回 B1）；LevelCap=='level120' 单轮后直接结束，末尾 dock_favourite_set()+dock_filter_set() 复位并 task_delay(server_update=True)"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run() 结束：dock filter 复位后 self.config.task_delay(server_update=True)，Awaken 任务正常退出"
+    }
+  },
+  "exits": ["B15"]
+}

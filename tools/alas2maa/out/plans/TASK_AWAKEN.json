@@ -1,0 +1,162 @@
+{
+  "task": "TASK_AWAKEN",
+  "entry": "page_dock",
+  "source": "TASK_AWAKEN.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_dock",
+      "block": "B1",
+      "note": "awaken_run(): ui_ensure(page_dock) + dock_favourite_set(enable=favourite) + dock_sort_method_dsc_set() + dock_filter_set(extra=['can_awaken_plus' if use_array else 'can_awaken'])"
+    },
+    {
+      "run": "PAGE_page_dock",
+      "block": "B1",
+      "note": "awaken_run(): ui_ensure(page_dock) + dock_favourite_set(enable=favourite) + dock_sort_method_dsc_set() + dock_filter_set(extra=['can_awaken_plus' if use_array else 'can_awaken'])"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_FILTER",
+      "block": "B1",
+      "note": "awaken_run(): ui_ensure(page_dock) + dock_favourite_set(enable=favourite) + dock_sort_method_dsc_set() + dock_filter_set(extra=['can_awaken_plus' if use_array else 'can_awaken'])"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_FILTER_CONFIRM",
+      "block": "B1",
+      "note": "awaken_run(): ui_ensure(page_dock) + dock_favourite_set(enable=favourite) + dock_sort_method_dsc_set() + dock_filter_set(extra=['can_awaken_plus' if use_array else 'can_awaken'])"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_EMPTY",
+      "block": "B2",
+      "note": "awaken_run() 主 while 顶部：if self.appear(DOCK_EMPTY) -> result='finish' break；此处 next=B14 走 run() 的 level125 二次运行判定"
+    },
+    {
+      "run": "PAGE_page_dock",
+      "block": "B14",
+      "note": "run()：LevelCap=='level125' 时 awaken_run(use_array=True) 若 result!='timeout' 再 awaken_run() 一轮（回 B1）；LevelCap=='level120' 单轮后直接结束，末尾 dock_favourite_set()+dock_filter_set() 复位并 task_delay(server_update=True)"
+    },
+    {
+      "end": true,
+      "block": "B15",
+      "note": "run() 结束：dock filter 复位后 self.config.task_delay(server_update=True)，Awaken 任务正常退出"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_FIRST_NPC",
+      "block": "B3",
+      "on_fail_of": "B2",
+      "note": "awaken_run()：entered = self.dock_enter_first()，从 page_dock 进入第一艘可觉醒舰船的 SHIP_DETAIL/觉醒页"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_SCROLL",
+      "block": "B3",
+      "on_fail_of": "B2",
+      "note": "awaken_run()：entered = self.dock_enter_first()，从 page_dock 进入第一艘可觉醒舰船的 SHIP_DETAIL/觉醒页"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_CHECK",
+      "block": "B3",
+      "on_fail_of": "B2",
+      "note": "awaken_run()：entered = self.dock_enter_first()，从 page_dock 进入第一艘可觉醒舰船的 SHIP_DETAIL/觉醒页"
+    },
+    {
+      "run": "ALAS_AWAKEN_SHIP_LEVEL_CHECK",
+      "block": "B4",
+      "note": "awaken_run()：if not entered -> result='finish' break；is_in_awaken() 用 SHIP_LEVEL_CHECK.match_luma 确认已进入觉醒页，否则视为无船可觉醒"
+    },
+    {
+      "run_any": [
+        "ALAS_AWAKEN_OCR_SHIP_LEVEL",
+        "ALAS_AWAKEN_SHIP_LEVEL_CHECK"
+      ],
+      "rounds": 4,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B5",
+      "stop_when": "ALAS_AWAKEN_OCR_SHIP_LEVEL",
+      "note": "awaken_ship()：for _ in range(7) 内 get_ship_level()，ShipLevel(OCR_SHIP_LEVEL) 在 is_in_awaken() 下 OCR，Timer(2,count=4) 超时返回 0"
+    },
+    {
+      "run": "ALAS_AWAKEN_LEVEL_UP",
+      "block": "B6",
+      "note": "awaken_ship()：level>=stop_level(120/125) -> 'level_max' 换下一艘；awaken_once() 首段 LEVEL_UP.match_luma -> 'no_exp'，二者都经 awaken_exit() 后 continue"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B12",
+      "note": "awaken_exit()：while 直到 page_dock：is_in_awaken() 时点 BACK_ARROW / AWAKEN_CANCEL / handle_awaken_finish() / is_in_main() 时点 page_main.links[page_dock]"
+    },
+    {
+      "run": "ALAS_AWAKEN_AWAKEN_CANCEL",
+      "block": "B12",
+      "note": "awaken_exit()：while 直到 page_dock：is_in_awaken() 时点 BACK_ARROW / AWAKEN_CANCEL / handle_awaken_finish() / is_in_main() 时点 page_main.links[page_dock]"
+    },
+    {
+      "run": "ALAS_AWAKEN_AWAKEN_FINISH",
+      "block": "B12",
+      "note": "awaken_exit()：while 直到 page_dock：is_in_awaken() 时点 BACK_ARROW / AWAKEN_CANCEL / handle_awaken_finish() / is_in_main() 时点 page_main.links[page_dock]"
+    },
+    {
+      "run": "ALAS_RETIRE_DOCK_CHECK",
+      "block": "B13",
+      "note": "awaken_run()：result in ['no_exp','level_max'] -> continue 回到主 while 换下一艘；result in ['insufficient','timeout'] -> break 结束本次 awaken_run"
+    },
+    {
+      "run_any": [
+        "ALAS_AWAKEN_AWAKENING"
+      ],
+      "rounds": 6,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B7",
+      "stop_when": "ALAS_AWAKEN_AWAKEN_CONFIRM",
+      "note": "awaken_once() 第一段 while：Timer(3,count=6) 到点后 AWAKENING.match_luma(sim=0.7) -> device.click(AWAKENING)，直到 AWAKEN_CONFIRM 出现 break"
+    },
+    {
+      "run_any": [
+        "ALAS_AWAKEN_COST_COIN",
+        "ALAS_AWAKEN_COST_CHIP",
+        "ALAS_AWAKEN_COST_ARRAY"
+      ],
+      "rounds": 6,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_AWAKEN_COST_COIN",
+      "note": "awaken_once() 第二段 while：_get_awaken_cost() 读 COST_COIN/COST_CHIP/COST_ARRAY；'unexpected_array'/'insufficient'/timeout 走 awaken_popup_close()（B9），result is True 才 break"
+    },
+    {
+      "run_any": [
+        "ALAS_AWAKEN_AWAKEN_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_AWAKEN_AWAKEN_FINISH"
+      ],
+      "rounds": 30,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B10",
+      "stop_when": "ALAS_AWAKEN_SHIP_LEVEL_CHECK",
+      "note": "awaken_once() 第三段 while：Timer(30,count=30)；AWAKEN_CONFIRM 点击 / handle_popup_confirm('AWAKEN') / AWAKEN_FINISH 置 finished，finished 且 is_in_awaken() 才 break，超时走 awaken_popup_close()"
+    },
+    {
+      "run": "ALAS_AWAKEN_AWAKEN_FINISH",
+      "block": "B11",
+      "note": "awaken_once()：device.click_record_clear() 后返回 'success'；awaken_ship() 收到 success -> continue 继续同一船下一次觉醒"
+    },
+    {
+      "run": "ALAS_AWAKEN_AWAKEN_CANCEL",
+      "block": "B9",
+      "on_fail_of": "B10",
+      "note": "awaken_popup_close()：interval_clear(AWAKEN_CANCEL) 后 while：is_in_awaken() break，AWAKEN_CANCEL / handle_awaken_finish() 反复点击；对应 'unexpected_array'/'insufficient'/'timeout' 提前返回"
+    },
+    {
+      "run": "ALAS_AWAKEN_AWAKEN_FINISH",
+      "block": "B9",
+      "on_fail_of": "B10",
+      "note": "awaken_popup_close()：interval_clear(AWAKEN_CANCEL) 后 while：is_in_awaken() break，AWAKEN_CANCEL / handle_awaken_finish() 反复点击；对应 'unexpected_array'/'insufficient'/'timeout' 提前返回"
+    },
+    {
+      "run": "ALAS_AWAKEN_SHIP_LEVEL_CHECK",
+      "block": "B9",
+      "on_fail_of": "B10",
+      "note": "awaken_popup_close()：interval_clear(AWAKEN_CANCEL) 后 while：is_in_awaken() break，AWAKEN_CANCEL / handle_awaken_finish() 反复点击；对应 'unexpected_array'/'insufficient'/'timeout' 提前返回"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "task": "TASK_EXERCISE",
+  "entry": "page_exercise",
+  "source": "TASK_EXERCISE.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_campaign_menu",
+      "block": "B1",
+      "note": "run(): ui_ensure(page_exercise)，从 main 经 campaign_menu 进入演习页"
+    },
+    {
+      "run": "NAV_STEP_page_campaign_menu_to_page_exercise",
+      "block": "B1",
+      "note": "run(): ui_ensure(page_exercise)，从 main 经 campaign_menu 进入演习页"
+    },
+    {
+      "run": "ALAS_EXERCISE_OCR_PERIOD_REMAIN",
+      "block": "B2",
+      "note": "run(): _get_opponent_change_count() 读当日刷新次数，_get_exercise_strategy() 得 preserve 与 admiral_interval；OCR_PERIOD_REMAIN 读周期剩余时间"
+    },
+    {
+      "run": "ALAS_HANDLER_INFO_BAR_DETECT",
+      "block": "B2",
+      "note": "run(): _get_opponent_change_count() 读当日刷新次数，_get_exercise_strategy() 得 preserve 与 admiral_interval；OCR_PERIOD_REMAIN 读周期剩余时间"
+    },
+    {
+      "run": "ALAS_EXERCISE_OCR_PERIOD_REMAIN",
+      "block": "B3",
+      "note": "run(): admiral_interval 非 None 且 remain_time 存在 → 判断是否在 Admiral Trial 设定时段"
+    },
+    {
+      "run": "ALAS_UI_EXERCISE_CHECK",
+      "block": "B4",
+      "note": "run(): admiral_start > 剩余小时 >= admiral_end 或剩余 <6h → preserve = 0，用光所有演习次数"
+    },
+    {
+      "run_any": [
+        "ALAS_EXERCISE_OCR_EXERCISE_REMAIN",
+        "ALAS_EXERCISE_OPPONENT_1",
+        "ALAS_EXERCISE_OPPONENT_2",
+        "ALAS_EXERCISE_OPPONENT_3",
+        "ALAS_EXERCISE_OPPONENT_4",
+        "ALAS_EXERCISE_EXERCISE_PREPARATION"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B5",
+      "stop_when": "ALAS_EXERCISE_OCR_EXERCISE_REMAIN",
+      "note": "run(): while 1——OCR_EXERCISE_REMAIN 读 remain，remain<=preserve 即 break；否则按 OpponentChooseMode 调 _exercise_once() 或 _exercise_easiest_else_exp()，失败(N opponent exhausted)则 break"
+    },
+    {
+      "run": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+      "block": "B6",
+      "note": "_exercise_once(): for opponent in _opponent_sort() → _combat(opponent)，success 则 return；OpponentChooseMode=='easiest_else_exp' 走 B9"
+    },
+    {
+      "run_any": [
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_EXERCISE_ATTACKER_HP_AREA",
+        "ALAS_EXERCISE_DEFENDER_HP_AREA",
+        "ALAS_EXERCISE_CLICK_SAFE_AREA"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B7",
+      "stop_when": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+      "note": "_combat(opponent): 进入战斗准备、演习作战，读攻防双方 HP 区域并处理安全区域点击直到战斗结束"
+    },
+    {
+      "run": "ALAS_EXERCISE_NEW_OPPONENT",
+      "block": "B8",
+      "note": "_exercise_once(): opponent_change_count>=5 → return False；否则 _new_opponent() 点 NEW_OPPONENT + ensure_no_info_bar，_opponent_fleet_check_all() 后回到 B5 重扫"
+    },
+    {
+      "run": "ALAS_EXERCISE_NEW_OPPONENT",
+      "block": "B9",
+      "note": "run(): mode=='easiest_else_exp' → _exercise_easiest_else_exp()，打不过 calculated easiest opponent 则 _new_opponent() 刷新"
+    },
+    {
+      "run_any": [
+        "ALAS_EXERCISE_OPPONENT_0_0",
+        "ALAS_EXERCISE_OPPONENT_1_0",
+        "ALAS_EXERCISE_OPPONENT_2_0",
+        "ALAS_EXERCISE_OPPONENT_3_0",
+        "ALAS_EXERCISE_NEW_OPPONENT",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "rounds": 5,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B10",
+      "stop_when": "ALAS_EXERCISE_NEW_OPPONENT",
+      "note": "_exercise_easiest_else_exp(): while 1——以 threshold 打 easiest，失败且 change_count<5 则 _new_opponent() 重试；耗尽后 method='max_exp', threshold=0 接受失败"
+    },
+    {
+      "run": "ALAS_EXERCISE_OCR_EXERCISE_REMAIN",
+      "block": "B11",
+      "note": "run(): Scheduler——remain<=preserve 或 opponent_change_count>=5 → task_delay(server_update=True)"
+    },
+    {
+      "end": true,
+      "block": "B12",
+      "note": "run(): task_delay(server_update=True)，重置到服务器更新日，演习任务结束"
+    },
+    {
+      "end": true,
+      "block": "B13",
+      "note": "run(): task_delay(success=False)，演习任务结束"
+    }
+  ]
+}

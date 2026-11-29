@@ -1,0 +1,153 @@
+{
+  "task": "TASK_DORM",
+  "entry": "page_dormmenu",
+  "source": "TASK_DORM.json",
+  "nodes": [
+    {
+      "run": "ALAS_UI_DORMMENU_CHECK",
+      "block": "B1",
+      "note": "run(): 若 Dorm_Feed / Dorm_Collect / BuyFurniture_Enable 三开关全关 → Scheduler_Enable=False; task_stop()，走 B13 结束"
+    },
+    {
+      "run": "NAV_STEP_page_main_to_page_dormmenu",
+      "block": "B2",
+      "note": "dorm_run(): ui_ensure(page_dormmenu) + handle_info_bar() + ui_goto(page_dorm)"
+    },
+    {
+      "run": "NAV_STEP_page_dormmenu_to_page_dorm",
+      "block": "B2",
+      "note": "dorm_run(): ui_ensure(page_dormmenu) + handle_info_bar() + ui_goto(page_dorm)"
+    },
+    {
+      "run": "ALAS_HANDLER_INFO_BAR_DETECT",
+      "block": "B2",
+      "note": "dorm_run(): ui_ensure(page_dormmenu) + handle_info_bar() + ui_goto(page_dorm)"
+    },
+    {
+      "run_any": [
+        "ALAS_UI_DORM_CHECK",
+        "ALAS_DORM_DORM_FEED_ENTER",
+        "ALAS_DORM_DORM_MANAGE",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_QUIT",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST_SELECTED",
+        "ALAS_HANDLER_POPUP_CANCEL"
+      ],
+      "rounds": 12,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B3",
+      "stop_when": "ALAS_DORM_DORM_FEED_CHECK",
+      "note": "dorm_feed_enter(): for loop 直到 DORM_FEED_CHECK——ui_additional / DORM_CHECK 点 DORM_FEED_ENTER，MANAGE_CHECK/SHOP_FIRST(_SELECTED) 点 SHOP_QUIT"
+    },
+    {
+      "run_any": [
+        "ALAS_DORM_OCR_DORM_FILL",
+        "ALAS_DORM_DORM_FEED_CHECK",
+        "ALAS_DORM_FOOD_PLUS",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B4",
+      "stop_when": "ALAS_DORM_DORM_FEED_CHECK",
+      "note": "dorm_feed(): for n in range(10) 调 dorm_feed_once()——dorm_food_get() OCR 食物/填充量，按 Dorm_FeedFilter 选食物，_dorm_feed_click() 点击并 handle_popup_cancel"
+    },
+    {
+      "run": "ALAS_DORM_DORM_FEED_CHECK",
+      "block": "B5",
+      "note": "dorm_feed_quit(): for loop 直到 DORM_CHECK——FEED_ENTER / POPUP_CANCEL / ui_additional"
+    },
+    {
+      "run": "ALAS_DORM_DORM_FEED_ENTER",
+      "block": "B5",
+      "note": "dorm_feed_quit(): for loop 直到 DORM_CHECK——FEED_ENTER / POPUP_CANCEL / ui_additional"
+    },
+    {
+      "run": "ALAS_HANDLER_POPUP_CANCEL",
+      "block": "B5",
+      "note": "dorm_feed_quit(): for loop 直到 DORM_CHECK——FEED_ENTER / POPUP_CANCEL / ui_additional"
+    },
+    {
+      "run": "ALAS_UI_DORM_CHECK",
+      "block": "B5",
+      "note": "dorm_feed_quit(): for loop 直到 DORM_CHECK——FEED_ENTER / POPUP_CANCEL / ui_additional"
+    },
+    {
+      "run_any": [
+        "ALAS_DORM_DORM_QUICK_COLLECT",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "ALAS_HANDLER_INFO_BAR_DETECT",
+      "note": "dorm_collect(): for loop——ui_additional + 点 DORM_QUICK_COLLECT，info_bar_count()>0 或 timeout.reached() 即 break"
+    },
+    {
+      "run": "ALAS_DORM_DORM_FURNITURE_SHOP_ENTER",
+      "block": "B7",
+      "note": "dorm_run(): BuyFurniture_Enable 为真 → BuyFurniture.run()；否则跳过家具购买"
+    },
+    {
+      "run_any": [
+        "ALAS_DORM_DORM_FURNITURE_BUY_SET",
+        "ALAS_DORM_DORM_FURNITURE_BUY_ALL",
+        "ALAS_DORM_DORM_FURNITURE_BUY_CONFIRM",
+        "ALAS_DORM_DORM_FURNITURE_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_DORM_DORM_FURNITURE_COUNTDOWN",
+      "note": "BuyFurniture.run(): 进入家具商店设置预算→BUY_ALL→确认→倒计时，买完退出"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B9",
+      "note": "dorm_run() 末尾：回到 page_dorm 准备 Scheduler 统计"
+    },
+    {
+      "run": "ALAS_UI_DORM_CHECK",
+      "block": "B9",
+      "note": "dorm_run() 末尾：回到 page_dorm 准备 Scheduler 统计"
+    },
+    {
+      "run_any": [
+        "ALAS_DORM_DORM_FURNITURE_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_DORM_OCR_DORM_SLOT"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B10",
+      "stop_when": "ALAS_DORM_OCR_DORM_SLOT",
+      "note": "run(): get_dorm_ship_amount() for loop——OCR_SLOT 读 current/total，超时或 total==0 或 current 非法则 continue，成功 break"
+    },
+    {
+      "run": "ALAS_DORM_OCR_DORM_SLOT",
+      "block": "B11",
+      "note": "run(): cal_dorm_delay(ships) 按舰船数 0~6 查延迟表（1000/556/417/358/313/278），得到 task_delay 分钟数"
+    },
+    {
+      "end": true,
+      "block": "B12",
+      "note": "run(): task_delay(minute=delay)，后宅任务正常结束"
+    },
+    {
+      "end": true,
+      "block": "B14",
+      "note": "run(): 读船数超时兜底结束，使用 Scheduler_SuccessInterval 延迟"
+    },
+    {
+      "end": true,
+      "block": "B13",
+      "note": "run(): 三开关全关分支，task_stop() 后结束"
+    }
+  ]
+}

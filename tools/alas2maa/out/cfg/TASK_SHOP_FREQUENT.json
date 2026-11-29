@@ -1,0 +1,107 @@
+{
+  "task": "TASK_SHOP_FREQUENT",
+  "entry": "page_munitions",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_shop", "ALAS_UI_ACADEMY_GOTO_MUNITIONS"],
+      "next": "B2",
+      "note": "RewardShop.run_frequent(): ui_goto_shop() 先 ui_ensure(page_academy)，while 1 点击 ACADEMY_GOTO_MUNITIONS 直到进入 page_munitions"
+    },
+    "B2": {
+      "kind": "action",
+      "do": ["ALAS_SHOP_NAV_GENERAL", "ALAS_SHOP_TAB_GENERAL"],
+      "next": "B3",
+      "note": "RewardShop.run_frequent(): shop_nav_250814.set(NAV_GENERAL) + shop_tab_250814.set(TAB_GENERAL)，进入常规商品页后调用 GeneralShop_250814.run()"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_SHOP_GOLD_COINS", "ALAS_SHOP_SHOP_OCR_BALANCE"],
+      "next": "B4",
+      "on_fail": "B12",
+      "note": "GeneralShop_250814.run() 的 if not self.shop_filter: return 与 ShopClerk.shop_buy() 的 shop_currency()：金币余额读不到或 <=0 时 return False 走 B12"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_SHOP_SHOP_OCR_BALANCE"], "max": 3},
+      "next": "B5",
+      "on_fail": "B12",
+      "note": "ShopBase.shop_get_items(): while 1 里 shop_obstruct_handle() 用 CLICK_SAFE_AREA 关掉 GET_SHIP/GET_ITEMS_1 遮挡并处理确认弹窗，predict 稳定且 shop_has_loaded() 才 break"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_SHOP_SELECT_PR1", "ALAS_SHOP_SHOP_SELECT_PR2", "ALAS_SHOP_SHOP_SELECT_PR3"],
+      "next": "B6",
+      "note": "ShopBase.shop_get_item_to_buy(): Filter.apply(shop_filter, shop_check_item) 后取 filtered[0]；PR 系列按 SHOP_SELECT_PR1~3 识别当前项目，返回 None 则购买结束"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_SHOP_BUY_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "repeat": {"check": ["ALAS_UI_SHOP_BACK_ARROW"], "max": 12},
+      "next": "B7",
+      "on_fail": "B11",
+      "note": "ShopClerk.shop_buy_execute(): while 1 见 BACK_ARROW 点 item，见 SHOP_BUY_CONFIRM 点确认，handled 后 interval_reset；success 且又出现 BACK_ARROW 才 break"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_SHOP_SHOP_REFRESH_CHECK"],
+      "next": "B8",
+      "on_fail": "B10",
+      "note": "GeneralShop_250814.run(): refresh = config.GeneralShop_Refresh，只有 SHOP_REFRESH_CHECK 图标存在且 refresh 开启时才走 shop_refresh() 分支，否则直接结束"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "ALAS_SHOP_SHOP_REFRESH",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM_MISTAKE",
+        "ALAS_SHOP_SHOP_CLICK_SAFE_AREA"
+      ],
+      "next": "B9",
+      "note": "ShopUI.shop_refresh(): 第一段 for 循环 SHOP_REFRESH_CHECK -> SHOP_REFRESH -> POPUP_CONFIRM；误触 SHOP_BUY_CONFIRM_MISTAKE 时点 SHOP_CLICK_SAFE_AREA 取消"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_SHOP_NAV_GENERAL",
+        "ALAS_SHOP_TAB_GENERAL",
+        "ALAS_SHOP_SHOP_GOLD_COINS",
+        "ALAS_SHOP_SHOP_BUY_CONFIRM"
+      ],
+      "repeat": {"check": ["ALAS_SHOP_SHOP_REFRESH_CHECK"], "max": 2},
+      "next": "B10",
+      "note": "GeneralShop_250814.run(): for _ in range(2) 先 shop_buy()，成功后若 shop_refresh() 返回 True 则 continue 再买一轮，最多两轮"
+    },
+    "B10": {
+      "kind": "action",
+      "do": ["ALAS_HANDLER_INFO_BAR_DETECT", "ALAS_HANDLER_POPUP_CONFIRM"],
+      "next": "B11",
+      "note": "ShopUI.shop_refresh() 末尾 ensure_no_info_bar(timeout=1)，清掉 Launch Ceremony 等反复弹出的 info_bar 与残留确认弹窗"
+    },
+    "B11": {
+      "kind": "action",
+      "do": ["ALAS_UI_SHOP_BACK_ARROW", "NAV_STEP_page_shop_to_page_main"],
+      "next": "B12",
+      "note": "RewardShop.run_frequent() 结尾：GeneralShop.run() 返回后 task_delay(server_update=True)，SHOP_BACK_ARROW 退出商城回主界面"
+    },
+    "B12": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "结束分支：filter 为空直接 return，或 shop_buy() 检测到 _currency<=0 / 遮挡处理失败后提前返回 False"
+    }
+  },
+  "exits": ["B12"]
+}

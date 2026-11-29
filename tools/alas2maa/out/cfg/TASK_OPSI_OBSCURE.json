@@ -1,0 +1,147 @@
+{
+  "task": "TASK_OPSI_OBSCURE",
+  "entry": "page_os",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["TASK_OS_OPEN"],
+      "next": "B2",
+      "note": "os_obscure() 入口：ui_ensure(page_os) 进入大世界页"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_CURRENT_AP_CHECK"],
+      "next": "B3",
+      "on_fail": "B12",
+      "note": "clear_obscure(): cl1_ap_preserve()——is_cl1_enabled 且 remain>2 且黄币足够时 action_point_check(1000)，不足则 opsi_task_delay+task_stop（B12）"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_STORAGE_ENTER",
+        "ALAS_OS_HANDLER_STORATE_SCROLL",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_LOGGER",
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_LOGGER_UNLOCK",
+        "ALAS_OS_HANDLER_STORAGE_USE"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_STORAGE_CHECK"],
+        "max": 10
+      },
+      "next": "B4",
+      "note": "storage_get_next_item('OBSCURE', use_logger=OpsiGeneral_UseLogger): storage_enter()+storage_logger_use_all() 用掉所有 logger 后停在仓库"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OBSCURE",
+        "ALAS_OS_HANDLER_STORAGE_COORDINATE_CHECKOUT",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_STORAGE_CHECK"],
+        "max": 10
+      },
+      "next": "B5",
+      "on_fail": "B11",
+      "note": "storage_checkout_item('OBSCURE'): 匹配 TEMPLATE_STORAGE_OBSCURE，命中则 _storage_coordinate_checkout 进入隐秘区（B5）；confirm_timer 到点则 storage_quit() return False（B11）"
+    },
+    "B5": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_ZONE_OBSCURE",
+        "ALAS_OS_SELECT_OBSCURE",
+        "ALAS_OS_GLOBE_GOTO_MAP",
+        "ALAS_OS_HANDLER_IN_MAP"
+      ],
+      "next": "B6",
+      "note": "_storage_coordinate_checkout(): zone_type_select(types=('OBSCURE',))+globe_enter(zone=name_to_zone(72)) 进入隐秘区地图"
+    },
+    "B6": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_FLEET_BAR",
+        "ALAS_OS_FLEET_1",
+        "ALAS_OS_HANDLER_ORDER_ENTER",
+        "ALAS_OS_HANDLER_ORDER_SCAN",
+        "ALAS_OS_HANDLER_ORDER_SUBMARINE"
+      ],
+      "next": "B7",
+      "note": "clear_obscure(): zone_init()+fleet_set(OpsiFleet_Fleet)+os_order_execute(recon_scan=True, submarine_call=OpsiFleet_Submarine)"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_OS_COMBAT_SIREN_PREPARATION",
+        "ALAS_COMBAT_BATTLE_STATUS_A",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_AUTO_SEARCH_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 30
+      },
+      "next": "B8",
+      "note": "clear_obscure(): run_auto_search(rescan='current') 内 while 1 → os_auto_search_run() 清图；config.override 关闭 DoRandomMapEvent/HOMO_EDGE_DETECT"
+    },
+    "B8": {
+      "kind": "action",
+      "do": [
+        "ALAS_OS_MAP_EXIT",
+        "ALAS_OS_FLEET_EMP_DEBUFF",
+        "ALAS_OS_HANDLER_OS_ADAPTABILITY_RECOVER"
+      ],
+      "next": "B9",
+      "note": "clear_obscure(): map_exit() + handle_after_auto_search() 处理 EMP 与舰队修复后退出隐秘区"
+    },
+    "B9": {
+      "kind": "check",
+      "do": ["ALAS_HANDLER_POPUP_CONFIRM"],
+      "next": "B10",
+      "on_fail": "B13",
+      "note": "os_obscure(): if OpsiObscure_ForceRun → config.check_task_switch() 后 continue（B10）；else break（B13）"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_OS_HANDLER_MAP_WORLD",
+        "ALAS_OS_ZONE_OBSCURE",
+        "ALAS_OS_GLOBE_GOTO_MAP"
+      ],
+      "repeat": {
+        "check": ["ALAS_OS_HANDLER_IN_MAP"],
+        "max": 10
+      },
+      "next": "B9",
+      "note": "os_obscure(): ForceRun 的 while True 再次 clear_obscure()，重新从仓库取下一个 OBSCURE 坐标"
+    },
+    "B11": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "ALAS_OS_HANDLER_MAP_WORLD"],
+      "next": "B12",
+      "note": "storage_checkout_item(): confirm_timer.reached() 仓库无 OBSCURE 坐标 → storage_quit() return False"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["ALAS_OS_HANDLER_CURRENT_AP_CHECK"],
+      "next": "B13",
+      "on_fail": "B14",
+      "note": "clear_obscure(): !result 时 get_os_reset_remain()>0 → task_delay(server_update=True)（B13）；否则临近重置延迟 150 分钟（B14）"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "os_obscure(): 无坐标且 remain>0 → task_delay(server_update=True)+task_stop()；ForceRun 关闭时正常 break 也在此结束"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "clear_obscure(): 临近大世界重置（remain==0）时 task_delay(minute=150, server_update=True)+task_stop()，任务结束"
+    }
+  },
+  "exits": ["B13", "B14"]
+}

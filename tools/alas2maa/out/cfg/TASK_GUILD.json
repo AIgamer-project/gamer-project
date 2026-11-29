@@ -1,0 +1,191 @@
+{
+  "task": "TASK_GUILD",
+  "entry": "page_main",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "check",
+      "do": [],
+      "next": "B2",
+      "on_fail": "B18",
+      "note": "run(): 入口开关——若 GuildLogistics_Enable 与 GuildOperation_Enable 都为 False，则 Scheduler_Enable=False + task_stop()，提前结束（B18）；否则进入 B2"
+    },
+    "B2": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_guild"],
+      "next": "B3",
+      "note": "run(): self.ui_ensure(page_guild)，从 page_main 进入公会页"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["PAGE_page_guild", "ALAS_UI_GUILD_CHECK"],
+      "next": "B4",
+      "note": "run(): ui_ensure(page_guild) 完成后的页面确认，GUILD_CHECK 为后续各 while 循环的落点判据"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_GUILD_GUILD_RED_DOT",
+        "ALAS_GUILD_GUILD_REPORT_AVAILABLE",
+        "ALAS_GUILD_GUILD_REPORT_CLAIM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_ITEMS_3",
+        "ALAS_GUILD_GUILD_REPORT_CLAIMED",
+        "ALAS_GUILD_GUILD_REPORT_CLOSE",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_UI_GUILD_CHECK"],
+        "max": 12
+      },
+      "next": "B5",
+      "note": "guild_lobby()→_guild_lobby_collect(): while 1——GUILD_CHECK 下用 GUILD_REPORT_AVAILABLE 红点定位 REPORT 按钮并点击，再依次 GUILD_REPORT_CLAIM / GET_ITEMS_1~3 / GUILD_REPORT_CLAIMED→GUILD_REPORT_CLOSE；confirm_timer(1.5,count=3) 到点且仍在 GUILD_CHECK 才 break"
+    },
+    "B5": {
+      "kind": "check",
+      "do": [],
+      "next": "B6",
+      "on_fail": "B9",
+      "note": "run(): if self.config.GuildLogistics_Enable → guild_logistics()；未启用则跳过物流分支，直接进入作战分支 B9"
+    },
+    "B6": {
+      "kind": "action",
+      "do": ["ALAS_GUILD_GUILD_LOGISTICS_ENSURE_CHECK"],
+      "next": "B7",
+      "note": "guild_logistics(): guild_side_navbar_ensure(bottom=3) + _guild_logistics_ensure()——while 1 颜色采样 GUILD_LOGISTICS_ENSURE_CHECK 等待物流页加载完成"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_GUILD_GUILD_MISSION_NEW",
+        "ALAS_GUILD_GUILD_MISSION_SELECT",
+        "ALAS_GUILD_GUILD_SUPPLY",
+        "ALAS_GUILD_GUILD_MISSION",
+        "ALAS_GUILD_OCR_GUILD_EXCHANGE_LIMIT",
+        "ALAS_GUILD_EXCHANGE_GRIDS_0_0",
+        "ALAS_GUILD_EXCHANGE_BUTTONS_0_0",
+        "ALAS_GUILD_EXCHANGE_GRIDS_1_0",
+        "ALAS_GUILD_EXCHANGE_BUTTONS_1_0"
+      ],
+      "repeat": {
+        "check": ["ALAS_GUILD_GUILD_LOGISTICS_ENSURE_CHECK"],
+        "max": 12
+      },
+      "next": "B8",
+      "note": "_guild_logistics_collect(): while 1——handle_popup_confirm / GET_ITEMS_1 / _handle_guild_fleet_mission_start(GUILD_MISSION_NEW→GUILD_MISSION_SELECT)；然后按 supply→mission→exchange 顺序点 GUILD_SUPPLY / GUILD_MISSION / OCR_GUILD_EXCHANGE_LIMIT+EXCHANGE_GRIDS/BUTTONS；三项 checked 且 confirm_timer 到点 break"
+    },
+    "B8": {
+      "kind": "check",
+      "do": ["ALAS_GUILD_OCR_GUILD_EXCHANGE_LIMIT"],
+      "next": "B9",
+      "note": "_guild_exchange(): OCR 兑换次数>0 才扫描 EXCHANGE_GRIDS 并按 GuildLogistics_ExchangeFilter 选第一个可兑换按钮；exchange_count>=5 抛 GameBugError；返回 all(supply_checked, mission_checked, exchange_checked) 作为 success"
+    },
+    "B9": {
+      "kind": "check",
+      "do": [],
+      "next": "B10",
+      "on_fail": "B14",
+      "note": "run(): if self.config.GuildOperation_Enable → guild_operations()；未启用则跳过作战分支，直接回主页面 B14"
+    },
+    "B10": {
+      "kind": "action",
+      "do": [
+        "ALAS_GUILD_GUILD_OPERATION_FUND_CHECK",
+        "ALAS_GUILD_GUILD_OPERATIONS_SOLOMON",
+        "ALAS_GUILD_GUILD_OPERATIONS_NEW",
+        "ALAS_GUILD_GUILD_OPERATIONS_JOIN",
+        "ALAS_GUILD_GUILD_OPERATIONS_MONTHLY_COUNT",
+        "ALAS_GUILD_OCR_GUILD_OPERATIONS_PROGRESS",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_UI_WHITE_POPUP_SINGLE_WHITE",
+        "ALAS_GUILD_GUILD_OPERATIONS_CLICK_SAFE_AREA"
+      ],
+      "next": "B11",
+      "note": "guild_operations()→_guild_operations_ensure(): while 1——先判 GUILD_OPERATION_FUND_CHECK 基金不足则 return False；_handle_guild_operations_start 点 SOLOMON / NEW；GUILD_OPERATIONS_JOIN 按 MONTHLY_COUNT 红字与 OCR_PROGRESS*JoinThreshold 决定点 JOIN 还是 CLICK_SAFE_AREA；handle_popup_confirm('JOIN_OPERATION') / handle_popup_single('FLEET_UPDATED')；以 GUILD_BOSS_ENTER 或 ACTIVE_CHECK 结束"
+    },
+    "B11": {
+      "kind": "check",
+      "do": [
+        "ALAS_GUILD_GUILD_OPERATIONS_INACTIVE_CHECK",
+        "ALAS_GUILD_GUILD_OPERATIONS_ACTIVE_CHECK",
+        "ALAS_GUILD_GUILD_BOSS_ENTER",
+        "ALAS_GUILD_GUILD_OPERATIONS_NEW"
+      ],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "_guild_operations_get_mode(): INACTIVE+ACTIVE→mode 0（跳过）；ACTIVE→mode 1 派遣（B12）；BOSS_ENTER / OPERATIONS_NEW→mode 2 Boss（B13）；无法识别→result=False"
+    },
+    "B12": {
+      "kind": "loop",
+      "do": [
+        "ALAS_GUILD_GUILD_RED_DOT",
+        "ALAS_GUILD_GUILD_DISPATCH_QUICK",
+        "ALAS_GUILD_GUILD_DISPATCH_RECOMMEND",
+        "ALAS_GUILD_GUILD_DISPATCH_FLEET_UNFILLED",
+        "ALAS_GUILD_GUILD_DISPATCH_FLEET",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_GUILD_GUILD_DISPATCH_IN_PROGRESS",
+        "ALAS_GUILD_GUILD_DISPATCH_CLOSE"
+      ],
+      "repeat": {
+        "check": ["ALAS_GUILD_GUILD_OPERATIONS_ACTIVE_CHECK"],
+        "max": 8
+      },
+      "next": "B14",
+      "note": "_guild_operations_dispatch(): for _ in range(5)——_dispatch_swipe 找红点 entrance→_dispatch_enter 点 QUICK / RECOMMEND→_dispatch_switch_fleet→_dispatch_execute 点 RECOMMEND / FLEET + handle_popup_confirm('GUILD_DISPATCH') 直到 DISPATCH_IN_PROGRESS→_dispatch_exit 点 DISPATCH_CLOSE 回到 ACTIVE_CHECK"
+    },
+    "B13": {
+      "kind": "loop",
+      "do": [
+        "ALAS_GUILD_GUILD_BOSS_AVAILABLE",
+        "ALAS_GUILD_GUILD_BOSS_ENTER",
+        "ALAS_GUILD_GUILD_DISPATCH_FLEET",
+        "ALAS_GUILD_GUILD_DISPATCH_RECOMMEND_2",
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_GUILD_BATTLE_STATUS_CF",
+        "ALAS_COMBAT_AUTOMATION_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_GUILD_EXP_INFO_CF"],
+        "max": 8
+      },
+      "next": "B14",
+      "note": "_guild_operations_boss_combat(): _boss_available() 绿色→BOSS_ENTER→GUILD_DISPATCH_FLEET 最多 5 次→BOSS_FLEET_RECOMMEND_2→is_combat_loading→combat_execute(auto='combat_auto', submarine='every_combat')→combat_status(expected_end='in_ui')"
+    },
+    "B14": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_guild_to_page_main"],
+      "next": "B15",
+      "note": "run(): self.ui_goto(page_main)，物流/作战分支结束后返回主页面"
+    },
+    "B15": {
+      "kind": "check",
+      "do": [],
+      "next": "B16",
+      "on_fail": "B17",
+      "note": "run(): Scheduler——success 为 True 则 task_delay(server_update=True)，否则 task_delay(success=False, server_update=True)"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 物流与作战均成功，以 success 状态延迟到下次服务器更新结束"
+    },
+    "B17": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): guild_logistics() 或 guild_operations() 返回 False，success=False 结束"
+    },
+    "B18": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 两个 Enable 均关闭，Scheduler_Enable=False + task_stop() 提前结束"
+    }
+  },
+  "exits": ["B16", "B17", "B18"]
+}

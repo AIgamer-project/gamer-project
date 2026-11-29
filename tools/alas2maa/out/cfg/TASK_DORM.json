@@ -1,0 +1,151 @@
+{
+  "task": "TASK_DORM",
+  "entry": "page_dormmenu",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "check",
+      "do": ["ALAS_UI_DORMMENU_CHECK"],
+      "next": "B2",
+      "on_fail": "B13",
+      "note": "run(): 若 Dorm_Feed / Dorm_Collect / BuyFurniture_Enable 三开关全关 → Scheduler_Enable=False; task_stop()，走 B13 结束"
+    },
+    "B2": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_dormmenu",
+        "NAV_STEP_page_dormmenu_to_page_dorm",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "next": "B3",
+      "note": "dorm_run(): ui_ensure(page_dormmenu) + handle_info_bar() + ui_goto(page_dorm)"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_UI_DORM_CHECK",
+        "ALAS_DORM_DORM_FEED_ENTER",
+        "ALAS_DORM_DORM_MANAGE",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_QUIT",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST",
+        "ALAS_DORM_DORM_FURNITURE_SHOP_FIRST_SELECTED",
+        "ALAS_HANDLER_POPUP_CANCEL"
+      ],
+      "repeat": {
+        "check": ["ALAS_DORM_DORM_FEED_CHECK"],
+        "max": 12
+      },
+      "next": "B4",
+      "note": "dorm_feed_enter(): for loop 直到 DORM_FEED_CHECK——ui_additional / DORM_CHECK 点 DORM_FEED_ENTER，MANAGE_CHECK/SHOP_FIRST(_SELECTED) 点 SHOP_QUIT"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_DORM_OCR_DORM_FILL",
+        "ALAS_DORM_DORM_FEED_CHECK",
+        "ALAS_DORM_FOOD_PLUS",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_DORM_DORM_FEED_CHECK"],
+        "max": 10
+      },
+      "next": "B5",
+      "note": "dorm_feed(): for n in range(10) 调 dorm_feed_once()——dorm_food_get() OCR 食物/填充量，按 Dorm_FeedFilter 选食物，_dorm_feed_click() 点击并 handle_popup_cancel"
+    },
+    "B5": {
+      "kind": "action",
+      "do": [
+        "ALAS_DORM_DORM_FEED_CHECK",
+        "ALAS_DORM_DORM_FEED_ENTER",
+        "ALAS_HANDLER_POPUP_CANCEL",
+        "ALAS_UI_DORM_CHECK"
+      ],
+      "next": "B6",
+      "note": "dorm_feed_quit(): for loop 直到 DORM_CHECK——FEED_ENTER / POPUP_CANCEL / ui_additional"
+    },
+    "B6": {
+      "kind": "loop",
+      "do": [
+        "ALAS_DORM_DORM_QUICK_COLLECT",
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_HANDLER_INFO_BAR_DETECT"],
+        "max": 10
+      },
+      "next": "B7",
+      "note": "dorm_collect(): for loop——ui_additional + 点 DORM_QUICK_COLLECT，info_bar_count()>0 或 timeout.reached() 即 break"
+    },
+    "B7": {
+      "kind": "check",
+      "do": ["ALAS_DORM_DORM_FURNITURE_SHOP_ENTER"],
+      "next": "B8",
+      "on_fail": "B9",
+      "note": "dorm_run(): BuyFurniture_Enable 为真 → BuyFurniture.run()；否则跳过家具购买"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_DORM_DORM_FURNITURE_BUY_SET",
+        "ALAS_DORM_DORM_FURNITURE_BUY_ALL",
+        "ALAS_DORM_DORM_FURNITURE_BUY_CONFIRM",
+        "ALAS_DORM_DORM_FURNITURE_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_DORM_DORM_FURNITURE_COUNTDOWN"],
+        "max": 10
+      },
+      "next": "B9",
+      "on_fail": "B9",
+      "note": "BuyFurniture.run(): 进入家具商店设置预算→BUY_ALL→确认→倒计时，买完退出"
+    },
+    "B9": {
+      "kind": "action",
+      "do": ["ALAS_UI_BACK_ARROW", "ALAS_UI_DORM_CHECK"],
+      "next": "B10",
+      "note": "dorm_run() 末尾：回到 page_dorm 准备 Scheduler 统计"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_DORM_DORM_FURNITURE_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_DORM_OCR_DORM_SLOT"
+      ],
+      "repeat": {
+        "check": ["ALAS_DORM_OCR_DORM_SLOT"],
+        "max": 8
+      },
+      "next": "B11",
+      "note": "run(): get_dorm_ship_amount() for loop——OCR_SLOT 读 current/total，超时或 total==0 或 current 非法则 continue，成功 break"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_DORM_OCR_DORM_SLOT"],
+      "next": "B12",
+      "on_fail": "B14",
+      "note": "run(): cal_dorm_delay(ships) 按舰船数 0~6 查延迟表（1000/556/417/358/313/278），得到 task_delay 分钟数"
+    },
+    "B12": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): task_delay(minute=delay)，后宅任务正常结束"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 三开关全关分支，task_stop() 后结束"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): 读船数超时兜底结束，使用 Scheduler_SuccessInterval 延迟"
+    }
+  },
+  "exits": ["B12", "B13", "B14"]
+}

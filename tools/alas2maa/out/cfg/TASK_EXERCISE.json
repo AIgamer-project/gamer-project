@@ -1,0 +1,124 @@
+{
+  "task": "TASK_EXERCISE",
+  "entry": "page_exercise",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_main_to_page_campaign_menu", "NAV_STEP_page_campaign_menu_to_page_exercise"],
+      "next": "B2",
+      "note": "run(): ui_ensure(page_exercise)，从 main 经 campaign_menu 进入演习页"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["ALAS_EXERCISE_OCR_PERIOD_REMAIN", "ALAS_HANDLER_INFO_BAR_DETECT"],
+      "next": "B3",
+      "on_fail": "B12",
+      "note": "run(): _get_opponent_change_count() 读当日刷新次数，_get_exercise_strategy() 得 preserve 与 admiral_interval；OCR_PERIOD_REMAIN 读周期剩余时间"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_EXERCISE_OCR_PERIOD_REMAIN"],
+      "next": "B4",
+      "on_fail": "B5",
+      "note": "run(): admiral_interval 非 None 且 remain_time 存在 → 判断是否在 Admiral Trial 设定时段"
+    },
+    "B4": {
+      "kind": "action",
+      "do": ["ALAS_UI_EXERCISE_CHECK"],
+      "next": "B5",
+      "note": "run(): admiral_start > 剩余小时 >= admiral_end 或剩余 <6h → preserve = 0，用光所有演习次数"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_EXERCISE_OCR_EXERCISE_REMAIN",
+        "ALAS_EXERCISE_OPPONENT_1",
+        "ALAS_EXERCISE_OPPONENT_2",
+        "ALAS_EXERCISE_OPPONENT_3",
+        "ALAS_EXERCISE_OPPONENT_4",
+        "ALAS_EXERCISE_EXERCISE_PREPARATION"
+      ],
+      "repeat": {
+        "check": ["ALAS_EXERCISE_OCR_EXERCISE_REMAIN"],
+        "max": 10
+      },
+      "next": "B6",
+      "on_fail": "B12",
+      "note": "run(): while 1——OCR_EXERCISE_REMAIN 读 remain，remain<=preserve 即 break；否则按 OpponentChooseMode 调 _exercise_once() 或 _exercise_easiest_else_exp()，失败(N opponent exhausted)则 break"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_EXERCISE_EXERCISE_PREPARATION"],
+      "next": "B7",
+      "on_fail": "B9",
+      "note": "_exercise_once(): for opponent in _opponent_sort() → _combat(opponent)，success 则 return；OpponentChooseMode=='easiest_else_exp' 走 B9"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_COMBAT_BATTLE_PREPARATION",
+        "ALAS_EXERCISE_ATTACKER_HP_AREA",
+        "ALAS_EXERCISE_DEFENDER_HP_AREA",
+        "ALAS_EXERCISE_CLICK_SAFE_AREA"
+      ],
+      "repeat": {
+        "check": ["ALAS_EXERCISE_EXERCISE_PREPARATION"],
+        "max": 8
+      },
+      "next": "B8",
+      "note": "_combat(opponent): 进入战斗准备、演习作战，读攻防双方 HP 区域并处理安全区域点击直到战斗结束"
+    },
+    "B8": {
+      "kind": "check",
+      "do": ["ALAS_EXERCISE_NEW_OPPONENT"],
+      "next": "B9",
+      "on_fail": "B5",
+      "note": "_exercise_once(): opponent_change_count>=5 → return False；否则 _new_opponent() 点 NEW_OPPONENT + ensure_no_info_bar，_opponent_fleet_check_all() 后回到 B5 重扫"
+    },
+    "B9": {
+      "kind": "check",
+      "do": ["ALAS_EXERCISE_NEW_OPPONENT"],
+      "next": "B10",
+      "on_fail": "B11",
+      "note": "run(): mode=='easiest_else_exp' → _exercise_easiest_else_exp()，打不过 calculated easiest opponent 则 _new_opponent() 刷新"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": [
+        "ALAS_EXERCISE_OPPONENT_0_0",
+        "ALAS_EXERCISE_OPPONENT_1_0",
+        "ALAS_EXERCISE_OPPONENT_2_0",
+        "ALAS_EXERCISE_OPPONENT_3_0",
+        "ALAS_EXERCISE_NEW_OPPONENT",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "repeat": {
+        "check": ["ALAS_EXERCISE_NEW_OPPONENT"],
+        "max": 5
+      },
+      "next": "B11",
+      "note": "_exercise_easiest_else_exp(): while 1——以 threshold 打 easiest，失败且 change_count<5 则 _new_opponent() 重试；耗尽后 method='max_exp', threshold=0 接受失败"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_EXERCISE_OCR_EXERCISE_REMAIN"],
+      "next": "B12",
+      "on_fail": "B13",
+      "note": "run(): Scheduler——remain<=preserve 或 opponent_change_count>=5 → task_delay(server_update=True)"
+    },
+    "B12": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): task_delay(server_update=True)，重置到服务器更新日，演习任务结束"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): task_delay(success=False)，演习任务结束"
+    }
+  },
+  "exits": ["B12", "B13"]
+}

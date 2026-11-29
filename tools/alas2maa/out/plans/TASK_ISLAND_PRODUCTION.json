@@ -1,0 +1,187 @@
+{
+  "task": "TASK_ISLAND_PRODUCTION",
+  "entry": "page_island_manage",
+  "source": "TASK_ISLAND_PRODUCTION.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_island_phone_to_page_island_manage",
+      "block": "B1",
+      "note": "run(): ensure_island_production_page()——self.ui_ensure(page_island_manage) 后 for _ in self.loop(timeout=10) handle_island_additional() 直到 page_island_manage 出现，再 island_manage_side_navbar_ensure(upper=1) 进入生产页"
+    },
+    {
+      "run": "PAGE_page_island_manage",
+      "block": "B1",
+      "note": "run(): ensure_island_production_page()——self.ui_ensure(page_island_manage) 后 for _ in self.loop(timeout=10) handle_island_additional() 直到 page_island_manage 出现，再 island_manage_side_navbar_ensure(upper=1) 进入生产页"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA",
+      "block": "B1",
+      "note": "run(): ensure_island_production_page()——self.ui_ensure(page_island_manage) 后 for _ in self.loop(timeout=10) handle_island_additional() 直到 page_island_manage 出现，再 island_manage_side_navbar_ensure(upper=1) 进入生产页"
+    },
+    {
+      "run_any": [
+        "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B2",
+      "stop_when": "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_FIELD",
+      "note": "ensure_top_page(): for _ in self.loop()——101(FARM) 在 production_names 里则 break，否则 prev_page() 返回 False 也 break；device.click_record_clear() 清点击记录"
+    },
+    {
+      "run_any": [
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RERUN",
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 20,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B3",
+      "stop_when": "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE",
+      "note": "claim_all_rewards()/claim_reward_in_page()/claim_slot_reward(): while 1 逐 slot 判断 is_slot_finished 或 slot_finish_time<=now 则点 ISLAND_PRODUCTION_RECEIVE、点 slot 进入角色窗、RERUN/安全区收尾；渔业槽空则置 has_empty_fishery_slot，最后 next_page() 到末页 break"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING",
+      "block": "B4",
+      "note": "run(): cross_get('IslandProduction.IslandProduction.DailyBufferItems')，为空或 '{}' 则 logger.critical + raise RequestHumanTakeover（走 B14）；check_all_empty_slots 由 cross_get 读取并在首次运行时强制为 True"
+    },
+    {
+      "run": "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_FISHERY",
+      "block": "B5",
+      "note": "run(): if self.claimed_slots.intersection(DIC_ISLAND_PRODUCTION_PLACE[201]['slot']) or self.has_empty_fishery_slot: self.exchange_surplus_fish()；否则跳过换肉直接 dispatch_all"
+    },
+    {
+      "run": "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY",
+      "block": "B5",
+      "note": "run(): if self.claimed_slots.intersection(DIC_ISLAND_PRODUCTION_PLACE[201]['slot']) or self.has_empty_fishery_slot: self.exchange_surplus_fish()；否则跳过换肉直接 dispatch_all"
+    },
+    {
+      "run_any": [
+        "NAV_STEP_page_island_shop_to_page_island",
+        "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_SELECT_ALL",
+        "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_CONFIRM",
+        "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_CLEAR",
+        "ALAS_ISLAND_HANDLER_EXCHANGE_FISH_GRID_0_0"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "PAGE_page_island",
+      "note": "exchange_surplus_fish(): self.ui_goto_island_shop() → get_fish_keep_items() → for meat_id in FISH_MEAT_SOURCES: island_exchange_fish_meat(keep=keep) 记录 fish_meat_stock → ui_back(check_button=page_island.check_button) → ensure_island_production_page()"
+    },
+    {
+      "run_any": [
+        "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING"
+      ],
+      "rounds": 15,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B7",
+      "stop_when": "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_CAFE",
+      "note": "dispatch_all(): while 1 遍历 self.slot_grids.keys() 调 dispatch_place(place_id, slots_to_check)，前一轮 claimed_slots 为空且无外部来源时直接 return；next_page() 返回 False 则 break；捕获 IslandProductionRestart 清缓存后 continue"
+    },
+    {
+      "run_any": [
+        "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CARD_GRIDS_0_0",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_SORT_DESC"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK",
+      "note": "dispatch_slot(): for _ in self.loop() 直到 is_in_island_dock()——点 ISLAND_PRODUCTION_SELECT_CHARACTER 或点 slot_button；随后 UseWorkerjuuByDefault 时 island_dock_select_workerjuu()，否则 select_production_character(place_id) 走 dock 搜索；无 worker 则 island_dock_quit() 走 B17"
+    },
+    {
+      "run": "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHARACTER_CONFIRM",
+      "block": "B19",
+      "note": "dispatch_slot(): island_dock_select_confirm(self.is_in_recipe_menu) 确认所选角色并进入配方菜单，随后把 worker emotion 传给 super().run()"
+    },
+    {
+      "run": "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_CHECK",
+      "block": "B19",
+      "note": "dispatch_slot(): island_dock_select_confirm(self.is_in_recipe_menu) 确认所选角色并进入配方菜单，随后把 worker emotion 传给 super().run()"
+    },
+    {
+      "run_any": [
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_AMOUNT_PLUS",
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_AMOUNT_MAX",
+        "ALAS_ISLAND_HANDLER_ISLAND_RECIPE_TIME",
+        "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING"
+      ],
+      "rounds": 15,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B9",
+      "stop_when": "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING",
+      "note": "dispatch_slot(): target_time = super().run(slot_id=slot_id, emotion=emotion) 在配方菜单选配方/数量/时间；成功后写 slot_finish_time[slot_id] 并 ensure_island_production_page()，失败走 B18"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING",
+      "block": "B10",
+      "note": "run(): next_run_time = list(self.slot_finish_time.values())，multi_set() 中写回 SlotFinishTime 与 CheckAllEmptySlots=False，并按 next_run_time 是否非空分支"
+    },
+    {
+      "end": true,
+      "block": "B11",
+      "note": "run(): next_run_time 非空，self.config.task_delay(target=next_run_time) 按最早完工时间调度结束"
+    },
+    {
+      "end": true,
+      "block": "B12",
+      "note": "run(): next_run_time 为空，self.config.task_delay(minute=30) 三十分钟后重试结束"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B18",
+      "on_fail_of": "B9",
+      "note": "dispatch_slot(): Failed to start production for this slot——ui_back(check_button=page_island_manage.check_button)，循环点安全区关掉角色窗，ensure_island_production_page() 后返回 False"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA",
+      "block": "B18",
+      "on_fail_of": "B9",
+      "note": "dispatch_slot(): Failed to start production for this slot——ui_back(check_button=page_island_manage.check_button)，循环点安全区关掉角色窗，ensure_island_production_page() 后返回 False"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA",
+      "block": "B17",
+      "on_fail_of": "B8",
+      "note": "dispatch_slot(): Failed to select a worker for this slot——island_dock_quit() 返回 False，dispatch_place 继续下一空槽"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA",
+      "block": "B16",
+      "on_fail_of": "B7",
+      "note": "dispatch_all() 的 except IslandProductionRestart: failed_buy_items.add(e.item_id) 或记录获取成功，del_cached_property(production_grid/names/slot_grids) 后 continue 重派当前页"
+    },
+    {
+      "run": "NAV_STEP_page_island_shop_to_page_island",
+      "block": "B15",
+      "on_fail_of": "B6",
+      "note": "exchange_surplus_fish() 换肉失败分支: ui_back(check_button=page_island.check_button) + ensure_island_production_page() 回到生产页，继续 dispatch_all"
+    },
+    {
+      "end": true,
+      "block": "B14",
+      "note": "run(): No daily buffer items found in config, please run Island Production Planner first——raise RequestHumanTakeover，任务终止"
+    },
+    {
+      "run": "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE",
+      "block": "B13",
+      "on_fail_of": "B3",
+      "note": "claim_all_rewards() 领取阶段的超时/无奖励分支: 打印 warning 后不记 claimed_slots，继续 run() 后续的配方检查与派工"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "task": "TASK_RESEARCH",
+  "entry": "page_research",
+  "source": "TASK_RESEARCH.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_reshmenu",
+      "block": "B1",
+      "note": "run(): ui_ensure(page_research)，经 reshmenu 进入科研页"
+    },
+    {
+      "run": "NAV_STEP_page_reshmenu_to_page_research",
+      "block": "B1",
+      "note": "run(): ui_ensure(page_research)，经 reshmenu 进入科研页"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_GOTO_QUEUE",
+      "block": "B2",
+      "note": "run(): queue_enter()，从科研项目列表进入科研队列页"
+    },
+    {
+      "run_any": [
+        "ALAS_RESEARCH_GET_ITEMS_RESEARCH_SAVE",
+        "ALAS_RESEARCH_QUEUE_CLAIM_REWARD",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 20,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B3",
+      "stop_when": "ALAS_RESEARCH_QUEUE_CHECK",
+      "note": "run(): queue_receive() 的 while 1——get_items() 命中则 GET_ITEMS_RESEARCH_SAVE 领奖并计数，QUEUE_CLAIM_REWARD 领取队列奖励；is_in_queue() 且无 QUEUE_CLAIM_REWARD 且 end_confirm.reached() 即 break"
+    },
+    {
+      "run": "ALAS_RESEARCH_QUEUE_REMAIN",
+      "block": "B4",
+      "note": "run(): self.end_time = get_research_ended() 读队列剩余时间；queue_quit() 退出队列回到 page_research"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B4",
+      "note": "run(): self.end_time = get_research_ended() 读队列剩余时间；queue_quit() 退出队列回到 page_research"
+    },
+    {
+      "run": "PAGE_page_research",
+      "block": "B5",
+      "note": "run(): receive_6th_research() 前确认已回到 page_research 稳定画面"
+    },
+    {
+      "run_any": [
+        "ALAS_RESEARCH_STATUS_1",
+        "ALAS_RESEARCH_STATUS_2",
+        "ALAS_RESEARCH_STATUS_3",
+        "ALAS_RESEARCH_STATUS_4",
+        "ALAS_RESEARCH_STATUS_5",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "rounds": 6,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "ALAS_RESEARCH_RESEARCH_FINISHED",
+      "note": "receive_6th_research(): while 1 等动画——get_research_status() 含 unknown 则 continue，waiting 在第 3 槽或 5 个 detail 即 break；超时走 B9"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_FINISHED",
+      "block": "B7",
+      "note": "receive_6th_research(): research_has_finished() 为真 → research_receive() 领取第 6 个奖励，失败返回 False"
+    },
+    {
+      "run_any": [
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_ITEMS_3",
+        "ALAS_RESEARCH_RESEARCH_STOP",
+        "ALAS_RESEARCH_RESEARCH_START",
+        "ALAS_RESEARCH_RESEARCH_DETAIL_QUIT"
+      ],
+      "rounds": 15,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "ALAS_RESEARCH_GET_ITEMS_RESEARCH_SAVE",
+      "note": "research_receive(): while 1——RESEARCH_CHECK 时点已完成项目进 GET_ITEMS_*，RESEARCH_STOP 则 requirements 不满足 QUIT 返回 False，误入其他项目 RESEARCH_DETAIL_QUIT；confirm_timer 到点 break 后 GET_ITEMS_RESEARCH_SAVE 关闭"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_PENDING",
+      "block": "B9",
+      "note": "receive_6th_research(): status 含 waiting/running 且 get_queue_slot()>0 → research_project_start(status.index(...))"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_RUNNING",
+      "block": "B9",
+      "note": "receive_6th_research(): status 含 waiting/running 且 get_queue_slot()>0 → research_project_start(status.index(...))"
+    },
+    {
+      "run": "ALAS_RESEARCH_ENTRANCE_3",
+      "block": "B10",
+      "note": "receive_6th_research(): 把 waiting/running 的第 6 个项目 research_project_start() 并加入队列"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_START",
+      "block": "B10",
+      "note": "receive_6th_research(): 把 waiting/running 的第 6 个项目 research_project_start() 并加入队列"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_QUEUE_ADD",
+      "block": "B10",
+      "note": "receive_6th_research(): 把 waiting/running 的第 6 个项目 research_project_start() 并加入队列"
+    },
+    {
+      "run_any": [
+        "ALAS_RESEARCH_RESEARCH_LAB",
+        "ALAS_RESEARCH_QUEUE_CHECK",
+        "ALAS_RESEARCH_RESEARCH_START",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_RESEARCH_RESEARCH_UNAVAILABLE",
+        "ALAS_RESEARCH_RESEARCH_DETAIL_QUIT"
+      ],
+      "rounds": 5,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B11",
+      "stop_when": "ALAS_RESEARCH_RESEARCH_QUEUE_ADD",
+      "note": "research_fill_queue(): for _ in range(5)——get_queue_slot()>0 → research_queue_append()（research_project_list_init + research_sort_filter + research_select + research_project_start）；队列满/启动失败则 break"
+    },
+    {
+      "run": "ALAS_RESEARCH_STATUS_3",
+      "block": "B12",
+      "note": "research_fill_queue(): get_research_status() 无 'waiting' → 选第 6 个 research_queue_append(add_queue=False)"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_LAB",
+      "block": "B13",
+      "note": "research_fill_queue()/research_select(): 第 6 个项目走 research_project_start(add_queue=False)；priority 遇 'reset' 则 research_reset()（RESET_AVAILABLE + POPUP_CONFIRM）"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESET_AVAILABLE",
+      "block": "B13",
+      "note": "research_fill_queue()/research_select(): 第 6 个项目走 research_project_start(add_queue=False)；priority 遇 'reset' 则 research_reset()（RESET_AVAILABLE + POPUP_CONFIRM）"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_START",
+      "block": "B13",
+      "note": "research_fill_queue()/research_select(): 第 6 个项目走 research_project_start(add_queue=False)；priority 遇 'reset' 则 research_reset()（RESET_AVAILABLE + POPUP_CONFIRM）"
+    },
+    {
+      "run": "ALAS_RESEARCH_QUEUE_CHECK",
+      "block": "B14",
+      "note": "run(): slot = get_queue_slot()；slot==5 队列空且无法启动任何科研 → task_delay(server_update=True)"
+    },
+    {
+      "end": true,
+      "block": "B15",
+      "note": "run(): slot==5 → task_delay(server_update=True)，科研任务结束"
+    },
+    {
+      "run": "ALAS_RESEARCH_QUEUE_REMAIN",
+      "block": "B16",
+      "on_fail_of": "B14",
+      "note": "run(): self.end_time <= datetime.now() 时重新 queue_enter()/get_research_ended()/queue_quit() 读新启动项目剩余时间"
+    },
+    {
+      "run": "ALAS_RESEARCH_RESEARCH_GOTO_QUEUE",
+      "block": "B17",
+      "note": "run(): end_time 已过 → 再进队列刷新 end_time 后退出"
+    },
+    {
+      "run": "ALAS_RESEARCH_QUEUE_REMAIN",
+      "block": "B17",
+      "note": "run(): end_time 已过 → 再进队列刷新 end_time 后退出"
+    },
+    {
+      "run": "ALAS_UI_BACK_ARROW",
+      "block": "B17",
+      "note": "run(): end_time 已过 → 再进队列刷新 end_time 后退出"
+    },
+    {
+      "end": true,
+      "block": "B18",
+      "note": "run(): slot==4 时 end_time 减 10 分钟避免空转；最后 task_delay(target=self.end_time) 结束"
+    }
+  ]
+}

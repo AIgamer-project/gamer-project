@@ -1,0 +1,156 @@
+{
+  "task": "TASK_RAID",
+  "entry": "page_raid",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_campaign_menu",
+        "ALAS_UI_MAIN_GOTO_RAID",
+        "ALAS_UI_RAID_CHECK"
+      ],
+      "next": "B2",
+      "note": "RaidRun.run(): _raid_has_oil_icon 恒为 False，先 ui_ensure(page_campaign_menu) 检查石油与硬币，再 ui_ensure(page_raid)"
+    },
+    "B2": {
+      "kind": "check",
+      "do": ["PAGE_page_raid", "ALAS_UI_RAID_CHECK"],
+      "next": "B3",
+      "on_fail": "B16",
+      "note": "RaidRun.run() while 1 开头：total==run_count 或 event_time_limit_triggered() 时 task_stop/break"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_RAID_RPG_HOME", "ALAS_RAID_RPG_GOTO_STAGE"],
+      "next": "B4",
+      "on_fail": "B5",
+      "note": "RaidRun.run(): is_raid_rpg()（Campaign_Event=='raid_20240328'）为真走 page_rpg_stage 分支，否则普通 page_raid"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_RAID_RPG_LEAVE_CITY",
+        "ALAS_RAID_RPG_STATUS_POPUP",
+        "ALAS_HANDLER_STORY_SKIP",
+        "ALAS_RAID_RPG_GOTO_STORY"
+      ],
+      "repeat": {
+        "check": ["ALAS_RAID_RPG_RAID_EASY"],
+        "max": 10
+      },
+      "next": "B5",
+      "note": "RaidRun.run(): RPG 分支 ui_ensure(page_rpg_stage) + raid_rpg_swipe() 滑动到最右出现 RAID_EASY 为止"
+    },
+    "B5": {
+      "kind": "check",
+      "do": ["ALAS_RAID_BIGSHOT_OCR_REMAIN_EX"],
+      "next": "B6",
+      "on_fail": "B16",
+      "note": "RaidRun.run(): mode=='ex' 且非 RPG 时 get_remain(mode) 读到 0 张票 → StopCondition_RunCount=0, break"
+    },
+    "B6": {
+      "kind": "action",
+      "do": [
+        "ALAS_RAID_BIGSHOT_RAID_NORMAL",
+        "ALAS_RAID_BIGSHOT_RAID_HARD",
+        "ALAS_RAID_BIGSHOT_OCR_REMAIN_HARD"
+      ],
+      "next": "B7",
+      "note": "raid_entrance(raid, mode) 拼出 '<RAID>_RAID_<MODE>' 按钮；raid_execute_once() 里 emotion.check_reduce(1) 后点击对应难度入口"
+    },
+    "B7": {
+      "kind": "loop",
+      "do": [
+        "ALAS_RAID_RAID_FLEET_PREPARATION",
+        "ALAS_COMBAT_BATTLE_PREPARATION"
+      ],
+      "repeat": {
+        "check": ["ALAS_COMBAT_BATTLE_STATUS_S"],
+        "max": 10
+      },
+      "next": "B8",
+      "note": "Raid.raid_enter(): while 1——出现入口则 pt_check 后点击、RAID_FLEET_PREPARATION 点舰队准备，直到 combat_appear() 才 break"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_COMBAT_AUTOMATION_CONFIRM",
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_RAID_TICKET_USE_CONFIRM",
+        "ALAS_RAID_TICKET_USE_CANCEL",
+        "ALAS_HANDLER_STORY_SKIP",
+        "ALAS_COMBAT_BATTLE_PREPARATION"
+      ],
+      "repeat": {
+        "check": ["ALAS_COMBAT_LOADING_BAR"],
+        "max": 15
+      },
+      "next": "B9",
+      "note": "Raid.combat_preparation(): for _ in self.loop()——自动战斗设置、处理门票、退役、低情绪、剧情跳过，is_combat_executing() 为真才 break"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_COMBAT_COMBAT_AUTO",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_EXP_INFO_S",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_RAID_RAID_REWARDS"
+      ],
+      "repeat": {
+        "check": ["PAGE_page_raid"],
+        "max": 20
+      },
+      "next": "B10",
+      "on_fail": "B15",
+      "note": "Raid.raid_execute_once(): self.combat(expected_end=self.raid_expected_end)，RAID_REWARDS 逐次点掉，直到回到 page_raid 战斗结束"
+    },
+    "B10": {
+      "kind": "action",
+      "do": ["ALAS_RAID_TICKET_USE_CANCEL", "ALAS_HANDLER_POPUP_CANCEL"],
+      "next": "B11",
+      "note": "Raid.raid_execute_once(): mode=='ex' 时 backup.recover() 恢复潜艇配置；RaidRun.run() 随后 run_count+=1"
+    },
+    "B11": {
+      "kind": "check",
+      "do": ["ALAS_CAMPAIGN_OCR_OIL", "ALAS_RAID_BIGSHOT_OCR_PT"],
+      "next": "B12",
+      "on_fail": "B16",
+      "note": "RaidRun.run()/Raid.triggered_stop_condition(): 石油上限、PT 上限、硬币 TaskBalancer 任一命中即 break"
+    },
+    "B12": {
+      "kind": "check",
+      "do": ["ALAS_UI_IDLE", "PAGE_page_raid"],
+      "next": "B13",
+      "on_fail": "B16",
+      "note": "RaidRun.run(): if self.config.task_switched() → task_stop() 分支"
+    },
+    "B13": {
+      "kind": "action",
+      "do": ["ALAS_UI_RAID_CHECK"],
+      "next": "B2",
+      "on_fail": "B14",
+      "note": "RaidRun.run(): while 1 末尾未触发停止条件则回到循环开头进行下一次 raid_execute_once；捕获 ScriptEnd 则 break"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "RaidRun.run(): except ScriptEnd 分支——'Script end' 后 break 退出 while 1，任务结束"
+    },
+    "B15": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "RaidRun.run(): raid_execute_once() 未能在预期内回到 page_raid 的异常结束分支"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "RaidRun.run(): 时间限制/EX 票数为 0/石油 PT 硬币停止条件/任务切换，task_stop 或 break 后结束"
+    }
+  },
+  "exits": ["B14", "B15", "B16"]
+}

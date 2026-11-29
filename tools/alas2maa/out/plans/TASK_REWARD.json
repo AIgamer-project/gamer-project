@@ -1,0 +1,138 @@
+{
+  "task": "TASK_REWARD",
+  "entry": "page_reward",
+  "source": "TASK_REWARD.json",
+  "nodes": [
+    {
+      "run": "NAV_STEP_page_main_to_page_reward",
+      "block": "B1",
+      "note": "run(): self.ui_ensure(page_reward)，从任意页面进入奖励页作为入口"
+    },
+    {
+      "run_any": [
+        "ALAS_REWARD_OIL",
+        "ALAS_REWARD_COIN",
+        "ALAS_REWARD_EXP",
+        "ALAS_HANDLER_INFO_BAR_DETECT"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B2",
+      "stop_when": "PAGE_page_reward",
+      "note": "reward_receive(): for _ in self.loop()——oil/coin/exp 三路 appear_then_click(OIL/COIN/EXP, interval=60) 并重置 confirm_timer；confirm_timer.reached() 后 break"
+    },
+    {
+      "run": "NAV_STEP_page_reward_to_page_main",
+      "block": "B3",
+      "note": "run(): self.ui_goto(page_main)，准备检测任务通知"
+    },
+    {
+      "run": "ALAS_REWARD_MISSION_NOTICE",
+      "block": "B4",
+      "note": "reward_mission(): if not self.reward_mission_notice(): return False——MISSION_NOTICE 或 MISSION_NOTICE_WHITE 任一出现才继续"
+    },
+    {
+      "run": "ALAS_UI_WHITE_MISSION_NOTICE_WHITE",
+      "block": "B4",
+      "note": "reward_mission(): if not self.reward_mission_notice(): return False——MISSION_NOTICE 或 MISSION_NOTICE_WHITE 任一出现才继续"
+    },
+    {
+      "run": "NAV_STEP_page_main_to_page_mission",
+      "block": "B5",
+      "note": "reward_mission(): self.ui_goto(page_mission, skip_first_screenshot=True)"
+    },
+    {
+      "run_any": [
+        "ALAS_REWARD_MISSION_MULTI",
+        "ALAS_REWARD_MISSION_SINGLE",
+        "ALAS_REWARD_MISSION_EMPTY",
+        "ALAS_REWARD_MISSION_UNFINISH"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B6",
+      "stop_when": "ALAS_REWARD_MISSION_EMPTY",
+      "note": "if daily: _reward_mission_all()——reward_side_navbar_ensure(upper=1) 后 _reward_mission_collect() 的 while 1，按 _reward_get_state() 结果分支"
+    },
+    {
+      "run_any": [
+        "ALAS_REWARD_MISSION_MULTI",
+        "ALAS_REWARD_MISSION_SINGLE"
+      ],
+      "rounds": 8,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B7",
+      "stop_when": "ALAS_REWARD_MISSION_UNFINISH",
+      "note": "_reward_mission_claim_click(): for _ in self.loop()——click_interval.reached() 后点 MISSION_MULTI / MISSION_SINGLE，MISSION_UNFINISH 或离开 page_mission 则返回"
+    },
+    {
+      "run_any": [
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_COMBAT_GET_SHIP",
+        "ALAS_HANDLER_MISSION_POPUP_ACK",
+        "ALAS_HANDLER_VOTE_CANCEL",
+        "ALAS_HANDLER_STORY_SKIP",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B8",
+      "stop_when": "PAGE_page_mission",
+      "note": "_reward_mission_claim_receive(): for _ in self.loop()——GET_ITEMS_1/2、GET_SHIP、handle_mission_popup_ack、handle_vote_popup、handle_story_skip、handle_popup_confirm('MISSION_REWARD')，回到 page_mission 且有 state 时返回"
+    },
+    {
+      "run": "ALAS_REWARD_MISSION_WEEKLY_RED_DOT",
+      "block": "B9",
+      "note": "_reward_mission_weekly(): if not image_color_count(MISSION_WEEKLY_RED_DOT, count=20): return False，无红点则跳过周常领取"
+    },
+    {
+      "run": "ALAS_UI_MISSION_CHECK",
+      "block": "B10",
+      "note": "_reward_mission_weekly(): self.reward_side_navbar_ensure(upper=5) 切到 weekly 页签（用 page_mission 的 check 表示页签已就位）"
+    },
+    {
+      "run_any": [
+        "ALAS_REWARD_MISSION_MULTI",
+        "ALAS_REWARD_MISSION_SINGLE",
+        "ALAS_REWARD_MISSION_EMPTY",
+        "ALAS_REWARD_MISSION_UNFINISH"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B11",
+      "stop_when": "ALAS_REWARD_MISSION_EMPTY",
+      "note": "_reward_mission_weekly(): 切到 weekly 后再调用 _reward_mission_collect()，结构与 B6 相同"
+    },
+    {
+      "run_any": [
+        "ALAS_REWARD_MISSION_MULTI",
+        "ALAS_REWARD_MISSION_SINGLE",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_COMBAT_GET_ITEMS_2",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "rounds": 10,
+      "iter_timeout": 2500,
+      "idle_rounds": 2,
+      "block": "B12",
+      "stop_when": "PAGE_page_mission",
+      "note": "周常分支的 _reward_mission_claim_click() + _reward_mission_claim_receive()，与 B7/B8 同构"
+    },
+    {
+      "run": "NAV_STEP_page_mission_to_page_main",
+      "block": "B13",
+      "note": "run(): 任务末尾 self.config.task_delay(success=True)，离开 page_mission 回到主界面"
+    },
+    {
+      "end": true,
+      "block": "B14",
+      "note": "reward_mission(): 无通知/无周常红点或全部领取完成后正常结束"
+    }
+  ]
+}

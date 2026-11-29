@@ -1,0 +1,138 @@
+{
+  "task": "TASK_ISLAND_COLLECT",
+  "entry": "page_island_manage",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": ["NAV_STEP_page_island_phone_to_page_island_manage"],
+      "next": "B2",
+      "note": "run(): self.ui_ensure(page_island_manage) + island_manage_side_navbar_ensure(upper=3) 进入采集页；侧边栏切换在节点表中无独立节点，只在此记分支"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": ["ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER"],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_COLLECT_SELECT_CONFIRM"],
+        "max": 10
+      },
+      "next": "B3",
+      "on_fail": "B10",
+      "note": "collect_available(): for _ in self.loop(timeout=10) appear_then_click(ISLAND_COLLECT_SELECT_ENTER, interval=3)，出现 ISLAND_COLLECT_SELECT_CONFIRM 即 break；超时打印 Cannot find collect enter button 并走 B10"
+    },
+    "B3": {
+      "kind": "loop",
+      "do": [
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE",
+        "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_1",
+        "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_2",
+        "ALAS_ISLAND_ISLAND_COLLECT_SELECT_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE"],
+        "max": 20
+      },
+      "next": "B4",
+      "on_fail": "B13",
+      "note": "collect_available(): for _ in self.loop(skip_first=False, timeout=20)——handle_info_bar() 命中置 available=False；ISLAND_COLLECT_START_UNAVAILABLE 命中置 available=True；出现 SELECT_CONFIRM 时 collect_location_unselected_buttons() 补点 LOCATION_1/2，无未选则点 CONFIRM；超时走 B13"
+    },
+    "B4": {
+      "kind": "check",
+      "do": ["ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE"],
+      "next": "B5",
+      "on_fail": "B10",
+      "note": "collect_available(): if available: return True 进入 collect_execute()；否则（info bar/冷却）走 B10 取消返回"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_0_0",
+        "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_1_0",
+        "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_2_0",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHECK"],
+        "max": 10
+      },
+      "next": "B6",
+      "on_fail": "B12",
+      "note": "collect_execute(): for workslot, button in enumerate(ISLAND_COLLECT_WORKSLOT_GRID.buttons)——click_timer=Timer(1,count=3) 每 3 次点一下 workslot，is_in_island_dock() 即 break；for-else 超时返回 False 走 B12"
+    },
+    "B6": {
+      "kind": "action",
+      "do": [
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CARD_GRIDS_0_0",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_SORT_DESC",
+        "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHARACTER_CONFIRM"
+      ],
+      "next": "B7",
+      "note": "collect_execute(): island_dock_select_character(predicate=available(emotion 80~150), descending=False, disabled=('identity','emotion_limit','grade')) 在宿舍列表挑人"
+    },
+    "B7": {
+      "kind": "action",
+      "do": ["ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE"],
+      "next": "B8",
+      "on_fail": "B12",
+      "note": "collect_execute(): 找不到候选则 island_dock_quit() 并 return False 走 B12；找到则 island_dock_select_confirm(check_button=[ISLAND_COLLECT_START, ISLAND_COLLECT_START_UNAVAILABLE])"
+    },
+    "B8": {
+      "kind": "check",
+      "do": ["ALAS_ISLAND_ISLAND_COLLECT_START"],
+      "next": "B9",
+      "on_fail": "B13",
+      "note": "collect_execute(): 确认后 match_template_color(ISLAND_COLLECT_START) 命中即 break 退出 workslot 循环；未命中打印 Failed to start collect 走 B13"
+    },
+    "B9": {
+      "kind": "loop",
+      "do": [
+        "ALAS_HANDLER_POPUP_CONFIRM",
+        "ALAS_ISLAND_ISLAND_COLLECT_START",
+        "ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER"
+      ],
+      "repeat": {
+        "check": ["ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER"],
+        "max": 10
+      },
+      "next": "B14",
+      "on_fail": "B13",
+      "note": "collect_execute() 尾段: confirm_timer=Timer(3,count=5).start()，for _ in self.loop(timeout=10)——handle_island_additional() 重置计时；ISLAND_COLLECT_START 命中则点击并重置；ISLAND_COLLECT_SELECT_ENTER 出现且 timer.reached() 则 return True；for-else 超时走 B13"
+    },
+    "B10": {
+      "kind": "loop",
+      "do": ["ALAS_ISLAND_ISLAND_COLLECT_SELECT_CANCEL"],
+      "repeat": {
+        "check": ["PAGE_page_island_manage"],
+        "max": 10
+      },
+      "next": "B11",
+      "note": "collect_available() 返回 False 分支与 run() 的 else 分支: for _ in self.loop() appear_then_click(ISLAND_COLLECT_SELECT_CANCEL, interval=3) 直到 page_island_manage 出现（或直到 ISLAND_COLLECT_SELECT_ENTER 重新出现）；超时 raise GameStuckError"
+    },
+    "B11": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): Collect not available, possibly due to cooldown——collect_available() 为 False，self.config.task_delay(server_update=True) 结束"
+    },
+    "B12": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): success=False（workslot 点击超时或无候选角色已 island_dock_quit），Failed to collect, will retry later，self.config.task_delay(success=False) 结束"
+    },
+    "B13": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): collect_available 判定超时或 collect_execute 末尾无法确认 START，Failed to start collect，self.config.task_delay(success=False) 结束"
+    },
+    "B14": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "run(): Collect successfully——cross_set('IslandProduction.Storage.Storage.CheckAllEmptySlots', True) + self.config.task_delay(server_update=True) 结束"
+    }
+  },
+  "exits": ["B11", "B12", "B13", "B14"]
+}

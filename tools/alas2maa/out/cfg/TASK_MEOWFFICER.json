@@ -1,0 +1,198 @@
+{
+  "task": "TASK_MEOWFFICER",
+  "entry": "page_meowfficer",
+  "entry_block": "B1",
+  "blocks": {
+    "B1": {
+      "kind": "action",
+      "do": [
+        "NAV_STEP_page_main_to_page_dormmenu",
+        "NAV_STEP_page_dormmenu_to_page_meowfficer",
+        "ALAS_UI_MEOWFFICER_CHECK",
+        "PAGE_page_meowfficer"
+      ],
+      "next": "B2",
+      "note": "RewardMeowfficer.run()：BuyAmount<=0 且 OverflowCoins<0 且未开 fort/train 时 task_stop()；ui_ensure(page_meowfficer)"
+    },
+    "B2": {
+      "kind": "loop",
+      "do": [
+        "ALAS_HANDLER_INFO_BAR_DETECT",
+        "ALAS_MEOWFFICER_MEOWFFICER_GET_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER"],
+        "max": 10
+      },
+      "next": "B3",
+      "on_fail": "B16",
+      "note": "wait_meowfficer_buttons()：while 直到 appear(MEOWFFICER_BUY_ENTER) break；MEOWFFICER_INFO 加载慢，期间 ui_additional() 处理"
+    },
+    "B3": {
+      "kind": "check",
+      "do": ["ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER"],
+      "next": "B4",
+      "on_fail": "B6",
+      "note": "RewardMeowfficer.run()：if BuyAmount>0 or OverflowCoins>=0 -> self.meow_buy()，否则跳到 fort 判断"
+    },
+    "B4": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_COINS",
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_CHOOSE",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_PREV",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_NEXT"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_BUY"],
+        "max": 3
+      },
+      "next": "B5",
+      "on_fail": "B6",
+      "note": "MeowfficerBuy.meow_buy()：for _ in range(3) 取 count=meow_get_buy_count()，count<=0 return；meow_choose(count)=meow_enter(BUY_ENTER,check=BUY)+handle_info_bar()+ui_ensure_index(prev/next)"
+    },
+    "B5": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY",
+        "ALAS_MEOWFFICER_MEOWFFICER_CONFIRM",
+        "ALAS_MEOWFFICER_MEOWFFICER_BUY_SKIP",
+        "ALAS_UI_MEOWFFICER_GOTO_DORMMENU",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER"],
+        "max": 15
+      },
+      "next": "B6",
+      "on_fail": "B16",
+      "note": "MeowfficerBuy.meow_confirm() while：BUY 出现时点 BUY（executed 后点 MEOWFFICER_GOTO_DORMMENU）/ handle_meow_popup_confirm / BUY_SKIP / GET_ITEMS_1 -> click BUY_SKIP / meow_additional()；match_template_color(BUY_ENTER) -> break"
+    },
+    "B6": {
+      "kind": "check",
+      "do": ["ALAS_MEOWFFICER_MEOWFFICER_FORT_RED_DOT"],
+      "next": "B7",
+      "on_fail": "B10",
+      "note": "RewardMeowfficer.run()：if Meowfficer_FortChoreMeowfficer -> meow_fort()；meow_fort() 首行 if not appear(FORT_RED_DOT) -> return False"
+    },
+    "B7": {
+      "kind": "action",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_ENTER",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK"
+      ],
+      "next": "B8",
+      "note": "MeowfficerFort.meow_fort()：meow_enter(MEOWFFICER_FORT_ENTER, check_button=MEOWFFICER_FORT_CHECK) 进入猫窝窗口"
+    },
+    "B8": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_ENTER",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_1",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_2",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHORE",
+        "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK"],
+        "max": 20
+      },
+      "next": "B9",
+      "on_fail": "B16",
+      "note": "MeowfficerFort.meow_chores() while：误退出时点 FORT_ENTER 重进 / FORT_GET_XP_1|2 / GET_ITEMS_1 -> click FORT_CHECK / check_timer 到且 FORT_CHORE 橙色时点击 / FORT_CHECK 且 confirm_timer.reached() -> break"
+    },
+    "B9": {
+      "kind": "action",
+      "do": ["ALAS_MEOWFFICER_MEOWFFICER_CANCEL"],
+      "next": "B10",
+      "note": "MeowfficerFort.meow_fort()：meow_chores() 后 self.meow_menu_close() 回到 page_meowfficer"
+    },
+    "B10": {
+      "kind": "check",
+      "do": ["ALAS_MEOWFFICER_MEOWFFICER_TRAIN_ENTER"],
+      "next": "B11",
+      "on_fail": "B16",
+      "note": "RewardMeowfficer.run()：if MeowfficerTrain_Enable -> meow_train() 并可能 meow_enhance()；否则直接到 Scheduler task_delay(server_update=True)"
+    },
+    "B11": {
+      "kind": "action",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_ENTER",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_START",
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_CAPACITY",
+        "ALAS_MEOWFFICER_MEOWFFICER_BOX_COUNT_GRID_0_0"
+      ],
+      "next": "B12",
+      "note": "MeowfficerTrain.meow_train()：OCR MEOWFFICER_CAPACITY 得 current/remain/total，OCR MEOWFFICER_BOX_COUNT 得 _box_count；meow_enter(TRAIN_ENTER, check_button=TRAIN_START)"
+    },
+    "B12": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_COMPLETE",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FINISH_ALL",
+        "ALAS_COMBAT_GET_ITEMS_1",
+        "ALAS_HANDLER_POPUP_CONFIRM"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_TRAIN_START"],
+        "max": 12
+      },
+      "next": "B13",
+      "on_fail": "B16",
+      "note": "MeowfficerTrain.meow_train()：if remain > 0 -> meow_collect(collect_all=True if Mode=='seamlessly' else meow_is_sunday())，取回已训练完成的猫"
+    },
+    "B13": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FILL_QUEUE",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_EVALUATE",
+        "ALAS_MEOWFFICER_MEOWFFICER_BOX_GRID_0_0",
+        "ALAS_MEOWFFICER_MEOWFFICER_APPLY_LOCK",
+        "ALAS_MEOWFFICER_MEOWFFICER_APPLY_UNLOCK",
+        "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_CLICK_SAFE_AREA"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_TRAIN_START"],
+        "max": 15
+      },
+      "next": "B14",
+      "on_fail": "B16",
+      "note": "MeowfficerTrain.meow_queue(ascending=False)：_meow_queue_enter()；_box_count 全 0 则 return；否则 _meow_nqueue() 按 Gold>Purple>Blue 填训练队列，之后 meow_menu_close()"
+    },
+    "B14": {
+      "kind": "check",
+      "do": ["ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_ENTER"],
+      "next": "B15",
+      "on_fail": "B16",
+      "note": "RewardMeowfficer.run()：Mode=='seamlessly' 或 meow_is_sunday() 时 self.meow_enhance()，否则 pass 跳过强化"
+    },
+    "B15": {
+      "kind": "loop",
+      "do": [
+        "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_ENTER",
+        "ALAS_MEOWFFICER_MEOWFFICER_FEED_ENTER",
+        "ALAS_MEOWFFICER_MEOWFFICER_FEED_CONFIRM",
+        "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_CONFIRM",
+        "ALAS_MEOWFFICER_MEOWFFICER_FEED_GRID_0_0",
+        "ALAS_MEOWFFICER_OCR_MEOWFFICER_FEED"
+      ],
+      "repeat": {
+        "check": ["ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_CONFIRM"],
+        "max": 15
+      },
+      "next": "B16",
+      "on_fail": "B16",
+      "note": "MeowfficerTrain.meow_enhance()：进入强化/喂食窗口后循环 FEED_ENTER/ENHANCE_CONFIRM/FEED_GRID，完成退出"
+    },
+    "B16": {
+      "kind": "end",
+      "do": [],
+      "next": null,
+      "note": "RewardMeowfficer.run() Scheduler：训练开启时 task_delay(minute=(150,210), server_update=True)，否则 task_delay(server_update=True)"
+    }
+  },
+  "exits": ["B16"]
+}
