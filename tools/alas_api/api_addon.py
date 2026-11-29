@@ -86,6 +86,53 @@ def _task_list(config_name):
     return out
 
 
+AUTO_RELOAD_JS = (
+    "<script>(function(){var last=null;setInterval(function(){"
+    "fetch('/api/alas/alas/state',{cache:'no-store'}).then(function(r){return r.json()})"
+    ".then(function(j){var k=(j.alive?'1':'0')+'|'+(j.tasks||[]).map(function(t){return t.task+':'+(t.enable?1:0)+':'+t.next_run}).join(',');"
+    "if(last===null){last=k}else if(last!==k){last=k;location.reload();}})"
+    ".catch(function(){});},5000);})();</script>"
+)
+
+
+class BufferInjectMiddleware:
+    """缓冲整段 HTML 响应后再注入脚本（pywebio 首页是流式响应，不能只改第一块）。
+
+    页面每 5 秒拉一次 /api/alas/alas/state，发现状态变了就自己重载 =>
+    API 改了配置/启停了调度器，窗口几秒内自动跟上。
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") != "http":
+            return await self.app(scope, receive, send)
+
+        buf = {"chunks": [], "ctype": b"", "started": False}
+
+        async def send_wrapper(message):
+            mtype = message.get("type")
+            if mtype == "http.response.start":
+                buf["started"] = True
+                headers = message.get("headers") or []
+                for k, v in headers:
+                    if k.lower() == b"content-type":
+                        buf["ctype"] = v.lower()
+                return await send(message)
+            if mtype == "http.response.body":
+                buf["chunks"].append(message.get("body") or b"")
+                if message.get("more_body"):
+                    return
+                body = b"".join(buf["chunks"])
+                if b"text/html" in buf["ctype"] and b"</body>" in body:
+                    body = body.replace(b"</body>", AUTO_RELOAD_JS.encode() + b"</body>", 1)
+                return await send({"type": "http.response.body", "body": body, "more_body": False})
+            return await send(message)
+
+        await self.app(scope, receive, send_wrapper)
+
+
 def install(api):
     from starlette.responses import JSONResponse
     from starlette.routing import Route
@@ -174,15 +221,115 @@ def install(api):
             tail = fp.readlines()[-lines:]
         return JSONResponse({"ok": True, "log": "".join(tail)})
 
+    async def config_get(request):
+        """读配置：?group=Coalition 返回该组；不带参数返回全部 group 的键值。"""
+        config = request.path_params["config"]
+        try:
+            data = _load_raw(config)
+        except Exception as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=500)
+        group = request.query_params.get("group")
+        if group:
+            return JSONResponse({"ok": True, "group": group, "data": data.get(group, {})})
+        return JSONResponse({"ok": True, "data": data})
+
+    async def schema_get(request):
+        """配置 schema：从 ALAS 的 args.json 派生 group/key/type/options，供自动生成表单。"""
+        import json as _json
+        path = os.path.join(ALAS_ROOT, "module", "config", "argument", "args.json")
+        try:
+            with open(path, encoding="utf-8-sig") as fp:
+                args = _json.load(fp)
+        except Exception as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=500)
+        task = request.query_params.get("task")
+        out = {}
+        keys = [task] if task and task in args else [k for k in args if isinstance(args[k], dict)]
+        for t in keys:
+            groups = {}
+            for g, opts in (args.get(t) or {}).items():
+                if g in ("Scheduler", "Storage") or not isinstance(opts, dict):
+                    continue
+                items = {}
+                for k, v in opts.items():
+                    if not isinstance(v, dict) or v.get("display") == "disabled":
+                        continue
+                    items[k] = {"type": v.get("type"), "default": v.get("value"),
+                                "options": v.get("option"), "validate": v.get("validate")}
+                groups[g] = items
+            out[t] = groups
+        return JSONResponse({"ok": True, "schema": out})
+
+    async def screenshot_get(request):
+        """设备当前画面（PNG 原样返回），和 UI 上看到的一致。"""
+        import subprocess
+        from starlette.responses import Response
+        adb = request.query_params.get("adb") or r"D:\MuMu Player 12\nx_main\adb.exe"
+        serial = request.query_params.get("serial") or "127.0.0.1:16384"
+        try:
+            p = subprocess.run([adb, "-s", serial, "exec-out", "screencap", "-p"],
+                               capture_output=True, timeout=30)
+            if not p.stdout.startswith(b"\x89PNG"):
+                return JSONResponse({"ok": False, "error": "screencap 失败"}, status_code=502)
+            return Response(p.stdout, media_type="image/png")
+        except Exception as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=500)
+
+    async def restart_worker(request):
+        """重启该实例的工作进程（卡死时用，等价界面上停止再启动）。"""
+        config = request.path_params["config"]
+        from module.webui.process_manager import ProcessManager
+        from starlette.concurrency import run_in_threadpool
+        pm = ProcessManager.get_manager(config)
+        try:
+            await run_in_threadpool(pm.stop)
+            await run_in_threadpool(pm.start, None)
+        except Exception as exc:
+            _log_exc("restart")
+            return JSONResponse({"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}, status_code=500)
+        return JSONResponse({"ok": True, "alive": bool(pm.alive)})
+
+    async def autoreload_js(request):
+        """给页面用的自动重载脚本：状态一变就 reload，让窗口跟随 API。"""
+        from starlette.responses import Response
+        js = (
+            "(function(){var last=null;setInterval(function(){"
+            "fetch('/api/alas/alas/state',{cache:'no-store'}).then(function(r){return r.json()})"
+            ".then(function(j){var k=(j.alive?'1':'0')+'|'+(j.tasks||[]).map(function(t){"
+            "return t.task+':'+(t.enable?1:0)+':'+t.next_run}).join(',');"
+            "if(last===null){last=k}else if(last!==k){last=k;location.reload();}})"
+            ".catch(function(){});},4000);})();"
+        )
+        return Response(js, media_type="application/javascript")
+
+    async def ui_page(request):
+        """自建薄 UI（数据全部来自 /api/*），作为首页，让窗口跟 API 同步。"""
+        from starlette.responses import HTMLResponse
+        path = os.path.join(ALAS_ROOT, "ui.html")
+        try:
+            with open(path, encoding="utf-8") as fp:
+                html = fp.read()
+        except Exception as exc:
+            html = "<h1>ui.html 缺失: %s</h1>" % exc
+        return HTMLResponse(html)
+
     routes = [
         Route(PREFIX + "/ping", ping, methods=["GET"]),
+        Route(PREFIX + "/autoreload.js", autoreload_js, methods=["GET"]),
         Route(PREFIX + "/alas/{config}/state", state, methods=["GET"]),
         Route(PREFIX + "/alas/{config}/scheduler", scheduler, methods=["POST", "GET"]),
         Route(PREFIX + "/alas/{config}/config", config_post, methods=["POST"]),
         Route(PREFIX + "/alas/{config}/task/{task}", task_post, methods=["POST"]),
         Route(PREFIX + "/alas/{config}/log", log_tail, methods=["GET"]),
+        Route(PREFIX + "/alas/{config}/values", config_get, methods=["GET"]),
+        Route(PREFIX + "/alas/{config}/schema", schema_get, methods=["GET"]),
+        Route(PREFIX + "/alas/{config}/screenshot", screenshot_get, methods=["GET"]),
+        Route(PREFIX + "/alas/{config}/restart", restart_worker, methods=["POST"]),
     ]
     api.router.routes[0:0] = routes
+    # 只提供 /ui 备选页；首页仍交给 ALAS 原生 UI（tools/alas_ui/webui 的重写版，带自动重载）
+    from starlette.routing import Route as _Route
+    api.router.routes[0:0] = [_Route("/ui", ui_page, methods=["GET"])]
     return api
 
 

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>ALAS · API UI</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; font:14px/1.5 "Microsoft YaHei",system-ui,sans-serif; background:#f6f7fb; color:#222; }
+  header { padding:10px 16px; background:#5b54c8; color:#fff; display:flex; align-items:center; gap:12px; }
+  header b { font-size:16px; }
+  .badge { padding:2px 8px; border-radius:10px; background:#ffffff33; }
+  main { padding:14px 16px; display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  .card { background:#fff; border-radius:8px; padding:12px 14px; box-shadow:0 1px 3px #0001; }
+  .card h3 { margin:0 0 8px; font-size:14px; color:#555; font-weight:600; }
+  button { border:0; border-radius:6px; padding:6px 14px; background:#5b54c8; color:#fff; cursor:pointer; font-size:13px; }
+  button.gray { background:#8a8fa3; }
+  button:disabled { background:#c9ccd6; cursor:default; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td,th { padding:4px 6px; text-align:left; border-bottom:1px solid #eee; }
+  .on { color:#1a9b52; font-weight:600; }
+  .off { color:#a0a4b0; }
+  pre#log { margin:0; height:300px; overflow:auto; font-size:12px; background:#0f1117; color:#c8f0d0; padding:10px; border-radius:6px; white-space:pre-wrap; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <b>ALAS</b><span id="alive" class="badge">…</span>
+  <span style="flex:1"></span>
+  <button id="btnStart" onclick="sched('start')">启动</button>
+  <button id="btnStop" class="gray" onclick="sched('stop')">停止</button>
+  <button class="gray" onclick="location.href='/native'">原生界面</button>
+</header>
+<main>
+  <section class="card">
+    <h3>任务队列（开关即时生效，NextRun 清空即立即运行）</h3>
+    <table id="tasks"><tbody></tbody></table>
+  </section>
+  <section class="card">
+    <h3>日志（自动刷新）</h3>
+    <pre id="log">加载中…</pre>
+  </section>
+</main>
+<script>
+const CFG = 'alas';
+const api = (p, o) => fetch('/api/alas/' + CFG + p, Object.assign({cache:'no-store'}, o||{})).then(r => r.json());
+
+async function refresh() {
+  try {
+    const st = await api('/state');
+    document.getElementById('alive').textContent = st.alive ? '运行中' : '闲置';
+    const tb = document.querySelector('#tasks tbody');
+    tb.innerHTML = '';
+    (st.tasks||[]).forEach(t => {
+      const tr = document.createElement('tr');
+      const cls = t.enable ? 'on' : 'off';
+      tr.innerHTML = '<td>' + t.task + '</td>' +
+        '<td class="' + cls + '">' + (t.enable ? '启用' : '停用') + '</td>' +
+        '<td style="color:#777">' + (t.next_run||'') + '</td>';
+      const b1 = document.createElement('button');
+      b1.textContent = t.enable ? '关闭' : '开启';
+      b1.onclick = () => setTask(t.task, !t.enable, null);
+      const b2 = document.createElement('button');
+      b2.className = 'gray'; b2.textContent = '立即';
+      b2.onclick = () => setTask(t.task, true, '2020-01-01 00:00:00');
+      const td = document.createElement('td'); td.append(b1, b2);
+      tr.append(td); tb.append(tr);
+    });
+  } catch (e) { document.getElementById('alive').textContent = '后端未响应'; }
+  try {
+    const lg = await api('/log?lines=40');
+    const pre = document.getElementById('log');
+    if (lg.ok) { pre.textContent = lg.log; pre.scrollTop = pre.scrollHeight; }
+  } catch (e) {}
+}
+
+async function sched(action) {
+  await fetch('/api/alas/' + CFG + '/scheduler', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action})});
+  refresh();
+}
+async function setTask(task, enable, nextRun) {
+  const body = {enable};
+  if (nextRun) body.next_run = nextRun;
+  await fetch('/api/alas/' + CFG + '/task/' + task, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  refresh();
+}
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

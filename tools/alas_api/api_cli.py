@@ -47,6 +47,20 @@ if __name__ == "__main__":
         show(post("/api/alas/alas/task/Coalition", {"enable": True, "next_run": None}))
     elif cmd == "off":
         show(post("/api/alas/alas/task/Main", {"enable": False}))
+    elif cmd == "cfg":
+        # cfg '{"A.B":1}'   或   cfg D:\path\items.json
+        import sys as _sys, os as _os
+        raw = _sys.argv[2] if len(_sys.argv) > 2 else "{}"
+        if _os.path.exists(raw):
+            with open(raw, encoding="utf-8-sig") as fp:
+                items = json.load(fp)
+        else:
+            try:
+                items = json.loads(raw)
+            except Exception:
+                print("bad json（可改成传文件路径）")
+                raise SystemExit(2)
+        show(post("/api/alas/alas/config", {"items": items}))
     elif cmd == "log":
         n = sys.argv[2] if len(sys.argv) > 2 else "12"
         r = get("/api/alas/alas/log?lines=" + n)
