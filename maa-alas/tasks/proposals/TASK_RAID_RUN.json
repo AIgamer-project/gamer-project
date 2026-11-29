@@ -1,0 +1,57 @@
+{
+  "id": "TASK_RAID_RUN",
+  "entry": "page_main_white",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_UI_WHITE_MAIN_GOTO_RAID_WHITE",
+      "expect": "page_raid",
+      "intent": "RaidRun.run 中 ui_ensure(page_raid)，主界面进大型作战活动页"
+    },
+    {
+      "node": "ALAS_UI_RAID_CHECK_20260827",
+      "expect": "page_raid",
+      "intent": "确认当期大型作战页（BIGSHOT）"
+    },
+    {
+      "node": "ALAS_RAID_BIGSHOT_OCR_REMAIN_HARD",
+      "expect": "page_raid",
+      "intent": "get_remain 读困难模式剩余次数"
+    },
+    {
+      "node": "ALAS_RAID_BIGSHOT_RAID_HARD",
+      "expect": "page_raid",
+      "intent": "raid_enter 点困难难度入口"
+    },
+    {
+      "node": "ALAS_RAID_RAID_FLEET_PREPARATION",
+      "expect": "page_raid",
+      "intent": "raid_enter 中 appear_then_click 编队确认"
+    },
+    {
+      "node": "ALAS_RAID_TICKET_USE_CONFIRM",
+      "expect": "page_raid",
+      "intent": "combat_preparation 中 handle_raid_ticket_use 确认券"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+      "expect": "page_raid",
+      "intent": "combat_preparation 点出击进入战斗"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_STATUS_S",
+      "expect": "page_raid",
+      "intent": "战斗胜利结算界面"
+    },
+    {
+      "node": "ALAS_RAID_RAID_REWARDS",
+      "expect": "page_raid",
+      "intent": "raid_expected_end 领取大型作战奖励"
+    },
+    {
+      "node": "ALAS_COMBAT_GET_ITEMS_1",
+      "expect": "page_raid",
+      "intent": "战利品结算后回到大型作战页"
+    }
+  ]
+}

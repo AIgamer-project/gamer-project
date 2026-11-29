@@ -1,0 +1,21 @@
+{
+  "id": "TASK_REWARD",
+  "entry": "page_main",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "NAV_STEP_page_main_to_page_reward", "expect": "page_reward", "intent": "从主界面进入资源奖励页"},
+    {"node": "ALAS_REWARD_OIL", "expect": "page_reward", "intent": "领取石油奖励"},
+    {"node": "ALAS_REWARD_COIN", "expect": "page_reward", "intent": "领取金币奖励"},
+    {"node": "ALAS_REWARD_EXP", "expect": "page_reward", "intent": "领取经验奖励"},
+    {"node": "NAV_STEP_page_reward_to_page_main", "expect": "page_main", "intent": "领取完成后返回主界面"},
+    {"node": "ALAS_REWARD_MISSION_NOTICE", "expect": "page_main", "intent": "检查主界面是否有任务领取提示"},
+    {"node": "NAV_STEP_page_main_to_page_mission", "expect": "page_mission", "intent": "有提示时进入任务页"},
+    {"node": "ALAS_REWARD_MISSION_MULTI", "expect": "page_mission", "intent": "点击多项任务奖励领取按钮"},
+    {"node": "ALAS_REWARD_MISSION_SINGLE", "expect": "page_mission", "intent": "点击单项任务奖励领取按钮"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_mission", "intent": "领取奖励道具结算弹窗"},
+    {"node": "ALAS_HANDLER_MISSION_POPUP_ACK", "expect": "page_mission", "intent": "确认任务奖励弹窗并回到任务页"},
+    {"node": "ALAS_REWARD_MISSION_WEEKLY_RED_DOT", "expect": "page_mission", "intent": "检查周任务红点，决定是否领取周奖励"},
+    {"node": "ALAS_REWARD_MISSION_EMPTY", "expect": "page_mission", "intent": "任务列表已空，领取结束"},
+    {"node": "ALAS_REWARD_MISSION_UNFINISH", "expect": "page_mission", "intent": "剩余任务未完成，停止领取"}
+  ]
+}

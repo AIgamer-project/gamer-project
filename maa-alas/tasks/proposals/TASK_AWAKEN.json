@@ -1,0 +1,17 @@
+{
+  "id": "TASK_AWAKEN",
+  "entry": "page_dock",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_AWAKEN_SHIP_LEVEL_CHECK", "expect": "page_dock", "intent": "检测 SHIP_LEVEL_CHECK，确认已进入觉醒界面"},
+    {"node": "ALAS_AWAKEN_OCR_SHIP_LEVEL", "expect": "page_dock", "intent": "OCR 读取舰船等级，判断是否达到觉醒上限"},
+    {"node": "ALAS_AWAKEN_AWAKENING", "expect": "page_dock", "intent": "点击 AWAKENING 进入觉醒确认弹窗"},
+    {"node": "ALAS_AWAKEN_COST_COIN", "expect": "page_dock", "intent": "检查觉醒所需金币是否充足"},
+    {"node": "ALAS_AWAKEN_COST_CHIP", "expect": "page_dock", "intent": "检查觉醒所需认知芯片是否充足"},
+    {"node": "ALAS_AWAKEN_COST_ARRAY", "expect": "page_dock", "intent": "检查升至 125 所需认知数组是否充足"},
+    {"node": "ALAS_AWAKEN_AWAKEN_CONFIRM", "expect": "page_dock", "intent": "点击 AWAKEN_CONFIRM 确认执行觉醒"},
+    {"node": "ALAS_AWAKEN_AWAKEN_FINISH", "expect": "page_dock", "intent": "处理觉醒完成弹窗，标记觉醒结束"},
+    {"node": "ALAS_AWAKEN_LEVEL_UP", "expect": "page_dock", "intent": "遇到 LEVEL_UP 表示经验不足，停止该舰觉醒"},
+    {"node": "ALAS_AWAKEN_AWAKEN_CANCEL", "expect": "page_dock", "intent": "点击 AWAKEN_CANCEL 关闭弹窗并退回船坞"}
+  ]
+}

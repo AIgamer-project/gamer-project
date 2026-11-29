@@ -1,0 +1,20 @@
+{
+  "id": "TASK_EQUIPMENT",
+  "entry": "page_fleet",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_EQUIPMENT_FLEET_ENTER_FLAGSHIP", "expect": "page_fleet", "intent": "ship_info_enter 长按旗舰进入舰船详情"},
+    {"node": "ALAS_EQUIPMENT_SHIP_INFO_EQUIPMENT_CHECK", "expect": "page_fleet", "intent": "确认处于舰船装备页"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_OPEN", "expect": "page_fleet", "intent": "展开装备栏，确认进入装备视图"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE", "expect": "page_fleet", "intent": "_code_enter 进入装备码界面"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_PAGE_CHECK", "expect": "page_fleet", "intent": "等待装备码页加载完成"},
+    {"node": "ALAS_EQUIPMENT_EMPTY_SHIP_R", "expect": "page_fleet", "intent": "current_ship 识别当前舰船"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_EXPORT", "expect": "page_fleet", "intent": "code_clear 前先导出当前装备码留存"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_CLEAR", "expect": "page_fleet", "intent": "_code_preview_clear 清空装备预览"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_TEXTBOX", "expect": "page_fleet", "intent": "_code_input 输入装备码"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTER", "expect": "page_fleet", "intent": "_code_input 提交装备码"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_EQUIP_0", "expect": "page_fleet", "intent": "确认装备槽预览已加载"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_CONFIRM", "expect": "page_fleet", "intent": "_code_confirm 应用装备码"},
+    {"node": "ALAS_EQUIPMENT_EQUIPMENT_CODE_ENTRANCE", "expect": "page_fleet", "intent": "_code_exit 返回舰船详情，装备流程完成"}
+  ]
+}

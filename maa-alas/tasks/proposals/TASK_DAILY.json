@@ -1,0 +1,22 @@
+{
+  "id": "TASK_DAILY",
+  "entry": "page_campaign_menu",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_CAMPAIGN_MENU_GOTO_DAILY", "expect": "page_daily", "intent": "从作战菜单进入每日任务页"},
+    {"node": "ALAS_DAILY_ENTRANCE_EMERGENCY_MODULE_DEVELOPMENT", "expect": "page_daily", "intent": "检测限时兵装训练入口，决定每日任务排列方式"},
+    {"node": "ALAS_DAILY_DAILY_NEXT", "expect": "page_daily", "intent": "按已检查数量切到下一个每日任务"},
+    {"node": "ALAS_DAILY_DAILY_ACTIVE", "expect": "page_daily", "intent": "判断当前每日任务是否开放"},
+    {"node": "ALAS_DAILY_OCR_REMAIN", "expect": "page_daily", "intent": "读取当前每日任务剩余次数"},
+    {"node": "ALAS_DAILY_DAILY_ENTER", "expect": "page_daily", "intent": "进入每日任务详情"},
+    {"node": "ALAS_DAILY_DAILY_ENTER_CHECK", "expect": "page_daily", "intent": "确认已到达每日任务入口页"},
+    {"node": "ALAS_DAILY_DAILY_LOCKED", "expect": "page_daily", "intent": "若任务锁定则退出，不执行"},
+    {"node": "ALAS_DAILY_DAILY_MISSION_1", "expect": "page_daily", "intent": "按配置档位选择对应任务入口"},
+    {"node": "ALAS_DAILY_DAILY_SKIP", "expect": "page_daily", "intent": "按配置使用每日跳过或常规挑战"},
+    {"node": "ALAS_COMBAT_AUTOMATION_CONFIRM", "expect": "page_daily", "intent": "确认战斗自动化提示"},
+    {"node": "ALAS_DAILY_DAILY_FLEET_NEXT", "expect": "page_daily", "intent": "调整出击舰队到配置编号"},
+    {"node": "ALAS_COMBAT_BATTLE_PREPARATION", "expect": "page_daily", "intent": "在编队页出击并等待战斗结束"},
+    {"node": "ALAS_UI_BACK_ARROW", "expect": "page_daily", "intent": "战斗结束后返回每日任务页"},
+    {"node": "NAV_STEP_page_daily_to_page_campaign_menu", "expect": "page_campaign_menu", "intent": "打完一次后退出重进以重置任务顺序"}
+  ]
+}

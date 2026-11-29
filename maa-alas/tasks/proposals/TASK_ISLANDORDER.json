@@ -1,0 +1,17 @@
+{
+  "id": "TASK_ISLANDORDER",
+  "entry": "page_island_order",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_ISLAND_ORDER_CHECK", "expect": "page_island_order", "intent": "确保处于岛屿订单页"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_REQUIREMENTS_CHECK", "expect": "page_island_order", "intent": "点击订单圆圈后进入需求确认页"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_ACCEPT_URGENT", "expect": "page_island_order", "intent": "提交紧急订单"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_ACCEPT", "expect": "page_island_order", "intent": "提交普通订单"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_BACKGROUND", "expect": "page_island_order", "intent": "看到订单背景确认提交成功"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_REJECT", "expect": "page_island_order", "intent": "库存不足时拒绝普通订单"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_SPEED_UP", "expect": "page_island_order", "intent": "拒绝后进入冷却加速页"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_COOLDOWN_REMAIN_TIME", "expect": "page_island_order", "intent": "读取订单冷却剩余时间"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_SPEED_UP_CLOSE", "expect": "page_island_order", "intent": "关闭加速弹窗"},
+    {"node": "ALAS_ISLAND_ISLAND_ORDER_LEVEL_UP", "expect": "page_island_order", "intent": "订单等级提升弹窗点安全区关闭"}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "TASK_COMMISSION",
+  "entry": "page_reward",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_COMMISSION_REWARD_1",
+      "expect": "page_reward",
+      "intent": "奖励页点委托完成行领取奖励（源码 commission_receive 循环里的 REWARD_1）"
+    },
+    {
+      "node": "ALAS_COMMISSION_EXP_INFO_S_REWARD",
+      "expect": "page_reward",
+      "intent": "点委托成功 S 结算页继续（源码按钮列表 EXP_INFO_S_REWARD）"
+    },
+    {
+      "node": "ALAS_COMMISSION_REWARD_SAVE_CLICK",
+      "expect": "page_reward",
+      "intent": "点获得道具结算继续（源码 REWARD_SAVE_CLICK）"
+    },
+    {
+      "node": "ALAS_UI_REWARD_GOTO_COMMISSION",
+      "expect": "page_commission",
+      "intent": "奖励页点军事委托入口直到进委托列表（源码 REWARD_GOTO_COMMISSION 分支）"
+    },
+    {
+      "node": "ALAS_COMMISSION_COMMISSION_URGENT",
+      "expect": "page_commission",
+      "intent": "先切紧急委托强制刷新懒加载列表（源码 _commission_scan_all 首步）"
+    },
+    {
+      "node": "ALAS_COMMISSION_COMMISSION_DAILY",
+      "expect": "page_commission",
+      "intent": "切日常委托并扫描列表（源码 Scan daily / _commission_ensure_mode('daily')）"
+    },
+    {
+      "node": "ALAS_COMMISSION_COMMISSION_SCROLL_AREA",
+      "expect": "page_commission",
+      "intent": "滚动扫描委托列表找可选委托（源码 _commission_swipe / next_page）"
+    },
+    {
+      "node": "ALAS_COMMISSION_COMMISSION_START",
+      "expect": "page_commission",
+      "intent": "点开始派出选中的委托（源码 _commission_start_click 点 COMMISSION_START）"
+    },
+    {
+      "node": "ALAS_COMMISSION_COMMISSION_ADVICE",
+      "expect": "page_commission",
+      "intent": "用推荐按钮补足委托人选（源码 COMMISSION_ADVICE 分支）"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "TASK_SHOP_FREQUENT",
+  "entry": "page_munitions",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_SHOP_NAV_GENERAL", "expect": "page_munitions", "intent": "run_frequent 先切到常规商城导航"},
+    {"node": "ALAS_SHOP_TAB_GENERAL", "expect": "page_munitions", "intent": "切到常规商品标签，准备 GeneralShop.run"},
+    {"node": "ALAS_SHOP_SHOP_GOLD_COINS", "expect": "page_munitions", "intent": "读取金币余额供 shop_check_item 比价"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM", "expect": "page_munitions", "intent": "shop_buy_execute 点选商品后弹出购买确认"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM_MISTAKE", "expect": "page_munitions", "intent": "误触确认时点安全区取消，避免买错"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT", "expect": "page_munitions", "intent": "进入数量确认界面"},
+    {"node": "ALAS_SHOP_AMOUNT_MAX", "expect": "page_munitions", "intent": "shop_buy_amount_execute 先把数量调到最大"},
+    {"node": "ALAS_SHOP_AMOUNT_PLUS", "expect": "page_munitions", "intent": "ui_ensure_index 用加号微调数量"},
+    {"node": "ALAS_SHOP_AMOUNT_MINUS", "expect": "page_munitions", "intent": "ui_ensure_index 用减号微调数量"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT", "expect": "page_munitions", "intent": "确认数量，完成本次购买"},
+    {"node": "ALAS_SHOP_SHOP_CLICK_SAFE_AREA", "expect": "page_munitions", "intent": "shop_obstruct_handle 关闭奖励弹窗遮挡"},
+    {"node": "ALAS_SHOP_SHOP_REFRESH_CHECK", "expect": "page_munitions", "intent": "GeneralShop.run 检测刷新图标是否可用"},
+    {"node": "ALAS_SHOP_SHOP_REFRESH", "expect": "page_munitions", "intent": "点击刷新商店"},
+    {"node": "ALAS_HANDLER_POPUP_CONFIRM", "expect": "page_munitions", "intent": "确认刷新弹窗"},
+    {"node": "ALAS_UI_SHOP_BACK_ARROW", "expect": "page_munitions", "intent": "购买结束后退出商城"}
+  ]
+}

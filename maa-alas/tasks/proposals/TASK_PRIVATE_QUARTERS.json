@@ -1,0 +1,30 @@
+{
+  "id": "TASK_PRIVATE_QUARTERS",
+  "entry": "page_dormmenu",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_DORMMENU_GOTO_PRIVATE_QUARTERS", "expect": "page_private_quarters", "intent": "从宿舍菜单进入私人房间"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_LOADING_CHECK", "expect": "page_private_quarters", "intent": "等待私人房间加载完成"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_DAILY_COUNT", "expect": "page_private_quarters", "intent": "读取当日剩余互动次数"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_ENTER", "expect": "page_private_quarters", "intent": "进入私人房间商店"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CHECK", "expect": "page_private_quarters", "intent": "确认已到达商店界面"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GOLD_COINS", "expect": "page_private_quarters", "intent": "读取金币余额判断是否够兑换"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_GEMS", "expect": "page_private_quarters", "intent": "读取宝石余额判断是否够兑换"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_CHECK", "expect": "page_private_quarters", "intent": "检查每周玫瑰是否可兑换"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_ROSES_GET", "expect": "page_private_quarters", "intent": "兑换每周玫瑰"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_WEEKLY_CAKES_GET", "expect": "page_private_quarters", "intent": "兑换每周蛋糕"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_AMOUNT_MAX", "expect": "page_private_quarters", "intent": "设置兑换数量为最大"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_CONFIRM_AMOUNT", "expect": "page_private_quarters", "intent": "确认兑换数量"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHOP_BACK", "expect": "page_private_quarters", "intent": "兑换完成后退出商店"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CHECK_1", "expect": "page_private_quarters", "intent": "确认目标舰船当前房间"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_SHIP_SIRIUS", "expect": "page_private_quarters", "intent": "切换到配置的目标舰船"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_PAGE_RIGHT", "expect": "page_private_quarters", "intent": "向右翻页查找目标舰船"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_CLICK_AREA", "expect": "page_private_quarters", "intent": "点击目标舰船所在区域"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_CHECK", "expect": "page_private_quarters", "intent": "确认已进入目标舰船房间"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT", "expect": "page_private_quarters", "intent": "执行互动"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_INTERACT_CHECK", "expect": "page_private_quarters", "intent": "确认互动已完成"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_TARGET_INTIMACY_MAX", "expect": "page_private_quarters", "intent": "亲密度已满则跳过该目标"},
+    {"node": "ALAS_PRIVATE_QUARTERS_PRIVATE_QUARTERS_ROOM_BACK", "expect": "page_private_quarters", "intent": "互动结束退出房间"},
+    {"node": "NAV_STEP_page_private_quarters_to_page_main", "expect": "page_main", "intent": "任务完成返回主界面"}
+  ]
+}

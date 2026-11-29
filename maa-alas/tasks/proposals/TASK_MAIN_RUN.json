@@ -1,0 +1,57 @@
+{
+  "id": "TASK_MAIN_RUN",
+  "entry": "page_main_white",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+      "expect": "page_campaign_menu",
+      "intent": "CampaignRun.run 先 ensure_campaign_ui：主界面进出击菜单"
+    },
+    {
+      "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_CAMPAIGN",
+      "expect": "page_campaign",
+      "intent": "ui_goto_campaign 进主线地图页"
+    },
+    {
+      "node": "ALAS_CAMPAIGN_SWITCH_1_NORMAL",
+      "expect": "page_campaign",
+      "intent": "campaign_ensure_mode 切普通模式"
+    },
+    {
+      "node": "ALAS_CAMPAIGN_CHAPTER_NEXT",
+      "expect": "page_campaign",
+      "intent": "campaign_ensure_chapter 翻到目标章节"
+    },
+    {
+      "node": "ALAS_MAP_MAP_PREPARATION",
+      "expect": "page_campaign",
+      "intent": "enter_map 中 handle_map_preparation 确认地图准备"
+    },
+    {
+      "node": "ALAS_MAP_FLEET_PREPARATION",
+      "expect": "page_campaign",
+      "intent": "enter_map 中 fleet_preparation 后点编队进图"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+      "expect": "page_campaign",
+      "intent": "campaign.run 战斗中出击开打"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_STATUS_S",
+      "expect": "page_campaign",
+      "intent": "战斗胜利结算界面"
+    },
+    {
+      "node": "ALAS_COMBAT_GET_ITEMS_1",
+      "expect": "page_campaign",
+      "intent": "领取战利品"
+    },
+    {
+      "node": "ALAS_COMBAT_EXP_INFO_S",
+      "expect": "page_campaign",
+      "intent": "关闭经验结算返回地图"
+    }
+  ]
+}

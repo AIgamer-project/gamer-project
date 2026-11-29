@@ -1,0 +1,26 @@
+{
+  "id": "TASK_MINIGAME",
+  "entry": "page_main",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "NAV_STEP_page_main_to_page_dormmenu", "expect": "page_dormmenu", "intent": "从主界面进入宿舍菜单"},
+    {"node": "NAV_STEP_page_dormmenu_to_page_academy", "expect": "page_academy", "intent": "进入学院页"},
+    {"node": "ALAS_UI_ACADEMY_GOTO_GAME_ROOM", "expect": "page_game_room", "intent": "从学院进入游戏室大厅"},
+    {"node": "ALAS_MINIGAME_GOTO_CHOOSE_GAME", "expect": "page_game_room", "intent": "进入小游戏选择列表"},
+    {"node": "ALAS_MINIGAME_COIN_POPUP", "expect": "page_game_room", "intent": "处理游戏币相关的弹窗"},
+    {"node": "ALAS_MINIGAME_COIN", "expect": "page_game_room", "intent": "领取游戏室内累积的游戏币"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ENTRANCE", "expect": "page_game_room", "intent": "在小游戏列表中选择新年挑战"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_FIRST_TIME", "expect": "page_game_room", "intent": "首次进入时点安全区关闭介绍"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_ADD_COIN", "expect": "page_game_room", "intent": "投入游戏币开始一局"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_START", "expect": "page_game_room", "intent": "确认游戏规则并开始游戏"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_CHOOSING", "expect": "page_game_room", "intent": "等待出现颜色选择回合"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_RED_BUTTON", "expect": "page_game_room", "intent": "按红色判定点击对应按钮"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_YELLOW_BUTTON", "expect": "page_game_room", "intent": "按黄色判定点击对应按钮"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_BLUE_BUTTON", "expect": "page_game_room", "intent": "按蓝色判定点击对应按钮"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_STOP_PLAY", "expect": "page_game_room", "intent": "分数足够时提前停止本局"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_END", "expect": "page_game_room", "intent": "识别本局结束结算"},
+    {"node": "ALAS_MINIGAME_NEW_YEAR_CHALLENGE_EXIT", "expect": "page_game_room", "intent": "退出结算界面"},
+    {"node": "ALAS_MINIGAME_BACK", "expect": "page_game_room", "intent": "返回游戏室主界面"},
+    {"node": "NAV_STEP_page_game_room_to_page_main", "expect": "page_main", "intent": "小游戏流程结束回到主界面"}
+  ]
+}

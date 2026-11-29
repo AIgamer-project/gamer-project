@@ -1,0 +1,25 @@
+{
+  "id": "TASK_HOSPITAL",
+  "entry": "page_hospital",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_EVENT_HOSPITAL_HOSIPITAL_CHECK", "expect": "page_hospital", "intent": "确认已进入医院活动页"},
+    {"node": "ALAS_EVENT_HOSPITAL_DAILY_RED_DOT", "expect": "page_hospital", "intent": "检测每日奖励红点"},
+    {"node": "ALAS_EVENT_HOSPITAL_HOSPITAL_GOTO_DAILY", "expect": "page_hospital", "intent": "点击 HOSPITAL_GOTO_DAILY 进入每日奖励"},
+    {"node": "ALAS_EVENT_HOSPITAL_HOSIPITAL_CLUE_CHECK", "expect": "page_hospital", "intent": "确认已进入每日/线索面板"},
+    {"node": "ALAS_EVENT_HOSPITAL_DAILY_REWARD_RECEIVE", "expect": "page_hospital", "intent": "点击领取每日奖励"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_hospital", "intent": "每日奖励物品结算"},
+    {"node": "ALAS_EVENT_HOSPITAL_HOSIPITAL_GOTO_CLUE", "expect": "page_hospital", "intent": "返回线索界面"},
+    {"node": "ALAS_EVENT_HOSPITAL_TAB_LOCATION", "expect": "page_hospital", "intent": "切换到地点分页"},
+    {"node": "ALAS_EVENT_HOSPITAL_TAB_CHARACTER", "expect": "page_hospital", "intent": "切换到角色分页"},
+    {"node": "ALAS_EVENT_HOSPITAL_INVEST_SEARCH", "expect": "page_hospital", "intent": "搜索可投资的地点"},
+    {"node": "ALAS_EVENT_HOSPITAL_INVEST_SCROLL", "expect": "page_hospital", "intent": "滚动投资列表"},
+    {"node": "ALAS_EVENT_HOSPITAL_GET_CLUE", "expect": "page_hospital", "intent": "获取线索"},
+    {"node": "ALAS_EVENT_HOSPITAL_CLUE_LIST", "expect": "page_hospital", "intent": "打开线索列表"},
+    {"node": "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_PREPARE", "expect": "page_hospital", "intent": "准备投资战斗"},
+    {"node": "ALAS_COMBAT_BATTLE_PREPARATION", "expect": "page_hospital", "intent": "战斗编队页出击"},
+    {"node": "ALAS_EVENT_HOSPITAL_HOSPITAL_BATTLE_EXIT", "expect": "page_hospital", "intent": "战斗结束后退出"},
+    {"node": "ALAS_EVENT_HOSPITAL_INVEST_REWARD_RECEIVE", "expect": "page_hospital", "intent": "领取投资奖励"},
+    {"node": "ALAS_EVENT_HOSPITAL_ASIDE_NEXT_PAGE", "expect": "page_hospital", "intent": "下滑到下一页 aside 继续投资"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "TASK_RESEARCH",
+  "entry": "page_research",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_RESEARCH_RESEARCH_GOTO_QUEUE",
+      "expect": "page_research",
+      "intent": "科研页进入科研队列（源码 run: queue_enter）"
+    },
+    {
+      "node": "ALAS_RESEARCH_QUEUE_CLAIM_REWARD",
+      "expect": "page_research",
+      "intent": "领取队列里已完成项目的奖励（源码 queue_receive: QUEUE_CLAIM_REWARD）"
+    },
+    {
+      "node": "ALAS_RESEARCH_GET_ITEMS_RESEARCH_SAVE",
+      "expect": "page_research",
+      "intent": "关闭获得道具结算（源码 GET_ITEMS_RESEARCH_SAVE）"
+    },
+    {
+      "node": "ALAS_RESEARCH_QUEUE_CHECK",
+      "expect": "page_research",
+      "intent": "确认队列回到无奖励可领状态（源码 queue_receive 结束条件）"
+    },
+    {
+      "node": "ALAS_RESEARCH_RESEARCH_DETAIL_QUIT",
+      "expect": "page_research",
+      "intent": "退出队列回科研项目列表（源码 queue_quit）"
+    },
+    {
+      "node": "ALAS_RESEARCH_RESEARCH_FINISHED",
+      "expect": "page_research",
+      "intent": "定位已完成的项目（源码 receive_6th_research: research_has_finished）"
+    },
+    {
+      "node": "ALAS_RESEARCH_ENTRANCE_2",
+      "expect": "page_research",
+      "intent": "点第 3 个科研位查看项目详情（源码 RESEARCH_ENTRANCE[index]）"
+    },
+    {
+      "node": "ALAS_RESEARCH_RESET_AVAILABLE",
+      "expect": "page_research",
+      "intent": "无可做项目时刷新科研列表（源码 research_reset）"
+    },
+    {
+      "node": "ALAS_RESEARCH_RESEARCH_START",
+      "expect": "page_research",
+      "intent": "开始选中的科研项目（源码 research_project_start）"
+    },
+    {
+      "node": "ALAS_RESEARCH_RESEARCH_STOP",
+      "expect": "page_research",
+      "intent": "确认项目已进入运行态（源码 research_project_start 结束条件 RESEARCH_STOP）"
+    },
+    {
+      "node": "ALAS_RESEARCH_RESEARCH_QUEUE_ADD",
+      "expect": "page_research",
+      "intent": "把项目加入科研队列（源码 research_queue_add）"
+    }
+  ]
+}

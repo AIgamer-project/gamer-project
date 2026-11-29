@@ -1,0 +1,18 @@
+{
+  "id": "TASK_WAR_ARCHIVES_RUN",
+  "entry": "page_campaign_menu",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_CAMPAIGN_MENU_GOTO_WAR_ARCHIVES", "expect": "page_archives", "intent": "从作战菜单进入作战档案"},
+    {"node": "ALAS_UI_WAR_ARCHIVES_CHECK", "expect": "page_archives", "intent": "确认作战档案页已加载"},
+    {"node": "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_EX_ON", "expect": "page_archives", "intent": "按 ui_goto_event 切到 EX 档案模式"},
+    {"node": "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_SCROLL", "expect": "page_archives", "intent": "向下滚动查找目标档案入口"},
+    {"node": "ALAS_WAR_ARCHIVES_TEMPLATE_THE_SOLOMON_RANGER", "expect": "page_archives", "intent": "用档案模板匹配目标活动入口（模板随 Campaign_Event 变化）"},
+    {"node": "ALAS_WAR_ARCHIVES_WAR_ARCHIVES_CAMPAIGN_CHECK", "expect": "page_campaign", "intent": "点击进入档案关卡地图"},
+    {"node": "ALAS_WAR_ARCHIVES_OCR_DATA_KEY_CAMPAIGN", "expect": "page_campaign", "intent": "读取数据钥匙余量，耗尽则停止任务"},
+    {"node": "ALAS_COMBAT_BATTLE_PREPARATION", "expect": "page_fleet", "intent": "进入编队并出击"},
+    {"node": "ALAS_COMBAT_BATTLE_STATUS_S", "expect": "page_campaign", "intent": "战斗胜利结算后继续"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_campaign", "intent": "关闭战利品结算"},
+    {"node": "ALAS_UI_WAR_ARCHIVES_GOTO_CAMPAIGN_MENU", "expect": "page_campaign_menu", "intent": "返回作战菜单"}
+  ]
+}

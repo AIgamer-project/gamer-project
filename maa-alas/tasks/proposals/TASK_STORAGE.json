@@ -1,0 +1,25 @@
+{
+  "id": "TASK_STORAGE",
+  "entry": "page_storage",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_STORAGE_MATERIAL_ENTER", "expect": "page_storage", "intent": "_storage_enter_material 从设计页进入材料页"},
+    {"node": "ALAS_STORAGE_MATERIAL_CHECK", "expect": "page_storage", "intent": "确认停留在材料页"},
+    {"node": "ALAS_STORAGE_MATERIAL_STABLE_CHECK", "expect": "page_storage", "intent": "_wait_until_storage_stable 等待列表稳定"},
+    {"node": "ALAS_STORAGE_METERIAL_SCROLL", "expect": "page_storage", "intent": "_storage_use_box_execute 滚动材料列表"},
+    {"node": "ALAS_STORAGE_TEMPLATE_BOX_T1", "expect": "page_storage", "intent": "匹配 T1 宝箱模板定位箱子"},
+    {"node": "ALAS_STORAGE_BOX_USE", "expect": "page_storage", "intent": "_storage_use_one_box 点击宝箱使用"},
+    {"node": "ALAS_STORAGE_BOX_AMOUNT_OCR", "expect": "page_storage", "intent": "_handle_use_box_amount 读取使用数量"},
+    {"node": "ALAS_STORAGE_BOX_AMOUNT_CONFIRM", "expect": "page_storage", "intent": "确认宝箱使用数量"},
+    {"node": "ALAS_STORAGE_EQUIPMENT_FULL", "expect": "page_storage", "intent": "仓库满时转入拆解分支"},
+    {"node": "ALAS_STORAGE_EQUIPMENT_ENTER", "expect": "page_storage", "intent": "_storage_enter_equipment 进入装备页"},
+    {"node": "ALAS_STORAGE_EQUIPMENT_FILTER", "expect": "page_storage", "intent": "equipment_filter_set 打开装备筛选"},
+    {"node": "ALAS_STORAGE_EQUIPMENT_FILTER_CONFIRM", "expect": "page_storage", "intent": "确认稀有度筛选"},
+    {"node": "ALAS_STORAGE_DISASSEMBLE", "expect": "page_storage", "intent": "_storage_enter_disassemble 进入拆解模式"},
+    {"node": "ALAS_STORAGE_EQUIPMENT_GRIDS_0_0", "expect": "page_storage", "intent": "_storage_disassemble_equipment_execute_once 选中待拆解装备"},
+    {"node": "ALAS_STORAGE_DISASSEMBLE_COUNT_OCR", "expect": "page_storage", "intent": "读取已选拆解数量直到达标"},
+    {"node": "ALAS_STORAGE_DISASSEMBLE_CONFIRM", "expect": "page_storage", "intent": "确认拆解"},
+    {"node": "ALAS_STORAGE_DISASSEMBLE_POPUP_CONFIRM", "expect": "page_storage", "intent": "拆解二次确认"},
+    {"node": "ALAS_STORAGE_DISASSEMBLE_CANCEL", "expect": "page_storage", "intent": "退出拆解模式，仓库流程结束"}
+  ]
+}

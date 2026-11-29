@@ -1,0 +1,21 @@
+{
+  "id": "TASK_COALITION_RUN",
+  "entry": "page_campaign_menu",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT", "expect": "page_event_list", "intent": "从作战菜单进入活动入口，准备前往联合作战"},
+    {"node": "ALAS_UI_EVENT_LIST_CHECK", "expect": "page_event_list", "intent": "确认活动列表已加载"},
+    {"node": "ALAS_COALITION_COALITION_ACADEMY_MAIN_CHECK", "expect": "page_coalition", "intent": "确认已进入联合作战主页"},
+    {"node": "ALAS_COALITION_ACADEMY_MODE_BATTLE", "expect": "page_coalition", "intent": "按 coalition_ensure_mode 切到战斗模式"},
+    {"node": "ALAS_COALITION_ACADEMY_PT_OCR", "expect": "page_coalition", "intent": "读取活动积分用于停止条件判断"},
+    {"node": "ALAS_COALITION_ACADEMY_NORMAL", "expect": "page_coalition", "intent": "点击普通难度关卡入口"},
+    {"node": "ALAS_COALITION_ACEDEMY_FLEET_PREPARATION", "expect": "page_fleet", "intent": "进入舰队编成页"},
+    {"node": "ALAS_COALITION_ACADEMY_SWITCH_SINGLE", "expect": "page_fleet", "intent": "按配置切换到单舰队"},
+    {"node": "ALAS_COALITION_FLEET_NOT_PREPARED", "expect": "page_fleet", "intent": "检查编队未就绪则停止"},
+    {"node": "ALAS_COMBAT_BATTLE_PREPARATION", "expect": "page_fleet", "intent": "在编队页点出击"},
+    {"node": "ALAS_COMBAT_BATTLE_STATUS_S", "expect": "page_coalition", "intent": "战斗胜利结算后继续"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_coalition", "intent": "关闭战利品结算"},
+    {"node": "ALAS_COALITION_COALITION_REWARD_CONFIRM", "expect": "page_coalition", "intent": "确认联合作战奖励，回到活动页"},
+    {"node": "ALAS_COALITION_COALITION_ACADEMY_GOTO_CAMPAIGN", "expect": "page_campaign_menu", "intent": "循环结束后返回作战菜单"}
+  ]
+}

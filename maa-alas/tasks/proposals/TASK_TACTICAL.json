@@ -1,0 +1,67 @@
+{
+  "id": "TASK_TACTICAL",
+  "entry": "page_reward",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_UI_REWARD_GOTO_TACTICAL",
+      "expect": "page_tactical",
+      "intent": "奖励页进战术学院（源码 run: ui_ensure(page_reward) 后点 REWARD_GOTO_TACTICAL）"
+    },
+    {
+      "node": "ALAS_TACTICAL_ADD_NEW_STUDENT",
+      "expect": "page_tactical",
+      "intent": "有空位且允许时新增学员（源码 ADD_NEW_STUDENT 分支）"
+    },
+    {
+      "node": "ALAS_TACTICAL_RAPID_TRAINING",
+      "expect": "page_tactical",
+      "intent": "点快速训练进入选教材（源码 handle_rapid_training）"
+    },
+    {
+      "node": "ALAS_TACTICAL_SKILL_GRIDS_0_0",
+      "expect": "page_tactical",
+      "intent": "选未满级的技能（源码 _tactical_skill_choose / SKILL_GRIDS）"
+    },
+    {
+      "node": "ALAS_TACTICAL_SKILL_CONFIRM",
+      "expect": "page_tactical",
+      "intent": "确认技能选择（源码 SKILL_CONFIRM）"
+    },
+    {
+      "node": "ALAS_TACTICAL_BOOKS_GRID_0_0",
+      "expect": "page_tactical",
+      "intent": "选中第一本教材（源码 _tactical_book_select / BOOKS_GRID）"
+    },
+    {
+      "node": "ALAS_TACTICAL_OCR_SKILL_EXP",
+      "expect": "page_tactical",
+      "intent": "识别技能经验避免教材溢出（源码 _tactical_books_filter_exp）"
+    },
+    {
+      "node": "ALAS_TACTICAL_TACTICAL_CLASS_START",
+      "expect": "page_tactical",
+      "intent": "用选中的教材开课（源码 _tactical_books_choose 点 TACTICAL_CLASS_START）"
+    },
+    {
+      "node": "ALAS_TACTICAL_TACTICAL_CLASS_CANCEL",
+      "expect": "page_tactical",
+      "intent": "无合适教材时取消授课（源码 TACTICAL_CLASS_CANCEL 分支）"
+    },
+    {
+      "node": "ALAS_TACTICAL_BOOK_EMPTY_POPUP",
+      "expect": "page_tactical",
+      "intent": "教材用尽弹窗关闭并延后任务（源码 BOOK_EMPTY_POPUP 分支）"
+    },
+    {
+      "node": "ALAS_TACTICAL_TACTICAL_META",
+      "expect": "page_tactical",
+      "intent": "遇到 META 技能页时返回换人（源码 TACTICAL_META 分支）"
+    },
+    {
+      "node": "ALAS_TACTICAL_REWARD_2",
+      "expect": "page_reward",
+      "intent": "战术完成后回奖励页领取（源码 REWARD_2 分支）"
+    }
+  ]
+}

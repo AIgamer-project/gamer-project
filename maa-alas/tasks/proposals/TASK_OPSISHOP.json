@@ -1,0 +1,67 @@
+{
+  "id": "TASK_OPSISHOP",
+  "entry": "page_os",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_OS_MAP_GOTO_GLOBE",
+      "expect": "page_os",
+      "intent": "从大地图回到海图以寻找最近港口（源码 zone_nearest_azur_port）"
+    },
+    {
+      "node": "ALAS_OS_GLOBE_GOTO_MAP",
+      "expect": "page_os",
+      "intent": "前往最近的港口区域（源码 globe_goto(nearest port)）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_PORT_ENTER",
+      "expect": "page_os",
+      "intent": "进入港口界面（源码 port_enter()）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_PORT_GOTO_SUPPLY",
+      "expect": "page_os",
+      "intent": "港口内前往补给入口（源码 port_shop_enter()）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_PORT_SUPPLY_CHECK",
+      "expect": "page_os",
+      "intent": "确认补给商店入口可见（源码 OS_SHOP_CHECK 判定前置）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_OS_SHOP_CHECK",
+      "expect": "page_os",
+      "intent": "检查港口补给商店是否存在（源码 appear(OS_SHOP_CHECK)）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_SHOP_YELLOW_COINS",
+      "expect": "page_os",
+      "intent": "查看黄币余量决定能否继续（源码 handle_port_supply_buy 货币判断）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_SHOP_PURPLE_COINS",
+      "expect": "page_os",
+      "intent": "查看紫币余量决定能否继续（源码 handle_port_supply_buy 货币判断）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_OS_SHOP_SCROLL_AREA",
+      "expect": "page_os",
+      "intent": "滚动浏览商店货架（源码 handle_port_supply_buy 遍历商品）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_SHOP_BUY_CONFIRM",
+      "expect": "page_os",
+      "intent": "确认购入选中的补给品（源码 handle_port_supply_buy 点击确认）"
+    },
+    {
+      "node": "ALAS_OS_SHOP_OS_SHOP_PURPLE_COINS",
+      "expect": "page_os",
+      "intent": "复核紫币余量，不足则下一港口跳过（源码 _os_shop_delay 的 not_empty 分支）"
+    },
+    {
+      "node": "ALAS_UI_BACK_ARROW",
+      "expect": "page_os",
+      "intent": "退出商店返回港口（源码 port_shop_quit() 后 port_quit()）"
+    }
+  ]
+}

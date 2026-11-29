@@ -1,0 +1,20 @@
+{
+  "id": "TASK_RETIRE",
+  "entry": "page_dock",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_RETIRE_RETIRE_APPEAR_1", "expect": "page_dock", "intent": "handle_retirement 点击退役入口"},
+    {"node": "ALAS_RETIRE_IN_RETIREMENT_CHECK", "expect": "page_dock", "intent": "进入退役界面，调用 _retire_handler"},
+    {"node": "ALAS_RETIRE_SORT_DESC", "expect": "page_dock", "intent": "dock_sort_method_dsc_set 按等级降序排列"},
+    {"node": "ALAS_RETIRE_DOCK_FILTER", "expect": "page_dock", "intent": "旧式退役路径打开船坞筛选"},
+    {"node": "ALAS_RETIRE_DOCK_FILTER_CONFIRM", "expect": "page_dock", "intent": "确认筛选，选出待退役舰船"},
+    {"node": "ALAS_RETIRE_ONE_CLICK_RETIREMENT", "expect": "page_dock", "intent": "一键退役路径选中待退役舰船"},
+    {"node": "ALAS_RETIRE_SHIP_CONFIRM_2", "expect": "page_dock", "intent": "_retirement_confirm 确认退役舰船"},
+    {"node": "ALAS_RETIRE_SHIP_CONFIRM", "expect": "page_dock", "intent": "旧式退役的舰船确认按钮"},
+    {"node": "ALAS_RETIRE_SR_SSR_CONFIRM", "expect": "page_dock", "intent": "高稀有度舰船的二次确认"},
+    {"node": "ALAS_RETIRE_EQUIP_CONFIRM", "expect": "page_dock", "intent": "确认拆解退役舰船装备"},
+    {"node": "ALAS_RETIRE_EQUIP_CONFIRM_2", "expect": "page_dock", "intent": "装备确认完成，标记 executed"},
+    {"node": "ALAS_RETIRE_GET_ITEMS_1_RETIREMENT_SAVE", "expect": "page_dock", "intent": "关闭退役奖励结算弹窗"},
+    {"node": "ALAS_RETIRE_DOCK_CHECK", "expect": "page_dock", "intent": "_retirement_quit 回到船坞，退役完成"}
+  ]
+}

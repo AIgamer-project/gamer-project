@@ -1,0 +1,21 @@
+{
+  "id": "TASK_META_REWARD",
+  "entry": "page_meta",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_META_REWARD_META_REWARD_NOTICE", "expect": "page_meta", "intent": "检测 META 奖励红点"},
+    {"node": "ALAS_META_REWARD_SYNC_REWARD_NOTICE", "expect": "page_meta", "intent": "检测同步奖励红点"},
+    {"node": "ALAS_META_REWARD_SYNC_TAP", "expect": "page_meta", "intent": "点击 SYNC_TAP 开始同步"},
+    {"node": "ALAS_META_REWARD_SYNC_ENTER", "expect": "page_meta", "intent": "点击 SYNC_ENTER 进入同步界面"},
+    {"node": "ALAS_META_REWARD_SYNC_ENTER2", "expect": "page_meta", "intent": "英文服备用同步入口 SYNC_ENTER2"},
+    {"node": "ALAS_META_REWARD_REWARD_ENTER", "expect": "page_meta", "intent": "进入 META 奖励界面"},
+    {"node": "ALAS_META_REWARD_REWARD_RECEIVE", "expect": "page_meta", "intent": "点击 REWARD_RECEIVE 领取 META 奖励"},
+    {"node": "ALAS_META_REWARD_REWARD_CHECK", "expect": "page_meta", "intent": "REWARD_CHECK 变灰确认奖励已领完"},
+    {"node": "ALAS_HANDLER_POPUP_CONFIRM", "expect": "page_meta", "intent": "确认新 META 船只锁定弹窗"},
+    {"node": "ALAS_COMBAT_GET_SHIP", "expect": "page_meta", "intent": "获得 META 船只结算"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_meta", "intent": "获得奖励物品结算"},
+    {"node": "ALAS_META_REWARD_DOSSIER_REWARD_ENTER", "expect": "page_meta", "intent": "进入档案奖励界面"},
+    {"node": "ALAS_META_REWARD_DOSSIER_REWARD_RECEIVE", "expect": "page_meta", "intent": "领取档案奖励"},
+    {"node": "ALAS_META_REWARD_DOSSIER_REWARD_CHECK", "expect": "page_meta", "intent": "档案奖励领取完成确认"}
+  ]
+}

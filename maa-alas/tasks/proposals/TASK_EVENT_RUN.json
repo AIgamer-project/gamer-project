@@ -1,0 +1,57 @@
+{
+  "id": "TASK_EVENT_RUN",
+  "entry": "page_main_white",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_UI_WHITE_MAIN_GOTO_CAMPAIGN_WHITE",
+      "expect": "page_campaign_menu",
+      "intent": "EventBase 复用 CampaignRun，ui_goto_event 先到出击菜单"
+    },
+    {
+      "node": "ALAS_UI_CAMPAIGN_MENU_GOTO_EVENT",
+      "expect": "page_event",
+      "intent": "ui_goto_event 从出击菜单进活动图"
+    },
+    {
+      "node": "ALAS_CAMPAIGN_SWITCH_1_NORMAL",
+      "expect": "page_event",
+      "intent": "campaign_set_chapter_event 对 A/B 章切普通模式"
+    },
+    {
+      "node": "ALAS_CAMPAIGN_CHAPTER_NEXT",
+      "expect": "page_event",
+      "intent": "campaign_ensure_chapter 翻到当日要刷的章节"
+    },
+    {
+      "node": "ALAS_MAP_MAP_PREPARATION",
+      "expect": "page_event",
+      "intent": "enter_map 中确认地图准备"
+    },
+    {
+      "node": "ALAS_MAP_FLEET_PREPARATION",
+      "expect": "page_event",
+      "intent": "fleet_preparation 后点编队进图"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+      "expect": "page_event",
+      "intent": "CampaignABCD 每关战斗中出击开打"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_STATUS_S",
+      "expect": "page_event",
+      "intent": "战斗胜利结算界面"
+    },
+    {
+      "node": "ALAS_COMBAT_GET_ITEMS_1",
+      "expect": "page_event",
+      "intent": "领取战利品"
+    },
+    {
+      "node": "ALAS_COMBAT_EXP_INFO_S",
+      "expect": "page_event",
+      "intent": "关闭经验结算返回活动图"
+    }
+  ]
+}

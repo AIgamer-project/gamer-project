@@ -1,0 +1,72 @@
+{
+  "id": "TASK_DORM",
+  "entry": "page_dormmenu",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_UI_DORMMENU_GOTO_DORM",
+      "expect": "page_dorm",
+      "intent": "宿舍菜单进后宅（源码 dorm_run: ui_goto(page_dorm)）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FEED_ENTER",
+      "expect": "page_dorm",
+      "intent": "进入喂食界面（源码 dorm_feed_enter）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FEED_CHECK",
+      "expect": "page_dorm",
+      "intent": "确认已到喂食界面（源码 DORM_FEED_CHECK 结束条件）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_BUY_FOOD_ENTER",
+      "expect": "page_dorm",
+      "intent": "进购买食物界面补粮（源码 dorm_food_run: dorm_buy_food_enter）"
+    },
+    {
+      "node": "ALAS_DORM_OCR_DORM_BUY_FOOD_AMOUNT",
+      "expect": "page_dorm",
+      "intent": "识别当前购买数量（源码 dorm_buy_food: ui_ensure_index）"
+    },
+    {
+      "node": "ALAS_DORM_FOOD_PLUS",
+      "expect": "page_dorm",
+      "intent": "调到目标购买数量（源码 FOOD_PLUS）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_BUY_FOOD_CONFIRM",
+      "expect": "page_dorm",
+      "intent": "确认购买回到喂食界面（源码 dorm_buy_food_confirm）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FEED_ENTER",
+      "expect": "page_dorm",
+      "intent": "喂食完成后退出喂食界面（源码 dorm_feed_quit）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_QUICK_COLLECT",
+      "expect": "page_dorm",
+      "intent": "一键收取后宅硬币和爱心（源码 dorm_collect）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FURNITURE_SHOP_ENTER",
+      "expect": "page_dorm",
+      "intent": "买家具时进家具商店（源码 BuyFurniture.run）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FURNITURE_BUY_SET",
+      "expect": "page_dorm",
+      "intent": "设置要购买的家具（源码家具购买流程）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FURNITURE_BUY_CONFIRM",
+      "expect": "page_dorm",
+      "intent": "确认家具购买（源码家具购买流程）"
+    },
+    {
+      "node": "ALAS_DORM_DORM_FURNITURE_SHOP_QUIT",
+      "expect": "page_dorm",
+      "intent": "退出家具商店回后宅（源码家具购买流程）"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "TASK_EXERCISE",
+  "entry": "page_exercise",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_EXERCISE_OCR_PERIOD_REMAIN",
+      "expect": "page_exercise",
+      "intent": "读演习周期剩余时间判断是否保留次数（源码 run: OCR_PERIOD_REMAIN）"
+    },
+    {
+      "node": "ALAS_EXERCISE_OCR_EXERCISE_REMAIN",
+      "expect": "page_exercise",
+      "intent": "读剩余演习次数，大于保留数才继续（源码 run 的 while 循环）"
+    },
+    {
+      "node": "ALAS_EXERCISE_OPPONENT_0_0",
+      "expect": "page_exercise_prepare",
+      "intent": "选第一个对手进准备页（源码 _combat(opponent)）"
+    },
+    {
+      "node": "ALAS_EXERCISE_EXERCISE_PREPARATION",
+      "expect": "page_exercise_prepare",
+      "intent": "开始演习进入战斗（源码 EXERCISE_PREPARATION 按钮）"
+    },
+    {
+      "node": "ALAS_COMBAT_BATTLE_PREPARATION",
+      "expect": "page_exercise",
+      "intent": "编队页出击（源码战斗流程点 BATTLE_PREPARATION）"
+    },
+    {
+      "node": "ALAS_COMBAT_GET_ITEMS_1",
+      "expect": "page_exercise",
+      "intent": "战利品结算（源码战斗结束 GET_ITEMS 系列）"
+    },
+    {
+      "node": "ALAS_COMBAT_EXP_INFO_S",
+      "expect": "page_exercise",
+      "intent": "经验结算（源码战斗结束 EXP_INFO_S）"
+    },
+    {
+      "node": "ALAS_EXERCISE_NEW_OPPONENT",
+      "expect": "page_exercise",
+      "intent": "对手都打不过时刷新对手（源码 _new_opponent / 次数未耗尽时循环）"
+    }
+  ]
+}

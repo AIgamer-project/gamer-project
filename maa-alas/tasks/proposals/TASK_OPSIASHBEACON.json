@@ -1,0 +1,77 @@
+{
+  "id": "TASK_OPSIASHBEACON",
+  "entry": "page_reward",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_OS_ASH_META_ENTRANCE",
+      "expect": "page_reward",
+      "intent": "从奖励页进入 META 信标页面（源码 run 的 ui_ensure(page_reward) 与 _ensure_meta_page 点 META_ENTRANCE）"
+    },
+    {
+      "node": "ALAS_OS_ASH_ASH_SHOWDOWN",
+      "expect": "page_reward",
+      "intent": "确认处于信标主页（源码 _begin_meta 判 ASH_SHOWDOWN）"
+    },
+    {
+      "node": "ALAS_OS_ASH_META_MAIN_BEACON_ENTRANCE",
+      "expect": "page_reward",
+      "intent": "选择信标入口（源码点 META_MAIN_BEACON_ENTRANCE）"
+    },
+    {
+      "node": "ALAS_OS_ASH_BEACON_LIST",
+      "expect": "page_reward",
+      "intent": "确认进入信标列表页（源码 _attack_meta 判 BEACON_LIST）"
+    },
+    {
+      "node": "ALAS_OS_ASH_META_BEGIN_ENTRANCE",
+      "expect": "page_reward",
+      "intent": "开启一个信标（源码点 META_BEGIN_ENTRANCE）"
+    },
+    {
+      "node": "ALAS_OS_ASH_HELP_ENTER",
+      "expect": "page_reward",
+      "intent": "进入求助页（源码 _ask_for_help 点 HELP_ENTER）"
+    },
+    {
+      "node": "ALAS_OS_ASH_HELP_3",
+      "expect": "page_reward",
+      "intent": "选世界频道求助（源码 _ask_for_help 点 HELP_3）"
+    },
+    {
+      "node": "ALAS_OS_ASH_HELP_2",
+      "expect": "page_reward",
+      "intent": "选公会频道求助（源码点 HELP_2）"
+    },
+    {
+      "node": "ALAS_OS_ASH_HELP_1",
+      "expect": "page_reward",
+      "intent": "选好友求助（源码点 HELP_1）"
+    },
+    {
+      "node": "ALAS_OS_ASH_HELP_CONFIRM",
+      "expect": "page_reward",
+      "intent": "确认求助（源码点 HELP_CONFIRM）"
+    },
+    {
+      "node": "ALAS_OS_ASH_ASH_START",
+      "expect": "page_reward",
+      "intent": "开始信标战斗（源码 AshCombat.handle_battle_preparation 点 ASH_START）"
+    },
+    {
+      "node": "ALAS_OS_ASH_BATTLE_STATUS",
+      "expect": "page_reward",
+      "intent": "点战斗结算继续（源码 handle_battle_status 点 BATTLE_STATUS）"
+    },
+    {
+      "node": "ALAS_OS_ASH_BEACON_REWARD",
+      "expect": "page_reward",
+      "intent": "领取信标奖励（源码 _handle_ash_beacon_reward 点 BEACON_REWARD）"
+    },
+    {
+      "node": "ALAS_OS_ASH_ASH_QUIT",
+      "expect": "page_reward",
+      "intent": "退出信标页面（源码 _begin_meta 点 ASH_QUIT）"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "TASK_EVENTSTORY",
+  "entry": "page_event",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_EVENTSTORY_STORY_FIRST", "expect": "page_event", "intent": "点击 STORY_FIRST 进入第一段剧情"},
+    {"node": "ALAS_EVENTSTORY_STORY_MIDDLE", "expect": "page_event", "intent": "点击 STORY_MIDDLE 推进中段剧情"},
+    {"node": "ALAS_EVENTSTORY_STORY_LAST", "expect": "page_event", "intent": "点击 STORY_LAST 进入最后一段剧情"},
+    {"node": "ALAS_EVENTSTORY_BATTLE_MIDDLE", "expect": "page_event", "intent": "点击 BATTLE_MIDDLE 触发剧情战斗"},
+    {"node": "ALAS_HANDLER_STORY_SKIP", "expect": "page_event", "intent": "跳过剧情对话文本"},
+    {"node": "ALAS_EVENTSTORY_POPUP_RPG_STATUS", "expect": "page_event", "intent": "关闭 RPG 状态弹窗（活动 20250814）"},
+    {"node": "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_STORY", "expect": "page_event", "intent": "识别炼金术士联动剧情入口"},
+    {"node": "ALAS_EVENTSTORY_TEMPLATE_ALCHEMIST_BATTLE", "expect": "page_event", "intent": "识别炼金术士联动战斗入口"},
+    {"node": "ALAS_COMBAT_BATTLE_PREPARATION", "expect": "page_event", "intent": "剧情战斗进入编队页并出击"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_event", "intent": "剧情战斗结算领取物品"},
+    {"node": "ALAS_EVENTSTORY_REWARD_GOT", "expect": "page_event", "intent": "检测到 REWARD_GOT，判定剧情奖励已领"},
+    {"node": "ALAS_EVENTSTORY_STORY_FINISHED", "expect": "page_event", "intent": "检测到 STORY_FINISHED，判定剧情全部完成"}
+  ]
+}

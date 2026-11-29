@@ -1,0 +1,31 @@
+{
+  "id": "TASK_MEOWFFICER",
+  "entry": "page_meowfficer",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_BUY_ENTER", "expect": "page_meowfficer", "intent": "等待猫窝界面加载并进入购买入口"},
+    {"node": "ALAS_MEOWFFICER_OCR_MEOWFFICER", "expect": "page_meowfficer", "intent": "OCR 读取今日剩余购买次数"},
+    {"node": "ALAS_MEOWFFICER_OCR_MEOWFFICER_COINS", "expect": "page_meowfficer", "intent": "OCR 读取当前猫币数量"},
+    {"node": "ALAS_MEOWFFICER_OCR_MEOWFFICER_CHOOSE", "expect": "page_meowfficer", "intent": "OCR 读取购买数量档位"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_BUY_PREV", "expect": "page_meowfficer", "intent": "减少购买数量档位"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_BUY_NEXT", "expect": "page_meowfficer", "intent": "增加购买数量档位"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_BUY", "expect": "page_meowfficer", "intent": "点击购买猫箱"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_BUY_SKIP", "expect": "page_meowfficer", "intent": "跳过开箱动画"},
+    {"node": "ALAS_COMBAT_GET_ITEMS_1", "expect": "page_meowfficer", "intent": "开箱获得物品结算"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_FORT_RED_DOT", "expect": "page_meowfficer", "intent": "检测猫窝打工红点"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_FORT_ENTER", "expect": "page_meowfficer", "intent": "进入猫窝打工界面"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHECK", "expect": "page_meowfficer", "intent": "确认已处于打工界面"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_FORT_GET_XP_1", "expect": "page_meowfficer", "intent": "领取打工经验点"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_FORT_CHORE", "expect": "page_meowfficer", "intent": "执行打工杂务获取经验"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_ENTER", "expect": "page_meowfficer", "intent": "进入训练界面"},
+    {"node": "ALAS_MEOWFFICER_OCR_MEOWFFICER_CAPACITY", "expect": "page_meowfficer", "intent": "OCR 读取训练容量与剩余空位"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_COMPLETE", "expect": "page_meowfficer", "intent": "领取已完成训练的猫"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_START", "expect": "page_meowfficer", "intent": "点击开始训练/排队"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_TRAIN_FILL_QUEUE", "expect": "page_meowfficer", "intent": "填充训练队列空位"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_BOX_GRID_0_0", "expect": "page_meowfficer", "intent": "选择猫箱加入训练队列"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_ENTER", "expect": "page_meowfficer", "intent": "进入强化界面"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_FEED_CONFIRM", "expect": "page_meowfficer", "intent": "确认投喂猫箱"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_ENHANCE_CONFIRM", "expect": "page_meowfficer", "intent": "确认强化操作"},
+    {"node": "ALAS_MEOWFFICER_MEOWFFICER_CONFIRM", "expect": "page_meowfficer", "intent": "通用确认弹窗"}
+  ]
+}

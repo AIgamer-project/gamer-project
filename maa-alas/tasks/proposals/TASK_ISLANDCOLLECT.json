@@ -1,0 +1,18 @@
+{
+  "id": "TASK_ISLANDCOLLECT",
+  "entry": "page_island_manage",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_SELECT_ENTER", "expect": "page_island_manage", "intent": "在岛屿管理页进入采集选择界面"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_1", "expect": "page_island_manage", "intent": "选择第一个采集地点"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_LOCATION_2", "expect": "page_island_manage", "intent": "选择第二个采集地点"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_SELECT_CONFIRM", "expect": "page_island_manage", "intent": "确认所选采集地点"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_START_UNAVAILABLE", "expect": "page_island_manage", "intent": "检测到有可采集内容，开始按钮处于不可用态"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_0_0", "expect": "page_island_manage", "intent": "点第一个工作位进入船员坞"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CARD_GRIDS_0_0", "expect": "page_island_manage", "intent": "在船员坞选高心情角色"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHARACTER_CONFIRM", "expect": "page_island_manage", "intent": "确认角色选择"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_1_0", "expect": "page_island_manage", "intent": "点第二个工作位重复选人"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_WORKSLOT_GRID_2_0", "expect": "page_island_manage", "intent": "点第三个工作位重复选人"},
+    {"node": "ALAS_ISLAND_ISLAND_COLLECT_START", "expect": "page_island_manage", "intent": "点击开始采集并等待回到入口页签"}
+  ]
+}

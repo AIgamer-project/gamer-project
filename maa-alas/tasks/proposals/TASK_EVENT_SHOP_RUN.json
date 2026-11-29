@@ -1,0 +1,19 @@
+{
+  "id": "TASK_EVENT_SHOP_RUN",
+  "entry": "page_main",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_MAIN_GOTO_SHOP", "expect": "page_shop", "intent": "从主界面进入商店"},
+    {"node": "ALAS_UI_SHOP_CHECK", "expect": "page_shop", "intent": "确认商店页已加载"},
+    {"node": "ALAS_UI_SHOP_GOTO_MUNITIONS", "expect": "page_munitions", "intent": "等待军需在位，否则点入口切换"},
+    {"node": "ALAS_SHOP_NAV_GENERAL", "expect": "page_shop", "intent": "检测综合商店标签是否出现"},
+    {"node": "ALAS_SHOP_EVENT_NO_NAV_EVENT_CHECK", "expect": "page_shop", "intent": "没有活动商店则结束任务"},
+    {"node": "ALAS_SHOP_NAV_EVENT", "expect": "page_shop", "intent": "从综合商店切到活动商店标签"},
+    {"node": "ALAS_SHOP_EVENT_SHOP_EVENT_DEADLINE", "expect": "page_shop", "intent": "读取活动截止日期判断剩余时间"},
+    {"node": "ALAS_SHOP_EVENT_EVENT_SHOP_SCROLL_AREA", "expect": "page_shop", "intent": "滚动商品区做全量扫描"},
+    {"node": "ALAS_SHOP_EVENT_TEMPLATE_COST_PRICE_BACKGROUND", "expect": "page_shop", "intent": "按价格背景模板定位商品格"},
+    {"node": "ALAS_SHOP_EVENT_SHOP_OCR_BALANCE_SECOND", "expect": "page_shop", "intent": "读取活动货币余额以计算可换数量"},
+    {"node": "ALAS_SHOP_EVENT_SHOP_EVENT_BUY_CONFIRM", "expect": "page_shop", "intent": "确认兑换所选商品"},
+    {"node": "ALAS_UI_SHOP_BACK_ARROW", "expect": "page_main", "intent": "全部商店处理完返回主界面"}
+  ]
+}

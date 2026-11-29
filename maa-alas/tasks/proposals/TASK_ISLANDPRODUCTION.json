@@ -1,0 +1,24 @@
+{
+  "id": "TASK_ISLANDPRODUCTION",
+  "entry": "page_island_manage",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_ISLAND_MANAGE_CHECK", "expect": "page_island_manage", "intent": "确保处于岛屿管理页并切到生产页签"},
+    {"node": "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_ANCHOR_ICON", "expect": "page_island_manage", "intent": "识别生产页签锚点确认生产页已加载"},
+    {"node": "ALAS_ISLAND_ISLAND_PRODUCTION_RECEIVE", "expect": "page_island_manage", "intent": "领取已完成生产槽位的奖励"},
+    {"node": "ALAS_ISLAND_ISLAND_CLICK_SAFE_AREA", "expect": "page_island_manage", "intent": "点安全区关闭角色选择弹窗回到生产页"},
+    {"node": "ALAS_ISLAND_ISLAND_PRODUCTION_RERUN", "expect": "page_island_manage", "intent": "出现再运行提示时点安全区关闭"},
+    {"node": "ALAS_UI_ISLAND_GOTO_ISLAND_SHOP", "expect": "page_island_shop", "intent": "渔场有空槽时前往岛屿商店兑换鱼肉"},
+    {"node": "ALAS_UI_ISLAND_SHOP_CHECK", "expect": "page_island_shop", "intent": "确认已进入岛屿商店"},
+    {"node": "ALAS_ISLAND_HANDLER_EXCHANGE_FISH_GRID_0_0", "expect": "page_island_shop", "intent": "选择要兑换的鱼肉格子"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_SELECT_ALL", "expect": "page_island_shop", "intent": "全选可兑换数量"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_TOTAL_AMOUNT", "expect": "page_island_shop", "intent": "确认兑换总量"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_CONFIRM", "expect": "page_island_shop", "intent": "确认兑换鱼肉"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_EXCHANGE_CLEAR", "expect": "page_island_shop", "intent": "清空兑换界面"},
+    {"node": "ALAS_ISLAND_TEMPLATE_ISLAND_PRODUCTION_SLOT_EMPTY", "expect": "page_island_manage", "intent": "回到生产页识别空槽位"},
+    {"node": "ALAS_ISLAND_ISLAND_PRODUCTION_SELECT_CHARACTER", "expect": "page_island_manage", "intent": "点空槽位进入角色选择"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CARD_GRIDS_0_0", "expect": "page_island_manage", "intent": "在船员坞选生产角色"},
+    {"node": "ALAS_ISLAND_HANDLER_ISLAND_DOCK_CHARACTER_CONFIRM", "expect": "page_island_manage", "intent": "确认角色并进入配方页"},
+    {"node": "ALAS_ISLAND_ISLAND_PRODUCTION_RUNNING", "expect": "page_island_manage", "intent": "确认生产已开始运行"}
+  ]
+}

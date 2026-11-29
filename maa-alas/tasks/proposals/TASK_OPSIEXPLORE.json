@@ -1,0 +1,62 @@
+{
+  "id": "TASK_OPSIEXPLORE",
+  "entry": "page_os",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_OS_MAP_GOTO_GLOBE",
+      "expect": "page_os",
+      "intent": "从当前大地图退到海图以选择目标区域（源码 globe_goto(zone) 前置）"
+    },
+    {
+      "node": "ALAS_OS_GLOBE_GOTO_MAP",
+      "expect": "page_os",
+      "intent": "从海图进入待探索区域的大地图（源码 globe_goto(zone, stop_if_safe=True)）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_STORAGE_ENTER",
+      "expect": "page_os",
+      "intent": "打开仓库准备取调谐样本（源码 tuning_sample_use，无特殊雷达时执行）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_STORAGE_USE",
+      "expect": "page_os",
+      "intent": "使用调谐样本强化探索舰队（源码 tuning_sample_use）"
+    },
+    {
+      "node": "ALAS_OS_FLEET_CHOOSE",
+      "expect": "page_os",
+      "intent": "切换为配置的探索舰队（源码 fleet_set(OpsiFleet_Fleet)）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_ENTER",
+      "expect": "page_os",
+      "intent": "打开作战指令面板（源码 os_order_execute）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_SCAN",
+      "expect": "page_os",
+      "intent": "执行侦察扫描（源码 recon_scan=not SpecialRadar）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_SUBMARINE",
+      "expect": "page_os",
+      "intent": "按配置呼叫潜艇支援（源码 submarine_call=OpsiFleet_Submarine）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_CHECK",
+      "expect": "page_os",
+      "intent": "确认执行作战指令（源码 os_order_execute 提交）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_AUTO_SEARCH_OS_MAP_OPTION_ON",
+      "expect": "page_os",
+      "intent": "开启大世界自律搜索（源码 run_auto_search()）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD",
+      "expect": "page_os",
+      "intent": "领取自律搜索结算奖励（源码 handle_after_auto_search）"
+    }
+  ]
+}

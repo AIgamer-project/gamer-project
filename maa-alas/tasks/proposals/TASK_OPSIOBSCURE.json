@@ -1,0 +1,77 @@
+{
+  "id": "TASK_OPSIOBSCURE",
+  "entry": "page_os",
+  "success_outcome": "reached",
+  "steps": [
+    {
+      "node": "ALAS_OS_HANDLER_ACTION_POINT_REMAIN",
+      "expect": "page_os",
+      "intent": "查看行动力余量（源码 cl1_ap_preserve）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ACTION_POINT_GRID_0_0",
+      "expect": "page_os",
+      "intent": "消耗行动力至保留值（源码 cl1_ap_preserve 使用行动力道具）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_STORAGE_ENTER",
+      "expect": "page_os",
+      "intent": "打开仓库（源码 storage_get_next_item('OBSCURE')）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_TEMPLATE_STORAGE_OBSCURE",
+      "expect": "page_os",
+      "intent": "筛选迷雾坐标道具（源码 OBSCURE 类型筛选）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_STORAGE_COORDINATE_CHECKOUT",
+      "expect": "page_os",
+      "intent": "确认取出坐标道具（源码 storage_get_next_item 取出坐标）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_STORAGE_USE",
+      "expect": "page_os",
+      "intent": "使用坐标道具进入迷雾区域（源码 storage_get_next_item 的使用分支）"
+    },
+    {
+      "node": "ALAS_OS_FLEET_CHOOSE",
+      "expect": "page_os",
+      "intent": "设置清除舰队（源码 fleet_set(OpsiFleet_Fleet)）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_ENTER",
+      "expect": "page_os",
+      "intent": "打开作战指令（源码 os_order_execute(recon_scan=True)）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_SCAN",
+      "expect": "page_os",
+      "intent": "执行侦察扫描（源码 recon_scan=True）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_SUBMARINE",
+      "expect": "page_os",
+      "intent": "按配置呼叫潜艇（源码 submarine_call=OpsiFleet_Submarine）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_ORDER_CHECK",
+      "expect": "page_os",
+      "intent": "确认执行指令（源码 os_order_execute 提交）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_AUTO_SEARCH_OS_MAP_OPTION_ON",
+      "expect": "page_os",
+      "intent": "开启自律搜索（源码 run_auto_search(rescan='current')）"
+    },
+    {
+      "node": "ALAS_OS_HANDLER_AUTO_SEARCH_REWARD",
+      "expect": "page_os",
+      "intent": "领取自律搜索奖励（源码 run_auto_search 结算）"
+    },
+    {
+      "node": "ALAS_OS_MAP_EXIT",
+      "expect": "page_os",
+      "intent": "退出迷雾地图（源码 map_exit()）"
+    }
+  ]
+}

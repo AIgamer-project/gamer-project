@@ -1,0 +1,23 @@
+{
+  "id": "TASK_SHOP_ONCE",
+  "entry": "page_munitions",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_SHOP_NAV_GENERAL", "expect": "page_munitions", "intent": "run_once 先切到常规商城导航"},
+    {"node": "ALAS_SHOP_TAB_MERIT", "expect": "page_munitions", "intent": "切到功勋标签，运行 MeritShop"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM", "expect": "page_munitions", "intent": "功勋商店购买确认"},
+    {"node": "ALAS_SHOP_NAV_GENERAL", "expect": "page_munitions", "intent": "回到常规商城导航"},
+    {"node": "ALAS_SHOP_TAB_GUILD", "expect": "page_munitions", "intent": "切到公会标签，运行 GuildShop"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM", "expect": "page_munitions", "intent": "公会商店购买确认"},
+    {"node": "ALAS_SHOP_NAV_MONTHLY", "expect": "page_munitions", "intent": "切到月度导航，运行 CoreShop"},
+    {"node": "ALAS_SHOP_TAB_CORE_MONTHLY", "expect": "page_munitions", "intent": "切到核心月度商店标签"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT", "expect": "page_munitions", "intent": "核心商店进入数量确认界面"},
+    {"node": "ALAS_SHOP_AMOUNT_MAX", "expect": "page_munitions", "intent": "核心商店数量调到最大"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM_AMOUNT", "expect": "page_munitions", "intent": "确认数量完成核心商店购买"},
+    {"node": "ALAS_SHOP_NAV_MONTHLY", "expect": "page_munitions", "intent": "保持月度导航，准备勋章商店"},
+    {"node": "ALAS_SHOP_TAB_MEDAL", "expect": "page_munitions", "intent": "切到勋章标签，运行 MedalShop"},
+    {"node": "ALAS_SHOP_MEDAL_SHOP_SCROLL_AREA_250814", "expect": "page_munitions", "intent": "滚动勋章商店列表寻找商品"},
+    {"node": "ALAS_SHOP_SHOP_BUY_CONFIRM", "expect": "page_munitions", "intent": "勋章商店购买确认"},
+    {"node": "ALAS_UI_SHOP_BACK_ARROW", "expect": "page_munitions", "intent": "四个商店完成后退出商城"}
+  ]
+}

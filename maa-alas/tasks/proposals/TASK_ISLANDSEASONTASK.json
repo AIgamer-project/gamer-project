@@ -1,0 +1,12 @@
+{
+  "id": "TASK_ISLANDSEASONTASK",
+  "entry": "page_island_season",
+  "success_outcome": "reached",
+  "steps": [
+    {"node": "ALAS_UI_ISLAND_SEASON_CHECK", "expect": "page_island_season", "intent": "确保处于赛季页"},
+    {"node": "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_REWARD", "expect": "page_island_season", "intent": "识别赛季任务奖励图标以定位任务行"},
+    {"node": "ALAS_ISLAND_ISLAND_SEASON_TASK_RECEIVE_ALL", "expect": "page_island_season", "intent": "一键领取赛季任务奖励"},
+    {"node": "ALAS_ISLAND_ISLAND_SEASON_TASK_SCROLL_AREA", "expect": "page_island_season", "intent": "滚动扫描未完成赛季任务"},
+    {"node": "ALAS_ISLAND_TEMPLATE_ISLAND_SEASON_TASK_OBTAINED", "expect": "page_island_season", "intent": "检测到已领取任务后提前停止扫描"}
+  ]
+}
