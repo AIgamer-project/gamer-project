@@ -52,6 +52,14 @@ def main():
     elif mode == "unknown":
         r = call("device.nonexistent")
         OUT.write(P.encode({"t":"res","id":"h1","ok":False,"error":"unknown op -> "+str(r.get("error"))}).decode()); OUT.flush()
+    elif mode == "spawn":
+        import subprocess
+        try:
+            subprocess.run(["adb", "devices"], timeout=2)
+            err = "spawn NOT blocked"
+        except Exception as exc:
+            err = "spawn blocked: " + type(exc).__name__
+        OUT.write(P.encode({"t":"res","id":"h1","ok":"blocked" in err,"result":{"steps":0,"note":err}}).decode()); OUT.flush()
     elif mode == "hang":
         time.sleep(30)
         OUT.write(P.encode({"t":"res","id":"h1","ok":True,"result":{"steps":0}}).decode()); OUT.flush()
@@ -116,6 +124,37 @@ def main():
         rc, out, log = run(manifest, "hang", extra=("--max-seconds", "2"))
         check("超时被宿主打断", out is not None and not out["ok"]
               and "timeout" in (out or {}).get("error", ""), str(out))
+
+        # 沙箱：forbid_shell 之后 subprocess 必须抛
+        probe = ("import sys; sys.path.insert(0, %r); from sandbox import forbid_shell; "
+                 "forbid_shell(); import subprocess\n"
+                 "try:\n subprocess.run(['adb','devices'])\n print('NOT-BLOCKED')\n"
+                 "except Exception as exc: print('BLOCKED', type(exc).__name__)") % HERE
+        proc = subprocess.run([sys.executable, "-c", probe], capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", timeout=60)
+        check("插件的 subprocess 被沙箱拦住", "BLOCKED" in proc.stdout, proc.stdout + proc.stderr)
+
+        # 多开：两份实例清单，各自独立插件进程与设备连接
+        inst_path = os.path.join(tmp, "instances.json")
+        with open(inst_path, "w", encoding="utf-8") as fp:
+            json.dump({"instances": [
+                {"id": "slot1", "serial": "emulator-5554"},
+                {"id": "slot2", "serial": "127.0.0.1:7555"},
+                {"id": "slot3", "serial": "127.0.0.1:7556"},
+            ]}, fp)
+        env = dict(os.environ, FAKE_MODE="ok")
+        proc = subprocess.run([sys.executable, HOST, "--manifest", manifest, "--task", "demo",
+                               "--fake-device", "--instances", inst_path, "--max-seconds", "10"],
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", env=env, timeout=180)
+        line = next((l for l in proc.stdout.splitlines() if l.startswith("RESULT ")), "")
+        multi = json.loads(line[7:]) if line else None
+        check("多开三实例全部 ok", bool(multi) and multi["ok"]
+              and multi["instances"] == 3
+              and all(r["ok"] for r in multi["results"]), str(multi)[:300])
+        check("多开实例互不串", bool(multi)
+              and {r["instance"] for r in multi["results"]} == {"slot1", "slot2", "slot3"},
+              str(multi)[:300])
 
     print("plugin_host_test: %s  (%d checks)" % ("PASS" if not FAILED else "FAIL", COUNT[0]))
     return 0 if not FAILED else 1

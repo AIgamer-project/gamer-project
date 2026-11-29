@@ -114,7 +114,10 @@ class AdbDevice(object):
 
 # ---------------------------------------------------------------- 宿主
 class Host(object):
-    def __init__(self, manifest, device, dry=False, max_actions=400, verbose=False):
+    def __init__(self, manifest, device, dry=False, max_actions=400, verbose=False,
+                 instance="default", config_name=None):
+        self.instance = instance
+        self.config_name = config_name
         self.manifest = manifest
         self.device = device
         self.dry = dry
@@ -164,6 +167,9 @@ class Host(object):
                            self.manifest.get("cwd", "."))
         env = dict(os.environ)
         env["PLUGIN_TASK"] = task
+        env["INSTANCE_ID"] = self.instance
+        if self.config_name:
+            env["INSTANCE_CONFIG"] = self.config_name
         # 契约包（protocol.py）随宿主一起供给插件，插件不必猜宿主路径
         env["PYTHONPATH"] = HERE + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
         env.pop("PROJDB_DB", None)
@@ -253,12 +259,13 @@ class Host(object):
         result["actions"] = self.actions
         result["budget_hit"] = self.budget_hit
         result["exit"] = proc.returncode
+        result["instance"] = self.instance
         result["tail"] = tail[-6:]
         return result
 
 
-def write_ledger(path, task, ok, steps):
-    entry_key = "%s|plugin:alas|%s" % (time.strftime("%Y-%m-%d"), task)
+def write_ledger(path, task, ok, steps, instance="default"):
+    entry_key = "%s|plugin:alas:%s|%s" % (time.strftime("%Y-%m-%d"), instance, task)
     data = {"schema": 2, "entries": {}}
     if os.path.isfile(path):
         try:
@@ -293,6 +300,7 @@ def main():
     ap.add_argument("--serial", default=os.environ.get("ALAS_SERIAL") or "127.0.0.1:16384")
     ap.add_argument("--package", default=os.environ.get("ALAS_PACKAGE") or "com.bilibili.azurlane")
     ap.add_argument("--activity", default="com.manjuu.azurlane.MainActivity")
+    ap.add_argument("--instances", default=None, help="多开实例清单 JSON")
     ap.add_argument("--ledger", default=None)
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
@@ -304,24 +312,56 @@ def main():
         print("RESULT " + json.dumps({"ok": False, "error": "manifest api != plugin-v1"}))
         return 2
 
-    if args.fake_device:
-        device = FakeDevice()
+    # 实例清单：--instances 文件 > 单个 --serial
+    if args.instances:
+        with open(args.instances, encoding="utf-8") as fp:
+            instances = json.load(fp)
+        if isinstance(instances, dict):
+            instances = instances.get("instances", [])
     else:
-        device = AdbDevice(args.adb, args.serial)
-        device.package, device.activity = args.package, args.activity
-        args.serial = device.serial
+        instances = [{"id": "default", "serial": args.serial,
+                      "package": args.package, "activity": args.activity,
+                      "config": None}]
 
-    host = Host(manifest, device, dry=args.dry, max_actions=args.max_actions, verbose=args.verbose)
     limits = manifest.get("limits") or {}
     max_seconds = min(args.max_seconds, int(limits.get("max_seconds", args.max_seconds)))
-    result = host.run(args.task, {"dry": args.dry}, max_seconds)
 
-    if args.ledger and not args.fake_device:
-        write_ledger(args.ledger, args.task, result["ok"], result["steps"])
-        result["ledger"] = args.ledger
+    def run_one(inst):
+        if args.fake_device:
+            device = FakeDevice()
+        else:
+            device = AdbDevice(args.adb, inst.get("serial") or args.serial)
+            device.package = inst.get("package") or args.package
+            device.activity = inst.get("activity") or args.activity
+        host = Host(manifest, device, dry=args.dry, max_actions=args.max_actions,
+                    verbose=args.verbose, instance=inst.get("id", "default"),
+                    config_name=inst.get("config"))
+        result = host.run(args.task, {"dry": args.dry}, max_seconds)
+        result["serial"] = getattr(device, "serial", inst.get("serial"))
+        if args.ledger and not args.fake_device:
+            write_ledger(args.ledger, args.task, result["ok"], result["steps"],
+                         inst.get("id", "default"))
+            result["ledger"] = args.ledger
+        return result
 
-    print("RESULT " + json.dumps(result, ensure_ascii=False))
-    return 0 if result["ok"] else 1
+    if len(instances) == 1:
+        results = [run_one(instances[0])]
+    else:
+        # 多开：每个实例一个独立插件进程 + 独立 adb 连接，互不共享状态
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=len(instances)) as pool:
+            results = [f.result() for f in
+                       [pool.submit(run_one, inst) for inst in instances]]
+
+    if len(results) == 1:
+        result = results[0]
+        print("RESULT " + json.dumps(result, ensure_ascii=False))
+        return 0 if result["ok"] else 1
+
+    summary = {"ok": all(r["ok"] for r in results), "task": args.task,
+               "instances": len(results), "results": results}
+    print("RESULT " + json.dumps(summary, ensure_ascii=False))
+    return 0 if summary["ok"] else 1
 
 
 if __name__ == "__main__":

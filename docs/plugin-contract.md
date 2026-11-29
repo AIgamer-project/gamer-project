@@ -57,6 +57,37 @@ tools/plugin_host/
   test_plugin_host.py
 ```
 
+## 多开（多实例）
+
+一个"实例"= (serial, package, config)。宿主按实例清单并发拉起插件：
+
+```json
+{"instances": [
+  {"id": "slot1", "serial": "emulator-5554", "config": "bridge_slot1"},
+  {"id": "slot2", "serial": "127.0.0.1:7555",  "config": "bridge_slot2"}
+]}
+```
+
+```bash
+python host.py --manifest plugins/alas/manifest.json --task freebies --instances instances.json
+```
+
+- 每个实例：一个独立插件进程 + 一条独立 adb 连接 + 独立动作预算 + **独立台账键**
+  （`date|plugin:alas:<instance>|task`）；
+- 插件通过环境变量 `INSTANCE_ID` / `INSTANCE_CONFIG` 得到自己的身份与配置，
+  互不共享内存、不共享序列号；
+- 宿主自动发现设备：写死的 serial 不在线时落到在线设备（MuMu 端口会在 16384/7555/emulator-5554 间漂移）。
+
+实测（2026-11-29，两台 MuMu 同时开）：slot1=`emulator-5554`、slot2=`127.0.0.1:7555`，
+各跑 19 个动作、台账两条独立记录（都停在 cnocr OCR 墙）。
+
+## 沙箱：让"插件碰 adb"变成做不到
+
+契约不是口头承诺：插件在执行任务前调用 `sandbox.forbid_shell()`，
+之后 `subprocess.*` / `os.system` / `os.popen` 一律抛 RuntimeError。
+想放行（插件自己要拉子服务）设 `PLUGIN_ALLOW_SUBPROCESS=1`。
+自测里有一条"插件的 subprocess 被沙箱拦住"。
+
 ## 与三条路线的关系
 
 | 路线 | 谁执行 | 是否走插件 |

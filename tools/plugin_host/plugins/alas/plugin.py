@@ -257,7 +257,11 @@ except Exception as exc:                          # 预热失败不致命：运�
     print("[plugin] preload failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr, flush=True)
 
 
+from sandbox import forbid_shell  # noqa: E402  契约：设备动作只能走宿主 RPC
+
+
 def main():
+    insert_marker_unused = None
     rpc = Rpc()
     manifest_tasks = []
     try:
@@ -287,7 +291,11 @@ def main():
 
         try:
             stage("preloaded")
-            conf = _PRE.get("conf") or bridge_conf.defaults()
+            conf = dict(_PRE.get("conf") or bridge_conf.defaults())
+            # 多开：每个实例读自己的配置（Serial/参数互不串）
+            if os.environ.get("INSTANCE_CONFIG"):
+                conf["config"] = os.environ["INSTANCE_CONFIG"]
+                bridge_conf.ensure_bridge_config(conf)
             sys.path.insert(0, conf["alas_root"])
             os.chdir(conf["alas_root"])
             _reg = _PRE.get("registry")
@@ -337,6 +345,7 @@ def main():
                 print("[plugin] prep failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr)
 
             stage("before-run")
+            forbid_shell()          # 到这里之后，插件再也调不到 adb/subprocess
             obj.run()
             stage("run-done")
             out["ok"] = True
