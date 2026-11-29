@@ -1,9 +1,9 @@
 {
   "name": "alas",
-  "api": "plugin-v1",
+  "api": "sidecar-v1",
   "exec": [
     "python",
-    "plugin.py"
+    "sidecar.py"
   ],
   "cwd": ".",
   "capabilities": [
