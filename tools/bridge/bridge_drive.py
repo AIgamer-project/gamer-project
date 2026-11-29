@@ -33,13 +33,43 @@ SERIAL = "127.0.0.1:16384"
 
 TASKS = {
     "daily":      ("module.daily.daily", "Daily", "Daily"),
-    "commission": ("module.commission.commission", "Commission", "Commission"),
-    "research":   ("module.research.research", "Research", "Research"),
+    "commission": ("module.commission.commission", "RewardCommission", "Commission"),
+    "research":   ("module.research.research", "RewardResearch", "Research"),
     "exercise":   ("module.exercise.exercise", "Exercise", "Exercise"),
-    "dorm":       ("module.dorm.dorm", "Dorm", "Dorm"),
+    "dorm":       ("module.dorm.dorm", "RewardDorm", "Dorm"),
     "freebies":   ("module.freebies.freebies", "Freebies", "Freebies"),
-    "tactical":   ("module.tactical.tactical", "Tactical", "Tactical"),
+    "tactical":   ("module.tactical.tactical_class", "RewardTacticalClass", "Tactical"),
 }
+try:                              # 优先用 ALAS 自己的映射（alas.py），防止名字漂移
+    import registry as _reg
+    for _t, _mc in _reg.load().items():
+        TASKS.setdefault(_t, (_mc[0], _mc[1], _reg.config_task(_t)))
+except Exception as _exc:
+    print("registry fallback: %s" % _exc, file=sys.stderr)
+
+
+def instantiate(cls, cfg, dev):
+    """不同 ALAS 任务类的 __init__ 不一样，统一在这里兼容。
+
+    优先直接注入 device；不行就按 ModuleBase.__init__ 的语义手工初始化，
+    避免它自己 new 一个真 Device（那会去连 adb、抢控制器）。
+    """
+    for kwargs in ({"config": cfg, "device": dev}, {"config": cfg, "device": dev, "task": None}):
+        try:
+            return cls(**kwargs)
+        except TypeError:
+            continue
+    obj = cls.__new__(cls)
+    obj.config = cfg
+    obj.device = dev
+    obj.interval_timer = {}
+    early = getattr(obj, "early_ocr_import", None)
+    if callable(early):
+        try:
+            early()
+        except Exception:
+            pass
+    return obj
 
 
 def adb(*args, timeout=30):
@@ -115,7 +145,7 @@ def main():
     dev = BridgeDevice(first, blocking=not args.dry)
     cfg = AzurLaneConfig(args.config, task=cfg_task)
     mod = __import__(mod_path, fromlist=[cls_name])
-    obj = getattr(mod, cls_name)(cfg, device=dev)
+    obj = instantiate(getattr(mod, cls_name), cfg, dev)
 
     err = {}
 

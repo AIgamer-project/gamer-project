@@ -75,7 +75,6 @@ def flatten(schema):
 def apply_config(config_name, user_json):
     """把用户 JSON（{Group_Option: value} 或 {group:{option:value}}）写进 config/<name>.json。"""
     from module.config.config import AzurLaneConfig
-    from module.config.utils import deep_iter, dict_to_kv  # noqa: F401
 
     cfg = AzurLaneConfig(config_name, task=None)
     flat = {}
@@ -89,8 +88,12 @@ def apply_config(config_name, user_json):
     applied, rejected = {}, {}
     for key, value in flat.items():
         try:
-            cfg.modify(key, value)
-            applied[key] = value
+            setattr(cfg, key, value)          # AzurLaneConfig.__setattr__ 内部会校验并落盘到内存
+            back = getattr(cfg, key, None)
+            if str(back) != str(value):
+                rejected[key] = "回读不一致: %r != %r" % (back, value)
+            else:
+                applied[key] = value
         except Exception as exc:
             rejected[key] = "%s: %s" % (type(exc).__name__, exc)
     cfg.save()
@@ -111,7 +114,7 @@ def main():
         return 0
 
     if args.apply:
-        with open(args.apply, encoding="utf-8") as fp:
+        with open(args.apply, encoding="utf-8-sig") as fp:   # 容忍记事本/PowerShell 写的 BOM
             user = json.load(fp)
         print("RESULT " + json.dumps(apply_config(args.config, user), ensure_ascii=False))
         return 0

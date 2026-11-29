@@ -58,8 +58,31 @@ def build(task, image, config_name):
 
     mod = __import__(mod_path, fromlist=[cls_name])
     cls = getattr(mod, cls_name)
-    obj = cls(cfg, device=dev)
+    obj = instantiate(cls, cfg, dev)
     return obj, dev
+
+
+def instantiate(cls, cfg, dev):
+    """不同 ALAS 任务类的 __init__ 不一样，统一在这里兼容。
+
+    优先直接注入 device；不行就按 ModuleBase.__init__ 的语义手工初始化，
+    避免它自己 new 一个真 Device（那会去连 adb、抢控制器）。
+    """
+    try:
+        return cls(cfg, device=dev)
+    except TypeError:
+        pass
+    obj = cls.__new__(cls)
+    obj.config = cfg
+    obj.device = dev
+    obj.interval_timer = {}
+    early = getattr(obj, "early_ocr_import", None)
+    if callable(early):
+        try:
+            early()
+        except Exception:
+            pass
+    return obj
 
 
 def main():
