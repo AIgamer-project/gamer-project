@@ -31,6 +31,8 @@ SERIAL = CONF["serial"]
 PACKAGE = CONF["package"]
 ACTIVITY = CONF["activity"]
 
+bridge_conf.install_shims()                # ALAS 老形状 vs 新依赖，先兜平再 import
+
 from alas_stub import StubDevice  # noqa: E402  纯 stdlib，不拖 cv2
 
 TASKS = {

@@ -38,6 +38,46 @@ def defaults():
     }
 
 
+def install_shims():
+    """兜平 ALAS 0.4.8 与当代依赖库的 import 形状差异。
+
+    桥从不实例化真实的 ALAS Device，这些模块只要"能 import"即可：
+      - ALAS 期望 `uiautomator2.init` 子模块（现代版本已移除）；
+      - 若还有别的形状差异，同样在这里补，而不是去 pin 一堆旧版本。
+    """
+    import sys
+    import tempfile
+    import types
+
+    import logging
+
+    try:
+        import uiautomator2 as u2
+    except Exception:
+        return
+
+    if not hasattr(u2, "logger"):
+        u2.logger = logging.getLogger("uiautomator2")
+    if not hasattr(u2, "version"):
+        u2.version = types.SimpleNamespace(__atx_agent_version__="")
+    if not hasattr(u2, "init"):
+        mod = types.ModuleType("uiautomator2.init")
+        mod.appdir = os.path.join(tempfile.gettempdir(), "uiautomator2cache")
+        mod.GITHUB_BASEURL = ""
+        mod.setup_logger = lambda *a, **k: u2.logger
+
+        class Initer(object):
+            """ALAS 只做 PatchedIniter(u2.init.Initer) 的基类，从不真的初始化设备。"""
+            abis = []
+
+            def __init__(self, *args, **kwargs):
+                pass
+
+        mod.Initer = Initer
+        u2.init = mod
+        sys.modules.setdefault("uiautomator2.init", mod)
+
+
 def ensure_bridge_config(conf, template="template.json"):
     """生成/刷新 ALAS 侧配置 config/bridge.json。
 
