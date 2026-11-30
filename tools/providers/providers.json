@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "providers": [
+    {
+      "id": "maa-core",
+      "kind": "mcp-stdio",
+      "desc": "MaaFramework C++ 执行核心（34 原语，stdio JSON-RPC）",
+      "exec": ["maa-mcp/build/maa_mcp_server.exe"],
+      "capabilities": ["screenshot", "click", "swipe", "key", "page", "goto", "route", "task", "plan", "trace", "usage", "guard"],
+      "optional": true,
+      "health": {"probe": "--help"}
+    },
+    {
+      "id": "alas-sidecar",
+      "kind": "sidecar",
+      "desc": "ALAS 本体侧车（独立解释器，device.* RPC 回宿主）",
+      "manifest": "tools/sidecar/executors/alas/manifest.json",
+      "optional": true
+    },
+    {
+      "id": "demo-sidecar",
+      "kind": "sidecar",
+      "desc": "最小侧车示例（验证宿主不特判某一家）",
+      "manifest": "tools/sidecar/executors/demo/manifest.json",
+      "optional": true
+    },
+    {
+      "id": "web-ui",
+      "kind": "web",
+      "desc": "pywebio 本地界面（浏览器打开，不需要 Electron）",
+      "exec": ["python", "tools/alas_ui/alas_ui_boot.py"],
+      "optional": true
+    },
+    {
+      "id": "agent",
+      "kind": "python-agent",
+      "desc": "独立智能体模块（LangGraph + MCP 客户端；与核心只通过 MCP 说话）",
+      "path": "tools/agent",
+      "optional": false
+    }
+  ]
+}

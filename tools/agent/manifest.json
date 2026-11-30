@@ -1,0 +1,13 @@
+{
+  "id": "agent",
+  "kind": "python-agent",
+  "version": "0.1.0",
+  "entry": "agent_loop.py",
+  "requires": [
+    {"provider": "maa-core", "optional": true,
+     "why": "核心不在线时降级：只做静态分析，不去点设备"}
+  ],
+  "capabilities_used": ["page", "screenshot", "goto", "route", "task"],
+  "contract": "只走 MCP（stdio JSON-RPC）；不链接 C++、不 import 核心源码、不直接调 adb",
+  "state": "无自有状态；证据写回核心的 episodes/trace，决策记录在 agent 侧 trace"
+}
