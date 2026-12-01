@@ -5,10 +5,37 @@
       "id": "maa-core",
       "kind": "mcp-stdio",
       "desc": "MaaFramework C++ 执行核心（34 原语，stdio JSON-RPC）",
-      "exec": ["maa-mcp/build/maa_mcp_server.exe"],
-      "capabilities": ["screenshot", "click", "swipe", "key", "page", "goto", "route", "task", "plan", "trace", "usage", "guard"],
+      "exec": [
+        "maa-mcp/build/maa_mcp_server.exe"
+      ],
+      "capabilities": [
+        "screenshot",
+        "click",
+        "swipe",
+        "key",
+        "page",
+        "goto",
+        "route",
+        "task",
+        "plan",
+        "trace",
+        "usage",
+        "guard"
+      ],
       "optional": true,
-      "health": {"probe": "--help"}
+      "health": {
+        "probe": "--help"
+      }
+    },
+    {
+      "id": "gameragent",
+      "kind": "python-agent",
+      "desc": "未来的游戏智能体（fork 的 Hermes + gamer profile；只通过 MCP 调核心）",
+      "path": "gameragent",
+      "optional": true,
+      "requires": [
+        "maa-core"
+      ]
     },
     {
       "id": "alas-sidecar",
@@ -28,7 +55,10 @@
       "id": "web-ui",
       "kind": "web",
       "desc": "pywebio 本地界面（浏览器打开，不需要 Electron）",
-      "exec": ["python", "tools/alas_ui/alas_ui_boot.py"],
+      "exec": [
+        "python",
+        "tools/alas_ui/alas_ui_boot.py"
+      ],
       "optional": true
     },
     {

@@ -1,0 +1,25 @@
+# gamer 专属配置片段（合并进 Hermes 的 config.yaml，不要整份替换）
+
+# 执行核心：MaaFramework C++ 核心，34 个 maa_* 原语
+mcp_servers:
+  maacore:
+    command: F:/Project/maaproject/maa-mcp/build/maa_mcp_server.exe
+    args:
+      - --framework-dir
+      - F:/Project/maaproject/runtime/bin
+    enabled: true
+
+# agent 侧只读起步：先给观察类工具，动作类工具在验收后再放开
+# （对应的工具名由核心的 tools/list 决定：maa_page / maa_screenshot / maa_goto / maa_route /
+#   maa_click_node / maa_run_task / maa_trace …）
+agent:
+  toolsets:
+    allow:
+      - maa_page
+      - maa_screenshot
+      - maa_route
+      - maa_trace
+      - maa_status
+    deny:
+      - maa_start_emulator
+      - maa_stop_emulator

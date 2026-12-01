@@ -32,3 +32,7 @@ venv/
 *.log
 *.bak
 *.bak-*
+
+# gameragent：fork 的 Hermes 核心（自带 git，不入本仓库历史）
+/gameragent/hermes-core/
+/gameragent/**/node_modules/

@@ -18,6 +18,21 @@
 | 侧车宿主（ALAS 多开） | ✅ 清单 v2、能力白名单、沙箱禁 subprocess、双实例并发 |
 | 覆盖缺口 | ⚠️ 页面图反向边不全、部分任务未编译（见 `docs/coverage.md`） |
 
+## 目录结构
+
+```
+maa-mcp/        C++ 执行核心（34 原语，MCP stdio）+ Runner/队列/状态 CLI
+maa-alas/       L1 图/台账/编译闸门/覆盖率/产物包（pack.py）
+tools/
+  sidecar/      侧车宿主 + 侧车协议（ALAS 本体以独立进程运行；可多实例）
+  alas2maa/     ALAS 资源 → MAA pipeline 转换器（含 CFG 中文翻译）
+  providers/    模块注册表（core / sidecar / ui / agent 都是可拆 provider）
+  agent/        最小 agent 骨架（MCP stdio 客户端，验证边界）
+gameragent/     未来的游戏智能体：fork 的 Hermes（hermes-core/，不入本仓库历史）
+                + profile/（gamer 技能与配置）+ bridge/（MCP 接线）
+docs/           设计文档（ADR-001、sidecar-contract、module-boundary、节点图中文）
+```
+
 ## 快速开始
 
 ```bash

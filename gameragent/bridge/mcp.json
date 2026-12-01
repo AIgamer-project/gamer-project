@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "maacore": {
+      "command": "maa-mcp/build/maa_mcp_server.exe",
+      "args": ["--framework-dir", "runtime/bin"],
+      "enabled": true,
+      "note": "MaaFramework C++ 执行核心（34 原语）。核心不在线时本服务器启动失败，agent 应降级。"
+    }
+  }
+}

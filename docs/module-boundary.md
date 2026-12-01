@@ -25,6 +25,7 @@
 | `demo-sidecar` | sidecar | 无影响（示例） |
 | `web-ui` | web | 无影响（命令行/浏览器都能开） |
 | `agent` | python-agent | 无影响（机械执行不需要智能体） |
+| `gameragent` | python-agent | 无影响；它是 fork 的 Hermes（`gameragent/hermes-core/`），不入本仓库历史 |
 
 ```bash
 python tools/providers/pctl.py list           # 看有哪些模块
