@@ -2,6 +2,21 @@
   "schema": 1,
   "providers": [
     {
+      "id": "core-hub",
+      "kind": "mcp-stdio",
+      "desc": "热插拔枢纽（MCP）：core_attach/core_detach/core_status + 代理 maa_* 工具",
+      "exec": [
+        "python",
+        "tools/agent/core_hub.py",
+        "--serve"
+      ],
+      "capabilities": [
+        "hotplug",
+        "proxy"
+      ],
+      "optional": true
+    },
+    {
       "id": "maa-core",
       "kind": "mcp-stdio",
       "desc": "MaaFramework C++ 执行核心（34 原语，stdio JSON-RPC）",

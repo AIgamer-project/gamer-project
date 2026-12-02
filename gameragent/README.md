@@ -21,12 +21,15 @@ gameragent/
 
 ## 接线（核心 = 可拆扩展）
 
-`bridge/mcp.json` 描述执行核心：
+`bridge/mcp.json` 指向**热插拔枢纽**（不是核心本身）：
 
 ```json
-{"mcpServers": {"maacore": {"command": "maa-mcp/build/maa_mcp_server.exe",
-                            "args": ["--framework-dir", "runtime/bin"]}}}
+{"mcpServers": {"corehub": {"command": "python",
+                            "args": ["tools/agent/core_hub.py", "--serve"]}}}
 ```
+
+agent 通过 hub 的 `core_attach` / `core_detach` / `core_status` 在运行时挂载或卸载
+MAA 核心；hub 进程不重启，`maa_*` 工具随挂载出现、随卸载消失。
 
 核心不在线（缺 `MaaFramework.dll` / 没接模拟器）时 agent 仍能启动，
 只是 `maa_*` 工具不可用 —— 这就是"可拆卸"的含义。

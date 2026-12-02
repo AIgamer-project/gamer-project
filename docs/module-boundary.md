@@ -42,6 +42,24 @@ python tools/providers/pctl.py start demo-sidecar --task demo --dry
    找不到就**明确报错**（`framework NOT FOUND; tried 6 candidates`），不是静默失败；
 4. **能力自述**（已是）：`initialize` 返回 serverInfo + capabilities，`tools/list` 是能力清单。
 
+## 热插拔（core-hub）
+
+agent 连的不是核心本身，而是一个**常驻枢纽** `tools/agent/core_hub.py`：
+
+| 工具 | 作用 |
+|---|---|
+| `core_status` | 当前挂的核心、pid、工具数 |
+| `core_attach` | 挂载（`{"provider":"maa-core"}` 或 `{"exe":..., "args":[...]}`，内部会完成 MCP 握手） |
+| `core_detach` | 卸载（关子进程；`maa_*` 工具随即从 `tools/list` 消失） |
+
+- **hub 自身从不重启**：挂/卸只影响子进程，agent 会话与上下文不变；
+- **能力集随挂载变化**：`tools/list` = 3 个管理工具 + （已挂载时的）34 个 `maa_*`；
+- **未挂载时调用 `maa_*`** 明确报 `核心未挂载：先 core_attach`，不会静默失败；
+- 可挂多个核心实现（`--provider maa-core`、或直接给 exe）→ 换实现不动 agent。
+
+验证：`python tools/agent/test_hotplug.py` → 9/9 PASS
+（初始 3 工具 / 挂载后 37 / status 有 pid / 卸载后回落 3 / 卸载后调用被拒 / 再挂成功 / **hub pid 不变**）。
+
 ## 降级矩阵
 
 | 场景 | agent | 机械执行（runner） | UI |

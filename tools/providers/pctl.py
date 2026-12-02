@@ -62,14 +62,25 @@ def health(provider):
 
     if kind == "mcp-stdio" and not reasons:
         probe = (provider.get("health") or {}).get("probe")
-        exe = ROOT / provider["exec"][0]
-        try:
-            proc = subprocess.run([str(exe)] + ([probe] if probe else []),
-                                  capture_output=True, timeout=20)
-            if probe and proc.returncode != 0:
-                reasons.append("probe %s 退出码 %s" % (probe, proc.returncode))
-        except Exception as exc:
-            reasons.append("probe 失败：%s" % exc)
+        raw = provider["exec"][0]
+        if os.path.isabs(raw) or "/" in raw or "\\" in raw:
+            exe = ROOT / raw
+        else:
+            import shutil
+            exe = Path(shutil.which(raw) or raw)
+        if probe:
+            try:
+                proc = subprocess.run([str(exe), probe], capture_output=True, timeout=20)
+                if proc.returncode != 0:
+                    reasons.append("probe %s 退出码 %s" % (probe, proc.returncode))
+            except Exception as exc:
+                reasons.append("probe 失败：%s" % exc)
+        else:
+            # 没有 probe：只核对脚本参数（如 tools/agent/core_hub.py）存在，不空跑解释器
+            for arg in provider["exec"][1:]:
+                if arg.endswith(".py"):
+                    if not (ROOT / arg).is_file():
+                        reasons.append("脚本缺失：%s" % arg)
 
     if kind == "sidecar" and not reasons:
         sys.path.insert(0, str(ROOT / "tools" / "sidecar"))
