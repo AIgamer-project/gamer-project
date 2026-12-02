@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>灵魂态 / 行为态 架构图</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--foreground, #e6e6e6);
+    font-family: inherit;
+    background: transparent;
+  }
+  .wrap { padding: 4px 0 8px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .sub { font-size: 12px; color: var(--muted-foreground, #999); margin: 0 0 10px; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted-foreground, #999); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border, #444); }
+  .inv { margin-top: 14px; font-size: 12.5px; line-height: 1.7; color: var(--muted-foreground, #a8a8a8); border-left: 2px solid var(--accent, #7aa2f7); padding-left: 10px; }
+  .inv b { color: var(--foreground, #e6e6e6); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>灵魂态 / 行为态：执行边界在客户端，不在提示词</h2>
+  <p class="sub">模型只产生意图（tool_call 是一段文本）；客户端才产生行为（执行、写入、出网）。</p>
+
+  <svg viewBox="0 0 960 660" role="img" aria-label="灵魂态架构图">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #7aa2f7)"/>
+      </marker>
+      <marker id="arM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--muted-foreground, #8a8a8a)"/>
+      </marker>
+      <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#c46a6a"/>
+      </marker>
+    </defs>
+
+    <!-- ===== 模型层 ===== -->
+    <g>
+      <rect x="24" y="14" width="300" height="76" rx="10" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)" stroke-width="1"/>
+      <text x="42" y="40" font-size="13.5" font-weight="600" fill="var(--foreground, #e6e6e6)">模型</text>
+      <text x="42" y="60" font-size="11.5" fill="var(--muted-foreground, #9a9a9a)">只有词汇，没有任何权限</text>
+      <text x="42" y="77" font-size="11.5" fill="var(--muted-foreground, #9a9a9a)">输出：tool_call（纯文本 / JSON）</text>
+    </g>
+
+    <!-- 从模型到分发器 -->
+    <path d="M324,52 C380,52 380,120 412,120" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="330" y="42" font-size="11" fill="var(--muted-foreground, #9a9a9a)">意图（请求，非动作）</text>
+
+    <!-- ===== 执行边界 ===== -->
+    <line x1="404" y1="100" x2="404" y2="452" stroke="var(--accent, #7aa2f7)" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="396" y="242" font-size="10.5" fill="var(--accent, #7aa2f7)" text-anchor="end">执行边界 →</text>
+
+    <!-- ===== 客户端面板 ===== -->
+    <g>
+      <rect x="412" y="100" width="334" height="352" rx="12" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)" stroke-width="1" opacity="0.96"/>
+      <text x="430" y="124" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">客户端（唯一的执行者）</text>
+
+      <!-- 分发器 -->
+      <rect x="430" y="140" width="128" height="66" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)" stroke-width="1.2"/>
+      <text x="444" y="162" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)">能力分发器</text>
+      <text x="444" y="180" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">静态能力表（冻结）</text>
+      <text x="444" y="196" font-size="10" fill="var(--muted-foreground, #9a9a9a)">缺 handler → 拒绝</text>
+
+      <!-- 三个能力槽 -->
+      <rect x="576" y="136" width="152" height="46" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="590" y="155" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">OBSERVE</text>
+      <text x="590" y="171" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">read · grep · 查询</text>
+
+      <rect x="576" y="190" width="152" height="46" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="590" y="209" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">PROPOSE</text>
+      <text x="590" y="225" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">文本 · diff · 计划</text>
+
+      <rect x="576" y="244" width="152" height="52" rx="8" fill="var(--card, #1b1b1b)" stroke="#c46a6a" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="590" y="263" font-size="11.5" font-weight="600" fill="#c46a6a">EXECUTE</text>
+      <text x="590" y="279" font-size="10.5" fill="#c46a6a">灵魂态：handler 缺席</text>
+
+      <!-- 箭头：分发器 -> 槽 -->
+      <path d="M558,173 L576,160" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.3" marker-end="url(#arM)"/>
+      <path d="M558,173 L576,213" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.3" marker-end="url(#arM)"/>
+      <path d="M558,186 L576,265" fill="none" stroke="#c46a6a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arR)"/>
+
+      <!-- 注册表冻结标注 -->
+      <rect x="430" y="244" width="128" height="52" rx="9" fill="transparent" stroke="var(--border, #444)" stroke-dasharray="3 3"/>
+      <text x="444" y="262" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">注册表冻结：</text>
+      <text x="444" y="278" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">mcp add · 插件 · 技能</text>
+      <text x="444" y="293" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">热加载 一律拒绝</text>
+
+      <!-- 会话 / 上下文 -->
+      <rect x="430" y="314" width="298" height="58" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="444" y="334" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">会话与上下文（不既往）</text>
+      <text x="444" y="351" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">提权 = 轮换 session_key；旧会话只读归档</text>
+      <text x="444" y="366" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">唯一继承物：提案 + sha256</text>
+
+      <!-- IPC 面 -->
+      <rect x="430" y="386" width="298" height="46" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="444" y="406" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">IPC 面（严格灵魂态只有两项）</text>
+      <text x="444" y="423" font-size="10" fill="var(--muted-foreground, #9a9a9a)">chat.send · chat.stream　渲染惰性：链接不加载</text>
+    </g>
+
+    <!-- ===== 提案通道 ===== -->
+    <path d="M728,192 L806,192" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.5" marker-end="url(#arM)"/>
+    <rect x="806" y="158" width="134" height="68" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+    <text x="820" y="179" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">提案通道</text>
+    <text x="820" y="196" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">数据，不是动作</text>
+    <text x="820" y="212" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">绑定 sha256</text>
+
+    <!-- 人 -->
+    <path d="M873,226 L873,262" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.4" marker-end="url(#arM)"/>
+    <rect x="806" y="264" width="134" height="74" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)"/>
+    <text x="820" y="285" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">人 / 另一信任域</text>
+    <text x="820" y="302" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">审 diff → 签发凭据</text>
+    <text x="820" y="318" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">提案 ≠ 自动执行</text>
+    <text x="820" y="333" font-size="10" fill="var(--accent, #7aa2f7)">执行永远不用同一个身份</text>
+
+    <!-- ===== 副作用域 ===== -->
+    <path d="M728,278 L806,360" fill="none" stroke="#c46a6a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arR)"/>
+    <g>
+      <rect x="806" y="368" width="134" height="168" rx="10" fill="var(--card, #1b1b1b)" stroke="#c46a6a" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <text x="820" y="390" font-size="11.5" font-weight="600" fill="#c46a6a">副作用域</text>
+      <text x="820" y="409" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">文件系统 · git</text>
+      <text x="820" y="426" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">shell · 子进程</text>
+      <text x="820" y="443" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">MCP / 设备（unity · adb）</text>
+      <text x="820" y="460" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">网络出口</text>
+      <line x1="820" y1="474" x2="926" y2="474" stroke="var(--border, #444)" stroke-dasharray="2 3"/>
+      <text x="820" y="492" font-size="10.5" fill="#c46a6a">仅 BEHAVIOR 可达</text>
+      <text x="820" y="509" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">单例资源走租约</text>
+      <text x="820" y="524" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">lock(res, session, ttl)</text>
+    </g>
+
+    <!-- ===== 状态机 ===== -->
+    <g>
+      <text x="24" y="500" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">状态机（提权是签凭据，不是拨开关）</text>
+
+      <rect x="24" y="516" width="152" height="52" rx="26" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)" stroke-width="1.3"/>
+      <text x="100" y="538" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)" text-anchor="middle">SOUL</text>
+      <text x="100" y="554" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">OBSERVE + PROPOSE</text>
+
+      <rect x="268" y="516" width="152" height="52" rx="26" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="344" y="538" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)" text-anchor="middle">ARMED</text>
+      <text x="344" y="554" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">已授权，未执行</text>
+
+      <rect x="512" y="516" width="152" height="52" rx="26" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="588" y="538" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)" text-anchor="middle">BEHAVIOR</text>
+      <text x="588" y="554" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">EXECUTE 可派发</text>
+
+      <path d="M176,542 L268,542" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.5" marker-end="url(#ar)"/>
+      <path d="M420,542 L512,542" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="222" y="532" font-size="10" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">approve(scope,ttl,budget)</text>
+      <text x="466" y="532" font-size="10" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">首次执行</text>
+
+      <path d="M588,568 C588,620 344,620 344,568" fill="none" stroke="#c46a6a" stroke-width="1.4" marker-end="url(#arR)"/>
+      <text x="466" y="616" font-size="10" fill="#c46a6a" text-anchor="middle">ttl 到期 / 预算耗尽 / 撤销 → 自动回落</text>
+    </g>
+  </svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--accent,#7aa2f7)"></i>能力位 / 执行边界</span>
+    <span><i class="sw" style="border-color:var(--border,#444)"></i>普通组件</span>
+    <span><i class="sw" style="border-color:#c46a6a"></i>灵魂态不可达（EXECUTE）</span>
+    <span><i class="sw" style="border-style:dashed"></i>冻结 / 拒绝 / 租约</span>
+  </div>
+
+  <div class="inv">
+    <b>四条不变量：</b>① 模型没有权限，只有词汇　② 执行权在客户端注册表　③ 缺能力=不可表达=不可执行，拒绝必须结构化　④ 模式切换只在请求边界，提权=签凭据。
+  </div>
+</div>
+</body>
+</html>

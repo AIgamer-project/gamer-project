@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""宿主 + 侧车协议的自测：device-free，用假侧车驱动。
+"""宿主 + 模块协议的自测：device-free，用假模块驱动。
 
 覆盖：正常任务、跨界坐标被拒、动作预算被拒、未知 op 不崩、超时。
 """
@@ -31,7 +31,7 @@ def call(op, **params):
 
 def main():
     mode = os.environ.get("FAKE_MODE", "ok")
-    task = os.environ.get("SIDECAR_TASK", "t")
+    task = os.environ.get("MODULE_TASK", "t")
     OUT.write(P.encode({"t":"evt","op":"log","params":{"level":"info","msg":"start "+task}}).decode()); OUT.flush()
     shot = call("device.screenshot")
     assert shot["ok"] and shot["result"]["png_b64"]
@@ -69,7 +69,7 @@ main()
 
 
 def setup(dirpath):
-    manifest = {"name": "fake", "api": "sidecar-v2",
+    manifest = {"name": "fake", "api": "module-v1",
                 "runtime": {"exec": [sys.executable, "fake_plugin.py"]},
                 "capabilities": ["screenshot", "click"],
                 "limits": {"max_actions": 4, "max_seconds": 30}}
@@ -92,7 +92,7 @@ def run(manifest, mode, extra=()):
 
 FAILED = []
 COUNT = [0]
-DEMO_MANIFEST = os.path.join(HERE, "executors", "demo", "manifest.json")
+DEMO_MANIFEST = os.path.join(HERE, "demo", "manifest.json")
 
 
 def check(name, cond, detail=""):
@@ -135,9 +135,9 @@ def main():
                  "except Exception as exc: print('BLOCKED', type(exc).__name__)") % HERE
         proc = subprocess.run([sys.executable, "-c", probe], capture_output=True,
                               text=True, encoding="utf-8", errors="replace", timeout=60)
-        check("侧车的 subprocess 被沙箱拦住", "BLOCKED" in proc.stdout, proc.stdout + proc.stderr)
+        check("模块的 subprocess 被沙箱拦住", "BLOCKED" in proc.stdout, proc.stdout + proc.stderr)
 
-        # 多开：两份实例清单，各自独立侧车进程与设备连接
+        # 多开：两份实例清单，各自独立模块进程与设备连接
         inst_path = os.path.join(tmp, "instances.json")
         with open(inst_path, "w", encoding="utf-8") as fp:
             json.dump({"instances": [
@@ -159,21 +159,21 @@ def main():
               and {r["instance"] for r in multi["results"]} == {"slot1", "slot2", "slot3"},
               str(multi)[:300])
 
-    # 通用性：非 ALAS 的最小侧车示例
+    # 通用性：非 ALAS 的最小模块示例
     proc = subprocess.run([sys.executable, HOST, "--manifest", DEMO_MANIFEST, "--task", "demo",
                            "--fake-device", "--max-seconds", "20"],
                           capture_output=True, text=True, encoding="utf-8", errors="replace",
                           timeout=120)
     line = next((l for l in proc.stdout.splitlines() if l.startswith("RESULT ")), "")
     demo = json.loads(line[7:]) if line else None
-    check("示例侧车（非 ALAS）跑通", bool(demo) and demo["ok"] and demo["steps"] == 2, str(demo)[:260])
+    check("示例模块（非 ALAS）跑通", bool(demo) and demo["ok"] and demo["steps"] == 2, str(demo)[:260])
 
     # 能力未声明 -> 宿主拒绝（fail-closed）
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp2:
         m = json.load(open(DEMO_MANIFEST, encoding="utf-8"))
         m["capabilities"] = ["screenshot", "click"]      # 去掉 key
         m["runtime"]["exec"] = [sys.executable,
-                                os.path.join(HERE, "executors", "demo", "sidecar.py")]
+                                os.path.join(HERE, "demo", "module.py")]
         bad = os.path.join(tmp2, "manifest.json")
         with open(bad, "w", encoding="utf-8") as fp:
             json.dump(m, fp)
@@ -190,7 +190,7 @@ def main():
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp3:
         bad2 = os.path.join(tmp3, "manifest.json")
         with open(bad2, "w", encoding="utf-8") as fp:
-            json.dump({"name": "broken", "api": "sidecar-v2"}, fp)
+            json.dump({"name": "broken", "api": "module-v1"}, fp)
         proc = subprocess.run([sys.executable, HOST, "--manifest", bad2, "--describe"],
                               capture_output=True, text=True, encoding="utf-8",
                               errors="replace", timeout=60)
@@ -204,7 +204,7 @@ def main():
     check("--describe 报能力与任务", bool(desc) and desc["valid"]
           and "device.key" in desc["allowed_ops"], str(desc)[:200])
 
-    print("sidecar_test: %s  (%d checks)" % ("PASS" if not FAILED else "FAIL", COUNT[0]))
+    print("module_test: %s  (%d checks)" % ("PASS" if not FAILED else "FAIL", COUNT[0]))
     return 0 if not FAILED else 1
 
 

@@ -12,9 +12,6 @@ from module.webui.fake_pil_module import import_fake_pil_module
 
 import_fake_pil_module()
 
-_LAST_ALIVE = {}  # [fork] 缓存最近一次读到的调度器状态（配置文件被写锁时可回退）
-ALAS_ROOT = r"D:\cangku\AlasApp_0.4.8_fullcn\AzurLaneAutoScript"  # 我们的 UI 独立成包后，不能再靠 __file__ 推根目录
-
 from pywebio import config as webconfig
 from pywebio.input import file_upload, input, input_group, select
 from pywebio.output import (
@@ -69,6 +66,8 @@ from module.webui.process_manager import ProcessManager
 from module.webui.remote_access import RemoteAccess
 from module.webui.setting import State
 from module.webui.updater import updater
+
+_LAST_CMD = {}  # [fork] 最近一次消费到的外部命令结果（action/err/at），用于诊断
 from module.webui.utils import (
     Icon,
     Switch,
@@ -411,27 +410,10 @@ class AlasGUI(Frame):
             color="navigator",
         )
 
-    def _auto_reload(self, seconds: int = 10) -> None:
-        """[fork] 总览页定时重载：外部（API/别的客户端）造成的状态变化，页面不会自己推，
-        但重载会新建一个 pywebio 会话，从服务端当前状态重新渲染，因此能立刻显示真实状态。"""
-        try:
-            import asyncio
-
-            from pywebio.session import run_async, run_js
-
-            async def _later():
-                await asyncio.sleep(seconds)
-                run_js("window.location.reload()")
-
-            run_async(_later())
-        except Exception:
-            pass
-
     @use_scope("content", clear=True)
     def alas_overview(self) -> None:
         self.init_menu(name="Overview")
         self.set_title(t(f"Gui.MenuAlas.Overview"))
-        self._auto_reload(10)
 
         put_scope("overview", [put_scope("schedulers"), put_scope("logs")])
 
@@ -470,15 +452,12 @@ class AlasGUI(Frame):
                 ],
             )
 
-        # [fork] 调度器按钮改为读 API 状态，点击直接调 API
-        _btn_state = self._api_state()
-        _btn_alive = bool(_btn_state.get("alive"))
         switch_scheduler = BinarySwitchButton(
             label_on=t("Gui.Button.Stop"),
             label_off=t("Gui.Button.Start"),
-            onclick_on=lambda: self._api_stop(),
-            onclick_off=lambda: self._api_start(),
-            get_state=lambda: _btn_alive,
+            onclick_on=lambda: self.alas.stop(),
+            onclick_off=lambda: self.alas.start(None, updater.event),
+            get_state=lambda: self.alas.alive,
             color_on="off",
             color_off="on",
             scope="scheduler_btn",
@@ -487,65 +466,42 @@ class AlasGUI(Frame):
         log = RichLog("log")
 
         with use_scope("logs"):
-            # [fork] 只保留标题 + 日志内容；原来的 log-bar / log-bar-btns / log_scroll_btn
-            #        会在静态渲染下留下空的灰色小块，全部去掉
-            put_text(t("Gui.Overview.Log")).style("font-size: 1.25rem; margin: .2rem .5rem .4rem;")
-            put_scope("log_extra", [put_html("")])
-
-        # [fork] 日志：用 ALAS 自己的 RichLog 导出 HTML，写进独立 scope（原生 log scope 会被面板线程清空）
-        try:
-            import datetime as _dt
-            import os as _os
-
-            _logf = _os.path.join(ALAS_ROOT, "log", "%s_alas.txt" % _dt.date.today().isoformat())
-            with open(_logf, encoding="utf-8", errors="ignore") as _fp:
-                _lines = _fp.readlines()[-200:]
-        except Exception:
-            _lines = []
-
-        try:
-            log.console.clear()
-        except Exception:
-            pass
-        try:
-            for _ln in _lines:
-                log.console.print(_ln.rstrip("\n"))
-            _html = log.console.export_html(
-                theme=log.terminal_theme, clear=False, inline_styles=True
+            put_scope(
+                "log-bar",
+                [
+                    put_text(t("Gui.Overview.Log")).style(
+                        "font-size: 1.25rem; margin: auto .5rem auto;"
+                    ),
+                    put_scope(
+                        "log-bar-btns",
+                        [
+                            put_scope("log_scroll_btn"),
+                        ],
+                    ),
+                ],
             )
-        except Exception:
-            _html = ""
-        if not _html:
-            _html = '<pre style="padding:8px;font-family:Consolas,monospace">%s</pre>' % (
-                "".join(_lines[-60:]).replace("<", "&lt;") or "(暂无日志)"
-            )
-        with use_scope("log_extra", clear=True):
-            put_html('<div class="fork-log">%s</div>' % _html)
-
-        # [fork] 样式修正：① 隐藏空的 log scope（日志与队列之间的白边来源）
-        #              ② 去掉 rich <pre> 自带底色/内滚动条（右侧已有滚动轴，左侧那截白条就是它）
-        run_js(
-            "(function(){var st=document.getElementById('fork-log-style');"
-            "if(!st){st=document.createElement('style');st.id='fork-log-style';"
-            "document.head.appendChild(st);}"
-            "st.textContent='#pywebio-scope-log{display:none!important;}"
-            "#pywebio-scope-log_scroll_btn,#pywebio-scope-log-bar-btns{display:none!important;}"
-            "#pywebio-scope-log_extra{padding:0!important;margin:0!important;"
-            "background:transparent!important;overflow:visible!important;}"
-            ".fork-log{margin:0!important;padding:0!important;background:transparent!important;}"
-            ".fork-log pre{background:transparent!important;margin:0!important;padding:0!important;"
-            "overflow:visible!important;border:0!important;box-shadow:none!important;}';})();"
-        )
+            put_scope("log", [put_html("")])
 
         log.console.width = log.get_width()
 
-        # [fork] 移除了「自动滚动」开关：日志改为每 8 秒重载并始终显示末尾 200 行，
-        #        原开关的容器在静态渲染下会被挤成窄条，且已无实际作用。
-        _unused_log_scroll = None
+        switch_log_scroll = BinarySwitchButton(
+            label_on=t("Gui.Button.ScrollON"),
+            label_off=t("Gui.Button.ScrollOFF"),
+            onclick_on=lambda: log.set_scroll(False),
+            onclick_off=lambda: log.set_scroll(True),
+            get_state=lambda: log.keep_bottom,
+            color_on="on",
+            color_off="off",
+            scope="log_scroll_btn",
+        )
 
         self.task_handler.add(switch_scheduler.g(), 1, True)
+        self.task_handler.add(switch_log_scroll.g(), 1, True)
+        # [fork] 独立任务：消费 API 写的命令文件（不受 visible 影响），
+        #        在本进程里起停调度器，并把真实状态回写给 API
+        self.task_handler.add(self._consume_scheduler_cmd, 2, True)
         self.task_handler.add(self.alas_update_overview_task, 10, True)
-        # [fork] 不再启动原生 log 泵（它写的是已被移除的 log scope；日志改由文件渲染）
+        self.task_handler.add(log.put_log(self.alas), 0.25, True)
 
     def _init_alas_config_watcher(self) -> None:
         def put_queue(path, value):
@@ -631,153 +587,88 @@ class AlasGUI(Frame):
         except Exception as e:
             logger.exception(e)
 
-    def _api_start(self) -> None:
-        """[fork] 通过 ProcessManager 启动调度器，并写状态文件（与 API 行为一致）。"""
-        try:
-            from module.webui.process_manager import ProcessManager
+    def _consume_scheduler_cmd(self) -> None:
+        """[fork] 事件式起停：读命令文件 → 在本进程 start/stop → 回写真实状态。"""
+        import json as _json
+        import os as _os
+        import time as _time
 
-            ProcessManager.get_manager("alas").start(None, updater.event)
+        cmd_path = r"D:\project\_xfer\scheduler_cmd.json"
+        state_path = r"D:\project\_xfer\scheduler_state.json"
+        acted = None
+        err = None
+        try:
+            if _os.path.exists(cmd_path):
+                with open(cmd_path, encoding="utf-8") as fp:
+                    cmd = _json.load(fp)
+                _os.remove(cmd_path)
+                acted = str(cmd.get("action", "")).lower()
+                if acted == "start" and not self.alas.alive:
+                    # 配置名归一：UI 会话可能拿到非法名（例如服务进程里的 "-c"），
+                    # 不归一的话 worker 会去读 <名>.json 并写 <名>.txt，配置全丢。
+                    try:
+                        if getattr(self.alas, "config_name", None) != "alas":
+                            self.alas.config_name = "alas"
+                    except Exception:
+                        pass
+                    self.alas.start("alas", updater.event)
+                elif acted == "stop" and self.alas.alive:
+                    self.alas.stop()
+        except Exception as exc:
+            import traceback as _tb
+
+            err = "%s: %s | %s" % (type(exc).__name__, exc, _tb.format_exc().splitlines()[-3:])
+        if acted or err:
+            _LAST_CMD["action"] = acted
+            _LAST_CMD["err"] = err
+            _LAST_CMD["at"] = _time.time()
+        try:
+            with open(state_path, "w", encoding="utf-8") as fp:
+                _json.dump(
+                    {
+                        "alive": bool(self.alas.alive),
+                        "action": _LAST_CMD.get("action"),
+                        "ts": _time.time(),
+                        "source": "ui",
+                        "err": _LAST_CMD.get("err"),
+                        "last_at": _LAST_CMD.get("at"),
+                        "pid": _os.getpid(),
+                    },
+                    fp,
+                )
         except Exception:
             pass
-        self._write_alive(True)
-        self._auto_reload(1)
-
-    def _api_stop(self) -> None:
-        try:
-            from module.webui.process_manager import ProcessManager
-
-            ProcessManager.get_manager("alas").stop()
-        except Exception:
-            pass
-        self._write_alive(False)
-        self._auto_reload(1)
-
-    @staticmethod
-    def _write_alive(alive: bool) -> None:
-        try:
-            import json as _j
-            import time as _t
-
-            with open(r"D:\project\_xfer\scheduler_state.json", "w", encoding="utf-8") as fp:
-                _j.dump({"alive": bool(alive), "action": "ui", "ts": _t.time()}, fp)
-        except Exception:
-            pass
-
-    def _api_state(self, config_name: str = "") -> dict:
-        """[fork] 在同一进程内直接取状态（不要走 HTTP：同进程自请求会卡住事件循环）。
-
-        数据源与 /api/alas/{cfg}/state 完全一致：ProcessManager.get_manager().alive + 配置文件里的 Scheduler。
-        """
-        import json
-        import os
-
-        cfg = config_name or getattr(getattr(self, "alas", None), "config_name", None) or "alas"
-        alive = False
-        state = None
-        for _ in range(3):
-            try:
-                import json as _j
-                import time as _t
-
-                with open(r"D:\project\_xfer\scheduler_state.json", encoding="utf-8") as fp:
-                    state = _j.load(fp)
-                if _t.time() - float(state.get("ts") or 0) > 600:
-                    state = None
-                break
-            except Exception:
-                state = None
-                import time as _t2
-                _t2.sleep(0.05)
-
-        if state is not None:
-            _LAST_ALIVE["value"] = bool(state.get("alive"))
-            alive = bool(state.get("alive"))
-        elif "value" in _LAST_ALIVE:
-            alive = _LAST_ALIVE["value"]
-        else:
-            try:
-                from module.webui.process_manager import ProcessManager
-
-                alive = bool(ProcessManager.get_manager(cfg).alive)
-            except Exception:
-                alive = False
-        _LAST_ALIVE["value"] = alive
-
-        tasks = []
-        try:
-            root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            path = os.path.join(root, "config", cfg + ".json")
-            with open(path, encoding="utf-8-sig") as fp:
-                data = json.load(fp)
-            for task, body in data.items():
-                if not isinstance(body, dict):
-                    continue
-                sch = body.get("Scheduler")
-                if isinstance(sch, dict) and "NextRun" in sch:
-                    tasks.append({"task": task, "enable": sch.get("Enable"),
-                                  "next_run": sch.get("NextRun")})
-        except Exception:
-            pass
-        return {"alive": alive, "tasks": tasks, "pid": os.getpid()}
 
     def alas_update_overview_task(self) -> None:
         if not self.visible:
             return
+        self.alas_config.load()
+        self.alas_config.get_next_task()
 
-        # [fork] 队列仍用 ALAS 自己的 config，但"是否在跑"统一取 API / 状态文件
-        try:
-            self.alas_config.load()
-            self.alas_config.get_next_task()
-            _pending = list(self.alas_config.pending_task)
-            waiting = list(self.alas_config.waiting_task)
-        except Exception:
-            _pending, waiting = [], []
-
-        alive = bool(self._api_state().get("alive"))
-
-        # [fork] 运行中任务名：取日志里最后一条 "Scheduler: Start task `X`"，而不是队列首位
-        _running_name = None
-        try:
-            import datetime as _dt2
-            import os as _os2
-            import re as _re
-
-            _lf = _os2.path.join(ALAS_ROOT, "log", "%s_alas.txt" % _dt2.date.today().isoformat())
-            with open(_lf, encoding="utf-8", errors="ignore") as _fp:
-                for _line in _fp.readlines()[-400:]:
-                    _m = _re.search(r"Scheduler: Start task `(\w+)`", _line)
-                    if _m:
-                        _running_name = _m.group(1)
-        except Exception:
-            _running_name = None
-
-        if _pending:
-            if alive:
-                _hit = [x for x in _pending if getattr(x, "command", None) == _running_name]
-                if _hit:
-                    running = _hit[:1]
-                    pending = [x for x in _pending if x is not _hit[0]]
-                else:
-                    running, pending = _pending[:1], _pending[1:]
+        if len(self.alas_config.pending_task) >= 1:
+            if self.alas.alive:
+                running = self.alas_config.pending_task[:1]
+                pending = self.alas_config.pending_task[1:]
             else:
-                running, pending = [], _pending
+                running = []
+                pending = self.alas_config.pending_task[:]
         else:
-            running, pending = [], []
+            running = []
+            pending = []
+        waiting = self.alas_config.waiting_task
 
-        def put_task(func):
-            name = func.get("task") if isinstance(func, dict) else getattr(func, "command", str(func))
-            next_run = func.get("next_run") if isinstance(func, dict) else getattr(func, "next_run", "")
-            with use_scope(f"overview-task_{name}"):
+        def put_task(func: Function):
+            with use_scope(f"overview-task_{func.command}"):
                 put_column(
                     [
-                        put_text(t(f"Task.{name}.name")).style("--arg-title--"),
-                        put_text(str(next_run)).style("--arg-help--"),
+                        put_text(t(f"Task.{func.command}.name")).style("--arg-title--"),
+                        put_text(str(func.next_run)).style("--arg-help--"),
                     ],
                     size="auto auto",
                 )
                 put_button(
                     label=t("Gui.Button.Setting"),
-                    onclick=lambda: self.alas_set_group(name),
+                    onclick=lambda: self.alas_set_group(func.command),
                     color="off",
                 )
 
@@ -1209,6 +1100,14 @@ class AlasGUI(Frame):
         self.state_switch.switch()
 
     def ui_alas(self, config_name: str) -> None:
+        # [fork] 配置名归一：非法名（例如服务进程里的 "-c"）会让 UI 读一份不存在的配置，
+        #        面板上的任务时间全部显示成 2020-01-01 哨兵值。
+        try:
+            _avail = alas_instance()
+            if _avail and config_name not in _avail:
+                config_name = "alas" if "alas" in _avail else _avail[0]
+        except Exception:
+            pass
         if config_name == self.alas_name:
             self.expand_menu()
             return
@@ -1296,12 +1195,9 @@ class AlasGUI(Frame):
         # original single-instance semantics and avoid resetting its
         # internal state generator.
         if not hasattr(self, "state_switch"):
-            # [fork] 渲染期取一次 API 状态，Switch 与顶部文字同源（页面每 8s 重载会刷新）
-            _st0 = self._api_state()
-            _alive_state = 1 if _st0.get("alive") else 0
             self.state_switch = Switch(
                 status=self.set_status,
-                get_state=lambda: _alive_state,
+                get_state=lambda: getattr(getattr(self, "alas", -1), "state", 0),
                 name="state",
             )
         self.set_aside()
@@ -1311,15 +1207,7 @@ class AlasGUI(Frame):
         self.alas_name = ""
         if hasattr(self, "alas"):
             del self.alas
-        # [fork] 首页也自动重载：窗口打开后 API 侧的状态变化才能被渲染出来
-        self._auto_reload(8)
-        # [fork] 顶部状态与按钮同源：都读加装 API / 状态文件
-        _st2 = self._api_state()
-        self.set_status(1 if _st2.get("alive") else 0)
-        try:
-            put_text("api_pid=%s alive=%s" % (_st2.get("pid"), _st2.get("alive"))).style("--arg-help--")
-        except Exception:
-            pass
+        self.set_status(0)
 
         def set_language(l):
             lang.set_language(l)

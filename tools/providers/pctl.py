@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""模块注册表：把核心/侧车/UI/agent 都当成"可拆装的提供者"。
+"""模块注册表：把核心/模块/UI/agent 都当成"可拆装的提供者"。
 
 设计要点（对应 docs/module-boundary.md）：
   - agent 不链接 C++，只通过 MCP 说话；核心不在线就降级到别的 provider；
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "tools" / "providers" / "providers.json"
-KINDS = ("mcp-stdio", "sidecar", "web", "python-agent")
+KINDS = ("mcp-stdio", "module", "web", "python-agent")
 
 
 def load(path=None):
@@ -82,8 +82,8 @@ def health(provider):
                     if not (ROOT / arg).is_file():
                         reasons.append("脚本缺失：%s" % arg)
 
-    if kind == "sidecar" and not reasons:
-        sys.path.insert(0, str(ROOT / "tools" / "sidecar"))
+    if kind == "module" and not reasons:
+        sys.path.insert(0, str(ROOT / "tools" / "modules"))
         import manifest_schema
         try:
             manifest = manifest_schema.load(str(ROOT / provider["manifest"]))
@@ -142,8 +142,8 @@ def cmd_start(ns):
     if not ok:
         print("provider 不可用：%s" % "；".join(reasons), file=sys.stderr)
         return 1
-    if p["kind"] == "sidecar":
-        argv = [sys.executable, str(ROOT / "tools" / "sidecar" / "host.py"),
+    if p["kind"] == "module":
+        argv = [sys.executable, str(ROOT / "tools" / "module" / "host.py"),
                 "--manifest", str(ROOT / p["manifest"]), "--task", ns.task,
                 "--max-seconds", str(ns.max_seconds)]
     elif p["kind"] in ("mcp-stdio", "web"):

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>灵魂态 = 旁观 + 下命令给另一台电脑</title>
+<style>
+  body { margin: 0; padding: 0; color: var(--foreground, #e6e6e6); font-family: inherit; background: transparent; }
+  .wrap { padding: 4px 0 10px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .sub { font-size: 12px; color: var(--muted-foreground, #999); margin: 0 0 10px; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted-foreground, #999); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border, #444); }
+  .inv { margin-top: 12px; font-size: 12.5px; line-height: 1.75; color: var(--muted-foreground, #a8a8a8); border-left: 2px solid var(--accent, #7aa2f7); padding-left: 10px; }
+  .inv b { color: var(--foreground, #e6e6e6); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>灵魂态：旁观 + 下命令 → 另一台电脑执行</h2>
+  <p class="sub">指挥端只观察与提议，执行端只认命令；两边的上下文互不相通（不既往）。</p>
+
+  <svg viewBox="0 0 960 620" role="img" aria-label="指挥端与执行端架构">
+    <defs>
+      <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #7aa2f7)"/>
+      </marker>
+      <marker id="c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--muted-foreground, #8a8a8a)"/>
+      </marker>
+      <marker id="c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#c46a6a"/>
+      </marker>
+    </defs>
+
+    <!-- ===== 指挥端 A ===== -->
+    <g>
+      <rect x="24" y="16" width="300" height="330" rx="12" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)" stroke-width="1.3"/>
+      <text x="42" y="42" font-size="13" font-weight="600" fill="var(--foreground, #e6e6e6)">指挥端（灵魂 · 机器 A）</text>
+      <text x="42" y="60" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">你的 Hermes 会话，只做观察与提案</text>
+
+      <rect x="42" y="76" width="264" height="60" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="56" y="96" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">OBSERVE（旁观）</text>
+      <text x="56" y="113" font-size="10" fill="var(--muted-foreground, #9a9a9a)">订阅 B 的事件 / 截图 / 日志 / 状态</text>
+      <text x="56" y="129" font-size="10" fill="var(--muted-foreground, #9a9a9a)">只读，不进 B 的工作目录</text>
+
+      <rect x="42" y="146" width="264" height="60" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="56" y="166" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">PROPOSE（下命令）</text>
+      <text x="56" y="183" font-size="10" fill="var(--muted-foreground, #9a9a9a)">结构化命令：id / 前置条件 / 预期结果</text>
+      <text x="56" y="199" font-size="10" fill="var(--muted-foreground, #9a9a9a)">不是自由文本，可校验、可回放</text>
+
+      <rect x="42" y="216" width="264" height="56" rx="8" fill="var(--card, #1b1b1b)" stroke="#c46a6a" stroke-dasharray="4 3"/>
+      <text x="56" y="236" font-size="11.5" font-weight="600" fill="#c46a6a">EXECUTE 缺席</text>
+      <text x="56" y="253" font-size="10" fill="#c46a6a">这台机器没有任何执行 handler</text>
+      <text x="56" y="269" font-size="10" fill="#c46a6a">想动手 = 只能发命令，等 B 执行</text>
+
+      <rect x="42" y="282" width="264" height="50" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="56" y="302" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">会话 A（独立上下文）</text>
+      <text x="56" y="319" font-size="10" fill="var(--muted-foreground, #9a9a9a)">不注入 B 的历史；不继承 B 的读结果</text>
+    </g>
+
+    <!-- ===== 命令通道 ===== -->
+    <g>
+      <rect x="352" y="16" width="256" height="330" rx="12" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="370" y="42" font-size="13" font-weight="600" fill="var(--foreground, #e6e6e6)">命令通道</text>
+      <text x="370" y="60" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">唯一的跨界接口</text>
+
+      <text x="370" y="86" font-size="10.5" fill="var(--foreground, #e6e6e6)">① 签名 + 命令 id（不可重放）</text>
+      <text x="370" y="106" font-size="10.5" fill="var(--foreground, #e6e6e6)">② 白名单：允许的命令种类</text>
+      <text x="370" y="126" font-size="10.5" fill="var(--foreground, #e6e6e6)">③ 配额：次数 / 速率 / 时间窗</text>
+      <text x="370" y="146" font-size="10.5" fill="var(--foreground, #e6e6e6)">④ 幂等键：重复发送只执行一次</text>
+      <text x="370" y="166" font-size="10.5" fill="var(--foreground, #e6e6e6)">⑤ 审批：人或 B 的策略（可选）</text>
+      <text x="370" y="186" font-size="10.5" fill="var(--foreground, #e6e6e6)">⑥ 回执：exit code / diff / 屏幕</text>
+
+      <line x1="370" y1="204" x2="590" y2="204" stroke="var(--border, #444)" stroke-dasharray="2 3"/>
+
+      <text x="370" y="226" font-size="11" font-weight="600" fill="var(--foreground, #e6e6e6)">通道只传两样东西</text>
+      <text x="370" y="246" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">下行：命令（Command）</text>
+      <text x="370" y="264" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">上行：观察 + 回执（Event / Receipt）</text>
+      <text x="370" y="290" font-size="10.5" fill="#c46a6a">不传：A 的对话历史、B 的私有数据</text>
+
+      <rect x="370" y="304" width="220" height="28" rx="6" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)"/>
+      <text x="382" y="323" font-size="10" fill="var(--foreground, #e6e6e6)">审计：谁下、何时、结果、是否回滚</text>
+    </g>
+
+    <!-- ===== 执行端 B ===== -->
+    <g>
+      <rect x="636" y="16" width="300" height="330" rx="12" fill="var(--card, #1b1b1b)" stroke="#c46a6a" stroke-width="1.2"/>
+      <text x="654" y="42" font-size="13" font-weight="600" fill="#c46a6a">执行端（手 · 机器 B）</text>
+      <text x="654" y="60" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">另一台电脑，只认命令、不认人</text>
+
+      <rect x="654" y="76" width="264" height="58" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="668" y="96" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">命令校验</text>
+      <text x="668" y="113" font-size="10" fill="var(--muted-foreground, #9a9a9a)">签名 / 白名单 / 配额 / 幂等键</text>
+      <text x="668" y="128" font-size="10" fill="var(--muted-foreground, #9a9a9a)">不通过 → 拒执 + 回执拒绝原因</text>
+
+      <rect x="654" y="144" width="264" height="58" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="668" y="164" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">执行器（唯一的副作用源）</text>
+      <text x="668" y="181" font-size="10" fill="var(--muted-foreground, #9a9a9a)">shell · 文件 · 设备（Unity / adb）</text>
+      <text x="668" y="196" font-size="10" fill="var(--muted-foreground, #9a9a9a)">在自己的 workspace 内，不越界</text>
+
+      <rect x="654" y="212" width="264" height="58" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="668" y="232" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">观察面（只读回传）</text>
+      <text x="668" y="249" font-size="10" fill="var(--muted-foreground, #9a9a9a)">事件流 / 截图 / 日志 / 进程状态</text>
+      <text x="668" y="264" font-size="10" fill="var(--muted-foreground, #9a9a9a)">脱敏后回给 A（可选裁剪）</text>
+
+      <rect x="654" y="282" width="264" height="50" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="668" y="302" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">会话 B（独立上下文）</text>
+      <text x="668" y="319" font-size="10" fill="var(--muted-foreground, #9a9a9a)">不读 A 的对话；只按命令执行并回执</text>
+    </g>
+
+    <!-- 箭头：命令下行 -->
+    <path d="M324,176 L352,176" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.6" marker-end="url(#c1)"/>
+    <path d="M608,176 L636,176" fill="none" stroke="#c46a6a" stroke-width="1.6" marker-end="url(#c3)"/>
+    <!-- 箭头：观察/回执上行 -->
+    <path d="M636,240 L608,240" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.4" marker-end="url(#c2)"/>
+    <path d="M352,240 L324,240" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.4" marker-end="url(#c2)"/>
+    <text x="466" y="168" font-size="10" fill="var(--accent, #7aa2f7)" text-anchor="middle">命令 ↓</text>
+    <text x="466" y="236" font-size="10" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">观察 / 回执 ↑</text>
+
+    <!-- ===== 闭环三步 ===== -->
+    <g>
+      <text x="24" y="382" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">一次指挥的闭环（B 是权威，A 只是提议）</text>
+
+      <rect x="24" y="398" width="212" height="76" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="38" y="419" font-size="11" font-weight="600" fill="var(--foreground, #e6e6e6)">① 观察</text>
+      <text x="38" y="437" font-size="10" fill="var(--muted-foreground, #9a9a9a)">A 读 B 回传的事件/截图，形成判断</text>
+      <text x="38" y="454" font-size="10" fill="var(--muted-foreground, #9a9a9a)">这段观察只留在 A 的上下文</text>
+
+      <rect x="256" y="398" width="212" height="76" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)"/>
+      <text x="270" y="419" font-size="11" font-weight="600" fill="var(--foreground, #e6e6e6)">② 下命令</text>
+      <text x="270" y="437" font-size="10" fill="var(--muted-foreground, #9a9a9a)">结构化命令 + 签名 + 幂等键</text>
+      <text x="270" y="454" font-size="10" fill="var(--muted-foreground, #9a9a9a)">A 不知道 B 会怎么执行，也不需要知道</text>
+
+      <rect x="488" y="398" width="212" height="76" rx="9" fill="var(--card, #1b1b1b)" stroke="#c46a6a"/>
+      <text x="502" y="419" font-size="11" font-weight="600" fill="var(--foreground, #e6e6e6)">③ 执行 + 回执</text>
+      <text x="502" y="437" font-size="10" fill="var(--muted-foreground, #9a9a9a)">B 校验 → 执行 → 回 exit/diff/截图</text>
+      <text x="502" y="454" font-size="10" fill="var(--muted-foreground, #9a9a9a)">失败就失败，不伪装成功</text>
+
+      <rect x="720" y="398" width="216" height="76" rx="9" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="734" y="419" font-size="11" font-weight="600" fill="var(--foreground, #e6e6e6)">④ 上下文隔离</text>
+      <text x="734" y="437" font-size="10" fill="var(--muted-foreground, #9a9a9a)">B 的会话不复用 A 的历史</text>
+      <text x="734" y="454" font-size="10" fill="var(--muted-foreground, #9a9a9a)">"过往不既往"= 换命令，不换记忆</text>
+
+      <path d="M236,436 L256,436" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.2" marker-end="url(#c2)"/>
+      <path d="M468,436 L488,436" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.2" marker-end="url(#c2)"/>
+      <path d="M700,436 L720,436" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.2" marker-end="url(#c2)"/>
+    </g>
+
+    <!-- ===== 底部不变量 ===== -->
+    <g>
+      <rect x="24" y="500" width="912" height="96" rx="10" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)" stroke-dasharray="3 3"/>
+      <text x="42" y="521" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">三条硬规则</text>
+      <text x="42" y="543" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">① B 只认命令、不认说话的人：A 被劫持也只能发"允许的命令种类"，越界即拒并留痕</text>
+      <text x="42" y="563" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">② A 只有观察面：能看不等于能改；B 的私有数据可以脱敏后再回传</text>
+      <text x="42" y="583" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">③ 命令幂等 + 回执闭环：重复发送只执行一次，失败必须显性失败（不静默、不重试到另一台机器）</text>
+    </g>
+  </svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--accent,#7aa2f7)"></i>指挥 / 命令（无执行权）</span>
+    <span><i class="sw" style="border-color:#c46a6a"></i>执行端（唯一副作用源）</span>
+    <span><i class="sw" style="border-color:var(--border,#444)"></i>通道组件 / 观察面</span>
+  </div>
+
+  <div class="inv">
+    <b>和"防注入版灵魂态"的区别：</b>那一版是为了抵挡不可信输入（quarantined LLM）；这一版是为了<b>跨机指挥</b>——A 与 B 是两个独立上下文，A 的全部价值是"看 + 说"，B 的全部价值是"照命令做 + 如实回执"。
+  </div>
+</div>
+</body>
+</html>

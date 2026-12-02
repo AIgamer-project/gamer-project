@@ -53,17 +53,17 @@
       ]
     },
     {
-      "id": "alas-sidecar",
-      "kind": "sidecar",
-      "desc": "ALAS 本体侧车（独立解释器，device.* RPC 回宿主）",
-      "manifest": "tools/sidecar/executors/alas/manifest.json",
+      "id": "alas-module",
+      "kind": "module",
+      "desc": "ALAS 本体模块（独立解释器，device.* RPC 回宿主）",
+      "manifest": "tools/modules/alas/manifest.json",
       "optional": true
     },
     {
-      "id": "demo-sidecar",
-      "kind": "sidecar",
-      "desc": "最小侧车示例（验证宿主不特判某一家）",
-      "manifest": "tools/sidecar/executors/demo/manifest.json",
+      "id": "demo-module",
+      "kind": "module",
+      "desc": "最小模块示例（验证宿主不特判某一家）",
+      "manifest": "tools/modules/demo/manifest.json",
       "optional": true
     },
     {

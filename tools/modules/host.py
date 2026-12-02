@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""侧车宿主：把 ALAS 这类大东西当"扩展"跑。
+"""模块宿主：把 ALAS 这类大东西当"扩展"跑。
 
-宿主拥有设备/预算/安全/台账；侧车只执行自己的任务逻辑，通过 JSONL RPC 请求设备动作。
+宿主拥有设备/预算/安全/台账；模块只执行自己的任务逻辑，通过 JSONL RPC 请求设备动作。
 用法：
     python host.py --manifest executors/alas/manifest.json --task freebies --max-seconds 240
     python host.py --manifest <manifest> --task <t> --fake-device      # device-free 自测
@@ -235,11 +235,11 @@ class Host(object):
         cwd = os.path.join(os.path.dirname(os.path.abspath(self.manifest["_path"])),
                            runtime.get("cwd") or self.manifest.get("cwd") or ".")
         env = dict(os.environ)
-        env["SIDECAR_TASK"] = task
+        env["MODULE_TASK"] = task
         env["INSTANCE_ID"] = self.instance
         if self.config_name:
             env["INSTANCE_CONFIG"] = self.config_name
-        # 契约包（protocol.py）随宿主一起供给侧车，侧车不必猜宿主路径
+        # 契约包（protocol.py）随宿主一起供给模块，模块不必猜宿主路径
         env["PYTHONPATH"] = HERE + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
         env.pop("PROJDB_DB", None)
         proc = subprocess.Popen(exe, cwd=cwd, env=env, stdin=subprocess.PIPE,
@@ -260,7 +260,7 @@ class Host(object):
                 text = raw.decode("utf-8", "replace").rstrip()
                 tail.append(text)
                 if self.verbose:
-                    print("[sidecar-err] " + text, file=sys.stderr)
+                    print("[module-err] " + text, file=sys.stderr)
 
         for fn in (pump_out, pump_err):
             threading.Thread(target=fn, daemon=True).start()
@@ -286,7 +286,7 @@ class Host(object):
                 kind, line = q.get(timeout=min(remain, 1.0))
             except queue.Empty:
                 if proc.poll() is not None and q.empty():
-                    result["error"] = result["error"] or "sidecar exited (%s)" % proc.returncode
+                    result["error"] = result["error"] or "module exited (%s)" % proc.returncode
                     break
                 continue
             if self.verbose and kind == "msg":
@@ -304,7 +304,7 @@ class Host(object):
                 params = msg.get("params") or {}
                 if op == "log":
                     self.logs.append((params.get("level", "info"), params.get("msg", "")))
-                    print("[sidecar] %s" % params.get("msg", ""), file=sys.stderr)
+                    print("[module] %s" % params.get("msg", ""), file=sys.stderr)
                 continue
             elif msg.get("t") == "res" and msg.get("id") == run_id:
                 payload = msg.get("result") or {}
@@ -334,7 +334,7 @@ class Host(object):
 
 
 def write_ledger(path, task, ok, steps, instance="default"):
-    entry_key = "%s|sidecar:alas:%s|%s" % (time.strftime("%Y-%m-%d"), instance, task)
+    entry_key = "%s|module:alas:%s|%s" % (time.strftime("%Y-%m-%d"), instance, task)
     data = {"schema": 2, "entries": {}}
     if os.path.isfile(path):
         try:
@@ -424,7 +424,7 @@ def main():
     if len(instances) == 1:
         results = [run_one(instances[0])]
     else:
-        # 多开：每个实例一个独立侧车进程 + 独立 adb 连接，互不共享状态
+        # 多开：每个实例一个独立模块进程 + 独立 adb 连接，互不共享状态
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=len(instances)) as pool:
             results = [f.result() for f in

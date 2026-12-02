@@ -21,8 +21,8 @@
 | id | kind | 缺了会怎样 |
 |---|---|---|
 | `maa-core` | mcp-stdio | agent 降级为静态分析；编译路线（pack→runner）照跑（runner 是独立二进制） |
-| `alas-sidecar` | sidecar | 只是少一条"ALAS 本体"路线，其它照跑 |
-| `demo-sidecar` | sidecar | 无影响（示例） |
+| `alas-module` | module | 只是少一条"ALAS 本体"路线，其它照跑 |
+| `demo-module` | module | 无影响（示例） |
 | `web-ui` | web | 无影响（命令行/浏览器都能开） |
 | `agent` | python-agent | 无影响（机械执行不需要智能体） |
 | `gameragent` | python-agent | 无影响；它是 fork 的 Hermes（`gameragent/hermes-core/`），不入本仓库历史 |
@@ -31,7 +31,7 @@
 python tools/providers/pctl.py list           # 看有哪些模块
 python tools/providers/pctl.py health         # 5/5 可用才算"装齐"
 python tools/providers/pctl.py describe maa-core
-python tools/providers/pctl.py start demo-sidecar --task demo --dry
+python tools/providers/pctl.py start demo-module --task demo --dry
 ```
 
 ## 核心"可拆"要满足的四件事

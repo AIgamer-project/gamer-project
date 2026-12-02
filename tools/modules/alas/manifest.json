@@ -1,10 +1,10 @@
 {
   "name": "alas",
-  "api": "sidecar-v2",
+  "api": "module-v1",
   "runtime": {
     "exec": [
       "python",
-      "sidecar.py"
+      "module.py"
     ],
     "cwd": "."
   },
@@ -76,5 +76,5 @@
     "max_seconds": 900,
     "max_key_events": 20
   },
-  "notes": "ALAS 本体以独立进程侧车运行；OCR 等内部依赖属于侧车自己的运行时（不外借宿主）"
+  "notes": "ALAS 本体以独立进程模块运行；OCR 等内部依赖属于模块自己的运行时（不外借宿主）"
 }

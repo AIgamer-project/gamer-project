@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>灵魂态 / 行为态 — 云端部署架构图</title>
+<style>
+  body { margin: 0; padding: 0; color: var(--foreground, #e6e6e6); font-family: inherit; background: transparent; }
+  .wrap { padding: 4px 0 10px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .sub { font-size: 12px; color: var(--muted-foreground, #999); margin: 0 0 10px; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted-foreground, #999); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border, #444); }
+  .inv { margin-top: 12px; font-size: 12.5px; line-height: 1.7; color: var(--muted-foreground, #a8a8a8); border-left: 2px solid var(--accent, #7aa2f7); padding-left: 10px; }
+  .inv b { color: var(--foreground, #e6e6e6); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Hermes 后端上云：客户端 ×2 地区 / 云端后端 / 设备代理</h2>
+  <p class="sub">桌面端只有"嘴"（chat），云端后端是唯一有"手"的调度者；本地设备能力通过出站隧道挂到云端，凭授权书租用。</p>
+
+  <svg viewBox="0 0 960 812" role="img" aria-label="云端部署架构">
+    <defs>
+      <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #7aa2f7)"/>
+      </marker>
+      <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--muted-foreground, #8a8a8a)"/>
+      </marker>
+      <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#c46a6a"/>
+      </marker>
+    </defs>
+
+    <!-- ===== 地区 A 客户端 ===== -->
+    <g>
+      <rect x="24" y="16" width="300" height="96" rx="10" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="42" y="40" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">地区 A · 桌面客户端</text>
+      <text x="42" y="60" font-size="11" fill="var(--muted-foreground, #9a9a9a)">IPC 面：chat.send / chat.stream</text>
+      <text x="42" y="77" font-size="11" fill="var(--muted-foreground, #9a9a9a)">无工具 handler · 渲染惰性 · 链接不自动加载</text>
+      <text x="42" y="94" font-size="11" fill="var(--accent, #7aa2f7)">能力位：PROPOSE（严格灵魂）/ PROPOSE+OBSERVE</text>
+    </g>
+
+    <!-- ===== 地区 B 客户端 ===== -->
+    <g>
+      <rect x="636" y="16" width="300" height="96" rx="10" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="654" y="40" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">地区 B · 桌面客户端</text>
+      <text x="654" y="60" font-size="11" fill="var(--muted-foreground, #9a9a9a)">同一套客户端，独立 device_id / token</text>
+      <text x="654" y="77" font-size="11" fill="var(--muted-foreground, #9a9a9a)">不共享本地状态；只共享云端会话授权</text>
+      <text x="654" y="94" font-size="11" fill="var(--accent, #7aa2f7)">能力位同上，由云端签发</text>
+    </g>
+
+    <!-- 客户端 -> 网关 -->
+    <path d="M174,112 L300,168" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.5" marker-end="url(#a1)"/>
+    <text x="182" y="140" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">WSS + device token</text>
+    <path d="M786,112 L660,168" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.5" marker-end="url(#a1)"/>
+    <text x="700" y="140" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">WSS + device token</text>
+
+    <!-- ===== 云端后端 ===== -->
+    <g>
+      <rect x="252" y="168" width="456" height="368" rx="14" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)" stroke-width="1.3"/>
+      <text x="270" y="192" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">云端 Hermes 后端（唯一的执行者）</text>
+
+      <!-- 网关 -->
+      <rect x="270" y="204" width="190" height="52" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="284" y="223" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">Gateway（鉴权 / 路由）</text>
+      <text x="284" y="240" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">tenant ← 端口/地区，token ← 身份</text>
+
+      <!-- 会话注册 -->
+      <rect x="474" y="204" width="216" height="52" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="488" y="223" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">会话注册表</text>
+      <text x="488" y="240" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">tenant/region/user/device/session</text>
+
+      <!-- 分发器 -->
+      <rect x="270" y="268" width="190" height="66" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)" stroke-width="1.2"/>
+      <text x="284" y="288" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">能力分发器</text>
+      <text x="284" y="305" font-size="10" fill="var(--muted-foreground, #9a9a9a)">静态能力表 · 派发前判定</text>
+      <text x="284" y="321" font-size="10" fill="var(--muted-foreground, #9a9a9a)">缺 handler → 结构化拒绝</text>
+
+      <!-- 三槽 -->
+      <rect x="474" y="264" width="216" height="26" rx="6" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="486" y="282" font-size="10.5" fill="var(--foreground, #e6e6e6)">OBSERVE · 读会话内文件/状态</text>
+      <rect x="474" y="294" width="216" height="26" rx="6" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="486" y="312" font-size="10.5" fill="var(--foreground, #e6e6e6)">PROPOSE · 提案（diff / 计划）</text>
+      <rect x="474" y="324" width="216" height="26" rx="6" fill="var(--card, #1b1b1b)" stroke="#c46a6a" stroke-dasharray="4 3"/>
+      <text x="486" y="342" font-size="10.5" fill="#c46a6a">EXECUTE · 灵魂态缺席（grant 才装载）</text>
+
+      <!-- 云端工具 -->
+      <rect x="270" y="348" width="190" height="74" rx="8" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="284" y="368" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">云端执行域</text>
+      <text x="284" y="385" font-size="10" fill="var(--muted-foreground, #9a9a9a)">容器 shell · 云 FS · 云侧 MCP</text>
+      <text x="284" y="401" font-size="10" fill="var(--muted-foreground, #9a9a9a)">每个会话独立 workspace</text>
+      <text x="284" y="417" font-size="10" fill="#c46a6a">仅 BEHAVIOR 可达</text>
+
+      <!-- 授权 / 提案 / 审计 -->
+      <rect x="474" y="360" width="216" height="26" rx="6" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)"/>
+      <text x="486" y="378" font-size="10.5" fill="var(--foreground, #e6e6e6)">Grant Service · scope/ttl/budget</text>
+      <rect x="474" y="390" width="216" height="26" rx="6" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="486" y="408" font-size="10.5" fill="var(--foreground, #e6e6e6)">Proposal Store · sha256 绑定</text>
+      <rect x="474" y="420" width="216" height="26" rx="6" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="486" y="438" font-size="10.5" fill="var(--foreground, #e6e6e6)">审计 · 事件订阅过滤</text>
+
+      <!-- 内部箭头 -->
+      <path d="M365,232 L365,268" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.2" marker-end="url(#a2)"/>
+      <path d="M460,300 L474,300" fill="none" stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.2" marker-end="url(#a2)"/>
+      <path d="M365,334 L365,348" fill="none" stroke="#c46a6a" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+    </g>
+
+    <!-- 云端 -> 设备代理（授权后） -->
+    <path d="M365,422 L365,556" fill="none" stroke="#c46a6a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+    <text x="374" y="492" font-size="10" fill="#c46a6a">grant: device_id + resource + ttl</text>
+
+    <!-- ===== 设备代理 ===== -->
+    <g>
+      <rect x="252" y="556" width="376" height="112" rx="10" fill="var(--card, #1b1b1b)" stroke="#c46a6a" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <text x="268" y="578" font-size="12" font-weight="600" fill="#c46a6a">地区设备代理（每台一套 · 只出站）</text>
+      <text x="268" y="597" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">device_id 身份 · 反向隧道到云端，不开入站端口</text>
+      <text x="268" y="614" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">Unity MCP · adb · 本地文件（F:\Project…）</text>
+      <text x="268" y="631" font-size="10.5" fill="var(--muted-foreground, #9a9a9a)">只在持有该 device 的 grant 时才接 EXECUTE</text>
+      <text x="268" y="650" font-size="10.5" fill="var(--accent, #7aa2f7)">被占用 → lease_busy，不重试到别人的操作</text>
+    </g>
+
+    <!-- ===== 状态机 ===== -->
+    <g>
+      <text x="24" y="690" font-size="12.5" font-weight="600" fill="var(--foreground, #e6e6e6)">状态（按会话，不按进程）</text>
+      <rect x="24" y="704" width="168" height="50" rx="25" fill="var(--card, #1b1b1b)" stroke="var(--accent, #7aa2f7)" stroke-width="1.3"/>
+      <text x="108" y="725" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)" text-anchor="middle">SOUL</text>
+      <text x="108" y="741" font-size="10" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">OBSERVE + PROPOSE</text>
+
+      <rect x="286" y="704" width="168" height="50" rx="25" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="370" y="725" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)" text-anchor="middle">ARMED</text>
+      <text x="370" y="741" font-size="10" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">已批未执行</text>
+
+      <rect x="548" y="704" width="168" height="50" rx="25" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)"/>
+      <text x="632" y="725" font-size="12" font-weight="600" fill="var(--foreground, #e6e6e6)" text-anchor="middle">BEHAVIOR</text>
+      <text x="632" y="741" font-size="10" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">EXECUTE 可派发</text>
+
+      <path d="M192,729 L286,729" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.4" marker-end="url(#a1)"/>
+      <path d="M454,729 L548,729" fill="none" stroke="var(--accent, #7aa2f7)" stroke-width="1.4" marker-end="url(#a1)"/>
+      <text x="239" y="721" font-size="9.5" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">approve(grant)</text>
+      <text x="501" y="721" font-size="9.5" fill="var(--muted-foreground, #9a9a9a)" text-anchor="middle">首次执行</text>
+
+      <path d="M632,754 C632,796 370,796 370,754" fill="none" stroke="#c46a6a" stroke-width="1.3" marker-end="url(#a3)"/>
+      <text x="500" y="790" font-size="9.5" fill="#c46a6a" text-anchor="middle">ttl 到期 / 预算耗尽 / 撤销 → 自动回落 + 轮换会话</text>
+    </g>
+
+    <!-- ===== 右侧说明：跨地区不串 ===== -->
+    <g>
+      <rect x="760" y="184" width="176" height="252" rx="10" fill="var(--card, #1b1b1b)" stroke="var(--border, #444)" stroke-dasharray="3 3"/>
+      <text x="774" y="206" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">两地不串的四条</text>
+      <text x="774" y="228" font-size="10" fill="var(--muted-foreground, #9a9a9a)">1. session_key 含 region+device</text>
+      <text x="774" y="248" font-size="10" fill="var(--muted-foreground, #9a9a9a)">2. 事件按订阅过滤（禁 broadcast）</text>
+      <text x="774" y="268" font-size="10" fill="var(--muted-foreground, #9a9a9a)">3. 审批绑 (session, call_id, actor)</text>
+      <text x="774" y="288" font-size="10" fill="var(--muted-foreground, #9a9a9a)">4. 设备资源走租约，不共享连接</text>
+      <line x1="774" y1="302" x2="922" y2="302" stroke="var(--border, #444)" stroke-dasharray="2 3"/>
+      <text x="774" y="322" font-size="11.5" font-weight="600" fill="var(--foreground, #e6e6e6)">信任边界</text>
+      <text x="774" y="342" font-size="10" fill="var(--muted-foreground, #9a9a9a)">客户端＝不可信终端</text>
+      <text x="774" y="360" font-size="10" fill="var(--muted-foreground, #9a9a9a)">云端＝唯一有手</text>
+      <text x="774" y="378" font-size="10" fill="var(--muted-foreground, #9a9a9a)">设备代理＝第二双手</text>
+      <text x="774" y="396" font-size="10" fill="#c46a6a">须云端 grant 才能落地</text>
+      <text x="774" y="418" font-size="10" fill="var(--muted-foreground, #9a9a9a)">审计：谁批、谁执行、何时</text>
+    </g>
+  </svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--accent,#7aa2f7)"></i>控制面 / 能力判定</span>
+    <span><i class="sw" style="border-color:var(--border,#444)"></i>普通组件</span>
+    <span><i class="sw" style="border-color:#c46a6a"></i>EXECUTE 路径（仅 BEHAVIOR + grant）</span>
+    <span><i class="sw" style="border-style:dashed"></i>租约 / 冻结 / 拒绝</span>
+  </div>
+
+  <div class="inv">
+    <b>云端的三个关键点：</b>① 会话身份由云端签发（region 从端口注入、device 从 token 绑定），客户端只能引用不能编造　② "手"只装在云端后端与设备代理两处，客户端永远只有"嘴"　③ 设备代理只做出站隧道，云端拿不到它的入站端口 = 网络面本身就没有攻击入口。
+  </div>
+</div>
+</body>
+</html>

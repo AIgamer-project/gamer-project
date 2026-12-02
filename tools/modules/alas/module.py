@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""ALAS 侧车：把 ALAS 本体当扩展跑，设备动作全部走宿主 RPC。
+"""ALAS 模块：把 ALAS 本体当扩展跑，设备动作全部走宿主 RPC。
 
-侧车不 import adb、不 subprocess、不碰台账——那都是宿主的职责（见 docs/plugin-contract.md）。
+模块不 import adb、不 subprocess、不碰台账——那都是宿主的职责（见 docs/plugin-contract.md）。
 """
 import os
 import queue
@@ -12,15 +12,15 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
-sys.path.insert(0, os.path.join(HERE, "..", ".."))          # tools/sidecar
+sys.path.insert(0, os.path.join(HERE, "..", ".."))          # tools/modules
 sys.path.insert(0, os.path.join(REPO, "tools", "bridge"))   # bridge_conf / registry / alas_stub
 
 import protocol as P                  # noqa: E402
 import bridge_conf                    # noqa: E402
 
-if os.environ.get("SIDECAR_STACK_DUMP"):
+if os.environ.get("MODULE_STACK_DUMP"):
     import faulthandler
-    faulthandler.dump_traceback_later(float(os.environ["SIDECAR_STACK_DUMP"]), repeat=True)
+    faulthandler.dump_traceback_later(float(os.environ["MODULE_STACK_DUMP"]), repeat=True)
 
 PROTO_OUT = sys.stdout
 sys.stdout = sys.stderr               # ALAS 的 print 不许污染协议通道
@@ -60,7 +60,7 @@ class Rpc(object):
         slot = {"event": threading.Event(), "msg": None}
         with self.lock:
             self.pending[rid] = slot
-        trace = bool(os.environ.get("SIDECAR_RPC_TRACE"))
+        trace = bool(os.environ.get("MODULE_RPC_TRACE"))
         if trace:
             print("[rpc] -> %s %s" % (op, rid), file=sys.stderr, flush=True)
         PROTO_OUT.write(P.encode({"t": "req", "id": rid, "op": op, "params": params}).decode())
@@ -99,7 +99,7 @@ class RpcDevice(object):
 
     # ---- 截图 ----
     def _grab(self):
-        """用 PIL 解码而不是 cv2：侧车进程里 cv2 的延迟 import 会卡死在 importlib，
+        """用 PIL 解码而不是 cv2：模块进程里 cv2 的延迟 import 会卡死在 importlib，
         而 ALAS 只需要一个 RGB numpy 数组。"""
         payload = self.rpc.call("device.screenshot")
         raw = base64.b64decode(payload["png_b64"])
@@ -130,7 +130,7 @@ class RpcDevice(object):
             raise RuntimeError("button 没有坐标: %r" % (name,))
         res = self.rpc.call("device.click", xy=list(xy))
         self.actions.append({"type": "click", "name": name, "xy": list(xy)})
-        print("[sidecar] %.1fs CLICK %-28s %s" % (time.time() % 1000, name, xy), file=sys.stderr)
+        print("[module] %.1fs CLICK %-28s %s" % (time.time() % 1000, name, xy), file=sys.stderr)
         time.sleep(self.SETTLE)
         self.needs_fresh = True
         return res
@@ -208,10 +208,10 @@ class RpcDevice(object):
 
     @property
     def hierarchy(self):
-        raise NotImplementedError("侧车只支持图像识别")
+        raise NotImplementedError("模块只支持图像识别")
 
     def dump_hierarchy(self):
-        raise NotImplementedError("侧车只支持图像识别")
+        raise NotImplementedError("模块只支持图像识别")
 
 
 def instantiate(cls, cfg, dev):
@@ -247,14 +247,14 @@ try:
                  "LoginHandler": LoginHandler, "UI": UI,
                  "GamePageUnknownError": GamePageUnknownError})
     _TASKS = _REG.load(_CONF["alas_root"])
-    _task_env = os.environ.get("SIDECAR_TASK") or os.environ.get("PLUGIN_TASK") or ""
+    _task_env = os.environ.get("MODULE_TASK") or os.environ.get("PLUGIN_TASK") or ""
     if _task_env in _TASKS:                      # 任务模块也预热（导入链最重的一步）
         _mod_path, _cls_name = _TASKS[_task_env]
         _PRE["mod"] = __import__(_mod_path, fromlist=[_cls_name])
         _PRE["task_env"] = _task_env
-    print("[sidecar] preload ok (ui/login/config/task=%s)" % _task_env, file=sys.stderr, flush=True)
+    print("[module] preload ok (ui/login/config/task=%s)" % _task_env, file=sys.stderr, flush=True)
 except Exception as exc:                          # 预热失败不致命：运行期再试
-    print("[sidecar] preload failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr, flush=True)
+    print("[module] preload failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr, flush=True)
 
 
 from sandbox import forbid_shell  # noqa: E402  契约：设备动作只能走宿主 RPC
@@ -306,7 +306,7 @@ def main():
                 from module.config.config import AzurLaneConfig
             tasks = _reg.load(conf["alas_root"])
             if task not in tasks:
-                raise RuntimeError("unknown task %s（侧车任务表 %d 个）" % (task, len(tasks)))
+                raise RuntimeError("unknown task %s（模块任务表 %d 个）" % (task, len(tasks)))
             mod_path, cls_name = tasks[task]
 
             dry = bool((msg.get("params") or {}).get("dry"))
@@ -342,10 +342,10 @@ def main():
                 LoginHandler(cfg, device=dev).app_restart()
                 UI(cfg, device=dev).ui_goto_main()
             except Exception as exc:
-                print("[sidecar] prep failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr)
+                print("[module] prep failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr)
 
             stage("before-run")
-            forbid_shell()          # 到这里之后，侧车再也调不到 adb/subprocess
+            forbid_shell()          # 到这里之后，模块再也调不到 adb/subprocess
             obj.run()
             stage("run-done")
             out["ok"] = True

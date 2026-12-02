@@ -11,6 +11,7 @@ import datetime
 import json
 import os
 import sys
+import time
 
 ALAS_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ALAS_ROOT)
@@ -19,6 +20,7 @@ os.chdir(ALAS_ROOT)
 PREFIX = "/api"
 ERR_LOG = r"D:\project\_xfer\api_errors.log"
 STATE_FILE = r"D:\project\_xfer\scheduler_state.json"
+CMD_FILE = r"D:\project\_xfer\scheduler_cmd.json"
 
 
 def write_state(alive, action=""):
@@ -169,11 +171,21 @@ def install(api):
     async def state(request):
         config = request.path_params["config"]
         from module.webui.process_manager import ProcessManager
-        pm = ProcessManager.get_manager(config)   # 复用已缓存的实例，否则 alive 恒为 False
+        pm = ProcessManager.get_manager(config)   # 本进程缓存的实例
+        alive = None
+        # 事件模式：UI 进程每 10s 回写真实状态，优先采信它（API 所在进程可能不是 UI 进程）
         try:
-            alive = bool(pm.alive)
-        except Exception as exc:
-            alive = "unknown: %s" % exc
+            with open(STATE_FILE, encoding="utf-8") as fp:
+                snap = json.load(fp)
+            if (time.time() - float(snap.get("ts") or 0)) < 30:
+                alive = bool(snap.get("alive"))
+        except Exception:
+            alive = None
+        if alive is None:
+            try:
+                alive = bool(pm.alive)
+            except Exception as exc:
+                alive = "unknown: %s" % exc
         try:
             tasks = _task_list(config)
             err = None
@@ -191,16 +203,15 @@ def install(api):
             except Exception:
                 payload = {}
         action = str(payload.get("action", "")).lower()
-        from module.webui.process_manager import ProcessManager
-        from starlette.concurrency import run_in_threadpool
-        pm = ProcessManager.get_manager(config)
+        # [事件模式] 不在本进程起 worker（那样 UI 看不到、日志队列也拿不到），
+        # 只写命令文件，由 UI 进程的定时任务消费并在它自己的进程里执行。
         try:
-            await run_in_threadpool(pm.start, None) if action == "start" else await run_in_threadpool(pm.stop)
-            write_state(action == "start", action)
+            with open(CMD_FILE, "w", encoding="utf-8") as fp:
+                json.dump({"action": action, "ts": time.time()}, fp)
         except Exception as exc:
             _log_exc("scheduler/%s" % action)
             return JSONResponse({"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}, status_code=500)
-        return JSONResponse({"ok": True, "action": action, "alive": bool(pm.alive)})
+        return JSONResponse({"ok": True, "action": action, "queued": True})
 
     async def config_post(request):
         config = request.path_params["config"]

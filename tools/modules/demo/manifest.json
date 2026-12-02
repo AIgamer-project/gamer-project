@@ -1,0 +1,9 @@
+{
+  "name": "demo",
+  "api": "module-v1",
+  "runtime": {"exec": ["python", "module.py"], "cwd": "."},
+  "capabilities": ["screenshot", "click", "key"],
+  "tasks": ["demo"],
+  "device": {"resolution": [1280, 720]},
+  "limits": {"max_actions": 5, "max_seconds": 30, "max_key_events": 3}
+}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""侧车协议 v1 的消息封装（纯 stdlib，host 与 plugin 共用）。
+"""模块协议 v1 的消息封装（纯 stdlib，host 与 plugin 共用）。
 
 每行一个 JSON 对象：
   {"t":"req","id":"h1","op":"device.click","xy":[..]}
