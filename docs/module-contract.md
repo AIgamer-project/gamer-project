@@ -47,7 +47,7 @@ ALAS 有 2000+ 文件、101 个 pinned 依赖、任务逻辑全在 python 里。
 
 ## 通用性：模块不限 ALAS
 
-`executors/demo/` 是一个 40 行的最小模块（取帧→点击→BACK→汇报），
+`tools/modules/demo/` 是一个 40 行的最小模块（取帧→点击→BACK→汇报），
 自测里用它证明宿主对任何执行者一视同仁（不特判 ALAS）。
 
 ## 协议（每行一个 JSON，host ↔ plugin 双向）
@@ -77,7 +77,7 @@ ALAS 有 2000+ 文件、101 个 pinned 依赖、任务逻辑全在 python 里。
 tools/modules/
   host.py            # 宿主：拉起模块、替模块执行设备动作、记台账
   protocol.py        # 消息封装/解析（纯 stdlib）
-  executors/alas/
+  tools/modules/alas/
     manifest.json
     module.py        # ALAS 侧适配：StubDevice 的方法全部转成 device.* RPC
   test_module.py
