@@ -60,6 +60,29 @@ agent 连的不是核心本身，而是一个**常驻枢纽** `tools/agent/core_
 验证：`python tools/agent/test_hotplug.py` → 9/9 PASS
 （初始 3 工具 / 挂载后 37 / status 有 pid / 卸载后回落 3 / 卸载后调用被拒 / 再挂成功 / **hub pid 不变**）。
 
+## 框架级（DLL）热插拔
+
+比 provider 级更彻底：**同一个 server 进程内**加载/卸载 `MaaFramework.dll`，进程不重启。
+
+| 原语 | 行为 |
+|---|---|
+| `maa_attach_framework {"framework_dir": ...}` | 先卸载旧的，再 `LoadLibrary`；失败回滚，状态保持"未挂载" |
+| `maa_detach_framework` | 销毁 controller/resource/tasker → `FreeLibrary` → 指针表清零 |
+
+- 未挂载时**不退出**（原先缺 DLL 直接 `return 1`，已改为降级运行）；
+- 未挂载时 `tools/list` 只剩 6 个工具（attach/detach + 设备发现 + status），
+  挂载后变成 **36**（6 + 30 个依赖框架的原语）——这就是"agent 后知后觉"的实现方式：
+  它不需要知道框架在不在，重拉一次 `tools/list` 就行；
+- 给了 `framework_dir` 却找不到 DLL 时**明确失败**，不再回退到"上一个 attach 设过的目录"
+  （否则热插拔失去边界）。
+
+验证：
+```
+python maa-mcp/tests/framework_hotplug_test.py    → 14/14 PASS（mock DLL，无设备）
+真机（远端 runtime/bin 的真 MaaFramework.dll）：
+  未挂载 6 工具 → attach → 36 → detach → 6，同一进程 pid 不变
+```
+
 ## 降级矩阵
 
 | 场景 | agent | 机械执行（runner） | UI |

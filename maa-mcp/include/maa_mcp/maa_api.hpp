@@ -39,6 +39,9 @@ public:
 
     bool loaded() const { return loaded_; }
 
+    /// 卸载框架：销毁 tasker/controller/resource，然后 FreeLibrary；可反复 load/unload。
+    bool unload(std::string& err);
+
     bool connect(const ConnectArgs& args, mjson::Value& out, std::string& err);
     void disconnect();
     bool ready() const { return tasker_ != nullptr && controller_ != nullptr; }

@@ -30,6 +30,9 @@ class Server
 public:
     void add_tool(const std::string& name, const std::string& description, mjson::Value schema, ToolHandler handler);
 
+    /// 工具可见性过滤：返回 false 的工具不出现在 tools/list（未挂载框架时隐藏 maa_*）。
+    void set_tool_filter(std::function<bool(const std::string&)> filter) { filter_ = std::move(filter); }
+
     /// Handle one raw JSON-RPC line, return the raw response line (empty for notifications).
     std::string handle_line(const std::string& line);
 
@@ -40,6 +43,7 @@ private:
     mjson::Value tools_list();
 
     std::vector<Tool> tools_;
+    std::function<bool(const std::string&)> filter_;
 };
 
 } // namespace mcp

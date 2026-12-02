@@ -477,8 +477,12 @@ int main(int argc, char** argv)
 
     std::string err;
     if (!session.load(framework_dir, err)) {
-        std::fprintf(stderr, "[maa-mcp] %s\n", err.c_str());
-        return 1;
+        // 框架是可拆的：这里不能退出，否则"热插拔"就不成立。
+        // 以"无框架"模式继续服务，agent 只会看到管理类工具；
+        // 之后用 maa_attach_framework 挂载，maa_* 才会出现在 tools/list。
+        std::fprintf(stderr, "[maa-mcp] framework NOT attached: %s\n", err.c_str());
+        std::fprintf(stderr, "[maa-mcp] running in framework-less mode; "
+                             "call maa_attach_framework to attach\n");
     }
 
     maa_mcp::AssetPipeline assets;
@@ -493,6 +497,17 @@ int main(int argc, char** argv)
     std::shared_ptr<maa::Progressive> progressive =
         register_maa_tools(server, session, emulators, assets, cache_ttl_ms, dismiss_nodes,
                            max_dismiss_per_step);
+
+    // 始终可见的管理/设备发现类工具；其余 maa_* 仅在框架挂载后出现。
+    // 这就是 agent 的"后知后觉"：它不需要知道框架在不在，重拉 tools/list 即可。
+    server.set_tool_filter([&session](const std::string& name) {
+        if (name == "maa_attach_framework" || name == "maa_detach_framework" ||
+            name == "maa_list_adb_devices" || name == "maa_list_emulators" ||
+            name == "maa_list_windows" || name == "maa_status") {
+            return true;
+        }
+        return session.loaded();
+    });
 
     if (!resource_path.empty()) {
         if (auto_start && controller == "adb") {

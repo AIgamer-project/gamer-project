@@ -1217,6 +1217,46 @@ std::shared_ptr<maa::Progressive> register_maa_tools(
             return out;
         });
 
+    // ---- 热插拔：框架级别的挂载/卸载（DLL load/unload）----
+    // 设计：服务器进程常驻，框架按需挂上；未挂载时依赖它的工具不出现在 tools/list。
+    server.add_tool(
+        "maa_attach_framework",
+        "热插拔：在**当前进程内**加载 MaaFramework.dll（不必重启服务器）。"
+        "已挂载时先卸载再重挂；成功后 maa_* 工具会出现在 tools/list。",
+        object_schema({
+            { "framework_dir", prop("string", "DLL 所在目录（含 MaaFramework.dll / MaaToolkit.dll）") },
+        }),
+        [&session](const Value& args, std::string& err) -> Value {
+            std::string dir = arg_string(args, "framework_dir");
+            if (dir.empty()) {
+                err = "framework_dir is required, e.g. runtime/bin";
+                return Value::object();
+            }
+            session.unload(err);
+            std::string load_err;
+            if (!session.load(dir, load_err)) {
+                err = "attach failed: " + load_err;
+                return Value::object();
+            }
+            Value out = Value::object();
+            out.set("attached", true);
+            out.set("framework_dir", dir);
+            return out;
+        });
+
+    server.add_tool(
+        "maa_detach_framework",
+        "热插拔：卸载框架（销毁 controller/resource/tasker 后 FreeLibrary）。"
+        "卸载后 maa_* 工具从 tools/list 消失，服务器进程继续存活。",
+        object_schema({}),
+        [&session](const Value& args, std::string& err) -> Value {
+            (void)args;
+            session.unload(err);
+            Value out = Value::object();
+            out.set("attached", false);
+            return out;
+        });
+
     // Hand the resident-state owner back to main.cpp so the exit hook can run
     // guard_save() on the SAME Progressive instance the tools populated.
     return progressive;

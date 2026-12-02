@@ -69,6 +69,9 @@ mjson::Value Server::tools_list()
 {
     mjson::Value list = mjson::Value::array();
     for (const auto& tool : tools_) {
+        if (filter_ && !filter_(tool.name)) {
+            continue;                     // 未挂载框架时，依赖框架的工具不出现
+        }
         mjson::Value item = mjson::Value::object();
         item.set("name", tool.name);
         item.set("description", tool.description);

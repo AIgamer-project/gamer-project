@@ -138,6 +138,18 @@ void* dl_open(const std::string& path)
 #endif
 }
 
+void dl_close(void* handle)
+{
+    if (!handle) {
+        return;
+    }
+#ifdef _WIN32
+    FreeLibrary((HMODULE)handle);
+#else
+    dlclose(handle);
+#endif
+}
+
 void* dl_sym(void* handle, const char* name)
 {
 #ifdef _WIN32
@@ -281,7 +293,9 @@ bool Session::load(const std::string& framework_dir, std::string& err)
     if (!framework_dll_) {
         framework_dll_ = dl_open(join_path(framework_dir, "libMaaFramework.dylib"));
     }
-    if (!framework_dll_) {
+    if (!framework_dll_ && framework_dir.empty()) {
+        // 只有调用方没给目录时才走裸名查找；给了目录却找不到 = 明确失败，
+        // 否则会被上一个 attach 设过的 DLL 目录"兜住"，热插拔就失去边界。
         framework_dll_ = dl_open("MaaFramework.dll");
     }
     if (!framework_dll_) {
@@ -293,7 +307,7 @@ bool Session::load(const std::string& framework_dir, std::string& err)
     if (!toolkit_dll_) {
         toolkit_dll_ = dl_open(join_path(framework_dir, "libMaaToolkit.so"));
     }
-    if (!toolkit_dll_) {
+    if (!toolkit_dll_ && framework_dir.empty()) {
         toolkit_dll_ = dl_open("MaaToolkit.dll");
     }
 
@@ -421,6 +435,21 @@ void Session::disconnect()
         g_api.fn_MaaControllerDestroy(controller_);
         controller_ = nullptr;
     }
+}
+
+bool Session::unload(std::string& err)
+{
+    // 顺序很重要：先用旧函数指针销毁对象，再释放 DLL，最后把指针表清零。
+    disconnect();
+    dl_close(toolkit_dll_);
+    dl_close(framework_dll_);
+    toolkit_dll_ = nullptr;
+    framework_dll_ = nullptr;
+    g_api = Api{};
+    g_toolkit = ToolkitApi{};
+    loaded_ = false;
+    err.clear();
+    return true;
 }
 
 bool Session::connect(const ConnectArgs& args, mjson::Value& out, std::string& err)
